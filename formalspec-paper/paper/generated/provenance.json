@@ -821,5 +821,8 @@
   "XMHelpVfresh": "obligate_experiments/results/xmodel.json",
   "XMJPro": "obligate_experiments/results/xmodel.json",
   "XMJVfresh": "obligate_experiments/results/xmodel.json",
-  "XMN": "obligate_experiments/results/xmodel.json"
+  "XMN": "obligate_experiments/results/xmodel.json",
+  "VSixExcess": "obligate_experiments/results/v6_phaseA.json (m4/v6_phaseA.py)",
+  "VSixLossLo": "obligate_experiments/results/v6_phaseA.json (m4/v6_phaseA.py)",
+  "VSixLossHi": "obligate_experiments/results/v6_phaseA.json (m4/v6_phaseA.py)"
 }

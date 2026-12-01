@@ -703,6 +703,11 @@ m("XMChangedLo", pct(min(a / b for a, b in _ch)), _fs); m("XMChangedHi", pct(max
 m("XMHelpPro", _pp(_xm["Pro"]["checker"]["glm_minus_qwen"][0]), _fs); m("XMHelpVfresh", _pp(_xm["Verified fresh"]["checker"]["glm_minus_qwen"][0]), _fs)
 m("XMJPro", _pp(_xm["Pro"]["diff"]["J: M2-M0"][0]), _fs); m("XMJVfresh", _pp(_xm["Verified fresh"]["diff"]["J: M2-M0"][0]), _fs)
 m("XMN", len(_xm["Pro"]["tasks"]) + len(_xm["Verified fresh"]["tasks"]), _fs)
+# v6 Phase A/B (PLAN_v6_phaseA.md): component-action oracle and label-free allocation, NO-GO
+_v6 = json.load(open(_R / "v6_phaseA.json")); _fs = "obligate_experiments/results/v6_phaseA.json (m4/v6_phaseA.py)"
+m("VSixExcess", _pp(_v6["gateA_excess_dev"]), _fs)
+_sl = [_v6["phaseA"][n]["share_stop_lossless"] for n in ("Pro", "Verified dev")]
+m("VSixLossLo", f"{100 * min(_sl):.0f}\\%", _fs); m("VSixLossHi", f"{100 * max(_sl):.0f}\\%", _fs)
 (OUT / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items()))
 (OUT / "provenance.json").write_text(json.dumps(prov, indent=2))
 print(json.dumps(macros, indent=1))
