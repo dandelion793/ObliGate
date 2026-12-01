@@ -23,9 +23,9 @@ Taken together, behavioral evidence must pass three layers, observability, adjud
 \paragraph{Is the requirement text the explanation?}
 An intuitive explanation of the Pro--Verified gap is that Pro provides requirement text and Verified does not.
 In a controlled comparison on \ReqN{} Pro tasks, we held candidates, probes, and executions fixed and reran the checker and the review with the given requirements, with the issue only, and with requirements generated from the issue.
-Issue-only did not differ significantly from given requirements (\ReqPTwoF{} against \ReqPOneF{}; \ReqPTwoPOne{} \ReqPTwoPOneCI{}); the interval excludes losses beyond its lower end but not a small loss.
+Issue-only did not differ significantly from given requirements (\ReqPTwoF{} against \ReqPOneF{}; \ReqPTwoPOne{} \ReqPTwoPOneCI{}); a small loss remains compatible with the interval.
 Generated requirements were significantly worse than issue-only (\ReqPThreeF{}; \ReqPThreePTwo{} \ReqPThreePTwoCI{}).
-Recombining the stored checker and review outputs separates the two stages: changing only the checker's requirement input moves accuracy by at most \OOneChkThreeOne{} pp (generated vs.\ given, \OOneChkThreeOneCI{}; generated vs.\ issue-only \OOneChkThreeTwo{} \OOneChkThreeTwoCI{}), whereas changing only the review's input from issue-only to generated costs \OOneRevThreeTwo{} \OOneRevThreeTwoCI{} pp.
+Recombining the stored checker and review outputs separates the two stages: changing only the checker's requirement input moves accuracy by less than one point (\OOneChkThreeOne{} pp for generated vs.\ given, \OOneChkThreeOneCI{}; generated vs.\ issue-only \OOneChkThreeTwo{} \OOneChkThreeTwoCI{}), whereas changing only the review's input from issue-only to generated costs \OOneRevThreeTwo{} \OOneRevThreeTwoCI{} pp.
 On these tasks the harm of generated requirements is therefore located in the review, not the checker; Figure~\ref{fig:case} shows that a gap-filling requirement can also mislead the checker on a single task, but such cases are not where the aggregate loss comes from.
 
 \paragraph{What did not work.}
@@ -38,7 +38,7 @@ Structural redundancy alone does not identify harmful evidence; what is missing 
 That noisy evidence can mislead is not new; what we add are measured facts about \emph{where} and \emph{when} it does so in patch selection.
 Observability: reaching the change rarely suffices to expose a difference (RQ2).
 Reliability: against chance baselines that preserve the output partition, verdicts are informative on all four collections when weighted per task, and on Pro the cost of generated requirements lies in the review rather than the checker.
-Utility: verdicts that beat chance need not be more useful than chance, and the same verdict is worth less once other evidence is present (RQ4); the reliability an added elimination needs is set by the chance rate and moves away from it where the leader is struck; composition changes gains on the same tasks yet explains only \ReweightVfreshShare--\ReweightVdevShare{} of the cross-collection gap (RQ3).
+Utility: verdicts that beat chance need not be more useful than chance, and the same verdict tends to be worth less once other evidence is present (RQ4); the reliability an added elimination needs is close to the chance rate under random placement and moves away from it where the leader is struck; composition changes gains on the same tasks yet explains only \ReweightVfreshShare--\ReweightVdevShare{} of the cross-collection gap (RQ3).
 Improving one layer did not guarantee the next, so each needs its own measurement.
 
 \paragraph{Status of the findings.}
