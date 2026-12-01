@@ -1,0 +1,1 @@
+{"context": {"source_files": ["vulture/core.py", "vulture/cache.py", "vulture/__main__.py", "vulture/config.py"], "style_test_file": "tests/test_script.py"}, "symbol_locations": ["Vulture: vulture/core.py:190"]}

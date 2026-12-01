@@ -1,0 +1,141 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/utils/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/utils/utils.py",
+      "qutebrowser/browser/commands.py"
+    ],
+    "style_test_file": "tests/unit/utils/test_utils.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The function `parse_duration` in `qutebrowser/utils/utils.py` should accept duration strings in the format `XhYmZs`, where components for hours (`h`), minutes (`m`), and seconds (`s`) may contain decimal values and must include at least one unit."
+    },
+    {
+      "id": "O02",
+      "text": "`parse_duration` should compute and return the total delay in milliseconds by summing all unit components, including inputs like `\"2m15s\"`, `\"1.5h\"`, or `\"0.25m\"`. Whitespace between units is allowed."
+    },
+    {
+      "id": "O03",
+      "text": "`parse_duration` should accept strings composed only of digits (e.g., `\"5000\"`) and interpret them as milliseconds for backward compatibility."
+    },
+    {
+      "id": "O04",
+      "text": "`parse_duration` should raise a `ValueError` when the input is negative, empty, consists only of whitespace, or lacks any valid time components."
+    },
+    {
+      "id": "O05",
+      "text": "The `:later` command should accept a duration string and use `parse_duration` to determine the delay before executing the target command."
+    },
+    {
+      "id": "O06",
+      "text": "The `:later` command should treat numeric-only input (e.g., `\"5000\"`) as a delay in milliseconds, consistent with previous behavior."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/utils/test_obligate_m4.py::test_O01_O02_basic_unit_parsing": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_O01_O02_whitespace_between_units": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_O03_numeric_only_backward_compatibility": "O03",
+    "tests/unit/utils/test_obligate_m4.py::test_O04_empty_string_raises_value_error": "O04",
+    "tests/unit/utils/test_obligate_m4.py::test_O04_whitespace_only_raises_value_error": "O04",
+    "tests/unit/utils/test_obligate_m4.py::test_O04_negative_input_raises_value_error": "O04",
+    "tests/unit/utils/test_obligate_m4.py::test_O04_no_valid_components_raises_value_error": "O04",
+    "tests/unit/utils/test_obligate_m4.py::test_O01_O02_multiple_units_combined": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_O01_O02_decimal_values_with_units": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_O06_numeric_only_consistent_with_previous_behavior": "O06"
+  },
+  "fail_on_base": [
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O01_O02_basic_unit_parsing",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O01_O02_decimal_values_with_units",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O01_O02_multiple_units_combined",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O01_O02_whitespace_between_units",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O03_numeric_only_backward_compatibility",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O04_empty_string_raises_value_error",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O04_negative_input_raises_value_error",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O04_no_valid_components_raises_value_error",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O04_whitespace_only_raises_value_error",
+    "tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O06_numeric_only_consistent_with_previous_behavior"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 10,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-70248f256f93ed9b1984494d0a1a919ddd774892-v2ef375ac784985212b1805e1d0431dc8f1b3c171/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/commands.py",
+    "qutebrowser/utils/utils.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "tests/unit/utils/test_utils.py::TestCompactText::test_compact_text['  foo  \\\\n  bar  '-'foobar']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_compact_text['\\\\nfoo\\\\n'-'foo']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_compact_text['foo\\\\nbar'-'foobar']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[5-'foo\\\\nbar'-'foob\\u2026']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[5-'foobar'-'foob\\u2026']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[6-'foobar'-'foobar']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[7-'foo\\\\nbar'-'foobar']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[None-'xxxxxxxxxxxxxxxxxxx-'xxxxxxxxxxxxxxxxxxx]",
+    "tests/unit/utils/test_utils.py::TestDisabledExcepthook::test_changed",
+    "tests/unit/utils/test_utils.py::TestDisabledExcepthook::test_normal",
+    "tests/unit/utils/test_utils.py::TestEliding::test_elided[foo-1-\\u2026]",
+    "tests/unit/utils/test_utils.py::TestEliding::test_elided[foo-3-foo]",
+    "tests/unit/utils/test_utils.py::TestEliding::test_elided[foobar-3-fo\\u2026]",
+    "tests/unit/utils/test_utils.py::TestEliding::test_too_small",
+    "tests/unit/utils/test_utils.py::TestElidingFilenames::test_elided[foobar-3-...]",
+    "tests/unit/utils/test_utils.py::TestElidingFilenames::test_elided[foobar.txt-50-foobar.txt]",
+    "tests/unit/utils/test_utils.py::TestElidingFilenames::test_elided[foobarbazqux.py-10-foo...x.py]",
+    "tests/unit/utils/test_utils.py::TestElidingFilenames::test_too_small",
+    "tests/unit/utils/test_utils.py::TestFakeIO::test_normal",
+    "tests/unit/utils/test_utils.py::TestFakeIO::test_stderr_replaced",
+    "tests/unit/utils/test_utils.py::TestFakeIO::test_stdout_replaced",
+    "tests/unit/utils/test_utils.py::TestFakeIOStream::test_flush",
+    "tests/unit/utils/test_utils.py::TestFakeIOStream::test_isatty",
+    "tests/unit/utils/test_utils.py::TestFakeIOStream::test_write",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_base[1000-1.00k]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_base[1010-1.01k]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_base[999-999.00]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_format_size[-1--1.00]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_format_size[-1024--1.00k]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_format_size[0-0.00]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/utils/test_utils.py::TestCompactText::test_compact_text['  foo  \\\\n  bar  '-'foobar']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_compact_text['\\\\nfoo\\\\n'-'foo']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_compact_text['foo\\\\nbar'-'foobar']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[5-'foo\\\\nbar'-'foob\\u2026']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[5-'foobar'-'foob\\u2026']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[6-'foobar'-'foobar']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[7-'foo\\\\nbar'-'foobar']",
+    "tests/unit/utils/test_utils.py::TestCompactText::test_eliding[None-'xxxxxxxxxxxxxxxxxxx-'xxxxxxxxxxxxxxxxxxx]",
+    "tests/unit/utils/test_utils.py::TestDisabledExcepthook::test_changed",
+    "tests/unit/utils/test_utils.py::TestDisabledExcepthook::test_normal",
+    "tests/unit/utils/test_utils.py::TestEliding::test_elided[foo-1-\\u2026]",
+    "tests/unit/utils/test_utils.py::TestEliding::test_elided[foo-3-foo]",
+    "tests/unit/utils/test_utils.py::TestEliding::test_elided[foobar-3-fo\\u2026]",
+    "tests/unit/utils/test_utils.py::TestEliding::test_too_small",
+    "tests/unit/utils/test_utils.py::TestElidingFilenames::test_elided[foobar-3-...]",
+    "tests/unit/utils/test_utils.py::TestElidingFilenames::test_elided[foobar.txt-50-foobar.txt]",
+    "tests/unit/utils/test_utils.py::TestElidingFilenames::test_elided[foobarbazqux.py-10-foo...x.py]",
+    "tests/unit/utils/test_utils.py::TestElidingFilenames::test_too_small",
+    "tests/unit/utils/test_utils.py::TestFakeIO::test_normal",
+    "tests/unit/utils/test_utils.py::TestFakeIO::test_stderr_replaced",
+    "tests/unit/utils/test_utils.py::TestFakeIO::test_stdout_replaced",
+    "tests/unit/utils/test_utils.py::TestFakeIOStream::test_flush",
+    "tests/unit/utils/test_utils.py::TestFakeIOStream::test_isatty",
+    "tests/unit/utils/test_utils.py::TestFakeIOStream::test_write",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_base[1000-1.00k]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_base[1010-1.01k]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_base[999-999.00]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_format_size[-1--1.00]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_format_size[-1024--1.00k]",
+    "tests/unit/utils/test_utils.py::TestFormatSize::test_format_size[0-0.00]"
+  ],
+  "tokens": {
+    "prompt_tokens": 9365,
+    "completion_tokens": 1182,
+    "total_tokens": 10547
+  }
+}

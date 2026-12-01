@@ -1,0 +1,149 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/browser/webengine/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/config/qtargs.py",
+      "qutebrowser/browser/webengine/webenginesettings.py",
+      "qutebrowser/qt/webenginecore.py",
+      "qutebrowser/qt/webenginewidgets.py"
+    ],
+    "style_test_file": "tests/unit/browser/webengine/test_webenginesettings.py"
+  },
+  "symbol_locations": [
+    "_qtwebengine_args: qutebrowser/config/qtargs.py:234",
+    "_qtwebengine_settings_args: qutebrowser/config/qtargs.py:334"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "`_qtwebengine_args` should, after emitting any `_DISABLE_FEATURES` entry, delegate the construction of WebEngine-related arguments to `_qtwebengine_settings_args`, providing the active WebEngine version information, the parsed CLI options namespace, and the list of special flags."
+    },
+    {
+      "id": "O02",
+      "text": "The `_WEBENGINE_SETTINGS` entry for `qt.workarounds.disable_accelerated_2d_canvas` should support the values `\"always\"`, `\"never\"`, and `\"auto\"`."
+    },
+    {
+      "id": "O03",
+      "text": "The value `\"always\"` should yield `\"--disable-accelerated-2d-canvas\"`."
+    },
+    {
+      "id": "O04",
+      "text": "The value `\"never\"` should yield nothing (`None`)."
+    },
+    {
+      "id": "O05",
+      "text": "The value `\"auto\"` should be a callable that returns `\"always\"` on Qt 6 when Chromium major < 111, and `\"never\"` otherwise."
+    },
+    {
+      "id": "O06",
+      "text": "`_qtwebengine_settings_args` should update its signature to accept `versions` representing the WebEngine version information, `namespace` representing the parsed CLI options, and `special_flags` representing a list of extra flags, and it should yield the corresponding WebEngine argument strings."
+    },
+    {
+      "id": "O07",
+      "text": "If the resolved value is callable, `_qtwebengine_settings_args` should call it with `versions`, `namespace`, and `special_flags`, and use the returned value as a key in the mapping to obtain the final argument string."
+    },
+    {
+      "id": "O08",
+      "text": "If the resolved value is not callable and not `None`, `_qtwebengine_settings_args` should yield it directly."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O01_qtwebengine_args_delegates_to_settings_args": "O01",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O02_O03_O04_O05_webengine_settings_supports_always_never_auto": "O02",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O06_O07_O08_qtwebengine_settings_args_signature_and_behavior": "O06",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O05_auto_callable_returns_always_on_qt6_chromium_less_than_111": "O05",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O07_callable_resolution_in_settings_args": "O07",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O08_non_callable_non_none_values_yield_directly": "O08"
+  },
+  "fail_on_base": [
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestObligateM4::test_O01_qtwebengine_args_delegates_to_settings_args",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestObligateM4::test_O02_O03_O04_O05_webengine_settings_supports_always_never_auto",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestObligateM4::test_O05_auto_callable_returns_always_on_qt6_chromium_less_than_111",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestObligateM4::test_O06_O07_O08_qtwebengine_settings_args_signature_and_behavior",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestObligateM4::test_O07_callable_resolution_in_settings_args",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestObligateM4::test_O08_non_callable_non_none_values_yield_directly"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-2e961080a85d660148937ee8f0f6b3445a8f2c01-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/webengine/webenginesettings.py",
+    "qutebrowser/config/qtargs.py"
+  ],
+  "regression_changed_symbols": [
+    "_qtwebengine_args",
+    "_qtwebengine_settings_args"
+  ],
+  "regression_tests": [
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_big_cache_size",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_existing_dict",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[content.default_encoding-utf-16-<lambda>-utf-16]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[content.images-False-<lambda>-False]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[content.javascript.clipboard-access-<lambda>-True]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[content.unknown_url_scheme_policy-allow-all-<lambda>-3]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[fonts.web.family.standard-Comic Sans MS-<lambda>-Comic Sans MS]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[fonts.web.size.default-23-<lambda>-23]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_non_existing_dict",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_parsed_user_agent",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_profile_setter_settings",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_spell_check_disabled",
+    "tests/unit/config/test_websettings.py::test_config_init",
+    "tests/unit/config/test_websettings.py::test_parse_user_agent[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.13.2 Chrome/73.0.3683.105 Safari/537.36-Macintosh; Intel Mac OS X 10_12_6-537.36-Chrome-73.0.3683.105-QtWebEngine]",
+    "tests/unit/config/test_websettings.py::test_parse_user_agent[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.12.5 Chrome/69.0.3497.128 Safari/537.36-Windows NT 10.0; Win64; x64-537.36-Chrome-69.0.3497.128-QtWebEngine]",
+    "tests/unit/config/test_websettings.py::test_parse_user_agent[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.14.0 Chrome/77.0.3865.98 Safari/537.36-X11; Linux x86_64-537.36-Chrome-77.0.3865.98-QtWebEngine]",
+    "tests/unit/config/test_websettings.py::test_parse_user_agent[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/602.1 (KHTML, like Gecko) qutebrowser/1.8.3 Version/10.0 Safari/602.1-X11; Linux x86_64-602.1-Version-10.0-Qt]",
+    "tests/unit/config/test_websettings.py::test_user_agent",
+    "tests/unit/misc/test_elf.py::test_find_versions[\\x00QtWebEngine/5.15.9 Chrome/87.0.4280.144\\x00-expected0]",
+    "tests/unit/misc/test_elf.py::test_find_versions[\\x00QtWebEngine/5.15.9 Chrome/87.0.4xternalclearkey\\x00\\x00QtWebEngine/5.15.9 Chrome/87.0.4280.144\\x00-expected1]",
+    "tests/unit/misc/test_elf.py::test_find_versions[\\x00QtWebEngine/6.4.0 Chrome/98.0.47Navigation to external protocol blocked by sandb/webengine\\x00lots-of-other-stuff\\x0098.0.4758.90\\x0099.0.4844.84\\x00-expected2]",
+    "tests/unit/misc/test_elf.py::test_find_versions_invalid[\\x00QtWebEngine/6.4.0 Chrome/98.0.47blablalots-of-other-stuff\\x0098.0.1234.56\\x00-No match in .rodata for full version]",
+    "tests/unit/misc/test_elf.py::test_find_versions_invalid[\\x00QtWebEngine/6.4.0 Chrome/98bla\\x00lots-of-other-stuff\\x0098.0.4758.90\\x0099.0.4844.84\\x00-Inconclusive partial Chromium bytes]",
+    "tests/unit/misc/test_elf.py::test_find_versions_invalid[blablabla-No match in .rodata]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<4sBBBBB7x-16]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<HHIIIIIHHHHHH-36]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<HHIQQQIHHHHHH-48]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<IIIIIIIIII-40]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<IIQQQQIIQQ-64]",
+    "tests/unit/misc/test_elf.py::test_hypothesis"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_big_cache_size",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_existing_dict",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[content.default_encoding-utf-16-<lambda>-utf-16]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[content.images-False-<lambda>-False]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[content.javascript.clipboard-access-<lambda>-True]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[content.unknown_url_scheme_policy-allow-all-<lambda>-3]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[fonts.web.family.standard-Comic Sans MS-<lambda>-Comic Sans MS]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_initial_settings[fonts.web.size.default-23-<lambda>-23]",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_non_existing_dict",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_parsed_user_agent",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_profile_setter_settings",
+    "tests/unit/browser/webengine/test_webenginesettings.py::test_spell_check_disabled",
+    "tests/unit/config/test_websettings.py::test_config_init",
+    "tests/unit/config/test_websettings.py::test_parse_user_agent[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.13.2 Chrome/73.0.3683.105 Safari/537.36-Macintosh; Intel Mac OS X 10_12_6-537.36-Chrome-73.0.3683.105-QtWebEngine]",
+    "tests/unit/config/test_websettings.py::test_parse_user_agent[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.12.5 Chrome/69.0.3497.128 Safari/537.36-Windows NT 10.0; Win64; x64-537.36-Chrome-69.0.3497.128-QtWebEngine]",
+    "tests/unit/config/test_websettings.py::test_parse_user_agent[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.14.0 Chrome/77.0.3865.98 Safari/537.36-X11; Linux x86_64-537.36-Chrome-77.0.3865.98-QtWebEngine]",
+    "tests/unit/config/test_websettings.py::test_parse_user_agent[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/602.1 (KHTML, like Gecko) qutebrowser/1.8.3 Version/10.0 Safari/602.1-X11; Linux x86_64-602.1-Version-10.0-Qt]",
+    "tests/unit/config/test_websettings.py::test_user_agent",
+    "tests/unit/misc/test_elf.py::test_find_versions[\\x00QtWebEngine/5.15.9 Chrome/87.0.4280.144\\x00-expected0]",
+    "tests/unit/misc/test_elf.py::test_find_versions[\\x00QtWebEngine/5.15.9 Chrome/87.0.4xternalclearkey\\x00\\x00QtWebEngine/5.15.9 Chrome/87.0.4280.144\\x00-expected1]",
+    "tests/unit/misc/test_elf.py::test_find_versions[\\x00QtWebEngine/6.4.0 Chrome/98.0.47Navigation to external protocol blocked by sandb/webengine\\x00lots-of-other-stuff\\x0098.0.4758.90\\x0099.0.4844.84\\x00-expected2]",
+    "tests/unit/misc/test_elf.py::test_find_versions_invalid[\\x00QtWebEngine/6.4.0 Chrome/98.0.47blablalots-of-other-stuff\\x0098.0.1234.56\\x00-No match in .rodata for full version]",
+    "tests/unit/misc/test_elf.py::test_find_versions_invalid[\\x00QtWebEngine/6.4.0 Chrome/98bla\\x00lots-of-other-stuff\\x0098.0.4758.90\\x0099.0.4844.84\\x00-Inconclusive partial Chromium bytes]",
+    "tests/unit/misc/test_elf.py::test_find_versions_invalid[blablabla-No match in .rodata]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<4sBBBBB7x-16]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<HHIIIIIHHHHHH-36]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<HHIQQQIHHHHHH-48]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<IIIIIIIIII-40]",
+    "tests/unit/misc/test_elf.py::test_format_sizes[<IIQQQQIIQQ-64]",
+    "tests/unit/misc/test_elf.py::test_hypothesis"
+  ],
+  "tokens": {
+    "prompt_tokens": 20596,
+    "completion_tokens": 4675,
+    "total_tokens": 25271
+  }
+}

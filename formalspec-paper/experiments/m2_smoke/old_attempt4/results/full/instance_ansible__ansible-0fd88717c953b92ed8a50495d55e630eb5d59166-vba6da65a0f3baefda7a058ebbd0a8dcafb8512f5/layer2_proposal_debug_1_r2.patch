@@ -1,0 +1,57 @@
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -197,18 +197,44 @@
+     '''
+     password = content
+     salt = None
+-
++    ident = None
++
++    # Handle empty content
++    if not content:
++        return '', None, None
++
++    # Look for 'salt=' marker
+     salt_slug = u' salt='
+-    try:
+-        sep = content.rindex(salt_slug)
+-    except ValueError:
+-        # No salt
+-        pass
++    salt_index = content.find(salt_slug)
++
++    if salt_index != -1:
++        # Extract password (everything before 'salt=')
++        password = content[:salt_index]
++
++        # Look for 'ident=' marker after the salt position
++        ident_slug = u' ident='
++        ident_index = content.find(ident_slug, salt_index + len(salt_slug))
++
++        if ident_index != -1:
++            # Extract salt (between 'salt=' and 'ident=')
++            salt = content[salt_index + len(salt_slug):ident_index]
++            # Extract ident (after 'ident=')
++            ident = content[ident_index + len(ident_slug):]
++        else:
++            # No 'ident=' found, so salt is everything after 'salt='
++            salt = content[salt_index + len(salt_slug):]
+     else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++        # No 'salt=' found, check for 'ident=' alone
++        ident_slug = u' ident='
++        ident_index = content.find(ident_slug)
++        if ident_index != -1:
++            # Extract ident (after 'ident=')
++            ident = content[ident_index + len(ident_slug):]
++            # Password is everything before 'ident='
++            password = content[:ident_index]
++        # If neither salt nor ident markers are present, password remains the full content
++
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

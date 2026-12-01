@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: f5-sdk-3.0.21, mock-3.14.1, anyio-4.10.0, forked-1.6.0, rerunfailures-15.1, xdist-3.8.0
+collected 9 items
+
+test/integration/targets/async/library/test_obligate_s3_m4.py .RRRFRRRFR [ 44%]
+RRF.....                                                                 [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_build_ping_function ___________________________
+test/integration/targets/async/library/test_obligate_s3_m4.py:16: in test_build_ping_function
+    from lib.ansible.modules.network.icx.icx_ping import build_ping
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_ping'
+____________________ test_parse_ping_function_success_line _____________________
+test/integration/targets/async/library/test_obligate_s3_m4.py:43: in test_parse_ping_function_success_line
+    from lib.ansible.modules.network.icx.icx_ping import parse_ping
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_ping'
+_________________ test_parse_ping_function_fallback_to_sending _________________
+test/integration/targets/async/library/test_obligate_s3_m4.py:57: in test_parse_ping_function_fallback_to_sending
+    from lib.ansible.modules.network.icx.icx_ping import parse_ping
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_ping'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/integration/targets/async/library/test_obligate_s3_m4.py::test_obligate_s3_m4
+PASSED test/integration/targets/async/library/test_obligate_s3_m4.py::test_parameter_validation_ranges
+PASSED test/integration/targets/async/library/test_obligate_s3_m4.py::test_state_validation_present_failure
+PASSED test/integration/targets/async/library/test_obligate_s3_m4.py::test_state_validation_absent_failure
+PASSED test/integration/targets/async/library/test_obligate_s3_m4.py::test_packet_loss_calculation
+PASSED test/integration/targets/async/library/test_obligate_s3_m4.py::test_module_execution_with_connection_error
+FAILED test/integration/targets/async/library/test_obligate_s3_m4.py::test_build_ping_function
+FAILED test/integration/targets/async/library/test_obligate_s3_m4.py::test_parse_ping_function_success_line
+FAILED test/integration/targets/async/library/test_obligate_s3_m4.py::test_parse_ping_function_fallback_to_sending
+===================== 3 failed, 6 passed, 9 rerun in 0.33s =====================

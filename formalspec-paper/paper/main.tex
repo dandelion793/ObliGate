@@ -1,0 +1,54 @@
+% ICSE research track draft. Verify the live CFP: 10 pages + 2 pages of references.
+\documentclass[sigconf,review,anonymous]{acmart}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+% Venue header: confirm against the ICSE CFP before submission.
+\acmConference[ICSE '27]{IEEE/ACM International Conference on Software Engineering}{2027}{under review}
+\acmYear{2027}\acmDOI{}\acmISBN{}
+
+\newcommand{\sys}{\textsc{FormalSpec}}
+\newcommand{\lf}{\textsc{FormalSpec-LF}}
+\newcommand{\ov}{\textsc{ObliGate}}
+\input{generated/numbers}
+\newcommand{\finding}[2]{\begin{tcolorbox}[colback=gray!8,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt]\textbf{Finding #1.} #2\end{tcolorbox}}
+\setlength{\emergencystretch}{3em}
+\newcommand{\ci}[2]{[#1,\,#2]}
+\newcommand{\numcollections}{four}
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+\title{When Does Behavioral Evidence Help? Understanding Patch Selection through Candidate Composition and Evidence Utility}
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{Country}}
+
+\input{sections/abstract}
+\begin{CCSXML}
+<ccs2012><concept><concept_id>10011007.10011074.10011099.10011102</concept_id>
+<concept_desc>Software and its engineering~Software defect analysis</concept_desc>
+<concept_significance>500</concept_significance></concept></ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Software and its engineering~Software defect analysis}
+\keywords{Patch Selection, Test-Time Scaling, Software Engineering Agents, Differential Testing, LLM-as-a-Judge, Empirical Study}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/approach}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/threats}
+\input{sections/related}
+\input{sections/conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

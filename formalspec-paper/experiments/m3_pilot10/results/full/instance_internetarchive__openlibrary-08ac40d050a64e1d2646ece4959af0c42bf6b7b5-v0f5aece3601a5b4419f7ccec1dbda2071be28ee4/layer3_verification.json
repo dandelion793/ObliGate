@@ -1,0 +1,186 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 11,
+    "checks_total": 11,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(new_work)",
+        "passed": true,
+        "detail": "'new_work' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(read_author_person)",
+        "passed": true,
+        "detail": "'read_author_person' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(Batch.new)",
+        "passed": true,
+        "detail": "'Batch.new' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(__init__.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(parse.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(imports.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(__init__.py)",
+        "passed": true,
+        "detail": "-4 lines from 1030 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(parse.py)",
+        "passed": true,
+        "detail": "-0 lines from 723 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(imports.py)",
+        "passed": true,
+        "detail": "-0 lines from 454 total (0%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['marc', 'comp', 'role'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": true,
+        "detail": "matched keywords=['authors', 'role'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(new_work)",
+        "passed": false,
+        "detail": "hunks [(257, 266)] miss suspicious spans [(240, 246), (248, 256)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(read_author_person)",
+        "passed": false,
+        "detail": "hunks [(446, 451)] miss suspicious spans [(429, 435)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(Batch.new)",
+        "passed": true,
+        "detail": "hunks [(49, 54)] overlap suspicious spans [(48, 54)]"
+      }
+    ],
+    "structural_score": 0.5,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.985,
+    "issues": [
+      "hunks [(257, 266)] miss suspicious spans [(240, 246), (248, 256)]",
+      "hunks [(446, 451)] miss suspicious spans [(429, 435)]"
+    ]
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 11,
+    "checks_total": 11,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(new_work)",
+        "passed": true,
+        "detail": "'new_work' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(read_author_person)",
+        "passed": true,
+        "detail": "'read_author_person' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(Batch.new)",
+        "passed": true,
+        "detail": "'Batch.new' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(__init__.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(parse.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(imports.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(__init__.py)",
+        "passed": true,
+        "detail": "-4 lines from 1030 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(parse.py)",
+        "passed": true,
+        "detail": "-1 lines from 723 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(imports.py)",
+        "passed": true,
+        "detail": "-0 lines from 454 total (0%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['marc', 'comp', 'role'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": true,
+        "detail": "matched keywords=['authors', 'role'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(new_work)",
+        "passed": false,
+        "detail": "hunks [(257, 266)] miss suspicious spans [(240, 246), (248, 256)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(read_author_person)",
+        "passed": false,
+        "detail": "hunks [(439, 451)] miss suspicious spans [(429, 435)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(Batch.new)",
+        "passed": true,
+        "detail": "hunks [(49, 54)] overlap suspicious spans [(48, 54)]"
+      }
+    ],
+    "structural_score": 0.5,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.983,
+    "issues": [
+      "hunks [(257, 266)] miss suspicious spans [(240, 246), (248, 256)]",
+      "hunks [(439, 451)] miss suspicious spans [(429, 435)]"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.4.0, pluggy-1.2.0
+rootdir: /app
+plugins: anyio-4.10.0, rerunfailures-12.0, mock-3.11.1
+collected 6 items
+
+test/units/modules/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRFRRRFR        [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+________ TestObligateNogrM4.test_chain_creation_empty_when_no_rule_args ________
+test/units/modules/test_obligate_nogr_m4.py:44: in test_chain_creation_empty_when_no_rule_args
+    iptables.main()
+lib/ansible/modules/iptables.py:922: in main
+    append_rule(iptables_path, module, module.params)
+lib/ansible/modules/iptables.py:707: in append_rule
+    module.run_command(cmd, check_rc=True)
+/usr/local/lib/python3.11/unittest/mock.py:1124: in __call__
+    return self._mock_call(*args, **kwargs)
+/usr/local/lib/python3.11/unittest/mock.py:1128: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+/usr/local/lib/python3.11/unittest/mock.py:1185: in _execute_mock_call
+    result = next(effect)
+E   StopIteration
+________ TestObligateNogrM4.test_chain_creation_idempotent_when_exists _________
+test/units/modules/test_obligate_nogr_m4.py:73: in test_chain_creation_idempotent_when_exists
+    self.assertEqual(run_command.call_args[0][0][:4], ['/sbin/iptables', '-t', 'filter', '-L'])
+E   AssertionError: Lists differ: ['/sbin/iptables', '-t', 'filter', '-C'] != ['/sbin/iptables', '-t', 'filter', '-L']
+E   
+E   First differing element 3:
+E   '-C'
+E   '-L'
+E   
+E   - ['/sbin/iptables', '-t', 'filter', '-C']
+E   ?                                      ^
+E   
+E   + ['/sbin/iptables', '-t', 'filter', '-L']
+E   ?                                      ^
+__ TestObligateNogrM4.test_chain_creation_with_rule_args_still_creates_chain ___
+test/units/modules/test_obligate_nogr_m4.py:118: in test_chain_creation_with_rule_args_still_creates_chain
+    self.assertEqual(run_command.call_args_list[0][0][0][:4], ['/sbin/iptables', '-t', 'filter', '-L'])
+E   AssertionError: Lists differ: ['/sbin/iptables', '-t', 'filter', '-C'] != ['/sbin/iptables', '-t', 'filter', '-L']
+E   
+E   First differing element 3:
+E   '-C'
+E   '-L'
+E   
+E   - ['/sbin/iptables', '-t', 'filter', '-C']
+E   ?                                      ^
+E   
+E   + ['/sbin/iptables', '-t', 'filter', '-L']
+E   ?                                      ^
+__ TestObligateNogrM4.test_chain_management_false_fails_on_nonexistent_chain ___
+test/units/modules/test_obligate_nogr_m4.py:88: in test_chain_management_false_fails_on_nonexistent_chain
+    iptables.main()
+lib/ansible/modules/iptables.py:926: in main
+    module.exit_json(**args)
+test/units/modules/utils.py:29: in exit_json
+    raise AnsibleExitJson(kwargs)
+E   units.modules.utils.AnsibleExitJson: {'changed': True, 'failed': False, 'ip_version': 'ipv4', 'table': 'filter', 'chain': 'NONEXISTENT', 'flush': False, 'rule': '', 'state': 'present', 'chain_management': False}
+_______ TestObligateNogrM4.test_check_mode_idempotent_when_chain_exists ________
+test/units/modules/test_obligate_nogr_m4.py:166: in test_check_mode_idempotent_when_chain_exists
+    self.assertEqual(run_command.call_args[0][0][:4], ['/sbin/iptables', '-t', 'filter', '-L'])
+E   AssertionError: Lists differ: ['/sbin/iptables', '-t', 'filter', '-C'] != ['/sbin/iptables', '-t', 'filter', '-L']
+E   
+E   First differing element 3:
+E   '-C'
+E   '-L'
+E   
+E   - ['/sbin/iptables', '-t', 'filter', '-C']
+E   ?                                      ^
+E   
+E   + ['/sbin/iptables', '-t', 'filter', '-L']
+E   ?                                      ^
+______ TestObligateNogrM4.test_check_mode_reports_accurate_changed_status ______
+test/units/modules/test_obligate_nogr_m4.py:144: in test_check_mode_reports_accurate_changed_status
+    self.assertEqual(run_command.call_count, 1)
+E   AssertionError: 2 != 1
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestObligateNogrM4::test_chain_creation_empty_when_no_rule_args
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestObligateNogrM4::test_chain_creation_idempotent_when_exists
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestObligateNogrM4::test_chain_creation_with_rule_args_still_creates_chain
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestObligateNogrM4::test_chain_management_false_fails_on_nonexistent_chain
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestObligateNogrM4::test_check_mode_idempotent_when_chain_exists
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestObligateNogrM4::test_check_mode_reports_accurate_changed_status
+========================= 6 failed, 18 rerun in 0.31s ==========================

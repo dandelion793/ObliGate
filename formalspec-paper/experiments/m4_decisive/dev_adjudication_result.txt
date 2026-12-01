@@ -1,0 +1,22 @@
+tasks=34  failures=1597  verdicts={'VIOLATION': 628, 'OVERSPECIFIED': 862, 'None': 101, 'UNCLEAR': 6}  rerun status mismatches=0
+arm                             AUC  95% CI
+A4                            0.542  [0.480, 0.603]
+J                             0.622  [0.549, 0.694]
+A8_adj_full                   0.550  [0.490, 0.608]
+A8_adj_full_lax               0.548  [0.489, 0.606]
+A8_adj_blind                  0.549  [0.491, 0.607]
+A8_adj_blind_lax              0.549  [0.491, 0.607]
+F(A4,J)                       0.633  [0.548, 0.711]
+F(A8_adj_full,J)              0.641  [0.556, 0.719]
+F(A8_adj_full_lax,J)          0.641  [0.556, 0.719]
+F(A8_adj_blind,J)             0.643  [0.556, 0.725]
+F(A8_adj_blind_lax,J)         0.643  [0.556, 0.725]
+
+paired differences (mean, 95% CI):
+  A8_adj_full          - A4             +0.008  [-0.019, +0.042]
+  A8_adj_blind         - A4             +0.007  [-0.034, +0.054]
+  A8_adj_full          - A8_adj_blind   +0.001  [-0.034, +0.034]
+  F(A8_adj_full,J)     - F(A4,J)        +0.009  [-0.009, +0.036]
+  F(A8_adj_blind,J)    - F(A4,J)        +0.010  [-0.015, +0.041]
+  F(A8_adj_full,J)     - J              +0.019  [-0.011, +0.053]
+  F(A4,J)              - A4             +0.090  [+0.033, +0.150]

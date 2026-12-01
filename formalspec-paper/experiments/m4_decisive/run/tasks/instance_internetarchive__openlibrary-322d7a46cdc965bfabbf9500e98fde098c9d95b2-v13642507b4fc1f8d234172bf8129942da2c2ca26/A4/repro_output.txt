@@ -1,0 +1,112 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-7.4.3, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.21.1
+asyncio: mode=Mode.STRICT
+collected 8 items
+
+openlibrary/tests/solr/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRFRRRFR [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_________________ test_O01_SolrUpdateState_basic_functionality _________________
+openlibrary/tests/solr/test_obligate_m4.py:55: in test_O01_SolrUpdateState_basic_functionality
+    from openlibrary.solr.update_work import SolrUpdateState
+E   ImportError: cannot import name 'SolrUpdateState' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/solr/test_obligate_m4.py:57: in test_O01_SolrUpdateState_basic_functionality
+    pytest.fail("SolrUpdateState class not found - O01 requirement not met")
+E   Failed: SolrUpdateState class not found - O01 requirement not met
+__________________ test_O01_SolrUpdateState_methods_behavior ___________________
+openlibrary/tests/solr/test_obligate_m4.py:86: in test_O01_SolrUpdateState_methods_behavior
+    from openlibrary.solr.update_work import SolrUpdateState
+E   ImportError: cannot import name 'SolrUpdateState' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/solr/test_obligate_m4.py:88: in test_O01_SolrUpdateState_methods_behavior
+    pytest.fail("SolrUpdateState class not found - O01 requirement not met")
+E   Failed: SolrUpdateState class not found - O01 requirement not met
+_________________ test_O02_solr_update_accepts_SolrUpdateState _________________
+openlibrary/tests/solr/test_obligate_m4.py:117: in test_O02_solr_update_accepts_SolrUpdateState
+    from openlibrary.solr.update_work import SolrUpdateState, solr_update
+E   ImportError: cannot import name 'SolrUpdateState' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/solr/test_obligate_m4.py:119: in test_O02_solr_update_accepts_SolrUpdateState
+    pytest.fail("SolrUpdateState or solr_update not found - O02 requirement not met")
+E   Failed: SolrUpdateState or solr_update not found - O02 requirement not met
+______________ test_O04_AbstractSolrUpdater_and_subclasses_exist _______________
+openlibrary/tests/solr/test_obligate_m4.py:147: in test_O04_AbstractSolrUpdater_and_subclasses_exist
+    from openlibrary.solr.update_work import AbstractSolrUpdater, WorkSolrUpdater, AuthorSolrUpdater, EditionSolrUpdater
+E   ImportError: cannot import name 'AbstractSolrUpdater' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/solr/test_obligate_m4.py:149: in test_O04_AbstractSolrUpdater_and_subclasses_exist
+    pytest.fail(f"Required classes not found: {e}")
+E   Failed: Required classes not found: cannot import name 'AbstractSolrUpdater' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+_______________ test_O05_update_keys_routes_to_correct_updaters ________________
+openlibrary/tests/solr/test_obligate_m4.py:179: in test_O05_update_keys_routes_to_correct_updaters
+    from openlibrary.solr.update_work import update_keys, SolrUpdateState
+E   ImportError: cannot import name 'SolrUpdateState' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/solr/test_obligate_m4.py:181: in test_O05_update_keys_routes_to_correct_updaters
+    pytest.fail("update_keys or SolrUpdateState not found - O05 requirement not met")
+E   Failed: update_keys or SolrUpdateState not found - O05 requirement not met
+____________________ test_O06_delete_and_redirect_handling _____________________
+openlibrary/tests/solr/test_obligate_m4.py:218: in test_O06_delete_and_redirect_handling
+    from openlibrary.solr.update_work import update_keys, SolrUpdateState
+E   ImportError: cannot import name 'SolrUpdateState' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/solr/test_obligate_m4.py:220: in test_O06_delete_and_redirect_handling
+    pytest.fail("update_keys or SolrUpdateState not found - O06 requirement not met")
+E   Failed: update_keys or SolrUpdateState not found - O06 requirement not met
+_________ test_O07_synthetic_work_creation_for_editions_without_works __________
+openlibrary/tests/solr/test_obligate_m4.py:263: in test_O07_synthetic_work_creation_for_editions_without_works
+    from openlibrary.solr.update_work import update_keys, SolrUpdateState
+E   ImportError: cannot import name 'SolrUpdateState' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/solr/test_obligate_m4.py:265: in test_O07_synthetic_work_creation_for_editions_without_works
+    pytest.fail("update_keys or SolrUpdateState not found - O07 requirement not met")
+E   Failed: update_keys or SolrUpdateState not found - O07 requirement not met
+__________________ test_O09_to_solr_requests_json_formatting ___________________
+openlibrary/tests/solr/test_obligate_m4.py:303: in test_O09_to_solr_requests_json_formatting
+    from openlibrary.solr.update_work import SolrUpdateState
+E   ImportError: cannot import name 'SolrUpdateState' from 'openlibrary.solr.update_work' (/app/openlibrary/solr/update_work.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/solr/test_obligate_m4.py:305: in test_O09_to_solr_requests_json_formatting
+    pytest.fail("SolrUpdateState not found - O09 requirement not met")
+E   Failed: SolrUpdateState not found - O09 requirement not met
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160
+  /usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import working_set
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/tests/solr/test_obligate_m4.py::test_O01_SolrUpdateState_basic_functionality
+FAILED openlibrary/tests/solr/test_obligate_m4.py::test_O01_SolrUpdateState_methods_behavior
+FAILED openlibrary/tests/solr/test_obligate_m4.py::test_O02_solr_update_accepts_SolrUpdateState
+FAILED openlibrary/tests/solr/test_obligate_m4.py::test_O04_AbstractSolrUpdater_and_subclasses_exist
+FAILED openlibrary/tests/solr/test_obligate_m4.py::test_O05_update_keys_routes_to_correct_updaters
+FAILED openlibrary/tests/solr/test_obligate_m4.py::test_O06_delete_and_redirect_handling
+FAILED openlibrary/tests/solr/test_obligate_m4.py::test_O07_synthetic_work_creation_for_editions_without_works
+FAILED openlibrary/tests/solr/test_obligate_m4.py::test_O09_to_solr_requests_json_formatting
+=================== 8 failed, 4 warnings, 24 rerun in 0.46s ====================

@@ -1,0 +1,139 @@
+{
+  "attempt": 2,
+  "test_path": "test/units/galaxy/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/galaxy/api.py",
+      "lib/ansible/cli/galaxy.py",
+      "lib/ansible/galaxy/collection/__init__.py",
+      "lib/ansible/config/manager.py"
+    ],
+    "style_test_file": "test/units/galaxy/test_collection_install.py"
+  },
+  "symbol_locations": [
+    "GalaxyAPI: lib/ansible/galaxy/api.py:169",
+    "_call_galaxy: lib/ansible/galaxy/api.py:191",
+    "install: lib/ansible/galaxy/collection/__init__.py:235",
+    "install: lib/ansible/galaxy/role.py:214",
+    "install: lib/ansible/modules/apt.py:636",
+    "version: lib/ansible/cli/arguments/option_helpers.py:157",
+    "version: lib/ansible/module_utils/distro/_distro.py:298",
+    "version: lib/ansible/module_utils/distro/_distro.py:785"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Implement `--clear-response-cache` in the `ansible-galaxy` CLI to remove any existing server response cache in the directory specified by `GALAXY_CACHE_DIR` before execution continues.\\n\\n- Implement `--no-cache` in the `ansible-galaxy` CLI to prevent the usage of any existing cache during the execution of collection-related commands.\\n\\n- Implement persistent reuse of API responses in the `GalaxyAPI` class by referencing a directory specified by `GALAXY_CACHE_DIR` in `lib/ansible/config/base.yml`.\\n\\n- Implement creation of the local cache file as `api.json` inside the cache directory with permissions `0o600` if created fresh and ensure the cache directory is created with permissions `0o700` if missing, without silently changing existing permissions unless the file is being recreated.\\n\\n- Handle rejection or ignoring of world-writable cache files in `_load_cache` by issuing a warning and skipping them as a cache source.\\n\\n- Ensure concurrency-safe access to the cache using _CACHE_LOCK, implement retrieval of collection metadata including created and modified fields in GalaxyAPI, and use this information to invalidate collection version listings promptly when a collection\u2019s modified value changes.\\n\\n- Implement `_call_galaxy` and related caching logic to reuse cached responses for repeatable requests, bypass the cache for requests containing query parameters or expired entries, and correctly reuse responses when installing the same collection multiple times without changes.\\n\\n- Implement storage of a `version` marker in the cache to track cache format and reset the cache if the marker is invalid or missing.\\n\\n- Ensure `get_cache_id` derives cache keys from hostname and port only, explicitly excluding embedded usernames, passwords, or tokens.\\n\\n- Implement cache invalidation for collection version listings in `_call_galaxy'  if the collection\u2019s modified value changes to detect newly published versions promptly.\\n\\n- Implement `get_collection_metadata` in GalaxyAPI to return metadata including created and modified fields for each collection and ensure it is incorporated into cache invalidation logic.\\n\\n- Implement caching behavior in both unit and integration flows to allow reuse of cached responses when installing the same collection multiple times without changes.\\n\\n- Ensure cached listings are invalidated and updated when a new collection version is published, and the `--no-cache` flag skips the cache entirely while the `--clear-response-cache` flag removes any existing cache state before command execution.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/galaxy/test_obligate_m4.py::test_O01_clear_response_cache_flag_removes_cache_directory": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_O01_no_cache_flag_skips_cache_usage": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_O01_persistent_reuse_of_api_responses": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_O01_cache_file_permissions_0o600": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_O01_world_writable_cache_files_handled_safely": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_O01_concurrency_safe_access_using_cache_lock": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_O01_get_cache_id_excludes_credentials": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_O01_get_collection_metadata_returns_created_modified_fields": "O01"
+  },
+  "fail_on_base": [
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyAPICaching::test_O01_clear_response_cache_flag_removes_cache_directory",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyAPICaching::test_O01_concurrency_safe_access_using_cache_lock",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyAPICaching::test_O01_get_cache_id_excludes_credentials",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyAPICaching::test_O01_no_cache_flag_skips_cache_usage",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyAPICaching::test_O01_persistent_reuse_of_api_responses",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyAPICaching::test_O01_world_writable_cache_files_handled_safely"
+  ],
+  "pass_on_base": [
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyAPICaching::test_O01_cache_file_permissions_0o600",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyAPICaching::test_O01_get_collection_metadata_returns_created_modified_fields"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-de5858f48dc9e1ce9117034e0d7e76806f420ca8-v1055803c3a812189a1133297f7f5468579283f86/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/cli/arguments/option_helpers.py",
+    "lib/ansible/cli/galaxy.py",
+    "lib/ansible/galaxy/api.py",
+    "lib/ansible/galaxy/collection/__init__.py",
+    "lib/ansible/galaxy/role.py",
+    "lib/ansible/module_utils/distro/_distro.py",
+    "lib/ansible/modules/apt.py"
+  ],
+  "regression_changed_symbols": [
+    "GalaxyAPI",
+    "_call_galaxy",
+    "install",
+    "version"
+  ],
+  "regression_tests": [
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[ansible collection location = /root/.ansible/collections:/usr/share/ansible/collections]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[ansible python module location = /app/lib/ansible]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[ansible-cli-test 2.11.0.dev0]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[config file = None]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[configured module search path = ['/root/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[executable location = ]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[python version = 3.9.23 (main, Jun  4 2025, 17:10:07) [GCC 12.2.0]]",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_display_galaxy_info",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_display_min",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_execute_remove",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_exit_without_ignore_with_flag",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_exit_without_ignore_without_flag",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_init",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_delete",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_import",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_info",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_init",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_install",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_invalid_action",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_list",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_no_action",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_remove",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_search",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_setup",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_run",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_apb_yml",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_main_ymls",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata_apb_tag",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata_contents"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[ansible collection location = /root/.ansible/collections:/usr/share/ansible/collections]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[ansible python module location = /app/lib/ansible]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[ansible-cli-test 2.11.0.dev0]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[config file = None]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[configured module search path = ['/root/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[executable location = ]",
+    "test/units/cli/arguments/test_optparse_helpers.py::test_option_helper_version[python version = 3.9.23 (main, Jun  4 2025, 17:10:07) [GCC 12.2.0]]",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_display_galaxy_info",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_display_min",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_execute_remove",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_exit_without_ignore_with_flag",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_exit_without_ignore_without_flag",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_init",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_delete",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_import",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_info",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_init",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_install",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_invalid_action",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_list",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_no_action",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_remove",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_search",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_setup",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_run",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_apb_yml",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_main_ymls",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata_apb_tag",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata_contents"
+  ],
+  "tokens": {
+    "prompt_tokens": 38541,
+    "completion_tokens": 7729,
+    "total_tokens": 46270
+  }
+}

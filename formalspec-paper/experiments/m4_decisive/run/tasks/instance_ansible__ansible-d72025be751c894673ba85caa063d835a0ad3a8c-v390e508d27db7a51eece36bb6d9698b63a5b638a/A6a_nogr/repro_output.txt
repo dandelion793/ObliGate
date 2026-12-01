@@ -1,0 +1,111 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 7 items
+
+test/units/modules/network/nxos/test_obligate_nogr_m4.py RRRFRRRFRRRFRRR [ 57%]
+FRRRFRRRFRRRF                                                            [100%]
+
+=================================== FAILURES ===================================
+____ TestNxosInterfacesModule.test_O01_enabled_attribute_no_static_default _____
+test/units/modules/network/nxos/test_obligate_nogr_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_ TestNxosInterfacesModule.test_O02_facts_gathering_queries_system_defaults_and_interfaces _
+test/units/modules/network/nxos/test_obligate_nogr_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_ TestNxosInterfacesModule.test_O03_O04_O05_O06_sysdefs_structure_contains_required_keys _
+test/units/modules/network/nxos/test_obligate_nogr_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_ TestNxosInterfacesModule.test_O07_O08_O09_enabled_def_and_default_interfaces_in_facts _
+test/units/modules/network/nxos/test_obligate_nogr_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_ TestNxosInterfacesModule.test_O10_O11_O12_configuration_logic_incorporates_default_interfaces_and_applies_system_defaults _
+test/units/modules/network/nxos/test_obligate_nogr_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_ TestNxosInterfacesModule.test_O13_O14_O15_O16_O17_idempotent_behavior_and_correct_enabled_determination _
+test/units/modules/network/nxos/test_obligate_nogr_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_ TestNxosInterfacesModule.test_O13_default_enabled_determination_based_on_interface_name_mode_and_system_defaults _
+test/units/modules/network/nxos/test_obligate_nogr_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O01_enabled_attribute_no_static_default
+FAILED test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O02_facts_gathering_queries_system_defaults_and_interfaces
+FAILED test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O03_O04_O05_O06_sysdefs_structure_contains_required_keys
+FAILED test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O07_O08_O09_enabled_def_and_default_interfaces_in_facts
+FAILED test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O10_O11_O12_configuration_logic_incorporates_default_interfaces_and_applies_system_defaults
+FAILED test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O13_O14_O15_O16_O17_idempotent_behavior_and_correct_enabled_determination
+FAILED test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O13_default_enabled_determination_based_on_interface_name_mode_and_system_defaults
+========================= 7 failed, 21 rerun in 1.21s ==========================

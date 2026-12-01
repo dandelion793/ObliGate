@@ -1,0 +1,88 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "rule": "SYNTAX(password.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(encrypt.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(__init__.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(password.py)",
+        "passed": true,
+        "detail": "-6 lines from 390 total (2%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(encrypt.py)",
+        "passed": true,
+        "detail": "-0 lines from 272 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(__init__.py)",
+        "passed": true,
+        "detail": "-2 lines from 381 total (1%)"
+      }
+    ],
+    "structural_checks": [],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.981,
+    "issues": []
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "rule": "SYNTAX(password.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(encrypt.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(__init__.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(password.py)",
+        "passed": true,
+        "detail": "-11 lines from 390 total (3%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(encrypt.py)",
+        "passed": true,
+        "detail": "-2 lines from 272 total (1%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(__init__.py)",
+        "passed": true,
+        "detail": "-2 lines from 381 total (1%)"
+      }
+    ],
+    "structural_checks": [],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.971,
+    "issues": []
+  }
+]

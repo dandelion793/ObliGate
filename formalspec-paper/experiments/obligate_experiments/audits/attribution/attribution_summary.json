@@ -1,0 +1,380 @@
+{
+ "Original": {
+  "decisions": 63,
+  "agreed": 37,
+  "unresolved": 26,
+  "agreed_by_category": {
+   "Execution Artifact": {
+    "k": 2,
+    "share": 0.054,
+    "wilson95": [
+     0.015,
+     0.177
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.094
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.094
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 35,
+    "share": 0.946,
+    "wilson95": [
+     0.823,
+     0.985
+    ]
+   },
+   "Other": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.094
+    ]
+   }
+  },
+  "qwen_marginal": {
+   "Execution Artifact": 3,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Incorrect Interpretation": 55,
+   "Other": 5
+  },
+  "glm_marginal": {
+   "Execution Artifact": 8,
+   "Irrelevant Difference": 12,
+   "Specification Gap": 4,
+   "Incorrect Interpretation": 39,
+   "Other": 0
+  }
+ },
+ "S4": {
+  "decisions": 77,
+  "agreed": 35,
+  "unresolved": 42,
+  "agreed_by_category": {
+   "Execution Artifact": {
+    "k": 7,
+    "share": 0.2,
+    "wilson95": [
+     0.1,
+     0.359
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 1,
+    "share": 0.029,
+    "wilson95": [
+     0.005,
+     0.145
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.099
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 27,
+    "share": 0.771,
+    "wilson95": [
+     0.61,
+     0.879
+    ]
+   },
+   "Other": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.099
+    ]
+   }
+  },
+  "qwen_marginal": {
+   "Execution Artifact": 7,
+   "Irrelevant Difference": 4,
+   "Specification Gap": 1,
+   "Incorrect Interpretation": 63,
+   "Other": 2
+  },
+  "glm_marginal": {
+   "Execution Artifact": 11,
+   "Irrelevant Difference": 17,
+   "Specification Gap": 17,
+   "Incorrect Interpretation": 32,
+   "Other": 0
+  }
+ },
+ "EFCS_B2": {
+  "decisions": 11,
+  "agreed": 6,
+  "unresolved": 5,
+  "agreed_by_category": {
+   "Execution Artifact": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.39
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.39
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.39
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 6,
+    "share": 1.0,
+    "wilson95": [
+     0.61,
+     1.0
+    ]
+   },
+   "Other": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.39
+    ]
+   }
+  },
+  "qwen_marginal": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Incorrect Interpretation": 11,
+   "Other": 0
+  },
+  "glm_marginal": {
+   "Execution Artifact": 1,
+   "Irrelevant Difference": 3,
+   "Specification Gap": 1,
+   "Incorrect Interpretation": 6,
+   "Other": 0
+  }
+ },
+ "EFCS_B1": {
+  "decisions": 32,
+  "agreed": 20,
+  "unresolved": 12,
+  "agreed_by_category": {
+   "Execution Artifact": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     -0.0,
+     0.161
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     -0.0,
+     0.161
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     -0.0,
+     0.161
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 20,
+    "share": 1.0,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "Other": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     -0.0,
+     0.161
+    ]
+   }
+  },
+  "qwen_marginal": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Incorrect Interpretation": 30,
+   "Other": 2
+  },
+  "glm_marginal": {
+   "Execution Artifact": 6,
+   "Irrelevant Difference": 3,
+   "Specification Gap": 3,
+   "Incorrect Interpretation": 20,
+   "Other": 0
+  }
+ },
+ "Original+S4": {
+  "decisions": 140,
+  "agreed": 72,
+  "unresolved": 68,
+  "agreed_by_category": {
+   "Execution Artifact": {
+    "k": 9,
+    "share": 0.125,
+    "wilson95": [
+     0.067,
+     0.221
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 1,
+    "share": 0.014,
+    "wilson95": [
+     0.002,
+     0.075
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.051
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 62,
+    "share": 0.861,
+    "wilson95": [
+     0.763,
+     0.923
+    ]
+   },
+   "Other": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.051
+    ]
+   }
+  },
+  "qwen_marginal": {
+   "Execution Artifact": 10,
+   "Irrelevant Difference": 4,
+   "Specification Gap": 1,
+   "Incorrect Interpretation": 118,
+   "Other": 7
+  },
+  "glm_marginal": {
+   "Execution Artifact": 19,
+   "Irrelevant Difference": 29,
+   "Specification Gap": 21,
+   "Incorrect Interpretation": 71,
+   "Other": 0
+  }
+ },
+ "EFCS (B1+B2)": {
+  "decisions": 43,
+  "agreed": 26,
+  "unresolved": 17,
+  "agreed_by_category": {
+   "Execution Artifact": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.129
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.129
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.129
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 26,
+    "share": 1.0,
+    "wilson95": [
+     0.871,
+     1.0
+    ]
+   },
+   "Other": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.129
+    ]
+   }
+  },
+  "qwen_marginal": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Incorrect Interpretation": 41,
+   "Other": 2
+  },
+  "glm_marginal": {
+   "Execution Artifact": 7,
+   "Irrelevant Difference": 6,
+   "Specification Gap": 4,
+   "Incorrect Interpretation": 26,
+   "Other": 0
+  }
+ },
+ "cohen_kappa": 0.118,
+ "raw_agreement": 0.536,
+ "automatic_PRESERVE_decisions": {
+  "n": 15,
+  "agreed_by_category": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Incorrect Interpretation": 7,
+   "Other": 0
+  }
+ }
+}

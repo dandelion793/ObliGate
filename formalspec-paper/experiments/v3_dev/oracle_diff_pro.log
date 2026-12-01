@@ -1,0 +1,4 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+560 probes to query
+spend: {'prompt': 771163, 'completion': 3957, 'usd': 0.3132}
+DONE

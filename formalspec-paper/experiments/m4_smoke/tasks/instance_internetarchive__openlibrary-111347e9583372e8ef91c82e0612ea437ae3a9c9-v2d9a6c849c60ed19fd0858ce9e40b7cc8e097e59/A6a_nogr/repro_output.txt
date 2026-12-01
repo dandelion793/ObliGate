@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.2.1, pluggy-1.6.0
+rootdir: /app, configfile: pyproject.toml
+plugins: rerunfailures-15.1, anyio-3.7.1, asyncio-0.20.3
+asyncio: mode=Mode.STRICT
+collected 7 items
+
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py ..RRRFRRRF...    [100%]
+
+=================================== FAILURES ===================================
+_____ test_parsers_return_complete_metadata_including_alternate_script_O03 _____
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:166: in test_parsers_return_complete_metadata_including_alternate_script_O03
+    main_fields = mock_record.get_fields("245")
+openlibrary/catalog/marc/marc_base.py:40: in get_fields
+    return [self.decode_field(f) for f in self.fields.get(tag, [])]
+E   AttributeError: 'list' object has no attribute 'get'
+________________ test_parsers_include_subtitles_b_subfields_O04 ________________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:205: in test_parsers_include_subtitles_b_subfields_O04
+    xml_245_fields = xml_record.get_fields("245")
+openlibrary/catalog/marc/marc_base.py:40: in get_fields
+    return [self.decode_field(f) for f in self.fields.get(tag, [])]
+E   AttributeError: 'list' object has no attribute 'get'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_get_linkage_method_resolves_880_fields_O01
+PASSED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_datafield_and_binarydatafield_uniform_subfield_access_O02
+PASSED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_marcfieldbase_unifies_interface_O02
+PASSED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_get_linkage_returns_none_when_no_match_O01
+PASSED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_multiple_linkages_handled_correctly_O01
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_parsers_return_complete_metadata_including_alternate_script_O03
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_parsers_include_subtitles_b_subfields_O04
+=============== 2 failed, 5 passed, 1 warning, 6 rerun in 0.37s ================

@@ -1,0 +1,33 @@
+--- a/openlibrary/plugins/upstream/table_of_contents.py
++++ b/openlibrary/plugins/upstream/table_of_contents.py
+@@ -43,7 +43,29 @@
+         )
+ 
+     def to_markdown(self) -> str:
+-        return "\n".join(r.to_markdown() for r in self.entries)
++        # Build level-and-label segment: '*' * level + (label if label else '')
++        level_segment = "*" * self.level
++        if self.label:
++            level_segment += " " + self.label
++
++        # Base columns: level-and-label, title, pagenum
++        columns = [level_segment, self.title or "", self.pagenum or ""]
++
++        # Add optional metadata JSON column if any of authors, subtitle, or description is not None
++        optional_fields = {}
++        if self.authors is not None:
++            optional_fields["authors"] = self.authors
++        if self.subtitle is not None:
++            optional_fields["subtitle"] = self.subtitle
++        if self.description is not None:
++            optional_fields["description"] = self.description
++
++        if optional_fields:
++            import json
++            json_str = json.dumps(optional_fields, separators=(',', ': '))
++            columns.append(json_str)
++
++        return " | ".join(columns)
+ 
+ 
+ class AuthorRecord(TypedDict, total=False):

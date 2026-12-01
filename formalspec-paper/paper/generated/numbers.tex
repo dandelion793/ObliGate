@@ -1,0 +1,852 @@
+\newcommand{\NTasks}{10}
+\newcommand{\TasksCollectionError}{2}
+\newcommand{\CollectionErrorTasks}{\texttt{openlibrary-03095f}, \texttt{openlibrary-0a90f9}}
+\newcommand{\KeptTests}{51}
+\newcommand{\ValidTests}{43}
+\newcommand{\ValidPct}{84}
+\newcommand{\TasksWithTests}{8}
+\newcommand{\TasksOneValid}{8}
+\newcommand{\TasksAllValid}{3}
+\newcommand{\WrongReasonDiscarded}{6}
+\newcommand{\SecondAttempts}{1}
+\newcommand{\RegrTestsMedian}{16.5}
+\newcommand{\GenTokensMean}{13.0k}
+\newcommand{\NCand}{40}
+\newcommand{\NCandResolved}{16}
+\newcommand{\NCandWrong}{24}
+\newcommand{\TasksAllWrong}{5}
+\newcommand{\TasksMixed}{3}
+\newcommand{\PassOne}{4.0}
+\newcommand{\OracleK}{5}
+\newcommand{\SelOurs}{5.0}
+\newcommand{\SelObl}{5.0}
+\newcommand{\SelRegr}{4.0}
+\newcommand{\AucOurs}{0.995}
+\newcommand{\AucObl}{1.000}
+\newcommand{\AucRegr}{0.669}
+\newcommand{\AcceptTP}{16}
+\newcommand{\AcceptFP}{1}
+\newcommand{\AcceptFN}{0}
+\newcommand{\AllPassAcceptTP}{11}
+\newcommand{\AllPassAcceptFP}{0}
+\newcommand{\WithinAucObl}{1.00}
+\newcommand{\WithinAucOurs}{1.00}
+\newcommand{\WithinAucRegr}{0.50}
+\newcommand{\RandomHitsAllPct}{28.1}
+\newcommand{\UAucObl}{1.000}
+\newcommand{\UAucRegr}{0.777}
+\newcommand{\UAucOurs}{0.992}
+\newcommand{\UCand}{32}
+\newcommand{\UCandResolved}{16}
+\newcommand{\UCandWrong}{16}
+\newcommand{\UAnyTP}{16}
+\newcommand{\UAnyFP}{1}
+\newcommand{\UAllTP}{11}
+\newcommand{\UAllFP}{0}
+\newcommand{\CandOnUnusable}{8}
+\newcommand{\RegrAllPassWrong}{10}
+\newcommand{\LFResolved}{1}
+\newcommand{\LFNoContractResolved}{0}
+\newcommand{\LFTokensMean}{75k}
+\newcommand{\LFTimeMean}{6.2}
+\newcommand{\BaseResolvedPerSample}{5, 3, 4, 4}
+\newcommand{\BaseRunsWithUsage}{38}
+\newcommand{\BaseRunsTotal}{40}
+\newcommand{\BaseInTokMean}{584k}
+\newcommand{\BaseCachePct}{84}
+\newcommand{\BaseOutTokMean}{7.9k}
+\newcommand{\BaseWallMean}{4.4}
+\newcommand{\NAllTasks}{116}
+\newcommand{\NDevTasks}{34}
+\newcommand{\NDevAnsible}{32}
+\newcommand{\NDevOpenlibrary}{2}
+\newcommand{\NTestTasks}{82}
+\newcommand{\NTestQute}{36}
+\newcommand{\NTestOpenlibrary}{32}
+\newcommand{\NTestAnsible}{14}
+\newcommand{\NTestFullPool}{55}
+\newcommand{\TestMeanCorrect}{6.4}
+\newcommand{\TestMeanIncorrect}{7.9}
+\newcommand{\TAucAtwo}{0.512}
+\newcommand{\TAucCIAtwo}{[0.497, 0.526]}
+\newcommand{\TSelAtwo}{0.255}
+\newcommand{\TSelCIAtwo}{[0.242, 0.267]}
+\newcommand{\TAucAthree}{0.509}
+\newcommand{\TAucCIAthree}{[0.492, 0.525]}
+\newcommand{\TSelAthree}{0.254}
+\newcommand{\TSelCIAthree}{[0.240, 0.267]}
+\newcommand{\TAucAfour}{0.543}
+\newcommand{\TAucCIAfour}{[0.503, 0.584]}
+\newcommand{\TSelAfour}{0.308}
+\newcommand{\TSelCIAfour}{[0.266, 0.355]}
+\newcommand{\TAucJudge}{0.597}
+\newcommand{\TAucCIJudge}{[0.554, 0.640]}
+\newcommand{\TSelJudge}{0.350}
+\newcommand{\TSelCIJudge}{[0.304, 0.398]}
+\newcommand{\TAucEv}{0.544}
+\newcommand{\TAucCIEv}{[0.492, 0.595]}
+\newcommand{\TSelEv}{0.305}
+\newcommand{\TSelCIEv}{[0.254, 0.360]}
+\newcommand{\TAucFAfour}{0.611}
+\newcommand{\TAucCIFAfour}{[0.563, 0.657]}
+\newcommand{\TSelFAfour}{0.370}
+\newcommand{\TSelCIFAfour}{[0.314, 0.429]}
+\newcommand{\TAucFEv}{0.608}
+\newcommand{\TAucCIFEv}{[0.555, 0.659]}
+\newcommand{\TSelFEv}{0.376}
+\newcommand{\TSelCIFEv}{[0.316, 0.437]}
+\newcommand{\TDiffPrimary}{$-$0.003}
+\newcommand{\TDiffCIPrimary}{[$-$0.048, +0.041]}
+\newcommand{\TDiffPrimarySel}{+0.006}
+\newcommand{\TDiffCIPrimarySel}{[$-$0.049, +0.061]}
+\newcommand{\TDiffOverJudge}{+0.011}
+\newcommand{\TDiffCIOverJudge}{[$-$0.028, +0.048]}
+\newcommand{\TDiffOverAtwo}{+0.096}
+\newcommand{\TDiffCIOverAtwo}{[+0.041, +0.151]}
+\newcommand{\TDiffAfourAtwo}{+0.032}
+\newcommand{\TDiffCIAfourAtwo}{[$-$0.008, +0.072]}
+\newcommand{\TDiffHybridGain}{+0.067}
+\newcommand{\TDiffCIHybridGain}{[+0.027, +0.108]}
+\newcommand{\TDiffSelOverAtwo}{+0.122}
+\newcommand{\TDiffCISelOverAtwo}{[+0.060, +0.186]}
+\newcommand{\DAucAtwo}{0.500}
+\newcommand{\DAucCIAtwo}{[0.456, 0.540]}
+\newcommand{\DSelAtwo}{0.258}
+\newcommand{\DSelCIAtwo}{[0.219, 0.308]}
+\newcommand{\DAucAthree}{0.503}
+\newcommand{\DAucCIAthree}{[0.460, 0.545]}
+\newcommand{\DSelAthree}{0.260}
+\newcommand{\DSelCIAthree}{[0.221, 0.310]}
+\newcommand{\DAucAfour}{0.542}
+\newcommand{\DAucCIAfour}{[0.480, 0.603]}
+\newcommand{\DSelAfour}{0.288}
+\newcommand{\DSelCIAfour}{[0.222, 0.362]}
+\newcommand{\DAucJudge}{0.622}
+\newcommand{\DAucCIJudge}{[0.549, 0.694]}
+\newcommand{\DSelJudge}{0.383}
+\newcommand{\DSelCIJudge}{[0.301, 0.472]}
+\newcommand{\DAucEv}{0.656}
+\newcommand{\DAucCIEv}{[0.583, 0.728]}
+\newcommand{\DSelEv}{0.437}
+\newcommand{\DSelCIEv}{[0.351, 0.529]}
+\newcommand{\DAucFAfour}{0.633}
+\newcommand{\DAucCIFAfour}{[0.548, 0.711]}
+\newcommand{\DSelFAfour}{0.407}
+\newcommand{\DSelCIFAfour}{[0.322, 0.492]}
+\newcommand{\DAucFEv}{0.713}
+\newcommand{\DAucCIFEv}{[0.636, 0.785]}
+\newcommand{\DSelFEv}{0.494}
+\newcommand{\DSelCIFEv}{[0.405, 0.588]}
+\newcommand{\DDiffPrimary}{+0.080}
+\newcommand{\DDiffCIPrimary}{[+0.027, +0.138]}
+\newcommand{\DDiffPrimarySel}{+0.087}
+\newcommand{\DDiffCIPrimarySel}{[+0.013, +0.160]}
+\newcommand{\DDiffOverJudge}{+0.090}
+\newcommand{\DDiffCIOverJudge}{[+0.037, +0.147]}
+\newcommand{\DDiffOverAtwo}{+0.213}
+\newcommand{\DDiffCIOverAtwo}{[+0.129, +0.295]}
+\newcommand{\DDiffAfourAtwo}{+0.043}
+\newcommand{\DDiffCIAfourAtwo}{[$-$0.016, +0.102]}
+\newcommand{\DDiffHybridGain}{+0.090}
+\newcommand{\DDiffCIHybridGain}{[+0.033, +0.150]}
+\newcommand{\DDiffSelOverAtwo}{+0.236}
+\newcommand{\DDiffCISelOverAtwo}{[+0.146, +0.333]}
+\newcommand{\TN}{80}
+\newcommand{\TQuteTimeout}{0.00}
+\newcommand{\TMissing}{2}
+\newcommand{\TEvidenceTasks}{61}
+\newcommand{\RAnsN}{14}
+\newcommand{\RAnsAtwo}{0.509}
+\newcommand{\RAnsAfour}{0.487}
+\newcommand{\RAnsJudge}{0.603}
+\newcommand{\RAnsFAfour}{0.571}
+\newcommand{\RAnsFEv}{0.662}
+\newcommand{\RAnsGain}{+0.091}
+\newcommand{\RAnsGainCI}{[$-$0.023, +0.209]}
+\newcommand{\RAnsEvidence}{13}
+\newcommand{\ROlN}{32}
+\newcommand{\ROlAtwo}{0.512}
+\newcommand{\ROlAfour}{0.531}
+\newcommand{\ROlJudge}{0.574}
+\newcommand{\ROlFAfour}{0.577}
+\newcommand{\ROlFEv}{0.547}
+\newcommand{\ROlGain}{$-$0.031}
+\newcommand{\ROlGainCI}{[$-$0.115, +0.044]}
+\newcommand{\ROlEvidence}{28}
+\newcommand{\RQbN}{34}
+\newcommand{\RQbAtwo}{0.512}
+\newcommand{\RQbAfour}{0.578}
+\newcommand{\RQbJudge}{0.617}
+\newcommand{\RQbFAfour}{0.658}
+\newcommand{\RQbFEv}{0.644}
+\newcommand{\RQbGain}{$-$0.015}
+\newcommand{\RQbGainCI}{[$-$0.066, +0.029]}
+\newcommand{\RQbEvidence}{20}
+\newcommand{\PostAnsRej}{717}
+\newcommand{\PostAnsPrec}{0.709}
+\newcommand{\PostAnsCaught}{85}
+\newcommand{\PostOlRej}{1959}
+\newcommand{\PostOlPrec}{0.516}
+\newcommand{\PostOlCaught}{80}
+\newcommand{\PostQbRej}{1105}
+\newcommand{\PostQbPrec}{0.608}
+\newcommand{\PostQbCaught}{49}
+\newcommand{\PostAllRej}{3781}
+\newcommand{\PostAllPrec}{0.579}
+\newcommand{\PostAllCaught}{67}
+\newcommand{\PostDiffering}{610}
+\newcommand{\PostInformative}{575}
+\newcommand{\TIncorrectShare}{0.55}
+\newcommand{\DevCheckerPrec}{0.758}
+\newcommand{\DTestsTotal}{200}
+\newcommand{\DTestsStrict}{66}
+\newcommand{\DTestsWeak}{19}
+\newcommand{\DTestsDisc}{14}
+\newcommand{\TTestsTotal}{441}
+\newcommand{\TTestsStrict}{71}
+\newcommand{\TTestsWeak}{17}
+\newcommand{\TTestsDisc}{11}
+\newcommand{\CostJudge}{41k}
+\newcommand{\CostChecker}{9k}
+\newcommand{\CostProbe}{11k}
+\newcommand{\CostAfour}{17k}
+\newcommand{\CostAgentless}{99k}
+\newcommand{\CostObligate}{62k}
+\newcommand{\CostHybrid}{58k}
+\newcommand{\XAdj}{+0.009}
+\newcommand{\XAdjCI}{[$-$0.009, +0.036]}
+\newcommand{\XBlind}{$-$0.034}
+\newcommand{\XBlindCI}{[$-$0.070, $-$0.001]}
+\newcommand{\XAbstain}{+0.003}
+\newcommand{\XAbstainCI}{[$-$0.008, +0.014]}
+\newcommand{\XVoi}{+0.019}
+\newcommand{\XVoiCI}{[$-$0.003, +0.042]}
+\newcommand{\XDiffProbes}{4.6}
+\newcommand{\XTier}{$-$0.007}
+\newcommand{\XTierCI}{[$-$0.049, +0.035]}
+\newcommand{\DIncorrectShare}{0.60}
+\newcommand{\XContractPrec}{0.698}
+\newcommand{\XContractRej}{398}
+\newcommand{\XContractTasks}{17}
+\newcommand{\XContractCheckerRej}{1056}
+\newcommand{\XContractAuc}{0.648}
+\newcommand{\XContract}{$-$0.064}
+\newcommand{\XContractCI}{[$-$0.125, $-$0.012]}
+\newcommand{\XFilterNoneRej}{1124}
+\newcommand{\XFilterNonePrec}{0.754}
+\newcommand{\XFilterNoneAuc}{0.713}
+\newcommand{\XFilterAllRej}{508}
+\newcommand{\XFilterAllPrec}{0.750}
+\newcommand{\XFilterAllAuc}{0.665}
+\newcommand{\XRemovedS}{255}
+\newcommand{\XRemovedSPrec}{0.706}
+\newcommand{\XRemovedO}{182}
+\newcommand{\XRemovedOPrec}{0.841}
+\newcommand{\XRemovedR}{338}
+\newcommand{\XRemovedRPrec}{0.749}
+\newcommand{\XRemovedAll}{616}
+\newcommand{\XRemovedAllPrec}{0.758}
+\newcommand{\XFilterPrecDiff}{$-$0.004}
+\newcommand{\XFilterPrecCI}{[$-$0.064, +0.056]}
+\newcommand{\XFilter}{$-$0.048}
+\newcommand{\XFilterCI}{[$-$0.094, $-$0.008]}
+\newcommand{\FDevShare}{0.604}
+\newcommand{\FDevPrec}{0.754}
+\newcommand{\FDevLift}{1.25}
+\newcommand{\FDevWrongHit}{64}
+\newcommand{\FDevCorrectHit}{56}
+\newcommand{\FDevRejWrong}{3.12}
+\newcommand{\FDevRejCorrect}{1.55}
+\newcommand{\FDevRho}{0.298}
+\newcommand{\FTestShare}{0.553}
+\newcommand{\FTestPrec}{0.579}
+\newcommand{\FTestLift}{1.05}
+\newcommand{\FTestWrongHit}{67}
+\newcommand{\FTestCorrectHit}{61}
+\newcommand{\FTestRejWrong}{3.48}
+\newcommand{\FTestRejCorrect}{3.13}
+\newcommand{\FTestRho}{0.093}
+\newcommand{\FAnsShare}{0.599}
+\newcommand{\FAnsPrec}{0.709}
+\newcommand{\FAnsLift}{1.18}
+\newcommand{\FAnsWrongHit}{85}
+\newcommand{\FAnsCorrectHit}{75}
+\newcommand{\FAnsRejWrong}{4.54}
+\newcommand{\FAnsRejCorrect}{2.79}
+\newcommand{\FAnsRho}{0.122}
+\newcommand{\FOlShare}{0.554}
+\newcommand{\FOlPrec}{0.516}
+\newcommand{\FOlLift}{0.93}
+\newcommand{\FOlWrongHit}{80}
+\newcommand{\FOlCorrectHit}{77}
+\newcommand{\FOlRejWrong}{3.96}
+\newcommand{\FOlRejCorrect}{4.63}
+\newcommand{\FOlRho}{0.030}
+\newcommand{\FQbShare}{0.535}
+\newcommand{\FQbPrec}{0.608}
+\newcommand{\FQbLift}{1.14}
+\newcommand{\FQbWrongHit}{47}
+\newcommand{\FQbCorrectHit}{42}
+\newcommand{\FQbRejWrong}{2.56}
+\newcommand{\FQbRejCorrect}{1.89}
+\newcommand{\FQbRho}{0.155}
+\newcommand{\LACases}{40}
+\newcommand{\LAKappa}{0.59}
+\newcommand{\LAPatchWrong}{2}
+\newcommand{\LACorrectCases}{30}
+\newcommand{\CompProAccOne}{0.418}
+\newcommand{\CompProLiftOne}{+0.168}
+\newcommand{\CompProNormLiftOne}{+0.224}
+\newcommand{\CompVdevLiftOne}{+0.231}
+\newcommand{\CompVdevNOne}{26}
+\newcommand{\CompVfreshLiftOne}{+0.096}
+\newcommand{\CompVfreshNOne}{13}
+\newcommand{\CompProAccTwo}{0.659}
+\newcommand{\CompProLiftTwo}{+0.159}
+\newcommand{\CompProNormLiftTwo}{+0.319}
+\newcommand{\CompVdevLiftTwo}{+0.167}
+\newcommand{\CompVdevNTwo}{22}
+\newcommand{\CompVfreshLiftTwo}{$-$0.137}
+\newcommand{\CompVfreshNTwo}{17}
+\newcommand{\CompProAccThree}{0.843}
+\newcommand{\CompProLiftThree}{+0.093}
+\newcommand{\CompProNormLiftThree}{+0.372}
+\newcommand{\CompVdevLiftThree}{$-$0.087}
+\newcommand{\CompVdevNThree}{44}
+\newcommand{\CompVfreshLiftThree}{$-$0.009}
+\newcommand{\CompVfreshNThree}{38}
+\newcommand{\CompProDiff}{+0.075}
+\newcommand{\CompProDiffLo}{+0.031}
+\newcommand{\CompProDiffHi}{+0.121}
+\newcommand{\CompProPos}{41}
+\newcommand{\CompProN}{63}
+\newcommand{\CompProDiffEU}{+0.109}
+\newcommand{\CompProDiffFG}{+0.080}
+\newcommand{\CompProDiffJ}{+0.046}
+\newcommand{\CompVdevDiff}{+0.318}
+\newcommand{\CompVdevDiffLo}{+0.107}
+\newcommand{\CompVdevDiffHi}{+0.533}
+\newcommand{\ReweightVdevPred}{+0.130}
+\newcommand{\ReweightVdevObs}{+0.063}
+\newcommand{\ReweightVdevShare}{36\%}
+\newcommand{\CompVfreshDiff}{+0.105}
+\newcommand{\CompVfreshDiffLo}{$-$0.160}
+\newcommand{\CompVfreshDiffHi}{+0.387}
+\newcommand{\ReweightVfreshPred}{+0.124}
+\newcommand{\ReweightVfreshObs}{$-$0.021}
+\newcommand{\ReweightVfreshShare}{23\%}
+\newcommand{\CompVdevNormLiftThree}{$-$0.348}
+\newcommand{\HNJAUCVdev}{0.49}
+\newcommand{\HNConsAUCVdev}{0.64}
+\newcommand{\HNJointShareVdev}{90\%}
+\newcommand{\HNJAUCVfresh}{0.45}
+\newcommand{\HNConsAUCVfresh}{0.68}
+\newcommand{\HNJointShareVfresh}{82\%}
+\newcommand{\HNJAUCPro}{0.60}
+\newcommand{\HNConsAUCPro}{0.69}
+\newcommand{\HNJointSharePro}{76\%}
+\newcommand{\EfcsBaseAcc}{0.667}
+\newcommand{\EfcsBTwoAcc}{0.621}
+\newcommand{\EfcsBOneAcc}{0.604}
+\newcommand{\EfcsBTwoDiffRate}{20.7\%}
+\newcommand{\EfcsBOneDiffRate}{7.8\%}
+\newcommand{\EfcsBTwoHelp}{8}
+\newcommand{\EfcsBTwoHarm}{8}
+\newcommand{\EfcsBOneHelp}{20}
+\newcommand{\EfcsBOneHarm}{25}
+\newcommand{\TableEvidenceUtilityRows}{+diff-targeted over generic (Verified dev, 92) & 0.593 & 71 / 44 / 33 & 8, +0.061 & 4, $-$0.053 & 0.612 & 0.625 \\
++EFCS B1 over both sets (20) & 0.667 & 13 / 24 / 8 & 0, +0.000 & 6, $-$0.208 & 0.604 & 0.654 \\
++EFCS B2 over both sets (20) & 0.667 & 5 / 8 / 3 & 1, +0.017 & 4, $-$0.375 & 0.621 & 0.671 \\}
+\newcommand{\DCFalseLeaderCorrectBOne}{100\%}
+\newcommand{\DCFalseEffectBOne}{$-$0.833}
+\newcommand{\DCFalseEffectBTwo}{$-$0.750}
+\newcommand{\DCFalseCorrobBOne}{4}
+\newcommand{\DCFalseCritBOne}{6}
+\newcommand{\DCCorrectLeaderWrongA}{94\%}
+\newcommand{\DCCorrectEffectA}{+0.542}
+\newcommand{\DCPolicyMTwoBOne}{0.604}
+\newcommand{\DCPolicyMOneBOne}{0.667}
+\newcommand{\BEProOneRand}{0.77}
+\newcommand{\BEProOneLead}{0.62}
+\newcommand{\BEProNOne}{63}
+\newcommand{\BEProTwoRand}{0.49}
+\newcommand{\BEProTwoLead}{0.51}
+\newcommand{\BEProNTwo}{63}
+\newcommand{\BEProThreeRand}{$<$0.3}
+\newcommand{\BEProThreeLead}{0.39}
+\newcommand{\BEProNThree}{63}
+\newcommand{\BEVdevOneRand}{0.90}
+\newcommand{\BEVdevOneLead}{0.83}
+\newcommand{\BEVdevNOne}{26}
+\newcommand{\BEVdevTwoRand}{0.67}
+\newcommand{\BEVdevTwoLead}{0.68}
+\newcommand{\BEVdevNTwo}{22}
+\newcommand{\BEVdevThreeRand}{$<$0.3}
+\newcommand{\BEVdevThreeLead}{$<$0.3}
+\newcommand{\BEVdevNThree}{44}
+\newcommand{\BEVfreshOneRand}{0.66}
+\newcommand{\BEVfreshOneLead}{0.47}
+\newcommand{\BEVfreshNOne}{13}
+\newcommand{\BEVfreshTwoRand}{0.46}
+\newcommand{\BEVfreshTwoLead}{0.46}
+\newcommand{\BEVfreshNTwo}{17}
+\newcommand{\BEVfreshThreeRand}{$<$0.3}
+\newcommand{\BEVfreshThreeLead}{0.39}
+\newcommand{\BEVfreshNThree}{38}
+\newcommand{\ImpactNSFour}{148}
+\newcommand{\ImpactNBOne}{45}
+\newcommand{\ImpactNBTwo}{16}
+\newcommand{\TableBreakevenRows}{Pro recomposition & 0.77 [0.72, 0.82] & 0.62 [0.57, 0.68] & 0.49 [0.44, 0.54] & 0.51 [0.45, 0.56] & $<$0.3 [$<$0.3, $<$0.3] & 0.39 [0.35, 0.44] \\
+Verified dev & 0.90 [0.83, $>$0.9] & 0.83 [0.72, $>$0.9] & 0.67 [0.55, 0.80] & 0.68 [0.55, 0.81] & $<$0.3 [$<$0.3, 0.30] & $<$0.3 [$<$0.3, 0.43] \\
+Verified fresh & 0.66 [$<$0.3, 0.87] & 0.47 [$<$0.3, 0.72] & 0.46 [$<$0.3, 0.59] & 0.46 [$<$0.3, 0.61] & $<$0.3 [$<$0.3, 0.38] & 0.39 [$<$0.3, 0.55] \\}
+\newcommand{\ProN}{80}
+\newcommand{\ProCovU}{66}
+\newcommand{\ProCovG}{61}
+\newcommand{\ProRand}{0.250}
+\newcommand{\ProJ}{0.350}
+\newcommand{\ProEg}{0.305}
+\newcommand{\ProFEg}{0.376}
+\newcommand{\ProEu}{0.341}
+\newcommand{\ProFEu}{0.392}
+\newcommand{\ProDFEuRand}{+0.142}
+\newcommand{\ProDFEuRandCI}{[+0.081, +0.205]}
+\newcommand{\ProDFEuJ}{+0.043}
+\newcommand{\ProDFEuJCI}{[$-$0.018, +0.105]}
+\newcommand{\ProDFEgRand}{+0.126}
+\newcommand{\ProDFEgRandCI}{[+0.066, +0.187]}
+\newcommand{\ProDEuRand}{+0.091}
+\newcommand{\ProDEuRandCI}{[+0.029, +0.156]}
+\newcommand{\ProDJRand}{+0.100}
+\newcommand{\ProDJRandCI}{[+0.054, +0.148]}
+\newcommand{\ProDFEuEu}{+0.052}
+\newcommand{\ProDFEuEuCI}{[+0.009, +0.097]}
+\newcommand{\ProNLFEu}{+0.190}
+\newcommand{\ProNLEu}{+0.121}
+\newcommand{\ProTG}{0.268}
+\newcommand{\ProTGN}{80}
+\newcommand{\VdevN}{92}
+\newcommand{\VdevCovU}{42}
+\newcommand{\VdevCovG}{29}
+\newcommand{\VdevRand}{0.549}
+\newcommand{\VdevJ}{0.569}
+\newcommand{\VdevEg}{0.572}
+\newcommand{\VdevFEg}{0.593}
+\newcommand{\VdevEu}{0.589}
+\newcommand{\VdevFEu}{0.612}
+\newcommand{\VdevDFEuRand}{+0.063}
+\newcommand{\VdevDFEuRandCI}{[$-$0.030, +0.153]}
+\newcommand{\VdevDFEuJ}{+0.043}
+\newcommand{\VdevDFEuJCI}{[+0.000, +0.089]}
+\newcommand{\VdevDFEgRand}{+0.044}
+\newcommand{\VdevDFEgRandCI}{[$-$0.049, +0.135]}
+\newcommand{\VdevDEuRand}{+0.040}
+\newcommand{\VdevDEuRandCI}{[$-$0.021, +0.101]}
+\newcommand{\VdevDJRand}{+0.020}
+\newcommand{\VdevDJRandCI}{[$-$0.072, +0.109]}
+\newcommand{\VdevDFEuEu}{+0.024}
+\newcommand{\VdevDFEuEuCI}{[$-$0.053, +0.100]}
+\newcommand{\VdevNLFEu}{+0.141}
+\newcommand{\VdevNLEu}{+0.088}
+\newcommand{\VdevTG}{0.581}
+\newcommand{\VdevTGN}{92}
+\newcommand{\VfreshN}{68}
+\newcommand{\VfreshCovU}{38}
+\newcommand{\VfreshCovG}{28}
+\newcommand{\VfreshRand}{0.592}
+\newcommand{\VfreshJ}{0.509}
+\newcommand{\VfreshEg}{0.623}
+\newcommand{\VfreshFEg}{0.564}
+\newcommand{\VfreshEu}{0.631}
+\newcommand{\VfreshFEu}{0.571}
+\newcommand{\VfreshDFEuRand}{$-$0.021}
+\newcommand{\VfreshDFEuRandCI}{[$-$0.123, +0.077]}
+\newcommand{\VfreshDFEuJ}{+0.062}
+\newcommand{\VfreshDFEuJCI}{[$-$0.002, +0.130]}
+\newcommand{\VfreshDFEgRand}{$-$0.028}
+\newcommand{\VfreshDFEgRandCI}{[$-$0.126, +0.067]}
+\newcommand{\VfreshDEuRand}{+0.039}
+\newcommand{\VfreshDEuRandCI}{[$-$0.039, +0.118]}
+\newcommand{\VfreshDJRand}{$-$0.083}
+\newcommand{\VfreshDJRandCI}{[$-$0.178, +0.009]}
+\newcommand{\VfreshDFEuEu}{$-$0.060}
+\newcommand{\VfreshDFEuEuCI}{[$-$0.145, +0.023]}
+\newcommand{\VfreshNLFEu}{$-$0.051}
+\newcommand{\VfreshNLEu}{+0.096}
+\newcommand{\VfreshTG}{0.595}
+\newcommand{\VfreshTGN}{52}
+\newcommand{\DsweN}{33}
+\newcommand{\DsweCovU}{32}
+\newcommand{\DsweCovG}{25}
+\newcommand{\DsweRand}{0.250}
+\newcommand{\DsweJ}{0.289}
+\newcommand{\DsweEg}{0.279}
+\newcommand{\DsweFEg}{0.295}
+\newcommand{\DsweEu}{0.341}
+\newcommand{\DsweFEu}{0.303}
+\newcommand{\DsweDFEuRand}{+0.053}
+\newcommand{\DsweDFEuRandCI}{[$-$0.018, +0.127]}
+\newcommand{\DsweDFEuJ}{+0.014}
+\newcommand{\DsweDFEuJCI}{[$-$0.051, +0.076]}
+\newcommand{\DsweDFEgRand}{+0.045}
+\newcommand{\DsweDFEgRandCI}{[$-$0.013, +0.106]}
+\newcommand{\DsweDEuRand}{+0.091}
+\newcommand{\DsweDEuRandCI}{[+0.009, +0.178]}
+\newcommand{\DsweDJRand}{+0.039}
+\newcommand{\DsweDJRandCI}{[$-$0.020, +0.101]}
+\newcommand{\DsweDFEuEu}{$-$0.038}
+\newcommand{\DsweDFEuEuCI}{[$-$0.122, +0.038]}
+\newcommand{\DsweNLFEu}{+0.071}
+\newcommand{\DsweNLEu}{+0.121}
+\newcommand{\TableRQOneRows}{Pro & dev & 80 & 0.250 & 0.350 & 0.305 & 0.376 & 0.341 & \textbf{0.392} & 0.268 & +0.142 [+0.081, +0.205] & CI excludes 0 \\
+Verified dev & dev & 92 & 0.549 & 0.569 & 0.572 & 0.593 & 0.589 & \textbf{0.612} & 0.581 & +0.063 [$-$0.030, +0.153] & CI includes 0 \\
+Verified fresh & indep. & 68 & 0.592 & 0.509 & 0.623 & 0.564 & 0.631 & \textbf{0.571} & 0.595$^\ddagger$ & $-$0.021 [$-$0.123, +0.077] & H1, H2 not confirmed; H3 consistent \\
+DeepSWE & indep. & 33 & 0.250 & 0.289 & 0.279 & 0.295 & 0.341 & \textbf{0.303} & -- & +0.053 [$-$0.018, +0.127] & H1--H3 consistent \\}
+\newcommand{\VfreshHOneVerdict}{not confirmed}
+\newcommand{\VfreshHTwoVerdict}{not confirmed}
+\newcommand{\VfreshHThreeVerdict}{consistent}
+\newcommand{\DsweHOneVerdict}{consistent}
+\newcommand{\DsweHTwoVerdict}{consistent}
+\newcommand{\DsweHThreeVerdict}{consistent}
+\newcommand{\ProFunProbes}{3{,}183}
+\newcommand{\ProFunVary}{39.4\%}
+\newcommand{\ProFunRaised}{23\%}
+\newcommand{\ProFunHelp}{62\%}
+\newcommand{\ProFunInfPerTask}{14.9}
+\newcommand{\VdevFunProbes}{3{,}434}
+\newcommand{\VdevFunVary}{8.0\%}
+\newcommand{\VdevFunRaised}{32\%}
+\newcommand{\VdevFunHelp}{65\%}
+\newcommand{\VdevFunInfPerTask}{2.9}
+\newcommand{\VfreshFunProbes}{2{,}571}
+\newcommand{\VfreshFunVary}{12.8\%}
+\newcommand{\VfreshFunRaised}{36\%}
+\newcommand{\VfreshFunHelp}{51\%}
+\newcommand{\VfreshFunInfPerTask}{4.7}
+\newcommand{\DsweFunProbes}{1{,}348}
+\newcommand{\DsweFunVary}{39.6\%}
+\newcommand{\DsweFunRaised}{15\%}
+\newcommand{\DsweFunHelp}{68\%}
+\newcommand{\DsweFunInfPerTask}{14.6}
+\newcommand{\TableFunnelRows}{Pro & 3{,}183 & 23\% & 39.4\% & 14.9 & 66/80 & 62\% \\
+Verified dev & 3{,}434 & 32\% & 8.0\% & 2.9 & 42/92 & 65\% \\
+Verified fresh & 2{,}571 & 36\% & 12.8\% & 4.7 & 38/68 & 51\% \\
+DeepSWE & 1{,}348 & 15\% & 39.6\% & 14.6 & 32/33 & 68\% \\}
+\newcommand{\FAGenAll}{1{,}733}
+\newcommand{\FAGenValid}{1{,}308}
+\newcommand{\FAGenReach}{596}
+\newcommand{\FAGenReachDiff}{104}
+\newcommand{\FAGenDiffer}{123}
+\newcommand{\FAGenJudged}{118}
+\newcommand{\FAGenHelpful}{73}
+\newcommand{\FAGenHarmful}{31}
+\newcommand{\FAGenTasksDiff}{28}
+\newcommand{\FAGenValidPct}{75\%}
+\newcommand{\FAGenRReach}{45.6\%}
+\newcommand{\FAGenRDiff}{17.4\%}
+\newcommand{\FAGenRJudge}{96\%}
+\newcommand{\FAGenHelpShare}{70\%}
+\newcommand{\FAGenNoDiffPct}{83\%}
+\newcommand{\FAGenAbsInvalid}{25\%}
+\newcommand{\FAGenAbsUnreached}{41\%}
+\newcommand{\FAGenAbsReachNoDiff}{28\%}
+\newcommand{\FAGenAbsReachDiff}{6\%}
+\newcommand{\FADiffAll}{1{,}701}
+\newcommand{\FADiffValid}{1{,}243}
+\newcommand{\FADiffReach}{684}
+\newcommand{\FADiffReachDiff}{134}
+\newcommand{\FADiffDiffer}{151}
+\newcommand{\FADiffJudged}{148}
+\newcommand{\FADiffHelpful}{85}
+\newcommand{\FADiffHarmful}{53}
+\newcommand{\FADiffTasksDiff}{38}
+\newcommand{\FADiffValidPct}{73\%}
+\newcommand{\FADiffRReach}{55.0\%}
+\newcommand{\FADiffRDiff}{19.6\%}
+\newcommand{\FADiffRJudge}{98\%}
+\newcommand{\FADiffHelpShare}{62\%}
+\newcommand{\FADiffNoDiffPct}{80\%}
+\newcommand{\FADiffAbsInvalid}{27\%}
+\newcommand{\FADiffAbsUnreached}{33\%}
+\newcommand{\FADiffAbsReachNoDiff}{32\%}
+\newcommand{\FADiffAbsReachDiff}{8\%}
+\newcommand{\FAInstrAgree}{99.7\%}
+\newcommand{\FAdeltaReach}{+0.059}
+\newcommand{\FAdeltaReachCI}{[+0.002, +0.118]}
+\newcommand{\FAdeltaDiff}{+0.084}
+\newcommand{\FAdeltaDiffCI}{[+0.013, +0.161]}
+\newcommand{\FAdeltaTask}{+0.109}
+\newcommand{\FAdeltaTaskCI}{[+0.022, +0.196]}
+\newcommand{\CostOGTotalPrompt}{99k}
+\newcommand{\CostOGTotalCompl}{9k}
+\newcommand{\CostOGUsd}{\$0.050}
+\newcommand{\CostOGProbePrompt}{23k}
+\newcommand{\CostOGLedgerPrompt}{54k}
+\newcommand{\CostOGReviewPrompt}{12k}
+\newcommand{\CostOGCheckerPrompt}{10k}
+\newcommand{\CostTGN}{52}
+\newcommand{\CostTGPrompt}{171k}
+\newcommand{\CostTGCompl}{13k}
+\newcommand{\CostTGUsd}{\$0.084}
+\newcommand{\CostTGWall}{489}
+\newcommand{\CostTGRuns}{24.5}
+\newcommand{\CostOGRuns}{10}
+\newcommand{\CostOGCN}{52}
+\newcommand{\CostOGCPrompt}{99k}
+\newcommand{\CostOGCCompl}{9k}
+\newcommand{\CostOGCUsd}{\$0.051}
+\newcommand{\CostOGCRuns}{10}
+\newcommand{\CostOGCProbePrompt}{24k}
+\newcommand{\CostRatio}{1.7}
+\newcommand{\RepoSharedN}{10}
+\newcommand{\RepoFreshInShared}{67}
+\newcommand{\RepoTaskOverlap}{0}
+\newcommand{\RepoMaxJacc}{0.28}
+\newcommand{\ColProRepos}{3}
+\newcommand{\ColProMaxRepo}{34}
+\newcommand{\ColDsweRepos}{28}
+\newcommand{\ColDsweMaxRepo}{2}
+\newcommand{\ColVfreshRepos}{11}
+\newcommand{\ColVfreshMaxRepo}{30}
+\newcommand{\ColProLinesC}{66}
+\newcommand{\ColProLinesW}{98}
+\newcommand{\ColDsweLinesC}{904}
+\newcommand{\ColDsweLinesW}{879}
+\newcommand{\ColVfreshLinesC}{12}
+\newcommand{\ColVfreshLinesW}{26}
+\newcommand{\ColNearDup}{0}
+\newcommand{\ColVdevRepos}{10}
+\newcommand{\ColVdevMaxRepo}{41}
+\newcommand{\ColVdevLinesC}{10}
+\newcommand{\ColVdevLinesW}{10}
+\newcommand{\ColProProbesSet}{20}
+\newcommand{\ColDsweProbesSet}{20}
+\newcommand{\ColVfreshProbesSet}{20}
+\newcommand{\ReqN}{25}
+\newcommand{\ReqPOneF}{0.384}
+\newcommand{\ReqPOneJ}{0.339}
+\newcommand{\ReqPTwoF}{0.442}
+\newcommand{\ReqPTwoJ}{0.349}
+\newcommand{\ReqPThreeF}{0.346}
+\newcommand{\ReqPThreeJ}{0.270}
+\newcommand{\ReqPThreePTwo}{$-$0.097}
+\newcommand{\ReqPThreePTwoCI}{[$-$0.179, $-$0.034]}
+\newcommand{\ReqPTwoPOne}{+0.058}
+\newcommand{\ReqPTwoPOneCI}{[$-$0.012, +0.133]}
+\newcommand{\ReqPThreePOne}{$-$0.039}
+\newcommand{\ReqPThreePOneCI}{[$-$0.125, +0.051]}
+\newcommand{\TGFidPass}{0.793}
+\newcommand{\TGFidPaper}{0.842}
+\newcommand{\AttrKappa}{0.32}
+\newcommand{\AttrKappaShown}{0.12}
+\newcommand{\AttrAgreed}{119}
+\newcommand{\AttrN}{183}
+\newcommand{\AttrConflictPct}{85\%}
+\newcommand{\AttrInterpPct}{13\%}
+\newcommand{\MatchVdev}{$-$0.087}
+\newcommand{\MatchVdevCI}{[$-$0.207, +0.030]}
+\newcommand{\MatchVfresh}{$-$0.308}
+\newcommand{\MatchVfreshCI}{[$-$0.453, $-$0.162]}
+\newcommand{\ErrRatioLo}{1.07}
+\newcommand{\ErrRatioHi}{1.27}
+\newcommand{\CaseNUnitsBOne}{4}
+\newcommand{\CaseNUnitsBTwo}{3}
+\newcommand{\CaseNCritBOne}{5}
+\newcommand{\CaseNCorrect}{3}
+\newcommand{\CaseJWrong}{0.95}
+\newcommand{\CaseJCorrectLo}{0.30}
+\newcommand{\CaseJCorrectHi}{0.40}
+\newcommand{\CaseECorrectBefore}{$-$4}
+\newcommand{\CaseEWrongBefore}{$-$5}
+\newcommand{\CaseECorrectAfter}{$-$5}
+\newcommand{\CaseFLeadBefore}{2.00}
+\newcommand{\CaseFWrongBefore}{1.50}
+\newcommand{\CaseFLeadAfter}{1.75}
+\newcommand{\CaseFWrongAfter}{2.25}
+\newcommand{\CaseOutCorrect}{null}
+\newcommand{\CaseOutWrong}{"id\_test\_field\_0"}
+\newcommand{\TableValidityRows}{ansible-0ea40e & 8 & 8 & 7 & 7 & 28 \\
+ansible-0fd887 & 8 & 8 & 8 & 8 & 26 \\
+ansible-106909 & 8 & 8 & 6 & 5 & 3 \\
+ansible-11c177 & 7 & 7 & 7 & 6 & 0 \\
+ansible-12734f & 8 & 8 & 7 & 5 & 26 \\
+openlibrary-00bec1 & 8 & 8 & 5 & 5 & 30 \\
+openlibrary-03095f & 8 & 0 & 0$^\dagger$ & -- & 7 \\
+openlibrary-08ac40 & 9 & 9 & 3 & 1 & 30 \\
+openlibrary-09865f & 10 & 10 & 8 & 6 & 7 \\
+openlibrary-0a90f9 & 14 & 0 & 0$^\dagger$ & -- & 5 \\}
+\newcommand{\TableCandidateRows}{ansible-0ea40e & \textbf{7/7\,/\,24/28} & \textbf{7/7\,/\,24/28} & \textbf{7/7\,/\,24/28} & \textbf{7/7\,/\,24/28} \\
+ansible-0fd887 & 0/8\,/\,0/26 & 0/8\,/\,0/26 & 0/8\,/\,26/26 & 0/8\,/\,0/26 \\
+ansible-106909 & 0/6\,/\,0/3 & 3/6\,/\,3/3 & 0/6\,/\,0/3 & 0/6\,/\,0/3 \\
+ansible-11c177 & \textbf{4/7\,/\,0/0} & 0/7\,/\,0/0 & \textbf{4/7\,/\,0/0} & 0/7\,/\,0/0 \\
+ansible-12734f & \textbf{7/7\,/\,26/26} & \textbf{7/7\,/\,26/26} & \textbf{7/7\,/\,26/26} & \textbf{7/7\,/\,26/26} \\
+openlibrary-00bec1 & \textbf{5/5\,/\,30/30} & 0/5\,/\,30/30 & \textbf{5/5\,/\,30/30} & \textbf{5/5\,/\,30/30} \\
+openlibrary-03095f & 0/1\,/\,7/7 & 0/1\,/\,7/7 & 0/1\,/\,7/7 & 0/1\,/\,7/7 \\
+openlibrary-08ac40 & 0/3\,/\,20/30 & 0/3\,/\,0/30 & 0/3\,/\,0/30 & 0/3\,/\,0/30 \\
+openlibrary-09865f & \textbf{6/8\,/\,7/7} & \textbf{6/8\,/\,7/7} & 0/8\,/\,7/7 & \textbf{6/8\,/\,7/7} \\
+openlibrary-0a90f9 & 0/1\,/\,4/5 & 0/1\,/\,5/5 & 0/1\,/\,5/5 & 0/1\,/\,3/5 \\}
+\newcommand{\PtwoABestGain}{+0.3}
+\newcommand{\PtwoANVar}{36}
+\newcommand{\PtwoARefRule}{R4}
+\newcommand{\TGDeltaPro}{$-$1.3}
+\newcommand{\TGSepPro}{42\%}
+\newcommand{\TGDeltaVdev}{+2.1}
+\newcommand{\TGSepVdev}{23\%}
+\newcommand{\TGDeltaVfresh}{$-$0.6}
+\newcommand{\TGSepVfresh}{27\%}
+\newcommand{\TGNativeVsJPro}{$-$8.2}
+\newcommand{\TGNativeVsJProCI}{[$-$14.6, $-$1.6]}
+\newcommand{\TGCovStart}{15\%}
+\newcommand{\TGCovEnd}{52\%}
+\newcommand{\TGAccStart}{0.253}
+\newcommand{\TGAccEnd}{0.268}
+\newcommand{\TGLeaderFalseLo}{0.60}
+\newcommand{\TGLeaderFalseHi}{1.00}
+\newcommand{\TGRedundVdev}{66\%}
+\newcommand{\TGJointLo}{13}
+\newcommand{\TGJointHi}{17}
+\newcommand{\TGGtwoxBstarPro}{+6.2}
+\newcommand{\CompTauOneThree}{0.71}
+\newcommand{\CompNSel}{13}
+\newcommand{\CompRobustRev}{0}
+\newcommand{\CompCVRegretMax}{2.6}
+\newcommand{\ChanceProExcess}{+15.1}
+\newcommand{\ChanceProExcessCI}{[+5.8, +24.2]}
+\newcommand{\ChanceVdevExcess}{+15.8}
+\newcommand{\ChanceVdevExcessCI}{[+5.2, +25.5]}
+\newcommand{\ChanceVfreshExcess}{+1.1}
+\newcommand{\ChanceVfreshExcessCI}{[$-$10.2, +13.3]}
+\newcommand{\ChanceDsweExcess}{+20.2}
+\newcommand{\ChanceDsweExcessCI}{[+10.9, +28.1]}
+\newcommand{\TGDeltaProHi}{+2.4}
+\newcommand{\TGDeltaVdevHi}{+6.7}
+\newcommand{\TGDeltaVfreshHi}{+1.9}
+\newcommand{\OOneChkTwoOne}{$-$0.8}
+\newcommand{\OOneChkTwoOneCI}{[$-$1.9, $-$0.0]}
+\newcommand{\OOneChkThreeOne}{$-$0.8}
+\newcommand{\OOneChkThreeOneCI}{[$-$2.2, +0.2]}
+\newcommand{\OOneChkThreeTwo}{$-$0.0}
+\newcommand{\OOneChkThreeTwoCI}{[$-$0.6, +0.5]}
+\newcommand{\OOneRevTwoOne}{+6.5}
+\newcommand{\OOneRevTwoOneCI}{[$-$0.4, +13.8]}
+\newcommand{\OOneRevThreeOne}{$-$3.6}
+\newcommand{\OOneRevThreeOneCI}{[$-$12.1, +5.1]}
+\newcommand{\OOneRevThreeTwo}{$-$10.1}
+\newcommand{\OOneRevThreeTwoCI}{[$-$18.5, $-$3.4]}
+\newcommand{\OTwoOGProObs}{$-$1.0}
+\newcommand{\OTwoOGProEx}{+1.7}
+\newcommand{\OTwoOGProExCI}{[$-$2.0, +5.3]}
+\newcommand{\OTwoTGProObs}{$-$3.9}
+\newcommand{\OTwoTGProEx}{$-$0.6}
+\newcommand{\OTwoTGProExCI}{[$-$6.0, +4.7]}
+\newcommand{\OTwoOGVdevObs}{+6.4}
+\newcommand{\OTwoOGVdevEx}{+3.5}
+\newcommand{\OTwoOGVdevExCI}{[$-$4.0, +11.1]}
+\newcommand{\OTwoTGVdevObs}{+9.1}
+\newcommand{\OTwoTGVdevEx}{+12.5}
+\newcommand{\OTwoTGVdevExCI}{[$-$0.6, +25.2]}
+\newcommand{\OTwoOGVfreshObs}{+12.0}
+\newcommand{\OTwoOGVfreshEx}{+8.6}
+\newcommand{\OTwoOGVfreshExCI}{[+1.8, +15.9]}
+\newcommand{\OTwoTGVfreshObs}{$-$4.2}
+\newcommand{\OTwoTGVfreshEx}{+4.8}
+\newcommand{\OTwoTGVfreshExCI}{[$-$8.6, +18.5]}
+\newcommand{\OTwoOGDsweObs}{+1.1}
+\newcommand{\OTwoOGDsweEx}{+5.1}
+\newcommand{\OTwoOGDsweExCI}{[+1.9, +8.4]}
+\newcommand{\OThreeProOneRand}{0.76}
+\newcommand{\OThreeProOneLead}{0.61}
+\newcommand{\OThreeProOneB}{2.7}
+\newcommand{\OThreeProOneH}{8.6}
+\newcommand{\OThreeProTwoRand}{0.50}
+\newcommand{\OThreeProTwoLead}{0.50}
+\newcommand{\OThreeProTwoB}{4.8}
+\newcommand{\OThreeProTwoH}{4.8}
+\newcommand{\OThreeProThreeRand}{0.27}
+\newcommand{\OThreeProThreeLead}{0.41}
+\newcommand{\OThreeProThreeB}{5.9}
+\newcommand{\OThreeProThreeH}{2.1}
+\newcommand{\OThreeVdevOneRand}{0.91}
+\newcommand{\OThreeVdevOneLead}{0.87}
+\newcommand{\OThreeVdevOneB}{2.6}
+\newcommand{\OThreeVdevOneH}{26.0}
+\newcommand{\OThreeVdevTwoRand}{0.69}
+\newcommand{\OThreeVdevTwoLead}{0.70}
+\newcommand{\OThreeVdevTwoB}{5.7}
+\newcommand{\OThreeVdevTwoH}{12.5}
+\newcommand{\OThreeVdevThreeRand}{0.15}
+\newcommand{\OThreeVdevThreeLead}{0.31}
+\newcommand{\OThreeVdevThreeB}{18.2}
+\newcommand{\OThreeVdevThreeH}{3.1}
+\newcommand{\OThreeVfreshOneRand}{0.75}
+\newcommand{\OThreeVfreshOneLead}{0.55}
+\newcommand{\OThreeVfreshOneB}{2.6}
+\newcommand{\OThreeVfreshOneH}{7.7}
+\newcommand{\OThreeVfreshTwoRand}{0.50}
+\newcommand{\OThreeVfreshTwoLead}{0.67}
+\newcommand{\OThreeVfreshTwoB}{5.9}
+\newcommand{\OThreeVfreshTwoH}{5.9}
+\newcommand{\OThreeVfreshThreeRand}{0.18}
+\newcommand{\OThreeVfreshThreeLead}{0.38}
+\newcommand{\OThreeVfreshThreeB}{16.0}
+\newcommand{\OThreeVfreshThreeH}{3.4}
+\newcommand{\OFourLo}{+0.33}
+\newcommand{\OFourHi}{+0.59}
+\newcommand{\VfreshFEuCommon}{0.575}
+\newcommand{\VfreshRandCommon}{0.587}
+\newcommand{\VfreshHTwoDiff}{$-$0.019}
+\newcommand{\VfreshHTwoDiffCI}{[$-$0.139, +0.103]}
+\newcommand{\TableOracleRows}{\ov{} probes & evidence selection & +25.1 & +5.6 & +5.4 & +23.2 \\
+ & joint & +36.9 & +20.3 & +21.2 & +40.8 \\
+TestGRAD tests & evidence selection & +6.2 & +1.6 & $-$8.0 & -- \\
+ & joint & +15.5 & +17.3 & +12.7 & -- \\}
+\newcommand{\OSixHelpPro}{+13.6}
+\newcommand{\OSixHelpProCI}{[+6.3, +20.8]}
+\newcommand{\OSixUtilPro}{+1.7}
+\newcommand{\OFiveLooPro}{$-$2.2}
+\newcommand{\OFiveLooProCI}{[$-$5.1, +0.8]}
+\newcommand{\OSixHelpVdev}{+14.8}
+\newcommand{\OSixHelpVdevCI}{[+3.3, +26.0]}
+\newcommand{\OSixUtilVdev}{+3.5}
+\newcommand{\OFiveLooVdev}{$-$2.4}
+\newcommand{\OFiveLooVdevCI}{[$-$7.9, +3.2]}
+\newcommand{\OSixHelpVfresh}{+11.8}
+\newcommand{\OSixHelpVfreshCI}{[+1.1, +22.2]}
+\newcommand{\OSixUtilVfresh}{+8.6}
+\newcommand{\OFiveLooVfresh}{$-$4.5}
+\newcommand{\OFiveLooVfreshCI}{[$-$10.8, +1.5]}
+\newcommand{\OSixHelpDswe}{+21.7}
+\newcommand{\OSixHelpDsweCI}{[+13.3, +29.3]}
+\newcommand{\OSixUtilDswe}{+5.1}
+\newcommand{\OFiveLooDswe}{$-$3.7}
+\newcommand{\OFiveLooDsweCI}{[$-$6.3, $-$1.1]}
+\newcommand{\OSixVdevGood}{+13.0}
+\newcommand{\OSixVdevBad}{$-$4.3}
+\newcommand{\OSixVdevDiff}{+17.3}
+\newcommand{\OSixVdevDiffCI}{[+3.1, +31.4]}
+\newcommand{\OFiveTGLo}{$-$5.0}
+\newcommand{\OFiveTGHi}{+4.9}
+\newcommand{\OSevenProOneRand}{0.76}
+\newcommand{\OSevenProOneLead}{0.63}
+\newcommand{\OSevenProTwoRand}{0.51}
+\newcommand{\OSevenProTwoLead}{0.51}
+\newcommand{\OSevenProThreeRand}{0.27}
+\newcommand{\OSevenProThreeLead}{0.42}
+\newcommand{\OSevenVdevOneRand}{0.90}
+\newcommand{\OSevenVdevOneLead}{0.83}
+\newcommand{\OSevenVdevTwoRand}{0.66}
+\newcommand{\OSevenVdevTwoLead}{0.67}
+\newcommand{\OSevenVdevThreeRand}{0.17}
+\newcommand{\OSevenVdevThreeLead}{0.28}
+\newcommand{\OSevenVfreshOneRand}{0.67}
+\newcommand{\OSevenVfreshOneLead}{0.47}
+\newcommand{\OSevenVfreshTwoRand}{0.45}
+\newcommand{\OSevenVfreshTwoLead}{0.47}
+\newcommand{\OSevenVfreshThreeRand}{0.22}
+\newcommand{\OSevenVfreshThreeLead}{0.39}
+\newcommand{\XMChangedLo}{18\%}
+\newcommand{\XMChangedHi}{25\%}
+\newcommand{\XMHelpPro}{+2.2}
+\newcommand{\XMHelpVfresh}{+0.8}
+\newcommand{\XMJPro}{+7.1}
+\newcommand{\XMJVfresh}{+5.0}
+\newcommand{\XMN}{19}

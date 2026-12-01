@@ -1,0 +1,48 @@
+{
+  "attempt": 2,
+  "test_path": "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/config/manager.py",
+      "lib/ansible/config/__init__.py"
+    ],
+    "style_test_file": "test/integration/targets/ansible-config/files/ini_dupes.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Configuration values retrieved from INI files must have surrounding single or double quotes automatically removed during type coercion when the declared type is `\\\"str\\\"`. \\n\\n- The `get_config_value_and_origin` function should assign the retrieved value along with its origin details when the value comes from an INI file. \\n\\n- The `ensure_type` function should handle values originating from ini files by applying unquoting when the detected origin type is `ini`. \\n\\n- The `get_config_value_and_origin` function should use `ensure_type` to enforce the correct type for configuration values originating from INI files. \\n\\n- Unquoting must remove only one outer pair of matching quotes (single `'...'` or double `\\\"...\\\"`), leaving any inner quotes intact. \\n\\n- The `ensure_type` function signature must include an `origin_ftype` parameter, which is used to determine when unquoting applies.\\n\\n- Values with multiple layers of quotes must be unquoted only once per outer layer, preserving any internal quotes. Both single ('...') and double (\\\"...\\\") quotes must be handled consistently, regardless of the source (INI file, environment variable, or YAML).\""
+    }
+  ],
+  "test_obligations": {
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_obligate_nogr_m4": "O01",
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_o01_str_type_unquoting": "O01",
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_o01_single_layer_unquoting": "O01",
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_o01_multiple_layers": "O01",
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_o01_consistent_quote_handling": "O01",
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_o01_origin_parameter_exists": "O01",
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_o01_config_manager_ini_parsing": "O01",
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_o01_origin_details_preserved": "O01"
+  },
+  "fail_on_base": [
+    "test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_obligate_nogr_m4"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-5f4e332e3762999d94af27746db29ff1729252c1-v0f01c69f1e2528b935359cfe578530722bca2c59/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/config/__init__.py",
+    "lib/ansible/config/manager.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 11598,
+    "completion_tokens": 3507,
+    "total_tokens": 15105
+  }
+}

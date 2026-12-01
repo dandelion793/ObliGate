@@ -1,0 +1,89 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.1.3, pluggy-1.6.0
+rootdir: /app, configfile: pyproject.toml
+plugins: asyncio-0.19.0, rerunfailures-15.1, anyio-3.7.1
+asyncio: mode=Mode.STRICT
+collected 10 items
+
+openlibrary/plugins/upstream/tests/test_obligate_m4.py RRRFRRRFRRRF.RRRF [ 50%]
+RRRFRRRFRRRFRRRFR                                                        [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_________________ test_make_work_with_no_author_fields_O06_O05 _________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:85: in test_make_work_with_no_author_fields_O06_O05
+    work = make_work(doc)
+openlibrary/plugins/upstream/addbook.py:80: in make_work
+    for key, name in zip(doc['author_key'], doc['author_name'])
+E   KeyError: 'author_key'
+__________________ test_make_work_with_missing_author_key_O06 __________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:106: in test_make_work_with_missing_author_key_O06
+    work = make_work(doc)
+openlibrary/plugins/upstream/addbook.py:80: in make_work
+    for key, name in zip(doc['author_key'], doc['author_name'])
+E   KeyError: 'author_key'
+_________________ test_make_work_with_missing_author_name_O06 __________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:121: in test_make_work_with_missing_author_name_O06
+    work = make_work(doc)
+openlibrary/plugins/upstream/addbook.py:80: in make_work
+    for key, name in zip(doc['author_key'], doc['author_name'])
+E   KeyError: 'author_name'
+_____________________ test_make_work_cover_url_default_O07 _____________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:154: in test_make_work_cover_url_default_O07
+    work = make_work(doc)
+openlibrary/plugins/upstream/addbook.py:80: in make_work
+    for key, name in zip(doc['author_key'], doc['author_name'])
+E   KeyError: 'author_key'
+____________________ test_make_work_cover_url_preserved_O07 ____________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:167: in test_make_work_cover_url_preserved_O07
+    work = make_work(doc)
+openlibrary/plugins/upstream/addbook.py:80: in make_work
+    for key, name in zip(doc['author_key'], doc['author_name'])
+E   KeyError: 'author_key'
+________________________ test_make_work_ia_default_O08 _________________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:179: in test_make_work_ia_default_O08
+    work = make_work(doc)
+openlibrary/plugins/upstream/addbook.py:80: in make_work
+    for key, name in zip(doc['author_key'], doc['author_name'])
+E   KeyError: 'author_key'
+________________ test_make_work_first_publish_year_default_O08 _________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:193: in test_make_work_first_publish_year_default_O08
+    work = make_work(doc)
+openlibrary/plugins/upstream/addbook.py:80: in make_work
+    for key, name in zip(doc['author_key'], doc['author_name'])
+E   KeyError: 'author_key'
+__________________ test_make_work_preserves_other_fields_O09 ___________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:208: in test_make_work_preserves_other_fields_O09
+    work = make_work(doc)
+openlibrary/plugins/upstream/addbook.py:80: in make_work
+    for key, name in zip(doc['author_key'], doc['author_name'])
+E   KeyError: 'author_key'
+_________________ test_make_work_with_partial_author_lists_O06 _________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:235: in test_make_work_with_partial_author_lists_O06
+    assert work.authors == []
+E   assert [<openlibrary...777c0f2557d0>] == []
+E     Left contains one more item: <openlibrary.plugins.upstream.tests.test_obligate_m4.setup_module.<locals>.MockSite.new.<locals>.MockThing object at 0x777c0f2557d0>
+E     Use -v to get more diff
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+../usr/local/lib/python3.11/site-packages/requests/__init__.py:109
+  /usr/local/lib/python3.11/site-packages/requests/__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (None)/charset_normalizer (2.1.1) doesn't match a supported version!
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_author_fields_O05
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_no_author_fields_O06_O05
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_missing_author_key_O06
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_missing_author_name_O06
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_cover_url_default_O07
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_cover_url_preserved_O07
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_ia_default_O08
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_first_publish_year_default_O08
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_preserves_other_fields_O09
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_partial_author_lists_O06
+============== 9 failed, 1 passed, 2 warnings, 27 rerun in 0.48s ===============

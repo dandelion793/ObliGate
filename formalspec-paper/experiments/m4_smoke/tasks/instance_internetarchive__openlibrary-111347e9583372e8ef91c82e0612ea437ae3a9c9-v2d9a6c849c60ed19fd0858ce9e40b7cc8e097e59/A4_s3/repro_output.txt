@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.2.1, pluggy-1.6.0
+rootdir: /app, configfile: pyproject.toml
+plugins: rerunfailures-15.1, anyio-3.7.1, asyncio-0.20.3
+asyncio: mode=Mode.STRICT
+collected 7 items
+
+openlibrary/catalog/marc/tests/test_obligate_s3_m4.py RRRFRRRFRRRFRRRFRR [ 71%]
+RF.R                                                                     [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+__ TestObligateS3M4.test_get_linkage_method_resolves_880_fields_correctly_O01 __
+openlibrary/catalog/marc/tests/test_obligate_s3_m4.py:102: in test_get_linkage_method_resolves_880_fields_correctly_O01
+    assert linked_field is not None
+E   assert None is not None
+_ TestObligateS3M4.test_datafield_and_binarydatafield_expose_subfields_uniformly_O02 _
+openlibrary/catalog/marc/tests/test_obligate_s3_m4.py:137: in test_datafield_and_binarydatafield_expose_subfields_uniformly_O02
+    fields = record.get_fields('245')
+openlibrary/catalog/marc/marc_base.py:40: in get_fields
+    return [self.decode_field(f) for f in self.fields.get(tag, [])]
+E   AttributeError: 'MockMarcXmlRecord' object has no attribute 'fields'
+_ TestObligateS3M4.test_parsers_return_complete_metadata_including_alternate_script_O03 _
+openlibrary/catalog/marc/tests/test_obligate_s3_m4.py:176: in test_parsers_return_complete_metadata_including_alternate_script_O03
+    main_fields = record.get_fields('245')
+openlibrary/catalog/marc/marc_base.py:40: in get_fields
+    return [self.decode_field(f) for f in self.fields.get(tag, [])]
+E   AttributeError: 'MockMarcXmlRecord' object has no attribute 'fields'
+_ TestObligateS3M4.test_parsers_include_subtitles_b_subfields_when_present_O04 _
+openlibrary/catalog/marc/tests/test_obligate_s3_m4.py:227: in test_parsers_include_subtitles_b_subfields_when_present_O04
+    fields = record.get_fields('245')
+openlibrary/catalog/marc/marc_base.py:40: in get_fields
+    return [self.decode_field(f) for f in self.fields.get(tag, [])]
+E   AttributeError: 'MockMarcXmlRecord' object has no attribute 'fields'
+____ TestObligateS3M4.test_marcbase_get_linkage_method_exists_and_works_O01 ____
+openlibrary/catalog/marc/tests/test_obligate_s3_m4.py:262: in test_marcbase_get_linkage_method_exists_and_works_O01
+    assert hasattr(MarcBase, 'get_linkage')
+E   AssertionError: assert False
+E    +  where False = hasattr(MarcBase, 'get_linkage')
+____ TestObligateS3M4.test_linkage_resolution_handles_multiple_linkages_O01 ____
+openlibrary/catalog/marc/tests/test_obligate_s3_m4.py:327: in test_linkage_resolution_handles_multiple_linkages_O01
+    author_linked = record.get_linkage('100', '880-01')
+E   AttributeError: 'MockMarcXmlRecord' object has no attribute 'get_linkage'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/marc/tests/test_obligate_s3_m4.py::TestObligateS3M4::test_datafield_and_binarydatafield_consistent_interface_O02
+FAILED openlibrary/catalog/marc/tests/test_obligate_s3_m4.py::TestObligateS3M4::test_get_linkage_method_resolves_880_fields_correctly_O01
+FAILED openlibrary/catalog/marc/tests/test_obligate_s3_m4.py::TestObligateS3M4::test_datafield_and_binarydatafield_expose_subfields_uniformly_O02
+FAILED openlibrary/catalog/marc/tests/test_obligate_s3_m4.py::TestObligateS3M4::test_parsers_return_complete_metadata_including_alternate_script_O03
+FAILED openlibrary/catalog/marc/tests/test_obligate_s3_m4.py::TestObligateS3M4::test_parsers_include_subtitles_b_subfields_when_present_O04
+FAILED openlibrary/catalog/marc/tests/test_obligate_s3_m4.py::TestObligateS3M4::test_marcbase_get_linkage_method_exists_and_works_O01
+FAILED openlibrary/catalog/marc/tests/test_obligate_s3_m4.py::TestObligateS3M4::test_linkage_resolution_handles_multiple_linkages_O01
+=============== 6 failed, 1 passed, 1 warning, 18 rerun in 0.25s ===============

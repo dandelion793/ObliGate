@@ -1,0 +1,149 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/utils/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/utils/resources.py",
+      "qutebrowser/utils/standarddir.py",
+      "qutebrowser/resources.py",
+      "qutebrowser/utils/utils.py"
+    ],
+    "style_test_file": "tests/unit/utils/test_utils.py"
+  },
+  "symbol_locations": [
+    "cache: qutebrowser/utils/standarddir.py:185",
+    "filename: qutebrowser/browser/webkit/http.py:107",
+    "read_file: qutebrowser/utils/resources.py:119",
+    "read_file: setup.py:40"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `preload()` function must scan the resource subdirectories `html/`, `javascript/`, and `javascript/quirks/` for files ending in `.html` or `.js`, and populate an in-memory dictionary named `cache` keyed by each file\u2019s relative POSIX path (for example, `javascript/scroll.js`, `html/error.html`), storing the file contents."
+    },
+    {
+      "id": "O02",
+      "text": "The `_glob(resource_root, subdir, ext)` helper must yield relative POSIX paths of files directly under `subdir` whose names end with `ext`, and must operate correctly when `resource_root` is a `pathlib.Path` (filesystem) and when it is a `zipfile.Path` (zip archive)."
+    },
+    {
+      "id": "O03",
+      "text": "The `_glob(resource_root, \"html\", \".html\")` case must yield only the immediate `.html` files at that level (for example, `[\"html/test1.html\", \"html/test2.html\"]`) and exclude non-matching names like `README` or `unrelatedhtml`."
+    },
+    {
+      "id": "O04",
+      "text": "The `_glob(resource_root, \"html/subdir\", \".html\")` case must yield the `.html` files in that subdirectory (for example, `[\"html/subdir/subdir-file.html\"]`)."
+    },
+    {
+      "id": "O05",
+      "text": "After `preload()` completes, `read_file(filename: str)` must return the cached content for preloaded `filename` values without invoking the resource loader or filesystem."
+    },
+    {
+      "id": "O06",
+      "text": "All behaviors above must hold in both frozen and unfrozen runtime modes (for example, whether `sys.frozen` is `True` or `False`)."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/utils/test_obligate_m4.py::test_O01_preload_scans_subdirectories_and_populates_cache": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_O02_glob_handles_pathlib_and_zipfile_path_correctly": "O02",
+    "tests/unit/utils/test_obligate_m4.py::test_O03_glob_html_only_immediate_html_files": "O03",
+    "tests/unit/utils/test_obligate_m4.py::test_O04_glob_html_subdir_yields_subdirectory_files": "O04",
+    "tests/unit/utils/test_obligate_m4.py::test_O05_read_file_uses_cache_after_preload": "O05",
+    "tests/unit/utils/test_obligate_m4.py::test_O06_behavior_holds_in_both_frozen_and_unfrozen_modes": "O06",
+    "tests/unit/utils/test_obligate_m4.py::test_O01_and_O05_combined_preload_then_read_file_returns_cached_content": "O01"
+  },
+  "fail_on_base": [
+    "tests/unit/utils/test_obligate_m4.py::TestPreload::test_O01_and_O05_combined_preload_then_read_file_returns_cached_content",
+    "tests/unit/utils/test_obligate_m4.py::TestPreload::test_O02_glob_handles_pathlib_and_zipfile_path_correctly",
+    "tests/unit/utils/test_obligate_m4.py::TestPreload::test_O05_read_file_uses_cache_after_preload",
+    "tests/unit/utils/test_obligate_m4.py::TestPreload::test_O06_behavior_holds_in_both_frozen_and_unfrozen_modes"
+  ],
+  "pass_on_base": [
+    "tests/unit/utils/test_obligate_m4.py::TestPreload::test_O01_preload_scans_subdirectories_and_populates_cache",
+    "tests/unit/utils/test_obligate_m4.py::TestPreload::test_O03_glob_html_only_immediate_html_files",
+    "tests/unit/utils/test_obligate_m4.py::TestPreload::test_O04_glob_html_subdir_yields_subdirectory_files"
+  ],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-3d01c201b8aa54dd71d4f801b1dd12feb4c0a08a-v5fc38aaf22415ab0b70567368332beee7955b367/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/webkit/http.py",
+    "qutebrowser/utils/resources.py",
+    "qutebrowser/utils/standarddir.py",
+    "setup.py"
+  ],
+  "regression_changed_symbols": [
+    "cache",
+    "filename",
+    "read_file"
+  ],
+  "regression_tests": [
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attabspath",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attabspathwin_unix",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attandinline",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attandinline2",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attbrokenquotedfn",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attbrokenquotedfn2",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attbrokenquotedfn3",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attconfusedparam",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attemptyparam",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attfnbrokentoken",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdelim",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdelim2",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdelim3",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdisposition",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdisposition2",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdisposition3",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdisposition4",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmultinstances",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attonly",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attonlyquoted",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attonlyucase",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attreversed",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwith2filenames",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilename",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilename25",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilename35",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilenamenq",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilenamenqws",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilenameucase",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilenamews1"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attabspath",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attabspathwin_unix",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attandinline",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attandinline2",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attbrokenquotedfn",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attbrokenquotedfn2",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attbrokenquotedfn3",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attconfusedparam",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attemptyparam",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attfnbrokentoken",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdelim",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdelim2",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdelim3",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdisposition",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdisposition2",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdisposition3",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmissingdisposition4",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attmultinstances",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attonly",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attonlyquoted",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attonlyucase",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attreversed",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwith2filenames",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilename",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilename25",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilename35",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilenamenq",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilenamenqws",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilenameucase",
+    "tests/unit/browser/webkit/http/test_content_disposition.py::TestAttachment::test_attwithasciifilenamews1"
+  ],
+  "tokens": {
+    "prompt_tokens": 26696,
+    "completion_tokens": 3371,
+    "total_tokens": 30067
+  }
+}

@@ -1,0 +1,17 @@
+tasks evaluated 30 / 30; missing []
+tasks with probe evidence: generic 13, union 17
+  Random          0.617
+  J               0.606
+  E_generic       0.672
+  F(E_generic,J)  0.633
+  E_union         0.686
+  F(E_union,J)    0.644
+  TestGRAD        0.606
+H1: F(E_union,J) - Random: +0.028 [-0.111, +0.161] -> CONSISTENT
+H2: F(E_union,J) - TestGRAD: +0.039 [-0.114, +0.203] -> CONSISTENT
+H3: F(E_union,J) - F(E_generic,J): +0.011 [-0.089, +0.111] -> CONSISTENT
+  1 of 4 correct (n=4): Random 0.250  F(E_union,J) 0.375  TestGRAD 0.188
+  2 of 4 correct (n=8): Random 0.500  F(E_union,J) 0.354  TestGRAD 0.583
+  3 of 4 correct (n=18): Random 0.750  F(E_union,J) 0.833  TestGRAD 0.708
+probe-generation prompt tokens per task (both sets): mean 25,160
+TestGRAD tokens per task: prompt 162,111, completion 12,318; wall 408 s

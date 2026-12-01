@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard 016b7f71b10539c90ddbb3246f19f9cbf0e65428",
+    "returncode": 0,
+    "stdout": "HEAD is now at 016b7f71b1 ansible-galaxy - support `resolvelib >= 0.5.3, < 1.1.0` (#80196)\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q 016b7f71b10539c90ddbb3246f19f9cbf0e65428",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:35: trailing whitespace.\n    \nwarning: 1 line adds whitespace errors.\n"
+  }
+]

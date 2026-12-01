@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/core/basic.py", "sympy/codegen/ast.py"], "style_test_file": "sympy/codegen/tests/test_ast.py"}, "symbol_locations": ["Basic: sympy/core/basic.py:34", "Basic: sympy/utilities/source.py:23", "String: sympy/codegen/ast.py:872"]}

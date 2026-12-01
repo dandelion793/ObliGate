@@ -1,0 +1,39 @@
+\section{Why Leak-Free: Auditing a Specification-Guided Pipeline}
+\label{sec:audit}
+
+\subsection{The Original Pipeline}
+\sys{} resolves an issue in four layers.
+\emph{Localization} runs the fail-to-pass tests under a tracer inside the task's container and ranks files and functions by causal overlap, i.e., the fraction of failing tests whose execution covers each function, fused with an LLM ranking guided by the requirements.
+\emph{Layer~1} asks an LLM for a structured contract: a change type, a semantic intent, one to four \emph{repair obligations} (each stating the wrong behavior, its trigger, the expected behavior, and the behavior that must be preserved), target edits with implementation hints, and consistency rules.
+\emph{Layer~2} generates two patch proposals constrained by the contract.
+\emph{Layer~3} checks each proposal against the contract (target function changed, syntax, no truncation, obligation coverage) and runs executable spec verifiers compiled from the consistency rules, keeping only verifiers that discriminate on the base code.
+\emph{Layer~4} ranks proposals by $0.78\cdot$ test pass ratio $+\,0.14\cdot$ spec score $+\,0.08\cdot$ structural score and runs up to two debug rounds with test feedback.
+
+\subsection{Findings}
+Our work began with \sys{}, a specification-guided repair pipeline, and an earlier internal evaluation that reported a large margin over two baselines. We audited the code that produced those numbers.
+Table~\ref{tab:audit} summarizes the findings.
+
+\begin{table}[t]
+\caption{Audit findings for the original \sys{} evaluation.}
+\label{tab:audit}
+\small
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.62\columnwidth}@{}}
+\toprule
+Finding & Evidence \\
+\midrule
+L1: hidden tests in the contract prompt & Lines added by the gold \texttt{test\_patch} and the bodies of the fail-to-pass tests are inserted into the Layer~1 prompt. \\
+L2: hidden tests drive selection and debugging & The gold \texttt{test\_patch} is applied and the fail-to-pass tests are run on every candidate. Their pass ratio carries 78\% of the selection score and is the debug loop's feedback and stopping criterion. \\
+L3: hidden tests drive localization & Trace collection executes the dataset's setup command, which applies the hidden test patch before tracing the fail-to-pass tests. \\
+E1: self-judged resolution & ``Resolved'' meant that the pipeline's own run of the fail-to-pass tests passed. Pass-to-pass regression tests were not run in Docker mode. \\
+E2: baseline anomaly & The earlier notes report that one baseline produced 0 applicable patches out of 93, attributed to truncated lines written into diffs. The raw files are no longer available, so this is an unreproducible historical observation. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two observations may generalize beyond our system.
+First, leakage can hide in \emph{infrastructure}, not just in prompts: channel L3 entered through a benchmark-supplied setup command that looks like environment preparation.
+Second, the channels feed several stages, so an ablation that removes one pipeline component may still run with hidden tests through another channel. An audit of the inputs, not of components, is what revealed them.
+The raw result files of the earlier evaluation were also no longer available, so its numbers could not be re-verified at all.
+We therefore discard them and report none of them as results.
+
+This audit is why the study below fixes its input boundary first (\S\ref{sec:approach}), keeps labels out of every repair-time step, and reports only numbers computed from raw result files.

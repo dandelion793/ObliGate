@@ -1,0 +1,119 @@
+============================= test session starts ==============================
+platform linux -- Python 3.8.10, pytest-7.1.2, pluggy-1.5.0
+benchmark: 3.4.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.7 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+backend: QtWebEngine 5.15.2, based on Chromium 83.0.4103.122 (from ELF)
+rootdir: /app, configfile: pytest.ini
+plugins: xdist-2.5.0, rerunfailures-10.2, mock-3.8.2, benchmark-3.4.1, hypothesis-6.54.4, xvfb-2.0.0, repeat-0.9.1, cov-3.0.0, instafail-0.4.2, forked-1.4.0, qt-4.1.0, bdd-6.0.1
+collected 8 items
+
+tests/unit/misc/userscripts/test_obligate_m4.py RRRF
+
+________________ test_obligation_o01_structured_representation _________________
+tests/unit/misc/userscripts/test_obligate_m4.py:58: in test_obligation_o01_structured_representation
+    with pytest.raises(dataclasses.FrozenInstanceError):
+E   NameError: name 'dataclasses' is not defined
+
+tests/unit/misc/userscripts/test_obligate_m4.py .RRRE
+
+_____ ERROR at setup of test_obligation_o03_consistent_across_qt_versions ______
+tests/unit/misc/userscripts/test_obligate_m4.py:32: in qt5_mode
+    with patch('qutebrowser.keyinput.keyutils.QKeyCombination', new=None):
+/usr/lib/python3.8/unittest/mock.py:1393: in __enter__
+    original, local = self.get_original()
+/usr/lib/python3.8/unittest/mock.py:1366: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'qutebrowser.keyinput.keyutils' from '/app/qutebrowser/keyinput/keyutils.py'> does not have the attribute 'QKeyCombination'
+
+tests/unit/misc/userscripts/test_obligate_m4.py RRRE
+
+___ ERROR at setup of test_obligation_o03_consistent_across_qt_versions_qt6 ____
+tests/unit/misc/userscripts/test_obligate_m4.py:42: in qt6_mode
+    with patch('qutebrowser.keyinput.keyutils.QKeyCombination', new=MagicMock()):
+/usr/lib/python3.8/unittest/mock.py:1393: in __enter__
+    original, local = self.get_original()
+/usr/lib/python3.8/unittest/mock.py:1366: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'qutebrowser.keyinput.keyutils' from '/app/qutebrowser/keyinput/keyutils.py'> does not have the attribute 'QKeyCombination'
+
+tests/unit/misc/userscripts/test_obligate_m4.py RRRF
+
+________________ test_obligation_o04_reliable_conversion_to_qt _________________
+tests/unit/misc/userscripts/test_obligate_m4.py:127: in test_obligation_o04_reliable_conversion_to_qt
+    assert hasattr(key_info, 'to_qt')
+E   AssertionError: assert False
+E    +  where False = hasattr(KeyInfo(key=69, modifiers=33554432), 'to_qt')
+
+tests/unit/misc/userscripts/test_obligate_m4.py RRRF
+
+_____________ test_obligation_o04_reliable_conversion_from_string ______________
+tests/unit/misc/userscripts/test_obligate_m4.py:143: in test_obligation_o04_reliable_conversion_from_string
+    assert keys[0] == 'Ctrl+A'
+E   AssertionError: assert 'ctrl+a' == 'Ctrl+A'
+E     - Ctrl+A
+E     + ctrl+a
+
+tests/unit/misc/userscripts/test_obligate_m4.py RRRF
+
+______________ test_obligation_o02_with_stripped_modifiers_method ______________
+tests/unit/misc/userscripts/test_obligate_m4.py:152: in test_obligation_o02_with_stripped_modifiers_method
+    assert hasattr(key_info, 'with_stripped_modifiers')
+E   AssertionError: assert False
+E    +  where False = hasattr(KeyInfo(key=70, modifiers=<PyQt5.QtCore.Qt.KeyboardModifiers object at 0x74d237bc27b0>), 'with_stripped_modifiers')
+
+tests/unit/misc/userscripts/test_obligate_m4.py R                        [100%]R [100%]R [100%]F
+
+_________________ test_obligation_o01_type_safety_enforcement __________________
+tests/unit/misc/userscripts/test_obligate_m4.py:173: in test_obligation_o01_type_safety_enforcement
+    assert isinstance(key_info.modifiers, Qt.KeyboardModifiers)
+E   AssertionError: assert False
+E    +  where False = isinstance(0, <class 'PyQt5.QtCore.Qt.KeyboardModifiers'>)
+E    +    where 0 = KeyInfo(key=71, modifiers=0).modifiers
+E    +    and   <class 'PyQt5.QtCore.Qt.KeyboardModifiers'> = Qt.KeyboardModifiers
+                                                                         [100%]
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o02_operations_function_correctly
+ERROR tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o03_consistent_across_qt_versions
+ERROR tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o03_consistent_across_qt_versions_qt6
+FAILED tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o01_structured_representation
+FAILED tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o04_reliable_conversion_to_qt
+FAILED tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o04_reliable_conversion_from_string
+FAILED tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o02_with_stripped_modifiers_method
+FAILED tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o01_type_safety_enforcement
+=============== 5 failed, 1 passed, 2 errors, 21 rerun in 0.81s ================
+Unable to find image 'jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b' locally
+qutebrowser.qutebrowser-qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b: Pulling from jefzda/sweap-images
+e573979f5081: Already exists
+c151b35c030a: Already exists
+4f4fb700ef54: Already exists
+e8185db97f43: Already exists
+57a71367e4c4: Already exists
+11e9c400dff4: Already exists
+36b5c2a6e57d: Pulling fs layer
+d363ef943179: Pulling fs layer
+6c70f92ae460: Pulling fs layer
+7a766df715e8: Pulling fs layer
+31c2cd0f38d6: Pulling fs layer
+6560c966e77d: Pulling fs layer
+7a766df715e8: Waiting
+31c2cd0f38d6: Waiting
+6560c966e77d: Waiting
+d363ef943179: Verifying Checksum
+d363ef943179: Download complete
+36b5c2a6e57d: Download complete
+6c70f92ae460: Download complete
+7a766df715e8: Download complete
+31c2cd0f38d6: Verifying Checksum
+31c2cd0f38d6: Download complete
+36b5c2a6e57d: Pull complete
+d363ef943179: Pull complete
+6560c966e77d: Verifying Checksum
+6560c966e77d: Download complete
+6c70f92ae460: Pull complete
+7a766df715e8: Pull complete
+31c2cd0f38d6: Pull complete
+6560c966e77d: Pull complete
+Digest: sha256:2575d366f9e0c879fd8f1210c72dd13ab3796144a3ef3595198ccb3bd05b9622
+Status: Downloaded newer image for jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b

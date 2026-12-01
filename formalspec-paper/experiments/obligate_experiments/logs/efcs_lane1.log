@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[done] astropy__astropy-14539 B2 attempts 6 diff 0 tokens B2 17845 B1 18726 (1 gens)
+[done] django__django-12663 B2 attempts 3 diff 3 tokens B2 14199 B1 19144 (1 gens)
+[done] django__django-14534 B2 attempts 4 diff 3 tokens B2 7175 B1 10225 (1 gens)
+[done] psf__requests-1921 B2 attempts 5 diff 1 tokens B2 18330 B1 23636 (2 gens)
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] sphinx-doc__sphinx-9258 B2 attempts 6 diff 0 tokens B2 25734 B1 37234 (2 gens)
+[done] sympy__sympy-15017 B2 attempts 5 diff 2 tokens B2 25913 B1 38365 (3 gens)
+[done] sympy__sympy-23950 B2 attempts 6 diff 0 tokens B2 26418 B1 34792 (3 gens)

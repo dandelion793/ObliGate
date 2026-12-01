@@ -1,0 +1,1 @@
+{"context": {"source_files": ["aiomonitor/monitor.py", "aiomonitor/web.py", "aiomonitor/cli.py", "aiomonitor/utils.py"], "style_test_file": "tests/test_monitor.py"}, "symbol_locations": []}

@@ -1,0 +1,64 @@
+model.patch bytes: 0
+model.patch bytes: 3175
+model.patch bytes: 1907
+model.patch bytes: 13401
+model.patch bytes: 1655
+model.patch bytes: 3307
+model.patch bytes: 0
+model.patch bytes: 11143
+model.patch bytes: 31638
+model.patch bytes: 8696
+  10/10 Mean: 0.400 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:25:25 0:00:00
+tasks • mini-swe-agent-locked • qwen-plus
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│     10 │          0 │ 0.400 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+│ 0.0    │     6 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 25m 25s
+Results written to 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs/m
+ini-qwen-s3/result.json
+Inspect results by running `harbor view 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs`
+Share results by running `harbor upload 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs/m
+ini-qwen-s3`
+
+no source patch for instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5; applying nothing
+no source patch for instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818; applying nothing
+  10/10 Mean: 0.400 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:33 0:00:00
+tasks • patch-replay-agent
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│     10 │          0 │ 0.400 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+│ 0.0    │     6 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 7m 33s
+Results written to 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs/m
+ini-qwen-s3-regrade/result.json
+Inspect results by running `harbor view 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs`
+Share results by running `harbor upload 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs/m
+ini-qwen-s3-regrade`
+

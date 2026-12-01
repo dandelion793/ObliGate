@@ -1,0 +1,1 @@
+{"context": {"source_files": ["astropy/coordinates/sky_coordinate.py"], "style_test_file": "astropy/io/misc/asdf/tags/coordinates/tests/test_skycoord.py"}, "symbol_locations": ["SkyCoord: astropy/coordinates/sky_coordinate.py:168"]}

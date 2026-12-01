@@ -1,0 +1,62 @@
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -197,18 +197,51 @@
+     '''
+     password = content
+     salt = None
+-
++    ident = None
++
++    # Look for ' salt=' marker first
+     salt_slug = u' salt='
+     try:
+-        sep = content.rindex(salt_slug)
++        salt_index = content.rindex(salt_slug)
++        salt = content[salt_index + len(salt_slug):]
++        password = content[:salt_index]
++
++        # Now look for ' ident=' in the remaining password part (after salt extraction)
++        # But we need to search in the original content after the salt position
++        # Since ident comes after salt, we search in the part after salt
++        ident_slug = u' ident='
++        # Search for ident= in the part after salt
++        ident_index = content.find(ident_slug, salt_index + len(salt_slug))
++        if ident_index != -1:
++            # Extract ident value (everything after ' ident=' until end or space)
++            ident_start = ident_index + len(ident_slug)
++            # Find end of ident value (space or end of string)
++            ident_end = content.find(' ', ident_start)
++            if ident_end == -1:
++                ident = content[ident_start:]
++            else:
++                ident = content[ident_start:ident_end]
++            # Also update password to be everything before ' salt='
++            # which we already have in password variable
+     except ValueError:
+-        # No salt
++        # No salt found
+         pass
+-    else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++
++    # If no salt was found, check for ident= directly in the content
++    if salt is None:
++        ident_slug = u' ident='
++        ident_index = content.find(ident_slug)
++        if ident_index != -1:
++            ident_start = ident_index + len(ident_slug)
++            ident_end = content.find(' ', ident_start)
++            if ident_end == -1:
++                ident = content[ident_start:]
++            else:
++                ident = content[ident_start:ident_end]
++            # Password is everything before ' ident='
++            password = content[:ident_index]
++
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

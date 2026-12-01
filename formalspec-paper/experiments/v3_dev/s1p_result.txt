@@ -1,0 +1,9 @@
+tasks with both probe sets: 92 / 92
+generic   probes 1733, varying 123 (7.1%), base raised 32%, informative verdicts 118 (helpful 73, harmful 31, 70%), tasks with evidence 29, missing 0
+          Random 0.549  E 0.572  F(E,J) 0.593  Lex(E,J) 0.599
+scenario  probes 1033, varying 79 (7.6%), base raised 39%, informative verdicts 65 (helpful 32, harmful 24, 57%), tasks with evidence 19, missing 0
+          Random 0.549  E 0.561  F(E,J) 0.579  Lex(E,J) 0.582
+scenario - generic, E        : -0.011 [-0.066, +0.048]
+scenario - generic, F(E,J)   : -0.014 [-0.060, +0.032]
+scenario - generic, Lex(E,J) : -0.017 [-0.080, +0.046]
+Keep rule (E mean > 0 on Verified): FAIL

@@ -1,0 +1,26 @@
+diff --git a/openlibrary/olbase/events.py b/openlibrary/olbase/events.py
+--- a/openlibrary/olbase/events.py
++++ b/openlibrary/olbase/events.py
+@@ -122,6 +122,8 @@
+             return seed['key']
+         elif seed.startswith("subject:"):
+             return "/subjects/" + seed[len("subject:") :]
++        elif seed.startswith("place:") or seed.startswith("person:") or seed.startswith("time:") or seed.startswith("organization:"):
++            return "/subjects/" + seed
+         else:
+             return "/subjects/" + seed
+ 
+
+diff --git a/openlibrary/utils/__init__.py b/openlibrary/utils/__init__.py
+--- a/openlibrary/utils/__init__.py
++++ b/openlibrary/utils/__init__.py
+@@ -181,4 +181,8 @@
+ 
+ def get_software_version():  # -> str:
+     cmd = "git rev-parse --short HEAD --".split()
+-    return str(Popen(cmd, stdout=PIPE, stderr=STDOUT).stdout.read().decode().strip())
++    try:
++        result = Popen(cmd, stdout=PIPE, stderr=STDOUT).stdout.read().decode().strip()
++        return str(result)
++    except Exception:
++        return "unknown"

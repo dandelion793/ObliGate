@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.3.4, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-15.0
+collected 8 items
+
+test/units/module_utils/urls/test_leakfree_repro.py ..RRRFRRRFRRRFRRRFRR [ 87%]
+RFRRRF                                                                   [100%]
+
+=================================== FAILURES ===================================
+_______ test_set_multipart_encoding_function_exists_and_returns_callable _______
+test/units/module_utils/urls/test_leakfree_repro.py:79: in test_set_multipart_encoding_function_exists_and_returns_callable
+    from ansible.module_utils.urls import set_multipart_encoding
+E   ImportError: cannot import name 'set_multipart_encoding' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+___________ test_set_multipart_encoding_supports_base64_and_7or8bit ____________
+test/units/module_utils/urls/test_leakfree_repro.py:94: in test_set_multipart_encoding_supports_base64_and_7or8bit
+    from ansible.module_utils.urls import set_multipart_encoding
+E   ImportError: cannot import name 'set_multipart_encoding' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+______ test_set_multipart_encoding_raises_valueerror_for_unsupported_type ______
+test/units/module_utils/urls/test_leakfree_repro.py:106: in test_set_multipart_encoding_raises_valueerror_for_unsupported_type
+    from ansible.module_utils.urls import set_multipart_encoding
+E   ImportError: cannot import name 'set_multipart_encoding' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+_ test_set_multipart_encoding_base64_encoder_sets_headers_and_encodes_payload __
+test/units/module_utils/urls/test_leakfree_repro.py:114: in test_set_multipart_encoding_base64_encoder_sets_headers_and_encodes_payload
+    from ansible.module_utils.urls import set_multipart_encoding
+E   ImportError: cannot import name 'set_multipart_encoding' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+_ test_set_multipart_encoding_7or8bit_encoder_sets_correct_headers_and_leaves_payload_unencoded _
+test/units/module_utils/urls/test_leakfree_repro.py:137: in test_set_multipart_encoding_7or8bit_encoder_sets_correct_headers_and_leaves_payload_unencoded
+    from ansible.module_utils.urls import set_multipart_encoding
+E   ImportError: cannot import name 'set_multipart_encoding' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+____________ test_multipart_encoding_applies_only_to_filename_parts ____________
+test/units/module_utils/urls/test_leakfree_repro.py:198: in test_multipart_encoding_applies_only_to_filename_parts
+    assert b'Content-Transfer-Encoding: base64' not in file_part
+E   assert b'Content-Transfer-Encoding: base64' not in b'Content-Transfer-Encoding: base64\r\nContent-Type: text/plain\r\nContent-Disposition: form-data; name="file_from_fil...\nZjEzMWMwYjU3Mzc1OTRkODUyYWJhYzljYmU3YmEzOGUxN2JmMWM4NDc2ZjNmCg==\r\n\r\n--===============7887798573958222020==--\r\n'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/module_utils/urls/test_leakfree_repro.py::test_prepare_multipart_supports_multipart_encoding_key
+PASSED test/units/module_utils/urls/test_leakfree_repro.py::test_prepare_multipart_defaults_to_base64_encoding
+FAILED test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_function_exists_and_returns_callable
+FAILED test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_supports_base64_and_7or8bit
+FAILED test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_raises_valueerror_for_unsupported_type
+FAILED test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_base64_encoder_sets_headers_and_encodes_payload
+FAILED test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_7or8bit_encoder_sets_correct_headers_and_leaves_payload_unencoded
+FAILED test/units/module_utils/urls/test_leakfree_repro.py::test_multipart_encoding_applies_only_to_filename_parts
+==================== 6 failed, 2 passed, 18 rerun in 0.70s =====================

@@ -1,0 +1,200 @@
+=================================== FAILURES ===================================
+_________________ test_process_user_query_empty_and_whitespace _________________
+openlibrary/plugins/worksearch/code.py:360: in process_user_query
+    q_param = escape_unknown_fields(
+openlibrary/solr/query_utils.py:80: in escape_unknown_fields
+    tree = parser.parse(query)
+/usr/local/lib/python3.11/site-packages/ply/yacc.py:333: in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+/usr/local/lib/python3.11/site-packages/ply/yacc.py:1201: in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+/usr/local/lib/python3.11/site-packages/ply/yacc.py:192: in call_errorfunc
+    r = errorfunc(token)
+/usr/local/lib/python3.11/site-packages/luqum/parser.py:357: in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+E   luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected end of expression (maybe due to unmatched parenthesis) at the end!
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/worksearch/tests/test_obligate_m4.py:49: in test_process_user_query_empty_and_whitespace
+    result1 = process_user_query("")
+openlibrary/plugins/worksearch/code.py:379: in process_user_query
+    q_tree = luqum_parser(fully_escape_query(q_param))
+openlibrary/solr/query_utils.py:153: in luqum_parser
+    tree = parser.parse(query)
+/usr/local/lib/python3.11/site-packages/ply/yacc.py:333: in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+/usr/local/lib/python3.11/site-packages/ply/yacc.py:1201: in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+/usr/local/lib/python3.11/site-packages/ply/yacc.py:192: in call_errorfunc
+    r = errorfunc(token)
+/usr/local/lib/python3.11/site-packages/luqum/parser.py:357: in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+E   luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected end of expression (maybe due to unmatched parenthesis) at the end!
+------------------------------ Captured log call -------------------------------
+WARNING  openlibrary.worksearch:code.py:377 Invalid lucene query
+Traceback (most recent call last):
+  File "/app/openlibrary/plugins/worksearch/code.py", line 360, in process_user_query
+    q_param = escape_unknown_fields(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/openlibrary/solr/query_utils.py", line 80, in escape_unknown_fields
+    tree = parser.parse(query)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 333, in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 1201, in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 192, in call_errorfunc
+    r = errorfunc(token)
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/luqum/parser.py", line 357, in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected end of expression (maybe due to unmatched parenthesis) at the end!
+------------------------------ Captured log call -------------------------------
+WARNING  openlibrary.worksearch:code.py:377 Invalid lucene query
+Traceback (most recent call last):
+  File "/app/openlibrary/plugins/worksearch/code.py", line 360, in process_user_query
+    q_param = escape_unknown_fields(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/openlibrary/solr/query_utils.py", line 80, in escape_unknown_fields
+    tree = parser.parse(query)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 333, in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 1201, in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 192, in call_errorfunc
+    r = errorfunc(token)
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/luqum/parser.py", line 357, in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected end of expression (maybe due to unmatched parenthesis) at the end!
+------------------------------ Captured log call -------------------------------
+WARNING  openlibrary.worksearch:code.py:377 Invalid lucene query
+Traceback (most recent call last):
+  File "/app/openlibrary/plugins/worksearch/code.py", line 360, in process_user_query
+    q_param = escape_unknown_fields(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/openlibrary/solr/query_utils.py", line 80, in escape_unknown_fields
+    tree = parser.parse(query)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 333, in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 1201, in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 192, in call_errorfunc
+    r = errorfunc(token)
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/luqum/parser.py", line 357, in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected end of expression (maybe due to unmatched parenthesis) at the end!
+------------------------------ Captured log call -------------------------------
+WARNING  openlibrary.worksearch:code.py:377 Invalid lucene query
+Traceback (most recent call last):
+  File "/app/openlibrary/plugins/worksearch/code.py", line 360, in process_user_query
+    q_param = escape_unknown_fields(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/openlibrary/solr/query_utils.py", line 80, in escape_unknown_fields
+    tree = parser.parse(query)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 333, in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 1201, in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 192, in call_errorfunc
+    r = errorfunc(token)
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/luqum/parser.py", line 357, in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected end of expression (maybe due to unmatched parenthesis) at the end!
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_________________ test_process_user_query_operator_like_token __________________
+------------------------------ Captured log call -------------------------------
+WARNING  openlibrary.worksearch:code.py:377 Invalid lucene query
+Traceback (most recent call last):
+  File "/app/openlibrary/plugins/worksearch/code.py", line 360, in process_user_query
+    q_param = escape_unknown_fields(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/openlibrary/solr/query_utils.py", line 80, in escape_unknown_fields
+    tree = parser.parse(query)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 333, in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 1201, in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 192, in call_errorfunc
+    r = errorfunc(token)
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/luqum/parser.py", line 357, in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected  'OR' at position 0!
+___________________ test_process_user_query_malformed_lucene ___________________
+------------------------------ Captured log call -------------------------------
+WARNING  openlibrary.worksearch:code.py:377 Invalid lucene query
+Traceback (most recent call last):
+  File "/app/openlibrary/plugins/worksearch/code.py", line 360, in process_user_query
+    q_param = escape_unknown_fields(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/openlibrary/solr/query_utils.py", line 80, in escape_unknown_fields
+    tree = parser.parse(query)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 333, in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 1201, in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 192, in call_errorfunc
+    r = errorfunc(token)
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/luqum/parser.py", line 357, in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected end of expression (maybe due to unmatched parenthesis) at the end!
+______________ test_process_user_query_field_with_trailing_colon _______________
+------------------------------ Captured log call -------------------------------
+WARNING  openlibrary.worksearch:code.py:377 Invalid lucene query
+Traceback (most recent call last):
+  File "/app/openlibrary/plugins/worksearch/code.py", line 360, in process_user_query
+    q_param = escape_unknown_fields(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/openlibrary/solr/query_utils.py", line 80, in escape_unknown_fields
+    tree = parser.parse(query)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 333, in parse
+    return self.parseopt_notrack(input, lexer, debug, tracking, tokenfunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 1201, in parseopt_notrack
+    tok = call_errorfunc(self.errorfunc, errtoken, self)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/ply/yacc.py", line 192, in call_errorfunc
+    r = errorfunc(token)
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/luqum/parser.py", line 357, in p_error
+    raise ParseSyntaxError("Syntax error in input : %s at %s!" % (error, pos))
+luqum.exceptions.ParseSyntaxError: Syntax error in input : unexpected end of expression (maybe due to unmatched parenthesis) at the end!
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_trailing_dash
+PASSED openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_reserved_characters
+PASSED openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_quotes
+PASSED openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_operator_like_token
+PASSED openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_isbn_like_string
+PASSED openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_malformed_lucene
+PASSED openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_field_with_trailing_colon
+FAILED openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_empty_and_whitespace
+=============== 1 failed, 7 passed, 1 warning, 3 rerun in 0.54s ================

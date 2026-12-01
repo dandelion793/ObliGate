@@ -1,0 +1,57 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/marc/parse.py",
+      "openlibrary/catalog/marc/marc.py",
+      "openlibrary/catalog/marc/tests/test_parse.py",
+      "openlibrary/catalog/add_book/tests/test_load_book.py"
+    ],
+    "style_test_file": "openlibrary/catalog/marc/tests/test_parse.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- In openlibrary/catalog/marc/parse.py, read_authors must produce a single structured authors array and must never emit the legacy contributions key anywhere in the output JSON.\\n\\n- read_authors must collect creators from MARC tags 100, 110, 111, 700, 710, 711 and set entity_type to person, org, or event accordingly.\\n\\n- When both 100 and 7xx are present, the 100 entity must be included as the primary author and each 7xx entity must also be included in authors. If subfield e is present, its value maps to role.\\n\\n- When no 100 is present and the record has 7xx entries, all 7xx entities must be included as authors.\\n\\n- Role values sourced from subfield e must preserve the trailing period exactly as in source data. When building role strings, use name_from_list with strip_trailing_dot=False or an equivalent mechanism to avoid trimming the final dot.\\n\\n- Author objects must include name and entity_type. They may include role and alternate_names when available. They must omit personal_name when its value equals name. If personal_name differs from name, it may be included.\\n\\n- Alternate script names linked via field 880 through subfield 6 must be attached to the corresponding entity from 1xx, 7xx, 11x, or 71x. When an 880 linkage exists, set name to the linked original script string and move the previous value into alternate_names. Apply the same rule to people, organizations, and events.\\n\\n- read_author_person must suppress personal_name when it equals name and must honor the 880 linkage rule described above.\\n\\n- name_from_list must accept a boolean parameter that controls trailing dot stripping and it must be called with False when building role.\\n\\n- If a record has no creators, authors must be an empty list and contributions must not appear under any condition.\\n\\n- The JSON produced for both XML and binary MARC inputs used by the tests must contain the authors key and must not contain the contributions key.\""
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_O01_no_contributions_key_when_100_and_700_present": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_O01_no_contributions_key_when_only_700_present": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_O01_no_contributions_key_when_no_creators": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_O01_role_preserves_trailing_period": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_O01_personal_name_omitted_when_equals_name": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_O01_880_linkage_for_alternate_script": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_O01_all_creator_types_collected": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::test_O01_read_author_person_880_handling": "O01"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_880_linkage_for_alternate_script",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_all_creator_types_collected",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_no_contributions_key_when_100_and_700_present",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_no_contributions_key_when_no_creators",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_no_contributions_key_when_only_700_present",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_personal_name_omitted_when_equals_name",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_read_author_person_880_handling",
+    "openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_role_preserves_trailing_period"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-11838fad1028672eb975c79d8984f03348500173-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/marc/marc.py",
+    "openlibrary/catalog/marc/parse.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 12962,
+    "completion_tokens": 3344,
+    "total_tokens": 16306
+  }
+}

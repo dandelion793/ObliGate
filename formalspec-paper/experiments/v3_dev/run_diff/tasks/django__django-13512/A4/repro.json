@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/fields/json.py", "django/contrib/admin/options.py", "django/forms/fields.py", "django/db/models/fields/__init__.py"], "style_test_file": "tests/forms_tests/field_tests/test_jsonfield.py"}, "symbol_locations": []}

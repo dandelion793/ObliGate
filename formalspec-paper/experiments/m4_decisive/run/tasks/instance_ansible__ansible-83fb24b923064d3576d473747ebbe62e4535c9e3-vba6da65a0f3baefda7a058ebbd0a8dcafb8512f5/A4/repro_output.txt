@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-6.2.0, py-1.10.0, pluggy-0.13.1
+rootdir: /app
+plugins: forked-1.3.0, xdist-2.1.0, rerunfailures-9.1.1, mock-3.3.1
+collected 6 items
+
+test/integration/targets/ansible-doc/library/test_obligate_m4.py RRRFRRR [ 33%]
+F.RRRFRRRFR                                                              [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+___________________ test_destination_ports_parameter_exists ____________________
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:35: in test_destination_ports_parameter_exists
+    from ansible.modules.iptables import argument_spec
+E   ImportError: cannot import name 'argument_spec' from 'ansible.modules.iptables' (/app/lib/ansible/modules/iptables.py)
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:41: in test_destination_ports_parameter_exists
+    pytest.fail("iptables module not available for testing")
+E   Failed: iptables module not available for testing
+_____________ test_destination_ports_compatibility_with_protocols ______________
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:50: in test_destination_ports_compatibility_with_protocols
+    from ansible.modules.iptables import argument_spec
+E   ImportError: cannot import name 'argument_spec' from 'ansible.modules.iptables' (/app/lib/ansible/modules/iptables.py)
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:62: in test_destination_ports_compatibility_with_protocols
+    pytest.fail("iptables module not available for testing")
+E   Failed: iptables module not available for testing
+___________ test_destination_ports_accepts_list_of_ports_and_ranges ____________
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:90: in test_destination_ports_accepts_list_of_ports_and_ranges
+    from ansible.modules.iptables import argument_spec
+E   ImportError: cannot import name 'argument_spec' from 'ansible.modules.iptables' (/app/lib/ansible/modules/iptables.py)
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:110: in test_destination_ports_accepts_list_of_ports_and_ranges
+    pytest.fail("iptables module not available for testing")
+E   Failed: iptables module not available for testing
+______________ test_destination_ports_default_value_is_empty_list ______________
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:118: in test_destination_ports_default_value_is_empty_list
+    from ansible.modules.iptables import argument_spec
+E   ImportError: cannot import name 'argument_spec' from 'ansible.modules.iptables' (/app/lib/ansible/modules/iptables.py)
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:122: in test_destination_ports_default_value_is_empty_list
+    pytest.fail("iptables module not available for testing")
+E   Failed: iptables module not available for testing
+__________ test_destination_ports_protocol_restriction_documentation ___________
+test/integration/targets/ansible-doc/library/test_obligate_m4.py:135: in test_destination_ports_protocol_restriction_documentation
+    assert 'destination_ports' in doc_str
+E   assert 'destination_ports' in '\n---\nmodule: iptables\nshort_description: Modify iptables rules\nversion_added: "2.0"\nauthor:\n- Linus Unnebäck (@...vent multiple instances of\n        the program from running concurrently.\n    type: str\n    version_added: "2.10"\n'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_uses_multiport_module_functions
+FAILED test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_parameter_exists
+FAILED test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_compatibility_with_protocols
+FAILED test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_accepts_list_of_ports_and_ranges
+FAILED test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_default_value_is_empty_list
+FAILED test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_protocol_restriction_documentation
+==================== 5 failed, 1 passed, 15 rerun in 0.24s =====================

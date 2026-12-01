@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/deletion.py", "django/db/models/fields/related.py", "django/db/models/fields/related_descriptors.py", "django/db/models/sql/subqueries.py"], "style_test_file": "tests/model_fields/test_foreignkey.py"}, "symbol_locations": []}

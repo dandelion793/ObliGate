@@ -1,0 +1,43 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/module_utils/facts/hardware/test_leakfree_repro.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/module_utils/facts/network/linux.py",
+      "lib/ansible/module_utils/basic.py"
+    ],
+    "style_test_file": "test/units/module_utils/facts/hardware/test_linux.py"
+  },
+  "symbol_locations": [
+    "LinuxNetwork: lib/ansible/module_utils/facts/network/linux.py:30",
+    "run_command: lib/ansible/module_utils/basic.py:1841"
+  ],
+  "fail_on_base": [
+    "test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command",
+    "test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_correct_ipv6_command",
+    "test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_only_command_list_no_kwargs",
+    "test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_excludes_broadcast_and_multicast_lines",
+    "test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_includes_only_lines_with_first_token_local",
+    "test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_dict_with_ipv4_and_ipv6_keys",
+    "test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59/repro/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/basic.py",
+    "lib/ansible/module_utils/facts/network/linux.py"
+  ],
+  "regression_changed_symbols": [
+    "LinuxNetwork",
+    "run_command"
+  ],
+  "regression_tests": [],
+  "tokens": {
+    "prompt_tokens": 9389,
+    "completion_tokens": 2068,
+    "total_tokens": 11457
+  }
+}

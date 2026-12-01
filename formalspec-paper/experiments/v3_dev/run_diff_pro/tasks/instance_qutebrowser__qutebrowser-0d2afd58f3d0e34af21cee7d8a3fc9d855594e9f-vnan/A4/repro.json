@@ -1,0 +1,136 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/utils/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/utils/qtutils.py",
+      "qutebrowser/keyinput/modeman.py",
+      "qutebrowser/browser/eventfilter.py",
+      "qutebrowser/app.py"
+    ],
+    "style_test_file": "tests/unit/utils/test_qtutils.py"
+  },
+  "symbol_locations": [
+    "__repr__: qutebrowser/app.py:582",
+    "__repr__: qutebrowser/browser/browsertab.py:1339",
+    "__repr__: qutebrowser/browser/commands.py:48"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- `qutebrowser/utils/qtutils.py` must provide a public function `qobj_repr(obj)` that returns a string suitable for logging any input object.\\n\\n- When `obj` is `None` or does not expose `QObject` APIs, `qobj_repr` must return exactly `repr(obj)` and must not raise exceptions.\\n\\n- For a `QObject`, the output must always start with the original representation of the object, stripping a single pair of leading/trailing angle brackets if present, so that the final result is wrapped in only one pair of angle brackets.\\n\\n- If `objectName()` returns a non-empty string, the output must append `objectName='\u2026'` after the original representation, separated by a comma and a single space, and enclosed in angle brackets.\\n\\n- If a Qt class name from `metaObject().className()` is available, the output must append `className='\u2026'` only if the stripped original representation does not contain the substring `.<ClassName> object at 0x` (memory-style pattern), separated by a comma and a single space, and enclosed in angle brackets.\\n\\n- When both identifiers are present, `objectName` must appear first, followed by `className`, both using single quotes for their values, and separated by a comma and a single space.\\n\\n- If the object has a custom `__repr__` that is not enclosed in angle brackets, the function must use it as the original representation and apply the same rules above for appending identifiers and formatting.\\n\\n- If accessing `objectName()` or `metaObject()` is not possible, `qobj_repr` must return exactly `repr(obj)` and must not raise exceptions.\\n\\n- Log messages in `modeman.py`, `app.py`, and `eventfilter.py` should be updated to use the new `qobj_repr()` function when displaying information about QObjects instances, improving the quality of debugging information. This requires importing the `qtutils` module if it has not already been imported.\\n\""
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_none": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_non_qobject": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_no_name_no_class": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_name": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_class_name": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_both_name_and_class": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_custom_repr_no_brackets": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_safe_access": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_empty_name": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_whitespace_name": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_strip_single_brackets": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_no_brackets_original": "O01"
+  },
+  "fail_on_base": [
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_non_qobject",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_none",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_custom_repr_no_brackets",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_empty_name",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_no_brackets_original",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_no_name_no_class",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_safe_access",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_strip_single_brackets",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_whitespace_name",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_both_name_and_class",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_class_name",
+    "tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_name"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 12,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-0d2afd58f3d0e34af21cee7d8a3fc9d855594e9f-vnan/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/app.py",
+    "qutebrowser/browser/browsertab.py",
+    "qutebrowser/browser/commands.py",
+    "qutebrowser/keyinput/modeman.py",
+    "qutebrowser/utils/qtutils.py"
+  ],
+  "regression_changed_symbols": [
+    "__repr__"
+  ],
+  "regression_tests": [
+    "tests/unit/browser/test_browsertab.py::TestAction::test_run_string_invalid[webengine-PermissionUnknown]",
+    "tests/unit/browser/test_browsertab.py::TestAction::test_run_string_invalid[webengine-blah]",
+    "tests/unit/browser/test_browsertab.py::TestAction::test_run_string_valid[webengine]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[False-True-expected1]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[True-False-expected2]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[True-True-expected0]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[\\n        backend:\\n          QtWebKit: true\\n          QtWebEngine: true\\n          foo: bar\\n        ]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[\\n        backend:\\n          QtWebKit: true\\n        ]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[backend: 42]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[QtWebEngine-expected1]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[QtWebKit-expected0]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[null-expected2]",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_complex",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_dict",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_invalid_node",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_list",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_simple",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_args",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_dict",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_type",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_delete",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_delete_invalid_value",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_invalid_keys",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_rename",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_rename_unknown_target",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo-foo.bar-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo.bar.baz-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo.baz-False]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_valid"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/browser/test_browsertab.py::TestAction::test_run_string_invalid[webengine-PermissionUnknown]",
+    "tests/unit/browser/test_browsertab.py::TestAction::test_run_string_invalid[webengine-blah]",
+    "tests/unit/browser/test_browsertab.py::TestAction::test_run_string_valid[webengine]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[False-True-expected1]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[True-False-expected2]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[True-True-expected0]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[\\n        backend:\\n          QtWebKit: true\\n          QtWebEngine: true\\n          foo: bar\\n        ]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[\\n        backend:\\n          QtWebKit: true\\n        ]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[backend: 42]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[QtWebEngine-expected1]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[QtWebKit-expected0]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[null-expected2]",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_complex",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_dict",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_invalid_node",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_list",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_simple",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_args",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_dict",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_type",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_delete",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_delete_invalid_value",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_invalid_keys",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_rename",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_rename_unknown_target",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo-foo.bar-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo.bar.baz-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo.baz-False]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_valid"
+  ],
+  "tokens": {
+    "prompt_tokens": 15161,
+    "completion_tokens": 2379,
+    "total_tokens": 17540
+  }
+}

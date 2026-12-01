@@ -1,0 +1,12 @@
+{
+ "probe_mr1_maxlength_present": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request states that the username field 'doesn't set maxlength HTML attribute' and 'doesn't render with maxlength HTML attribute anymore', which describes the observed buggy behavior (absence of maxlength) but does not explicitly state or unambiguously require the relation described in the claim \u2014 specifically, it does not explicitly define a precondition involving instantiation with a request and default arguments, nor does it explicitly assert that the 'maxlength' key 'must be present' in the widget's attrs dictionary as a correctness requirement. The claim introduces formal elements (e.g., 'output equivalence', 'precondition', 'source input', 'follow-up input', 'assertion' about dictionary key presence) that are not present or unambiguously mandated in the verbatim text. The issue describes a regression and symptom, not a formal specification of expected vs. actual widget attr state."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request explicitly states that the maxlength HTML attribute is missing, but it does not explicitly state the claimed relation of 'output equivalence' with the specific preconditions, follow-up inputs, and dictionary-level assertions provided. Terms like 'before the regression', 'after the regression', 'HTML attributes dictionary', and 'rendered widget context' are inferred or conventional technical details not explicitly stated in the change request's own words."
+  }
+ }
+}

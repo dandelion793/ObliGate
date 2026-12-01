@@ -1,0 +1,147 @@
+{
+  "selection": {
+    "variant": 2,
+    "patch": "--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -221,6 +221,8 @@\n \n def urlsafe(path):\n     \"\"\"Replaces the unsafe chars from path with underscores.\"\"\"\n+    if not isinstance(path, str):\n+        return \"\"\n     return _get_safepath_re().sub('_', path).strip('_')[:100]\n \n \n@@ -295,11 +297,17 @@\n     The value of the optional `key` parameter should be a function that takes\n     a single argument and returns a key to test the uniqueness.\n     \"\"\"\n+    if not values:\n+        return []\n     key = key or (lambda x: x)\n     s = set()\n     result = []\n     for v in values:\n-        k = key(v)\n+        try:\n+            k = key(v)\n+        except TypeError:\n+            # If key function fails, use the value itself as key\n+            k = v\n         if k not in s:\n             s.add(k)\n             result.append(v)\n--- a/openlibrary/plugins/upstream/utils.py\n+++ b/openlibrary/plugins/upstream/utils.py\n@@ -259,7 +259,7 @@\n             return False\n \n     def setvalue(data, k, v):\n-        if '--' in k:\n+        if separator in k:\n             k, k2 = k.split(separator, 1)\n             setvalue(data.setdefault(k, {}), k2, v)\n         else:\n@@ -271,7 +271,7 @@\n             if all(isint(k) for k in d):\n                 return [makelist(d[k]) for k in sorted(d, key=int)]\n             else:\n-                return web.storage((k, makelist(v)) for k, v in d.items())\n+                return {k: makelist(v) for k, v in d.items()}\n         else:\n             return d\n \n@@ -523,8 +523,11 @@\n @public\n def url_quote(text):\n     if isinstance(text, str):\n-        text = text.encode('utf8')\n-    return urllib.parse.quote_plus(text)\n+        return urllib.parse.quote_plus(text)\n+    elif isinstance(text, bytes):\n+        return urllib.parse.quote_plus(text)\n+    else:\n+        return urllib.parse.quote_plus(str(text))\n \n \n @public\n--- a/openlibrary/i18n/__init__.py\n+++ b/openlibrary/i18n/__init__.py\n@@ -192,9 +192,8 @@\n             catalog = read_po(open(po_path, 'rb'))\n             catalog.update(template)\n \n-            f = open(po_path, 'wb')\n-            write_po(f, catalog)\n-            f.close()\n+            with open(po_path, 'wb') as f:\n+                write_po(f, catalog)\n             print('updated', po_path)\n         else:\n             print(f\"ERROR: {po_path} does not exist...\")\n@@ -350,7 +349,12 @@\n \n def ungettext(s1, s2, _n, *a, **kw):\n     # Get the website locale from the global ctx.lang variable, set in i18n_loadhook\n-    translations = load_translations(web.ctx.lang)\n+    try:\n+        lang = web.ctx.lang\n+    except AttributeError:\n+        lang = 'en'\n+\n+    translations = load_translations(lang)\n     value = translations and translations.ungettext(s1, s2, _n)\n     if not value:\n         # fallback when translation is not provided\n",
+    "combined_score": 0.703,
+    "ftp_score": 0.833,
+    "spec_score": 0.688,
+    "sv_score": 0.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 5,
+    "fail_to_pass_total": 6,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Target function 'uniq' not modified",
+      "Target function 'unflatten' not modified",
+      "Target function 'update_translations' not modified",
+      "Repair obligation 3 not clearly reflected in patch",
+      "Repair obligation 4 not clearly reflected in patch"
+    ],
+    "apply_ok": true
+  },
+  "all_ranked": [
+    {
+      "variant": 2,
+      "patch": "--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -221,6 +221,8 @@\n \n def urlsafe(path):\n     \"\"\"Replaces the unsafe chars from path with underscores.\"\"\"\n+    if not isinstance(path, str):\n+        return \"\"\n     return _get_safepath_re().sub('_', path).strip('_')[:100]\n \n \n@@ -295,11 +297,17 @@\n     The value of the optional `key` parameter should be a function that takes\n     a single argument and returns a key to test the uniqueness.\n     \"\"\"\n+    if not values:\n+        return []\n     key = key or (lambda x: x)\n     s = set()\n     result = []\n     for v in values:\n-        k = key(v)\n+        try:\n+            k = key(v)\n+        except TypeError:\n+            # If key function fails, use the value itself as key\n+            k = v\n         if k not in s:\n             s.add(k)\n             result.append(v)\n--- a/openlibrary/plugins/upstream/utils.py\n+++ b/openlibrary/plugins/upstream/utils.py\n@@ -259,7 +259,7 @@\n             return False\n \n     def setvalue(data, k, v):\n-        if '--' in k:\n+        if separator in k:\n             k, k2 = k.split(separator, 1)\n             setvalue(data.setdefault(k, {}), k2, v)\n         else:\n@@ -271,7 +271,7 @@\n             if all(isint(k) for k in d):\n                 return [makelist(d[k]) for k in sorted(d, key=int)]\n             else:\n-                return web.storage((k, makelist(v)) for k, v in d.items())\n+                return {k: makelist(v) for k, v in d.items()}\n         else:\n             return d\n \n@@ -523,8 +523,11 @@\n @public\n def url_quote(text):\n     if isinstance(text, str):\n-        text = text.encode('utf8')\n-    return urllib.parse.quote_plus(text)\n+        return urllib.parse.quote_plus(text)\n+    elif isinstance(text, bytes):\n+        return urllib.parse.quote_plus(text)\n+    else:\n+        return urllib.parse.quote_plus(str(text))\n \n \n @public\n--- a/openlibrary/i18n/__init__.py\n+++ b/openlibrary/i18n/__init__.py\n@@ -192,9 +192,8 @@\n             catalog = read_po(open(po_path, 'rb'))\n             catalog.update(template)\n \n-            f = open(po_path, 'wb')\n-            write_po(f, catalog)\n-            f.close()\n+            with open(po_path, 'wb') as f:\n+                write_po(f, catalog)\n             print('updated', po_path)\n         else:\n             print(f\"ERROR: {po_path} does not exist...\")\n@@ -350,7 +349,12 @@\n \n def ungettext(s1, s2, _n, *a, **kw):\n     # Get the website locale from the global ctx.lang variable, set in i18n_loadhook\n-    translations = load_translations(web.ctx.lang)\n+    try:\n+        lang = web.ctx.lang\n+    except AttributeError:\n+        lang = 'en'\n+\n+    translations = load_translations(lang)\n     value = translations and translations.ungettext(s1, s2, _n)\n     if not value:\n         # fallback when translation is not provided\n",
+      "combined_score": 0.703,
+      "ftp_score": 0.833,
+      "spec_score": 0.688,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 5,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'uniq' not modified",
+        "Target function 'unflatten' not modified",
+        "Target function 'update_translations' not modified",
+        "Repair obligation 3 not clearly reflected in patch",
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 3,
+      "patch": "--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -221,6 +221,8 @@\n \n def urlsafe(path):\n     \"\"\"Replaces the unsafe chars from path with underscores.\"\"\"\n+    if not isinstance(path, str):\n+        return \"\"\n     return _get_safepath_re().sub('_', path).strip('_')[:100]\n \n \n@@ -295,11 +297,17 @@\n     The value of the optional `key` parameter should be a function that takes\n     a single argument and returns a key to test the uniqueness.\n     \"\"\"\n+    if not values:\n+        return []\n     key = key or (lambda x: x)\n     s = set()\n     result = []\n     for v in values:\n-        k = key(v)\n+        try:\n+            k = key(v)\n+        except TypeError:\n+            # If key function fails (e.g., on None), use the value itself\n+            k = v\n         if k not in s:\n             s.add(k)\n             result.append(v)\n--- a/openlibrary/plugins/upstream/utils.py\n+++ b/openlibrary/plugins/upstream/utils.py\n@@ -259,7 +259,7 @@\n             return False\n \n     def setvalue(data, k, v):\n-        if '--' in k:\n+        if separator in k:\n             k, k2 = k.split(separator, 1)\n             setvalue(data.setdefault(k, {}), k2, v)\n         else:\n@@ -271,7 +271,7 @@\n             if all(isint(k) for k in d):\n                 return [makelist(d[k]) for k in sorted(d, key=int)]\n             else:\n-                return web.storage((k, makelist(v)) for k, v in d.items())\n+                return {k: makelist(v) for k, v in d.items()}\n         else:\n             return d\n \n@@ -523,8 +523,8 @@\n @public\n def url_quote(text):\n     if isinstance(text, str):\n-        text = text.encode('utf8')\n-    return urllib.parse.quote_plus(text)\n+        return urllib.parse.quote_plus(text)\n+    return urllib.parse.quote_plus(str(text))\n \n \n @public\n--- a/openlibrary/i18n/__init__.py\n+++ b/openlibrary/i18n/__init__.py\n@@ -192,9 +192,8 @@\n             catalog = read_po(open(po_path, 'rb'))\n             catalog.update(template)\n \n-            f = open(po_path, 'wb')\n-            write_po(f, catalog)\n-            f.close()\n+            with open(po_path, 'wb') as f:\n+                write_po(f, catalog)\n             print('updated', po_path)\n         else:\n             print(f\"ERROR: {po_path} does not exist...\")\n@@ -350,7 +349,12 @@\n \n def ungettext(s1, s2, _n, *a, **kw):\n     # Get the website locale from the global ctx.lang variable, set in i18n_loadhook\n-    translations = load_translations(web.ctx.lang)\n+    try:\n+        lang = web.ctx.lang\n+    except AttributeError:\n+        lang = 'en'\n+\n+    translations = load_translations(lang)\n     value = translations and translations.ungettext(s1, s2, _n)\n     if not value:\n         # fallback when translation is not provided\n",
+      "combined_score": 0.703,
+      "ftp_score": 0.833,
+      "spec_score": 0.688,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 5,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'uniq' not modified",
+        "Target function 'unflatten' not modified",
+        "Target function 'update_translations' not modified",
+        "Repair obligation 3 not clearly reflected in patch",
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 0,
+      "patch": "diff --git a/openlibrary/core/helpers.py b/openlibrary/core/helpers.py\n--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -221,6 +221,8 @@\n \n def urlsafe(path):\n     \"\"\"Replaces the unsafe chars from path with underscores.\"\"\"\n+    if not isinstance(path, str):\n+        return ''\n     return _get_safepath_re().sub('_', path).strip('_')[:100]\n \n \n@@ -295,6 +297,8 @@\n     The value of the optional `key` parameter should be a function that takes\n     a single argument and returns a key to test the uniqueness.\n     \"\"\"\n+    if not isinstance(values, (list, tuple)):\n+        return []\n     key = key or (lambda x: x)\n     s = set()\n     result = []\n\ndiff --git a/openlibrary/i18n/__init__.py b/openlibrary/i18n/__init__.py\n--- a/openlibrary/i18n/__init__.py\n+++ b/openlibrary/i18n/__init__.py\n@@ -178,7 +178,7 @@\n \n \n def update_translations(locales: list[str]):\n-    locales_to_update = locales or get_locales()\n+    locales_to_update = locales if locales and isinstance(locales, list) else get_locales()\n     print(f\"Updating {locales_to_update}\")\n \n     pot_path = os.path.join(root, 'messages.pot')\n@@ -350,7 +350,7 @@\n \n def ungettext(s1, s2, _n, *a, **kw):\n     # Get the website locale from the global ctx.lang variable, set in i18n_loadhook\n-    translations = load_translations(web.ctx.lang)\n+    translations = load_translations(web.ctx.lang if hasattr(web.ctx, 'lang') else 'en')\n     value = translations and translations.ungettext(s1, s2, _n)\n     if not value:\n         # fallback when translation is not provided\n",
+      "combined_score": 0.697,
+      "ftp_score": 0.833,
+      "spec_score": 0.643,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 5,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'unflatten' not modified",
+        "Target function 'url_quote' not modified",
+        "Repair obligation 2 not clearly reflected in patch",
+        "Repair obligation 3 not clearly reflected in patch",
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 1,
+      "patch": "diff --git a/openlibrary/core/helpers.py b/openlibrary/core/helpers.py\n--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -221,6 +221,8 @@\n \n def urlsafe(path):\n     \"\"\"Replaces the unsafe chars from path with underscores.\"\"\"\n+    if not isinstance(path, str):\n+        return ''\n     return _get_safepath_re().sub('_', path).strip('_')[:100]\n \n \n@@ -295,6 +297,8 @@\n     The value of the optional `key` parameter should be a function that takes\n     a single argument and returns a key to test the uniqueness.\n     \"\"\"\n+    if not isinstance(values, (list, tuple)):\n+        return []\n     key = key or (lambda x: x)\n     s = set()\n     result = []\n\ndiff --git a/openlibrary/i18n/__init__.py b/openlibrary/i18n/__init__.py\n--- a/openlibrary/i18n/__init__.py\n+++ b/openlibrary/i18n/__init__.py\n@@ -178,7 +178,7 @@\n \n \n def update_translations(locales: list[str]):\n-    locales_to_update = locales or get_locales()\n+    locales_to_update = locales if locales and isinstance(locales, list) else get_locales()\n     print(f\"Updating {locales_to_update}\")\n \n     pot_path = os.path.join(root, 'messages.pot')\n@@ -350,7 +350,7 @@\n \n def ungettext(s1, s2, _n, *a, **kw):\n     # Get the website locale from the global ctx.lang variable, set in i18n_loadhook\n-    translations = load_translations(web.ctx.lang)\n+    translations = load_translations(web.ctx.lang if hasattr(web.ctx, 'lang') else 'en')\n     value = translations and translations.ungettext(s1, s2, _n)\n     if not value:\n         # fallback when translation is not provided\n",
+      "combined_score": 0.697,
+      "ftp_score": 0.833,
+      "spec_score": 0.643,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 5,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'unflatten' not modified",
+        "Target function 'url_quote' not modified",
+        "Repair obligation 2 not clearly reflected in patch",
+        "Repair obligation 3 not clearly reflected in patch",
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 5,
+      "patch": "--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -221,7 +221,17 @@\n \n def urlsafe(path):\n     \"\"\"Replaces the unsafe chars from path with underscores.\"\"\"\n-    return _get_safepath_re().sub('_', path).strip('_')[:100]\n+    if not isinstance(path, str):\n+        return \"\"\n+    # Replace unsafe characters with underscores\n+    # Unsafe characters are anything that is not alphanumeric, underscore, or hyphen\n+    import re\n+    safe_path = re.sub(r'[^a-zA-Z0-9_\\-]', '_', path)\n+    # Strip leading and trailing underscores\n+    safe_path = safe_path.strip('_')\n+    # Limit to 100 characters\n+    safe_path = safe_path[:100]\n+    return safe_path\n \n \n @web.memoize\n@@ -295,6 +305,8 @@\n     The value of the optional `key` parameter should be a function that takes\n     a single argument and returns a key to test the uniqueness.\n     \"\"\"\n+    if not values:\n+        return []\n     key = key or (lambda x: x)\n     s = set()\n     result = []\n--- a/openlibrary/plugins/upstream/utils.py\n+++ b/openlibrary/plugins/upstream/utils.py\n@@ -259,7 +259,7 @@\n             return False\n \n     def setvalue(data, k, v):\n-        if '--' in k:\n+        if separator in k:\n             k, k2 = k.split(separator, 1)\n             setvalue(data.setdefault(k, {}), k2, v)\n         else:\n@@ -268,17 +268,50 @@\n     def makelist(d):\n         \"\"\"Convert d into a list if all the keys of d are integers.\"\"\"\n         if isinstance(d, dict):\n-            if all(isint(k) for k in d):\n-                return [makelist(d[k]) for k in sorted(d, key=int)]\n+            if d and all(isint(k) for k in d):\n+                # Convert to list with sorted indices\n+                max_idx = max(int(k) for k in d if isint(k))\n+                result = []\n+                for i in range(max_idx + 1):\n+                    key = str(i)\n+                    if key in d:\n+                        result.append(makelist(d[key]))\n+                    else:\n+                        # If there's a gap, we still need to handle it properly\n+                        # But per spec, we only include existing keys\n+                        pass\n+                # Actually, let's reconstruct properly: only include keys that exist\n+                keys = sorted(d.keys(), key=int)\n+                return [makelist(d[k]) for k in keys]\n             else:\n-                return web.storage((k, makelist(v)) for k, v in d.items())\n+                return {k: makelist(v) for k, v in d.items()}\n         else:\n             return d\n \n     d2 = {}\n     for k, v in d.items():\n         setvalue(d2, k, v)\n-    return makelist(d2)\n+\n+    # Handle the case where we have a dict that should be a list\n+    def convert_to_list_if_appropriate(obj):\n+        if isinstance(obj, dict):\n+            # Check if all keys are integers and consecutive from 0\n+            if obj and all(isint(k) for k in obj):\n+                keys = [int(k) for k in obj.keys()]\n+                if keys and min(keys) == 0 and set(keys) == set(range(len(keys))):\n+                    # Sort by integer value and convert to list\n+                    sorted_keys = sorted(obj.keys(), key=int)\n+                    return [convert_to_list_if_appropriate(obj[k]) for k in sorted_keys]\n+                else:\n+                    # Not consecutive, so keep as dict but convert values\n+                    return {k: convert_to_list_if_appropriate(v) for k, v in obj.items()}\n+            else:\n+                # Not all keys are integers, convert values recursively\n+                return {k: convert_to_list_if_appropriate(v) for k, v in obj.items()}\n+        else:\n+            return obj\n+\n+    return convert_to_list_if_appropriate(d2)\n \n \n def fuzzy_find(value, options, stopwords=None):\n@@ -523,8 +556,8 @@\n @public\n def url_quote(text):\n     if isinstance(text, str):\n-        text = text.encode('utf8')\n-    return urllib.parse.quote_plus(text)\n+        return urllib.parse.quote_plus(text)\n+    return urllib.parse.quote_plus(str(text))\n \n \n @public\n--- a/openlibrary/i18n/__init__.py\n+++ b/openlibrary/i18n/__init__.py\n@@ -192,9 +192,8 @@\n             catalog = read_po(open(po_path, 'rb'))\n             catalog.update(template)\n \n-            f = open(po_path, 'wb')\n-            write_po(f, catalog)\n-            f.close()\n+            with open(po_path, 'wb') as f:\n+                write_po(f, catalog)\n             print('updated', po_path)\n         else:\n             print(f\"ERROR: {po_path} does not exist...\")\n",
+      "combined_score": 0.695,
+      "ftp_score": 0.833,
+      "spec_score": 0.625,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 5,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'uniq' not modified",
+        "Target function 'unflatten' not modified",
+        "Target function 'ungettext' not modified",
+        "Target function 'update_translations' not modified",
+        "Repair obligation 3 not clearly reflected in patch",
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 4,
+      "patch": "--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -221,7 +221,17 @@\n \n def urlsafe(path):\n     \"\"\"Replaces the unsafe chars from path with underscores.\"\"\"\n-    return _get_safepath_re().sub('_', path).strip('_')[:100]\n+    if not isinstance(path, str):\n+        return \"\"\n+    # Replace unsafe characters with underscores\n+    # Unsafe characters are anything that is not alphanumeric, underscore, or hyphen\n+    import re\n+    safe_path = re.sub(r'[^a-zA-Z0-9_-]', '_', path)\n+    # Strip leading and trailing underscores\n+    safe_path = safe_path.strip('_')\n+    # Limit to 100 characters\n+    safe_path = safe_path[:100]\n+    return safe_path\n \n \n @web.memoize\n@@ -295,6 +305,8 @@\n     The value of the optional `key` parameter should be a function that takes\n     a single argument and returns a key to test the uniqueness.\n     \"\"\"\n+    if not values:\n+        return []\n     key = key or (lambda x: x)\n     s = set()\n     result = []\n--- a/openlibrary/plugins/upstream/utils.py\n+++ b/openlibrary/plugins/upstream/utils.py\n@@ -259,7 +259,7 @@\n             return False\n \n     def setvalue(data, k, v):\n-        if '--' in k:\n+        if separator in k:\n             k, k2 = k.split(separator, 1)\n             setvalue(data.setdefault(k, {}), k2, v)\n         else:\n@@ -268,10 +268,23 @@\n     def makelist(d):\n         \"\"\"Convert d into a list if all the keys of d are integers.\"\"\"\n         if isinstance(d, dict):\n-            if all(isint(k) for k in d):\n-                return [makelist(d[k]) for k in sorted(d, key=int)]\n+            if d and all(isint(k) for k in d):\n+                # Convert to list with sorted indices\n+                max_idx = max(int(k) for k in d if isint(k))\n+                result = []\n+                for i in range(max_idx + 1):\n+                    key = str(i)\n+                    if key in d:\n+                        result.append(makelist(d[key]))\n+                    else:\n+                        # If there's a gap, we still need to handle it properly\n+                        # But per spec, we should only include existing keys\n+                        pass\n+                # Actually, let's reconstruct properly: only keys that exist\n+                keys = sorted(d.keys(), key=int)\n+                return [makelist(d[k]) for k in keys]\n             else:\n-                return web.storage((k, makelist(v)) for k, v in d.items())\n+                return {k: makelist(v) for k, v in d.items()}\n         else:\n             return d\n \n@@ -523,8 +536,8 @@\n @public\n def url_quote(text):\n     if isinstance(text, str):\n-        text = text.encode('utf8')\n-    return urllib.parse.quote_plus(text)\n+        return urllib.parse.quote_plus(text)\n+    return urllib.parse.quote_plus(str(text))\n \n \n @public\n--- a/openlibrary/i18n/__init__.py\n+++ b/openlibrary/i18n/__init__.py\n@@ -192,9 +192,8 @@\n             catalog = read_po(open(po_path, 'rb'))\n             catalog.update(template)\n \n-            f = open(po_path, 'wb')\n-            write_po(f, catalog)\n-            f.close()\n+            with open(po_path, 'wb') as f:\n+                write_po(f, catalog)\n             print('updated', po_path)\n         else:\n             print(f\"ERROR: {po_path} does not exist...\")\n",
+      "combined_score": 0.687,
+      "ftp_score": 0.833,
+      "spec_score": 0.562,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 5,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'uniq' not modified",
+        "Target function 'unflatten' not modified",
+        "Target function 'ungettext' not modified",
+        "Target function 'update_translations' not modified",
+        "Repair obligation 2 not clearly reflected in patch",
+        "Repair obligation 3 not clearly reflected in patch",
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    }
+  ]
+}

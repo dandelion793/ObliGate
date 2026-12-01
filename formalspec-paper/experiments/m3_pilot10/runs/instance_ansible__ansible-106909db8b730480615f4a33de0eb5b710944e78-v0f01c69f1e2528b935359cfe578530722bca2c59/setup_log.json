@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard 3fffddc18305f4d910774b57bc90e14456e7a15b",
+    "returncode": 0,
+    "stdout": "HEAD is now at 3fffddc183 Added None/empty notes to regex_search (#84437)\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q 3fffddc18305f4d910774b57bc90e14456e7a15b",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:26: trailing whitespace.\n    \n/output/repro.patch:29: trailing whitespace.\n    \n/output/repro.patch:36: trailing whitespace.\n    \n/output/repro.patch:39: trailing whitespace.\n    \n/output/repro.patch:50: trailing whitespace.\n    \nwarning: squelched 28 whitespace errors\nwarning: 33 lines add whitespace errors.\n"
+  }
+]

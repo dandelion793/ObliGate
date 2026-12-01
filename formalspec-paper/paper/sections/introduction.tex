@@ -1,0 +1,39 @@
+\section{Introduction}
+\label{sec:intro}
+
+Issue-resolution agents are increasingly run several times per task, and the resulting candidate patches often contain a correct one that a single run would miss~\cite{zeng2025satori,jain2025r2egym}.
+Turning this coverage into resolved issues requires a \emph{selector}.
+Without hidden tests, the most direct signal is behavioral: generate tests or probes, run them on every candidate, and use the places where candidates behave differently, judged by an LLM, to prefer one patch over another~\cite{he2026testgrad,li2025sstar,xia2024agentless}.
+Execution-free review by an LLM is the usual complement~\cite{jain2025r2egym,shum2025swerm}.
+
+Such selectors are normally evaluated by their average accuracy on one benchmark and one candidate pool, a number that mixes properties of the selector with those of the pool: whether a pool contains one correct patch or three changes what random selection achieves and what an error costs, and whether a judged difference helps depends on how reliable the judgment is relative to the ranking it may overturn.
+
+We study them with \ov{}, a selector that uses no hidden tests or labels: it generates observational probes, executes them on all candidates, asks an LLM which of the differing outputs the issue allows, and fuses the resulting rejections with an execution-free review (\S\ref{sec:approach}).
+On SWE-bench Pro, where we developed it, it reaches \ProFEu{} against \ProRand{} for random selection on one-correct-of-four pools; frozen and run under pre-registered rules on two unseen collections, it was \VfreshDFEuRand{} (fresh SWE-bench Verified) and \DsweDFEuRand{} (DeepSWE) relative to random, neither interval excluding zero.
+Rather than search for a better ranker on data already seen, we use the stored evidence of \numcollections{} collections to answer our title question.
+
+\paragraph{Research questions.}
+\begin{itemize}
+\item \textbf{RQ1 (Effectiveness).} How does a frozen behavioral-evidence selector perform across candidate collections, and how do development results compare with independent checks?
+\item \textbf{RQ2 (Evidence funnel).} Where does generated behavioral evidence lose information: validity, reaching the changed code, exposing a difference, or judging it?
+\item \textbf{RQ3 (Composition).} How does the share of correct candidates in a pool change the gain, with the evidence held fixed?
+\item \textbf{RQ4 (Evidence utility).} Why can additional evidence that discriminates more lower accuracy, and what governs whether an added elimination helps?
+\end{itemize}
+
+\paragraph{Findings.}
+We organize the answers into three layers that a behavioral selector must pass: evidence must be \emph{observable} (a probe exposes a difference), \emph{adjudicated reliably} (the judgment of that difference agrees with the task), and \emph{useful} for the decision (it changes the selection for the better).
+The development gain does not transfer uniformly: it is significant on Pro, absent on fresh Verified, and positive but not significant on DeepSWE (RQ1).
+\emph{Observability} is the first loss: on Verified dev, \FAGenAbsUnreached{} of generic probes never execute a changed line and \FAGenAbsReachNoDiff{} reach it without exposing a difference (\FAGenNoDiffPct{} of reaching probes) (RQ2).
+\emph{Reliability} varies by collection: against random verdicts with the same output partition, helpful verdicts are \OSixHelpVfresh{} to \OSixHelpDswe{} pp more frequent per task on all four collections, although verdict-weighted the advantage is not detectable on fresh Verified (RQ2); on Pro, requirements generated from the issue cost accuracy through the review, not the checker (\S\ref{sec:discussion}).
+\emph{Utility} does not simply follow reliability: a single real verdict beats a partition-matched random one detectably on fresh Verified and DeepSWE but not on Pro or Verified dev, and the same verdict is worth less once the other evidence is present; correct eliminations tend to hit candidates already ranked low while false ones remove correct leaders, and the reliability an added elimination needs is close to the chance rate unless it targets the current leader (RQ4).
+Composition conditions all three: with the evidence fixed, the absolute gain is \CompProDiff{} \ci{\CompProDiffLo}{\CompProDiffHi} higher with one correct candidate than with three while the normalized gain is lower, and reweighting accounts for only \ReweightVfreshShare--\ReweightVdevShare{} of the Pro--Verified gap (RQ3).
+Each mechanism has a known analogue, reachability and propagation in testing~\cite{ammann2016intro}, the test oracle problem~\cite{barr2015oracle}, noisy evidence in decisions; what we contribute is how they interact in multi-candidate patch selection, where they are lost, and that improving one layer does not guarantee the next.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \emph{A characterization of behavioral-evidence bottlenecks.} We quantify losses from execution validity and reach of the changed code to behavioral discrimination and benchmark-aligned adjudication, separating verdict helpfulness from chance effects of the candidates' output partition.
+\item \emph{A controlled analysis of context-dependent evidence utility.} Through same-task pool recomposition, real-verdict interventions against partition-matched chance, and counterfactual eliminations, we show how composition and the current decision state govern what evidence is worth.
+\item \emph{A cross-evidence-source study of the discrimination--utility gap.} With observational probes and tests from our TestGRAD reimplementation, we separate findings that persist across evidence sources from those that depend on them.
+\item \emph{A reproducible study infrastructure.} The frozen vehicle evaluated on four collections, two as independent checks, stored executions and verdicts, pre-registered plans, and the scripts that generate every number in this paper.
+\end{enumerate}
+Every negative result is reported with the rule that produced it.

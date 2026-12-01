@@ -1,0 +1,256 @@
+{
+  "instance_id": "instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59",
+  "top_files": [
+    {
+      "file": "lib/ansible/module_utils/facts/network/aix.py",
+      "score": 0.2511,
+      "tb_score": 0.0,
+      "content_score": 0.4143,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/sunos.py",
+      "score": 0.2328,
+      "tb_score": 0.0,
+      "content_score": 0.3429,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/netbsd.py",
+      "score": 0.2115,
+      "tb_score": 0.0,
+      "content_score": 0.2595,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/linux.py",
+      "score": 0.2032,
+      "tb_score": 0.0,
+      "content_score": 0.6571,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/openbsd.py",
+      "score": 0.1963,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/generic_bsd.py",
+      "score": 0.1959,
+      "tb_score": 0.0,
+      "content_score": 0.6286,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/default_collectors.py",
+      "score": 0.1752,
+      "tb_score": 0.0,
+      "content_score": 0.2548,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/darwin.py",
+      "score": 0.1749,
+      "tb_score": 0.0,
+      "content_score": 0.1167,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/freebsd.py",
+      "score": 0.1185,
+      "tb_score": 0.0,
+      "content_score": 0.0333,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/dragonfly.py",
+      "score": 0.1185,
+      "tb_score": 0.0,
+      "content_score": 0.0333,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/plugins/inventory/script.py",
+      "score": 0.1168,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.57,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/module_utils/distro/_distro.py",
+      "score": 0.1015,
+      "tb_score": 0.0,
+      "content_score": 0.2595,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/hardware/linux.py",
+      "score": 0.1015,
+      "tb_score": 0.0,
+      "content_score": 0.2595,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/compat.py",
+      "score": 0.1015,
+      "tb_score": 0.0,
+      "content_score": 0.2595,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/hurd.py",
+      "score": 0.1015,
+      "tb_score": 0.0,
+      "content_score": 0.2595,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/system/pkg_mgr.py",
+      "score": 0.1015,
+      "tb_score": 0.0,
+      "content_score": 0.2595,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/system/local.py",
+      "score": 0.0981,
+      "tb_score": 0.0,
+      "content_score": 0.2262,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3438,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/process.py",
+      "score": 0.093,
+      "tb_score": 0.0,
+      "content_score": 0.2262,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/network/iscsi.py",
+      "score": 0.0918,
+      "tb_score": 0.0,
+      "content_score": 0.2214,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/basic.py",
+      "score": 0.086,
+      "tb_score": 0.0,
+      "content_score": 0.3429,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.455
+    }
+  ],
+  "classification": {
+    "primary": "R3",
+    "summary": "LinuxNetwork lacks a helper to parse locally reachable IPv4 and IPv6 routes from the Linux local routing tables, so a new method must be added to query and filter 'local' entries from 'ip route show table local' output.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R3",
+    "summary": "LinuxNetwork lacks a helper to parse locally reachable IPv4 and IPv6 routes from the Linux local routing tables, so a new method must be added to query and filter 'local' entries from 'ip route show table local' output.",
+    "affected_functions": [
+      "get_locally_reachable_ips"
+    ],
+    "affected_classes": [
+      "LinuxNetwork"
+    ],
+    "new_parameters": [
+      "ip_path"
+    ],
+    "semantic_keywords": [
+      "local",
+      "route",
+      "table",
+      "ipv4",
+      "ipv6",
+      "broadcast",
+      "multicast"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 763,
+    "edge_count": 768
+  }
+}

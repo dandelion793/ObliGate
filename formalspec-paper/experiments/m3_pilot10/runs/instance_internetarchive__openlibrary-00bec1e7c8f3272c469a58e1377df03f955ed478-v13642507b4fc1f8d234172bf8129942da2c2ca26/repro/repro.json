@@ -1,0 +1,101 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/plugins/importapi/tests/test_leakfree_repro.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/importapi/import_validator.py"
+    ],
+    "style_test_file": "openlibrary/plugins/importapi/tests/test_import_validator.py"
+  },
+  "symbol_locations": [
+    "lccn: openlibrary/solr/updater/edition.py:190",
+    "lccn: openlibrary/solr/updater/work.py:386",
+    "name: openlibrary/plugins/openlibrary/status.py:66",
+    "name: openlibrary/solr/updater/author.py:51",
+    "name: openlibrary/solr/updater/list.py:105",
+    "publish_date: openlibrary/catalog/marc/parse.py:360",
+    "publish_date: openlibrary/solr/updater/edition.py:194",
+    "publish_date: openlibrary/solr/updater/work.py:352",
+    "publishers: openlibrary/plugins/worksearch/publishers.py:15",
+    "title: openlibrary/core/lists/model.py:541",
+    "title: openlibrary/solr/updater/edition.py:104",
+    "title: openlibrary/solr/updater/work.py:303",
+    "validate: openlibrary/i18n/validators.py:8",
+    "validate: openlibrary/plugins/importapi/import_validator.py:25",
+    "validate: openlibrary/plugins/recaptcha/recaptcha.py:20"
+  ],
+  "fail_on_base": [
+    "openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_accepts_record_with_title_source_records_and_isbn_10",
+    "openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_accepts_record_with_title_source_records_and_isbn_13",
+    "openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_accepts_record_with_title_source_records_and_lccn",
+    "openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_attempts_complete_criterion_first_then_differentiable",
+    "openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_returns_true_if_record_meets_differentiable_criteria"
+  ],
+  "pass_on_base": [
+    "openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_raises_validation_error_if_neither_criteria_is_met",
+    "openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_rejects_record_with_title_source_records_but_no_strong_identifier",
+    "openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_returns_true_if_record_meets_complete_criteria"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26/repro/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/marc/parse.py",
+    "openlibrary/core/lists/model.py",
+    "openlibrary/i18n/validators.py",
+    "openlibrary/plugins/importapi/import_validator.py",
+    "openlibrary/plugins/openlibrary/status.py",
+    "openlibrary/plugins/recaptcha/recaptcha.py",
+    "openlibrary/plugins/worksearch/publishers.py",
+    "openlibrary/solr/updater/author.py",
+    "openlibrary/solr/updater/edition.py",
+    "openlibrary/solr/updater/list.py",
+    "openlibrary/solr/updater/work.py"
+  ],
+  "regression_changed_symbols": [
+    "lccn",
+    "name",
+    "publish_date",
+    "publishers",
+    "title",
+    "validate"
+  ],
+  "regression_tests": [
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec0-expected0]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec1-expected1]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[coursepuremath00hardrich]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[roadstogreatness00gall]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[treatiseonhistor00dixo]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc_reimport_modifications",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_missing_ocaid",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_load_without_required_field",
+    "openlibrary/catalog/marc/tests/test_marc.py::test_read_isbn",
+    "openlibrary/catalog/marc/tests/test_marc.py::test_read_pagination",
+    "openlibrary/catalog/marc/tests/test_marc.py::test_subjects_for_work",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[13dipolarcycload00burk_meta.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[880_Nihon_no_chasho.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[880_alternate_script.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[880_arabic_french_many_linkages.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[880_publisher_unlinked.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[880_table_of_contents.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[bijouorannualofl1828cole_meta.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[bpl_0486266893.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[collingswood_520aa.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[collingswood_bad_008.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[cu31924091184469_meta.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[diebrokeradical400poll_meta.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[engineercorpsofh00sher_meta.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[equalsign_title.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[flatlandromanceo00abbouoft_meta.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[henrywardbeecher00robauoft_meta.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[histoirereligieu05cr_meta.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[ithaca_college_75002321.mrc]",
+    "openlibrary/catalog/marc/tests/test_parse.py::TestParseMARCBinary::test_binary[ithaca_two_856u.mrc]"
+  ],
+  "tokens": {
+    "prompt_tokens": 3762,
+    "completion_tokens": 1209,
+    "total_tokens": 4971
+  }
+}

@@ -1,0 +1,88 @@
+
+======================================================================
+INSTANCE: 9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2
+  GT files (0): []
+  Fail-to-pass tests: 7
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=694, filtered=388):
+  100%  lib/ansible/errors/__init__.py::AnsibleAction.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionFail.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionSkip.__init__
+  100%  lib/ansible/utils/collection_loader/_collection_finder.py::AnsibleCollectionRef.__init__
+  100%  lib/ansible/utils/collection_loader/_collection_finder.py::AnsibleCollectionRef.__repr__
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2] module_level_edit REJECTED for lib/ansible/vars/manager.py (__module__): 442 lines vs 788 original (dropped >20%)
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/utils/vars.py', 'lib/ansible/vars/plugins.py'] failed=['lib/ansible/vars/manager.py']
+  Proposal 1: files_patched=['lib/ansible/utils/vars.py', 'lib/ansible/vars/plugins.py'] failed=['lib/ansible/vars/manager.py']
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (4/4 checks) issues=[none]
+  Proposal 1: score=1.000 (4/4 checks) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=28/35
+    [fail] test_combine_vars_with_dict_and_vars_with_sources_in_replace_mode_must_have_b_keys_preval
+      ============================= test session starts ==============================
+      platform linux -- Python 3.11.13, pytest-7.4.2, pluggy-1.3.0
+      rootdir: /app
+      plugins: xdist-3.3.1, anyio-4.10.0, forked-1.6.0, rerunfailures-12.0, mock-3.11.1
+      collected 1 item
+      
+      test/units/utils/test_vars.py .                                          [100%]
+      
+      ============================== 1 passed in 0.07s ===============================
+      PASS:test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_simple
+  Proposal 1: apply=OK  FTP=28/35
+    [fail] test_combine_vars_with_dict_and_vars_with_sources_in_replace_mode_must_have_b_keys_preval
+      ============================= test session starts ==============================
+      platform linux -- Python 3.11.13, pytest-7.4.2, pluggy-1.3.0
+      rootdir: /app
+      plugins: xdist-3.3.1, anyio-4.10.0, forked-1.6.0, rerunfailures-12.0, mock-3.11.1
+      collected 1 item
+      
+      test/units/utils/test_vars.py .                                          [100%]
+      
+      ============================== 1 passed in 0.06s ===============================
+      PASS:test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_simple
+
+[DEBUG ROUND 1/2] Best so far: FTP=28/35. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_co
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=9/35  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=2/35  spec=1.000
+  After debug round 1: best FTP=28/35
+
+[DEBUG ROUND 2/2] Best so far: FTP=28/35. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_co
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=9/35  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=9/35  spec=1.000
+  After debug round 2: best FTP=28/35
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v0): FTP=28/35 spec=1.000 struct=1.000 min=0.500 combined=0.838
+  Resolved: NO ✗
+  Elapsed: 759.6s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2
+======================================================================
+

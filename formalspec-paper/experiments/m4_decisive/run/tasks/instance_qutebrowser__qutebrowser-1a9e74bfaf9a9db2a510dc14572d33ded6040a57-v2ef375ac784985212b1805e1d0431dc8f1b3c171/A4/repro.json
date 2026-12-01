@@ -1,0 +1,116 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/config/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/config/qtargs.py",
+      "qutebrowser/misc/objects.py",
+      "qutebrowser/utils/usertypes.py"
+    ],
+    "style_test_file": "tests/unit/config/test_qtargs.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- When `objects.backend` is not `usertypes.Backend.QtWebEngine` the returned arguments must remain unchanged, and when it is `usertypes.Backend.QtWebEngine` the returned arguments must contain at most one `--enable-features=` entry only if features are present, and that single entry must represent the complete set of user provided features (from CLI and `config.val.qt.args`) combined with any features required by configuration for QtWebEngine, extracting and removing any existing `--enable-features=` entries from `argv` before consolidation; separate `--enable-features=` entries must not remain.\\n\\n- The consolidated `--enable-features=` in the result of `qtargs.qt_args(namespace)` must preserve user specified features verbatim and should include `OverlayScrollbar` only when required by environment and configuration (Qt version > 5.11 and not macOS); no standalone entry must appear outside the consolidated one.\\n\\n- The `helpers _qtwebengine_args(namespace, feature_flags)` and `_qtwebengine_enabled_features(feature_flags)` must together yield QtWebEngine arguments which, when any features are present, include exactly one consolidated `--enable-features=<combined_features>` reflecting both user-provided features and configuration\u2011required features, and when no features are present, include no `--enable-features=` entry; `_qtwebengine_enabled_features(feature_flags)` must remove the `--enable-features=` prefix from each provided string and split comma\u2011separated values to derive each feature for consolidation.\""
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/config/test_obligate_m4.py::test_O01_combined_enable_features_from_cli_and_config": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O01_combined_enable_features_from_multiple_cli_entries": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O01_no_enable_features_when_no_features_needed": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O01_preserves_user_features_verbatim": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O01_backend_not_qtwebengine_unchanged": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O01_overlay_scrollbar_only_when_required": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O01_combined_from_config_only": "O01"
+  },
+  "fail_on_base": [
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_backend_not_qtwebengine_unchanged",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_combined_enable_features_from_cli_and_config",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_combined_enable_features_from_multiple_cli_entries",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_combined_from_config_only",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_preserves_user_features_verbatim"
+  ],
+  "pass_on_base": [
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_overlay_scrollbar_only_when_required"
+  ],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-1a9e74bfaf9a9db2a510dc14572d33ded6040a57-v2ef375ac784985212b1805e1d0431dc8f1b3c171/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/config/qtargs.py",
+    "qutebrowser/misc/objects.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_arginfo_boolean",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_invalid_argument",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_no_docstring",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_no_docstring_with_optimize",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_storage",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_wrong_order",
+    "tests/unit/api/test_cmdutils.py::TestCheckExclusive::test_bad",
+    "tests/unit/api/test_cmdutils.py::TestCheckExclusive::test_good[flags0]",
+    "tests/unit/api/test_cmdutils.py::TestCheckExclusive::test_good[flags1]",
+    "tests/unit/api/test_cmdutils.py::TestCheckExclusive::test_good[flags2]",
+    "tests/unit/api/test_cmdutils.py::TestCheckOverflow::test_bad",
+    "tests/unit/api/test_cmdutils.py::TestCheckOverflow::test_good",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_choices_no_annotation",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_choices_no_annotation_kwonly",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_count",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_count_without_default",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_explicit_name",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_fill_invalid",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_fill_self",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_flag[inp0-True]",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_flag[inp1-True]",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_flag[inp2-False]",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_flag_argument",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_instance",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_instance_without_self",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_keyword_only_without_default",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_lowercasing",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_multiple_registrations",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_partial_arg",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_pos_arg_info"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_arginfo_boolean",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_invalid_argument",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_no_docstring",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_no_docstring_with_optimize",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_storage",
+    "tests/unit/api/test_cmdutils.py::TestArgument::test_wrong_order",
+    "tests/unit/api/test_cmdutils.py::TestCheckExclusive::test_bad",
+    "tests/unit/api/test_cmdutils.py::TestCheckExclusive::test_good[flags0]",
+    "tests/unit/api/test_cmdutils.py::TestCheckExclusive::test_good[flags1]",
+    "tests/unit/api/test_cmdutils.py::TestCheckExclusive::test_good[flags2]",
+    "tests/unit/api/test_cmdutils.py::TestCheckOverflow::test_bad",
+    "tests/unit/api/test_cmdutils.py::TestCheckOverflow::test_good",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_choices_no_annotation",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_choices_no_annotation_kwonly",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_count",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_count_without_default",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_explicit_name",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_fill_invalid",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_fill_self",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_flag[inp0-True]",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_flag[inp1-True]",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_flag[inp2-False]",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_flag_argument",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_instance",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_instance_without_self",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_keyword_only_without_default",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_lowercasing",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_multiple_registrations",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_partial_arg",
+    "tests/unit/api/test_cmdutils.py::TestRegister::test_pos_arg_info"
+  ],
+  "tokens": {
+    "prompt_tokens": 8845,
+    "completion_tokens": 2506,
+    "total_tokens": 11351
+  }
+}

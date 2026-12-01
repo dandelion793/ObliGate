@@ -1,0 +1,87 @@
+{
+  "attempt": 2,
+  "test_path": "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/cli/doc.py"
+    ],
+    "style_test_file": "test/lib/ansible_test/_internal/sanity/ansible_doc.py"
+  },
+  "symbol_locations": [
+    "RoleMixin: lib/ansible/cli/doc.py:75"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Extract the logic that builds documentation for role entry points into a dedicated method named `_build_doc` in the `RoleMixin` class.\\n\\n- This method must return a structured `(fqcn, doc)` tuple based on input arguments, rather than mutating shared state.\\n\\n- It should support filtering by a specific `entry_point`; if the input contains no entry points or none match the filter, omit the documentation object by returning `(fqcn, None)`.\\n\\n- The method must preserve compatibility with the existing consumers, including expected keys in the `doc` dictionary (`path`, `collection`, `entry_points`).\\n\\n- The returned `fqcn` must equal `\\\"<collection>.<role>\\\"` when a collection name is provided, and `\\\"<role>\\\"` otherwise.\\n\\n- The returned `doc['entry_points']` must map each included entry point name to its full specification object from the input.\\n\\n- The returned `doc` must carry through the provided `path` and `collection` values unchanged.\""
+    }
+  ],
+  "test_obligations": {
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::test_build_doc_returns_tuple_with_fqcn_and_doc": "O01",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::test_build_doc_returns_fqcn_without_collection_when_collection_empty": "O01",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::test_build_doc_returns_fqcn_with_collection_when_collection_provided": "O01",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::test_build_doc_filters_by_entry_point": "O01",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::test_build_doc_returns_none_when_no_matching_entry_points": "O01",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::test_build_doc_entry_points_contains_full_spec_objects": "O01",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::test_build_doc_preserves_path_and_collection_unchanged": "O01",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::test_build_doc_returns_none_for_empty_argspec": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_entry_points_contains_full_spec_objects",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_filters_by_entry_point",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_preserves_path_and_collection_unchanged",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_fqcn_with_collection_when_collection_provided",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_fqcn_without_collection_when_collection_empty",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_none_for_empty_argspec",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_none_when_no_matching_entry_points",
+    "test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_tuple_with_fqcn_and_doc"
+  ],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-be2c376ab87e3e872ca21697508f12c6909cf85a-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/cli/doc.py"
+  ],
+  "regression_changed_symbols": [
+    "RoleMixin"
+  ],
+  "regression_tests": [
+    "test/units/cli/test_doc.py::test_ttyify[B(bold)-*bold*]",
+    "test/units/cli/test_doc.py::test_ttyify[C(/usr/bin/file)-`/usr/bin/file']",
+    "test/units/cli/test_doc.py::test_ttyify[HORIZONTALLINE-\\n-------------\\n]",
+    "test/units/cli/test_doc.py::test_ttyify[I(italic)-`italic']",
+    "test/units/cli/test_doc.py::test_ttyify[IBM(International Business Machines)-IBM(International Business Machines)]",
+    "test/units/cli/test_doc.py::test_ttyify[L(the user guide, https://docs.ansible.com/)-the user guide <https://docs.ansible.com/>]",
+    "test/units/cli/test_doc.py::test_ttyify[L(the user guide,https://docs.ansible.com/user-guide.html)-the user guide <https://docs.ansible.com/user-guide.html>]",
+    "test/units/cli/test_doc.py::test_ttyify[M(ansible.builtin.module)-[ansible.builtin.module]]",
+    "test/units/cli/test_doc.py::test_ttyify[R(the user guide, user-guide)-the user guide]",
+    "test/units/cli/test_doc.py::test_ttyify[R(the user guide,user-guide)-the user guide]",
+    "test/units/cli/test_doc.py::test_ttyify[The M(ansible.builtin.yum) module B(MUST) be given the C(package) parameter.  See the R(looping docs,using-loops) for more info-The [ansible.builtin.yum] module *MUST* be given the `package' parameter.  See the looping docs for more info]",
+    "test/units/cli/test_doc.py::test_ttyify[U(https://docs.ansible.com)-https://docs.ansible.com]",
+    "test/units/cli/test_doc.py::test_ttyify[no-op Z(test)-no-op Z(test)]",
+    "test/units/cli/test_doc.py::test_ttyify[no-op-no-op]"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/cli/test_doc.py::test_ttyify[B(bold)-*bold*]",
+    "test/units/cli/test_doc.py::test_ttyify[C(/usr/bin/file)-`/usr/bin/file']",
+    "test/units/cli/test_doc.py::test_ttyify[HORIZONTALLINE-\\n-------------\\n]",
+    "test/units/cli/test_doc.py::test_ttyify[I(italic)-`italic']",
+    "test/units/cli/test_doc.py::test_ttyify[IBM(International Business Machines)-IBM(International Business Machines)]",
+    "test/units/cli/test_doc.py::test_ttyify[L(the user guide, https://docs.ansible.com/)-the user guide <https://docs.ansible.com/>]",
+    "test/units/cli/test_doc.py::test_ttyify[L(the user guide,https://docs.ansible.com/user-guide.html)-the user guide <https://docs.ansible.com/user-guide.html>]",
+    "test/units/cli/test_doc.py::test_ttyify[M(ansible.builtin.module)-[ansible.builtin.module]]",
+    "test/units/cli/test_doc.py::test_ttyify[R(the user guide, user-guide)-the user guide]",
+    "test/units/cli/test_doc.py::test_ttyify[R(the user guide,user-guide)-the user guide]",
+    "test/units/cli/test_doc.py::test_ttyify[The M(ansible.builtin.yum) module B(MUST) be given the C(package) parameter.  See the R(looping docs,using-loops) for more info-The [ansible.builtin.yum] module *MUST* be given the `package' parameter.  See the looping docs for more info]",
+    "test/units/cli/test_doc.py::test_ttyify[U(https://docs.ansible.com)-https://docs.ansible.com]",
+    "test/units/cli/test_doc.py::test_ttyify[no-op Z(test)-no-op Z(test)]",
+    "test/units/cli/test_doc.py::test_ttyify[no-op-no-op]"
+  ],
+  "tokens": {
+    "prompt_tokens": 12634,
+    "completion_tokens": 2704,
+    "total_tokens": 15338
+  }
+}

@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/backends/postgresql/client.py", "django/db/backends/base/client.py"], "style_test_file": "tests/dbshell/test_postgresql.py"}, "symbol_locations": ["runshell_db: django/db/backends/postgresql/client.py:12"]}

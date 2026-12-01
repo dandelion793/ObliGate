@@ -1,0 +1,81 @@
+{
+  "change_type": "R2",
+  "semantic_intent": "Enable VarsWithSources to support right-hand union operator (|) with standard mappings in combine_vars under 'replace' mode, preventing TypeError and ensuring dict-like merged result.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "TypeError: unsupported operand type(s) for | is raised when combining a plain dict (a) with a VarsWithSources instance (b) via a | b in combine_vars under DEFAULT_HASH_BEHAVIOUR='replace'.",
+      "trigger": "combine_vars(a, b) called with isinstance(a, dict) == True, isinstance(b, VarsWithSources) == True, and DEFAULT_HASH_BEHAVIOUR == 'replace' (no explicit merge requested).",
+      "expected_behavior": "The expression a | b must succeed and return a dict-like mapping containing all keys from both a and b, without exception.",
+      "must_not_break": [
+        "Existing behavior where both operands are dicts succeeds",
+        "Existing behavior where both operands are VarsWithSources succeeds",
+        "All non-replace merge paths (e.g., 'merge', 'deep') remain unchanged"
+      ]
+    }
+  ],
+  "root_files": [
+    "lib/ansible/utils/vars.py",
+    "lib/ansible/utils/display.py"
+  ],
+  "target_edits": [
+    {
+      "file": "lib/ansible/utils/vars.py",
+      "function": "combine_vars",
+      "action": "modify",
+      "description": "Modify the 'replace' path to ensure _validate_mutable_mappings accepts VarsWithSources as valid RHS of |, and that the union a | b executes without TypeError by ensuring VarsWithSources supports __or__ or is converted appropriately before union.",
+      "implementation_hint": "# In the 'replace' branch of combine_vars (after _validate_mutable_mappings check):\n# BEFORE: result = a | b  # fails if b is VarsWithSources and lacks __or__ or compatible mapping protocol\n# AFTER: ensure b supports union \u2014 either by implementing __or__ in VarsWithSources (see manager.py), or by converting b to dict if it's a VarsWithSources instance:\n#   if hasattr(b, 'copy') and not isinstance(b, dict):\n#       b_dict = dict(b)\n#       result = a | b_dict\n# But per formal spec, VarsWithSources must interoperate *natively* on RHS of | \u2014 so primary fix is in VarsWithSources.__or__.\n# Therefore, this function must NOT coerce; instead, rely on VarsWithSources supporting |. So the real fix is adding __or__ to VarsWithSources \u2014 but combine_vars must still avoid calling _validate_mutable_mappings on b if b is VarsWithSources and we intend to use |.\n# ACTUAL FIX: remove or relax _validate_mutable_mappings call for RHS in replace mode, because | only requires RHS to be a mapping (not necessarily mutable), and VarsWithSources is a read-only mapping.\n# Replace line like `_validate_mutable_mappings(a, b)` in replace path with:\n#   if not isinstance(a, collections.abc.Mapping):\n#       raise TypeError(f\"left operand of | must be a mapping, got {type(a).__name__}\")\n#   # b is allowed to be any mapping (including VarsWithSources) \u2014 no validation needed for RHS of |",
+      "suspicious_spans": [
+        {
+          "function": "combine_vars",
+          "short_name": "combine_vars",
+          "owner": "",
+          "decl_start": 81,
+          "decl_end": 92,
+          "start": 81,
+          "end": 81
+        },
+        {
+          "function": "combine_vars",
+          "short_name": "combine_vars",
+          "owner": "",
+          "decl_start": 81,
+          "decl_end": 92,
+          "start": 86,
+          "end": 86
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/utils/display.py",
+      "function": "Display.v",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, corroborated by formal_spec): Modify Display.v \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "Display.v",
+          "short_name": "v",
+          "owner": "Display",
+          "decl_start": 428,
+          "decl_end": 429,
+          "start": 428,
+          "end": 428
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "consistency_rules": [
+    "VarsWithSources.__or__ must return a plain dict (not VarsWithSources) to match union operator semantics in Python 3.9+",
+    "The result of dict() | VarsWithSources must be equivalent to dict(list(dict().items()) + list(VarsWithSources.items()))",
+    "combine_vars in 'replace' mode must never call _validate_mutable_mappings on the RHS operand when using |, since RHS only needs to be a Mapping, not mutable",
+    "All existing tests passing before the change must continue to pass, including cases where both operands are dicts or both are VarsWithSources"
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "The union operator `|` between `dict` and `VarsWithSources` fails in `combine_vars` under 'replace' mode; `VarsWithSources` must support right-hand union with standard mappings.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "## Title\n\nTypeError combining `VarsWithSources` and `dict` in `combine_vars`\n\n## Description\n\nWhen executing logic that calls `ansible.utils.vars.combine_vars(a, b)` with `a` of type `dict` and `b` of type `VarsWithSources`, with `DEFAULT_HASH_BEHAVIOUR='replace'`, a `TypeError` occurs when attempting to apply the join operation between the two types.\n\n## Steps to Reproduce\n\n1. Prepare `a = {'a': 1}`.\n\n2. Prepare `b` as `VarsWithSources` with data `{'b': 2}`.\n\n3. Ensure the effective configurati",
+  "requirements": "- `ansible.vars.manager.VarsWithSources` must interoperate with a standard mapping on the left-hand side of the union operator (`|`). When a standard mapping is the left operand and a `VarsWithSources` instance is the right operand (`mapping | VarsWithSources`), the operation must succeed and produce a dict-like mapping that contains the keys from both sides, without raising an exception.\n\n- In the \"replace\" path of `ansible.utils.vars.combine_vars` (when `DEFAULT_HASH_BEHAVIOUR='replace'` and no explicit merge is requested), both operands must be validated as mutable mappings and the result must be produced via the union `a | b`, yielding a dict mapping. In particular, combining a plain `dict` as `a` with a `VarsWithSources` as `b` must succeed and return the merged mapping rather than raising `TypeError: unsupported operand type(s) for |`.",
+  "interface_note": "No new interfaces are introduced."
+}

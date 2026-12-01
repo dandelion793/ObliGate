@@ -1,0 +1,99 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.1.1, pluggy-1.4.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: mock-3.12.0, anyio-4.10.0, rerunfailures-14.0
+collected 7 items
+
+test/units/parsing/test_obligate_m4.py RRRFRRRFRRRF.RRRFRRRFR            [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+__________ TestObligateM4.test_load_from_file_accepts_cache_parameter __________
+test/units/parsing/test_obligate_m4.py:52: in test_load_from_file_accepts_cache_parameter
+    loader.load_from_file("test.yml", cache="none")
+lib/ansible/parsing/dataloader.py:92: in load_from_file
+    (b_file_data, show_content) = self._get_file_contents(file_name)
+lib/ansible/parsing/dataloader.py:160: in _get_file_contents
+    raise AnsibleFileNotFound("Unable to retrieve file contents", file_name=file_name)
+E   ansible.errors.AnsibleFileNotFound: Unable to retrieve file contents
+E   Could not find or access '/app/test.yml' on the Ansible Controller.
+E   If you are using a module and expect the file to exist on the remote, see the remote_src option
+_____ TestObligateM4.test_load_from_file_cache_none_does_not_add_to_cache ______
+test/units/parsing/test_obligate_m4.py:76: in test_load_from_file_cache_none_does_not_add_to_cache
+    assert len(loader._FILE_CACHE) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = len({'/app/test.yml': {'a': 1}})
+E    +    where {'/app/test.yml': {'a': 1}} = <ansible.parsing.dataloader.DataLoader object at 0x7daba719a050>._FILE_CACHE
+_ TestObligateM4.test_load_from_file_cache_vaulted_adds_to_cache_for_vaulted_files _
+test/units/parsing/test_obligate_m4.py:96: in test_load_from_file_cache_vaulted_adds_to_cache_for_vaulted_files
+    assert "test.yml" in loader._FILE_CACHE
+E   AssertionError: assert 'test.yml' in {'/app/test.yml': '$ANSIBLE_VAULT;1.1;AES256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+E    +  where {'/app/test.yml': '$ANSIBLE_VAULT;1.1;AES256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'} = <ansible.parsing.dataloader.DataLoader object at 0x7daba78e5550>._FILE_CACHE
+_ TestObligateM4.test_load_from_file_cache_none_keeps_cache_empty_when_only_none_used _
+test/units/parsing/test_obligate_m4.py:134: in test_load_from_file_cache_none_keeps_cache_empty_when_only_none_used
+    assert len(loader._FILE_CACHE) == 0
+E   AssertionError: assert 3 == 0
+E    +  where 3 = len({'/app/test1.yml': {'a': 1}, '/app/test2.yml': {'a': 1}, '/app/test3.yml': {'a': 1}})
+E    +    where {'/app/test1.yml': {'a': 1}, '/app/test2.yml': {'a': 1}, '/app/test3.yml': {'a': 1}} = <ansible.parsing.dataloader.DataLoader object at 0x7daba7111510>._FILE_CACHE
+_ TestObligateM4.test_load_from_file_cache_vaulted_populates_cache_when_vaulted_used _
+test/units/parsing/test_obligate_m4.py:150: in test_load_from_file_cache_vaulted_populates_cache_when_vaulted_used
+    assert "test.yml" in loader._FILE_CACHE
+E   AssertionError: assert 'test.yml' in {'/app/test.yml': '$ANSIBLE_VAULT;1.1;AES256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+E    +  where {'/app/test.yml': '$ANSIBLE_VAULT;1.1;AES256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'} = <ansible.parsing.dataloader.DataLoader object at 0x7daba7179fd0>._FILE_CACHE
+_ TestObligateM4.test_load_from_file_cache_none_vs_vaulted_different_behavior __
+test/units/parsing/test_obligate_m4.py:166: in test_load_from_file_cache_none_vs_vaulted_different_behavior
+    assert len(loader._FILE_CACHE) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = len({'/app/test.yml': '$ANSIBLE_VAULT;1.1;AES256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'})
+E    +    where {'/app/test.yml': '$ANSIBLE_VAULT;1.1;AES256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'} = <ansible.parsing.dataloader.DataLoader object at 0x7daba714fe50>._FILE_CACHE
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/parsing/test_obligate_m4.py::TestObligateM4::test_load_from_file_cache_vaulted_returns_cached_result_on_subsequent_calls
+FAILED test/units/parsing/test_obligate_m4.py::TestObligateM4::test_load_from_file_accepts_cache_parameter
+FAILED test/units/parsing/test_obligate_m4.py::TestObligateM4::test_load_from_file_cache_none_does_not_add_to_cache
+FAILED test/units/parsing/test_obligate_m4.py::TestObligateM4::test_load_from_file_cache_vaulted_adds_to_cache_for_vaulted_files
+FAILED test/units/parsing/test_obligate_m4.py::TestObligateM4::test_load_from_file_cache_none_keeps_cache_empty_when_only_none_used
+FAILED test/units/parsing/test_obligate_m4.py::TestObligateM4::test_load_from_file_cache_vaulted_populates_cache_when_vaulted_used
+FAILED test/units/parsing/test_obligate_m4.py::TestObligateM4::test_load_from_file_cache_none_vs_vaulted_different_behavior
+==================== 6 failed, 1 passed, 18 rerun in 0.25s =====================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-3b823d908e8a5d17674f8c26d337d3114b7493b1-v0f01c69f1e2528b935359cfe578530722bca2c59' locally
+ansible.ansible-ansible__ansible-3b823d908e8a5d17674f8c26d337d3114b7493b1-v0f01c69f1e2528b935359cfe578530722bca2c59: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+91e6593878cc: Already exists
+c229bae17638: Already exists
+befce1679853: Already exists
+63d3275d7266: Already exists
+4f4fb700ef54: Already exists
+fc8c6ea0b8fa: Already exists
+024a99762349: Already exists
+bfa595f738b0: Already exists
+f534e51773ce: Pulling fs layer
+d6929b9a57c7: Pulling fs layer
+457d6c6d6a5b: Pulling fs layer
+77234ca81670: Pulling fs layer
+766a6e24a601: Pulling fs layer
+db10bb7222e8: Pulling fs layer
+77234ca81670: Waiting
+db10bb7222e8: Waiting
+766a6e24a601: Waiting
+f534e51773ce: Verifying Checksum
+f534e51773ce: Download complete
+d6929b9a57c7: Verifying Checksum
+d6929b9a57c7: Download complete
+457d6c6d6a5b: Verifying Checksum
+457d6c6d6a5b: Download complete
+77234ca81670: Verifying Checksum
+77234ca81670: Download complete
+766a6e24a601: Verifying Checksum
+766a6e24a601: Download complete
+db10bb7222e8: Verifying Checksum
+db10bb7222e8: Download complete
+f534e51773ce: Pull complete
+d6929b9a57c7: Pull complete
+457d6c6d6a5b: Pull complete
+77234ca81670: Pull complete
+766a6e24a601: Pull complete
+db10bb7222e8: Pull complete
+Digest: sha256:e901da573b837d34785195e2da6689b84c4e3148f2704a07135545df3fa4af16
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-3b823d908e8a5d17674f8c26d337d3114b7493b1-v0f01c69f1e2528b935359cfe578530722bca2c59

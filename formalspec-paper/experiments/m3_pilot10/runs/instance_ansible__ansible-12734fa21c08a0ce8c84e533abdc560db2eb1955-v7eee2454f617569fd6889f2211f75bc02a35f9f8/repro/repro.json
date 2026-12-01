@@ -1,0 +1,82 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/parsing/yaml/test_leakfree_repro.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/parsing/yaml/dumper.py",
+      "lib/ansible/template/__init__.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/plugins/filter/core.py"
+    ],
+    "style_test_file": "test/units/parsing/yaml/test_dumper.py"
+  },
+  "symbol_locations": [
+    "AnsibleDumper: lib/ansible/parsing/yaml/dumper.py:32",
+    "AnsibleUndefined: lib/ansible/template/__init__.py:335",
+    "AnsibleUndefinedVariable: lib/ansible/errors/__init__.py:273",
+    "to_nice_yaml: lib/ansible/plugins/filter/core.py:54",
+    "to_yaml: lib/ansible/plugins/filter/core.py:47"
+  ],
+  "fail_on_base": [
+    "test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable",
+    "test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_coerce_to_null",
+    "test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_emit_serialized_yaml",
+    "test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_raise_ansibleundefinedvariable",
+    "test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_propagates_jinja2_undefinederror",
+    "test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_to_nice_yaml_filter_propagates_undefinederror_for_undefined_values",
+    "test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_to_yaml_filter_propagates_undefinederror_for_undefined_values"
+  ],
+  "pass_on_base": [
+    "test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_other_data_types_remain_unchanged"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8/repro/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/errors/__init__.py",
+    "lib/ansible/parsing/yaml/dumper.py",
+    "lib/ansible/plugins/filter/core.py",
+    "lib/ansible/template/__init__.py"
+  ],
+  "regression_changed_symbols": [
+    "AnsibleDumper",
+    "AnsibleUndefined",
+    "AnsibleUndefinedVariable",
+    "to_nice_yaml",
+    "to_yaml"
+  ],
+  "regression_tests": [
+    "test/units/parsing/yaml/test_dumper.py::TestAnsibleDumper::test_ansible_vault_encrypted_unicode",
+    "test/units/parsing/yaml/test_dumper.py::TestAnsibleDumper::test_bytes",
+    "test/units/parsing/yaml/test_dumper.py::TestAnsibleDumper::test_unicode",
+    "test/units/parsing/yaml/test_dumper.py::TestAnsibleDumper::test_vars_with_sources",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_error_conditions",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_front_matter",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_parse_dict",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_parse_list",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_parse_number",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_parse_short_dict",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_parse_string",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_parse_utf8_string",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderBasic::test_tab_error",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderPlay::test_data_complete",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderPlay::test_line_numbers",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderPlay::test_no_str_in_data",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderVault::test_dump_load_cycle",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderVault::test_embedded_vault",
+    "test/units/parsing/yaml/test_loader.py::TestAnsibleLoaderVault::test_wrong_password",
+    "test/units/plugins/filter/test_core.py::test_to_uuid[11111111-2222-3333-4444-555555555555-example.com-e776faa5-5299-55dc-9057-7a00e6be2364]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid[361E6D51-FAEC-444A-9079-341386DA8E2E-example.com-ae780c3a-a3ab-53c2-bfb4-098da300b3fe]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid[361E6D51-FAEC-444A-9079-341386DA8E2E-test.example-8e437a35-c7c5-50ea-867c-5c254848dbc2]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[caf\\xe9.example-8a99d6b1-fb8f-5f78-af86-879768589f56]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[example.com-ae780c3a-a3ab-53c2-bfb4-098da300b3fe]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[test.example-8e437a35-c7c5-50ea-867c-5c254848dbc2]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_invalid_namespace"
+  ],
+  "tokens": {
+    "prompt_tokens": 12965,
+    "completion_tokens": 1755,
+    "total_tokens": 14720
+  }
+}

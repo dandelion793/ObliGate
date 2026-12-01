@@ -1,0 +1,58 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\begin{table*}[t]
+\caption{Summary of findings and their evidence base.}
+\label{tab:findings}
+\small
+\begin{tabular}{@{}p{0.06\textwidth}p{0.42\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+\toprule
+RQ & Finding & Evidence & Implication \\
+\midrule
+RQ1 & Development gain (\ProDFEuRand{} on Pro) does not transfer significantly to independent collections (\VfreshDFEuRand{}, \DsweDFEuRand{}); post hoc, probe evidence alone has a positive mean lift everywhere, and fusion with review follows the review's quality. & \emph{Confirmatory}: pre-registered tests on two unseen collections; \emph{observational} across collections. & Report development and independent results separately (Rec.~2). \\
+RQ2 & Most reaching probes show no behavioral difference; how often probes vary differs several-fold between collections; per task, verdicts beat partition-matched chance on all collections; wrong verdicts often reflect issue--test gaps (descriptive). & \emph{Observational}: line tracing on \VdevN{} tasks; funnel and chance baseline on all collections. & Both reach and activation of differences need targeting, not more probes alone; some verdict errors may reflect gaps between issue and tests rather than checker reasoning. \\
+RQ3 & Fewer correct candidates mean larger absolute lift but smaller normalized lift; reweighting by composition accounts for \ReweightVfreshShare--\ReweightVdevShare{} of the cross-benchmark gap. & \emph{Controlled}: same-task recomposition of \CompProN{} Pro tasks; \emph{observational}: Verified strata. & Report composition, $k$-stratified and normalized lift (Rec.~2). \\
+RQ4 & More discrimination can lower accuracy; helpfulness and utility are related but not interchangeable, and utility depends on the decision state (\ov{} evidence only); break-even reliability is near the chance rate except where the leader is struck. & \emph{Observational}: decomposition, chance-adjusted utility, case, TestGRAD replication; \emph{counterfactual}: injection, exact break-even. & Evaluate decision utility (Rec.~1); treat corroboration with care (Rec.~3). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:findings} collects the findings.
+Taken together, behavioral evidence must pass three layers, observability, adjudication reliability, and decision utility, and the last depends on pool composition and on the correctness of the current selection.
+
+\paragraph{Is the requirement text the explanation?}
+An intuitive explanation of the Pro--Verified gap is that Pro provides requirement text and Verified does not.
+In a controlled comparison on \ReqN{} Pro tasks, we held candidates, probes, and executions fixed and reran the checker and the review with the given requirements, with the issue only, and with requirements generated from the issue.
+Issue-only did not differ significantly from given requirements (\ReqPTwoF{} against \ReqPOneF{}; \ReqPTwoPOne{} \ReqPTwoPOneCI{}); the interval excludes losses beyond its lower end but not a small loss.
+Generated requirements were significantly worse than issue-only (\ReqPThreeF{}; \ReqPThreePTwo{} \ReqPThreePTwoCI{}).
+Recombining the stored checker and review outputs separates the two stages: changing only the checker's requirement input moves accuracy by at most \OOneChkThreeOne{} pp (generated vs.\ given, \OOneChkThreeOneCI{}; generated vs.\ issue-only \OOneChkThreeTwo{} \OOneChkThreeTwoCI{}), whereas changing only the review's input from issue-only to generated costs \OOneRevThreeTwo{} \OOneRevThreeTwoCI{} pp.
+On these tasks the harm of generated requirements is therefore located in the review, not the checker; Figure~\ref{fig:case} shows that a gap-filling requirement can also mislead the checker on a single task, but such cases are not where the aggregate loss comes from.
+
+\paragraph{What did not work.}
+\emph{Execution-feedback counterexample search} found more differences and lowered accuracy (RQ4), and it was stopped by its pre-registered no-go rule.
+\emph{Relational probes} failed their pilot gate, and \emph{hard-negative detection} of the lone incorrect candidate in 3+1 pools missed its continuation rule (consensus AUC \HNConsAUCVdev{}--\HNConsAUCPro{}).
+\emph{Group-level treatment of redundant evidence}, examined offline under a separate plan, failed too: whole groups of verdicts that reject the same candidates preserve almost all label-aware oracle headroom, yet redundant verdicts were not more often wrong, and no label-free group scoring or adaptive fusion rule beat the best fixed rule (\PtwoARefRule{}) by its pre-registered 3 pp margin (best of \PtwoANVar{} scoring variants: \PtwoABestGain{} pp).
+Structural redundancy alone does not identify harmful evidence; what is missing is a label-free way to tell whether a behavioral judgment can be trusted, although the label-aware headroom is large (Table~\ref{tab:oracle}).
+
+\paragraph{Beyond the intuition that noisy evidence can hurt.}
+That noisy evidence can mislead is not new; what we add are measured facts about \emph{where} and \emph{when} it does so in patch selection.
+Observability: reaching the change rarely suffices to expose a difference (RQ2).
+Reliability: against chance baselines that preserve the output partition, verdicts are informative on all four collections when weighted per task, and on Pro the cost of generated requirements lies in the review rather than the checker.
+Utility: verdicts that beat chance need not be more useful than chance, and the same verdict is worth less once other evidence is present (RQ4); the reliability an added elimination needs is set by the chance rate and moves away from it where the leader is struck; composition changes gains on the same tasks yet explains only \ReweightVfreshShare--\ReweightVdevShare{} of the cross-collection gap (RQ3).
+Improving one layer did not guarantee the next, so each needs its own measurement.
+
+\paragraph{Status of the findings.}
+Only RQ1's transfer verdicts are confirmatory. Replicated across evidence sources: the gap between discrimination and accuracy, and the fall of break-even reliability with prevalence. Exploratory and established on \ov{}'s evidence only: chance-adjusted utility and its state dependence, the redundancy of correct eliminations, and the review-side cost of generated requirements. All rest on one model (a \XMN-task swap of checker and review is only exploratory); the analyses themselves do not depend on \ov{} being a good selector.
+
+\paragraph{Recommendations.}
+\emph{Recommendation 1: evaluate decision utility, not disagreement alone.}
+Test-generation methods for selection commonly report how many differences they expose; they should also report how added evidence changes the final selection, how often it overturns a wrong leader and how often a right one (Table~\ref{tab:utility}), and compare verdicts with random verdicts of the same output partition, at both the verdict and the decision level.
+They should measure selection accuracy before and after the evidence is added: in our data the arm with the highest discrimination rate lowered accuracy, and the iterations of our TestGRAD reimplementation raised the share of tasks with separating tests from \TGCovStart{} to \TGCovEnd{} without raising accuracy.
+
+\emph{Recommendation 2: report candidate-pool composition.}
+Comparisons of selectors should state the share of correct candidates, how pools were formed, and the random baseline, and report lift stratified by $k$ and normalized lift.
+Raw accuracy on a pool with one correct candidate and on a pool with three measures different things (RQ3), and development and independent results should be reported separately (RQ1).
+
+\emph{Recommendation 3 (cautionary): treat corroboration with care.}
+Agreement among several probes is not necessarily independent evidence.
+Probes judged by the same checker can repeat one misreading (Figure~\ref{fig:case}), and requiring corroboration did not reduce harm; error dependence was mild, so this is a caution, not an established result.

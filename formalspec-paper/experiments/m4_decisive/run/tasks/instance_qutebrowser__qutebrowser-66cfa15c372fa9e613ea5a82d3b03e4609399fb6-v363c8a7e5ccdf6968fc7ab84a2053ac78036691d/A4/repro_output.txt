@@ -1,0 +1,200 @@
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+________________ TestObligateM4.test_get_pak_name[es-AR-es-419] ________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________________ TestObligateM4.test_get_pak_name[pt-pt-BR] __________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+________________ TestObligateM4.test_get_pak_name[pt-PT-pt-PT] _________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+________________ TestObligateM4.test_get_pak_name[pt-BR-pt-PT] _________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+________________ TestObligateM4.test_get_pak_name[zh-HK-zh-TW] _________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+________________ TestObligateM4.test_get_pak_name[zh-MO-zh-TW] _________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________________ TestObligateM4.test_get_pak_name[zh-zh-CN] __________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+________________ TestObligateM4.test_get_pak_name[zh-CN-zh-CN] _________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+________________ TestObligateM4.test_get_pak_name[zh-SG-zh-CN] _________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________________ TestObligateM4.test_get_pak_name[de-CH-de] __________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________________ TestObligateM4.test_get_pak_name[fr-CA-fr] __________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________________ TestObligateM4.test_get_pak_name[it-IT-it] __________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________________ TestObligateM4.test_get_pak_name[ja-JP-ja] __________________
+tests/unit/config/test_obligate_m4.py:98: in test_get_pak_name
+    from qutebrowser.config.qtargs import _get_pak_name
+E   ImportError: cannot import name '_get_pak_name' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+___________________ TestObligateM4.test_get_locale_pak_path ____________________
+tests/unit/config/test_obligate_m4.py:104: in test_get_locale_pak_path
+    from qutebrowser.config.qtargs import _get_locale_pak_path
+E   ImportError: cannot import name '_get_locale_pak_path' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________ TestObligateM4.test_get_lang_override_disabled_by_default ___________
+tests/unit/config/test_obligate_m4.py:114: in test_get_lang_override_disabled_by_default
+    from qutebrowser.config.qtargs import _get_lang_override
+E   ImportError: cannot import name '_get_lang_override' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+_______________ TestObligateM4.test_get_lang_override_linux_only _______________
+tests/unit/config/test_obligate_m4.py:138: in test_get_lang_override_linux_only
+    from qutebrowser.config.qtargs import _get_lang_override
+E   ImportError: cannot import name '_get_lang_override' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+_________ TestObligateM4.test_get_lang_override_locales_path_not_found _________
+tests/unit/config/test_obligate_m4.py:172: in test_get_lang_override_locales_path_not_found
+    from qutebrowser.config.qtargs import _get_lang_override
+E   ImportError: cannot import name '_get_lang_override' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________ TestObligateM4.test_get_lang_override_original_pak_exists ___________
+tests/unit/config/test_obligate_m4.py:194: in test_get_lang_override_original_pak_exists
+    from qutebrowser.config.qtargs import _get_lang_override
+E   ImportError: cannot import name '_get_lang_override' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________ TestObligateM4.test_get_lang_override_fallback_pak_exists ___________
+tests/unit/config/test_obligate_m4.py:221: in test_get_lang_override_fallback_pak_exists
+    from qutebrowser.config.qtargs import _get_lang_override
+E   ImportError: cannot import name '_get_lang_override' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________ TestObligateM4.test_get_lang_override_fallback_pak_missing __________
+tests/unit/config/test_obligate_m4.py:249: in test_get_lang_override_fallback_pak_missing
+    from qutebrowser.config.qtargs import _get_lang_override
+E   ImportError: cannot import name '_get_lang_override' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+______________ TestObligateM4.test_qt_args_includes_lang_override ______________
+tests/unit/config/test_obligate_m4.py:296: in test_qt_args_includes_lang_override
+    config_stub.val.qt.workarounds.locale = True
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+
+tests/unit/config/test_obligate_m4.py R                                  [100%]R [100%]R [100%]F
+
+__________ TestObligateM4.test_qt_args_no_lang_override_when_disabled __________
+tests/unit/config/test_obligate_m4.py:322: in test_qt_args_no_lang_override_when_disabled
+    config_stub.val.qt.workarounds.locale = False
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[en-en-US]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[en-PH-en-US]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[en-LR-en-US]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[en-GB-en-GB]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[en-AU-en-GB]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[en-CA-en-GB]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[es-ES-es-419]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[es-MX-es-419]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[es-AR-es-419]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[pt-pt-BR]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[pt-PT-pt-PT]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[pt-BR-pt-PT]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[zh-HK-zh-TW]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[zh-MO-zh-TW]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[zh-zh-CN]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[zh-CN-zh-CN]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[zh-SG-zh-CN]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[de-CH-de]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[fr-CA-fr]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[it-IT-it]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_pak_name[ja-JP-ja]
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_locale_pak_path
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_lang_override_disabled_by_default
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_lang_override_linux_only
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_lang_override_locales_path_not_found
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_lang_override_original_pak_exists
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_lang_override_fallback_pak_exists
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_get_lang_override_fallback_pak_missing
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_qt_args_includes_lang_override
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_qt_args_no_lang_override_when_disabled
+========================= 30 failed, 90 rerun in 2.34s =========================

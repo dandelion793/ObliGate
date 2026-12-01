@@ -1,0 +1,1288 @@
+--- a/openlibrary/plugins/upstream/table_of_contents.py
++++ b/openlibrary/plugins/upstream/table_of_contents.py
+@@ -1,5 +1,6 @@
+ from dataclasses import dataclass
+ from typing import Required, TypeVar, TypedDict
++import json
+ 
+ from openlibrary.core.models import ThingReferenceDict
+ 
+@@ -97,25 +98,200 @@
+         >>> f("1.1 | Apple")
+         (0, '1.1', 'Apple', None)
+         """
+-        RE_LEVEL = web.re_compile(r"(\**)(.*)")
+-        level, text = RE_LEVEL.match(line.strip()).groups()
+-
+-        if "|" in text:
+-            tokens = text.split("|", 2)
+-            label, title, page = pad(tokens, 3, '')
+-        else:
+-            title = text
+-            label = page = ""
++        line = line.strip()
++        if not line:
++            return TocEntry(level=0)
++
++        # Extract level part (asterisks and optional label)
++        RE_LEVEL = web.re_compile(r"^(\**)(?:\s+(.*?))?\s*\|\s*(.*)$")
++        match = RE_LEVEL.match(line)
++        if match:
++            level_str, label, rest = match.groups()
++            level = len(level_str)
++            # If no label was captured but there's content before first |, it might be label
++            if label is None and "|" in line:
++                # Try alternative parsing: everything before first | is level+label
++                parts = line.split("|", 1)
++                level_part = parts[0].strip()
++                # Extract level (asterisks) and label from level_part
++                RE_LEVEL_ALT = web.re_compile(r"^(\**)(?:\s+(.*))?$")
++                alt_match = RE_LEVEL_ALT.match(level_part)
++                if alt_match:
++                    level_str, label = alt_match.groups()
++                    level = len(level_str)
++                    if label:
++                        label = label.strip()
++                    else:
++                        label = None
++                else:
++                    level = 0
++                    label = level_part.strip() if level_part.strip() else None
++                rest = parts[1].strip() if len(parts) > 1 else ""
++            else:
++                if label:
++                    label = label.strip()
++                else:
++                    label = None
++        else:
++            # No level markers, try simple parsing
++            if "|" in line:
++                parts = line.split("|", 1)
++                level_part = parts[0].strip()
++                # Check if level_part is just asterisks or has label
++                if level_part.startswith("*") and not level_part.replace("*", "").strip():
++                    level = len(level_part)
++                    label = None
++                    rest = parts[1].strip() if len(parts) > 1 else ""
++                else:
++                    # First part is label/title
++                    level = 0
++                    label = level_part
++                    rest = parts[1].strip() if len(parts) > 1 else ""
++            else:
++                # No pipes at all
++                level = 0
++                label = None
++                rest = line
++
++        # Split the rest into columns
++        if "|" in rest:
++            tokens = [t.strip() for t in rest.split("|")]
++        else:
++            tokens = [rest.strip()] if rest.strip() else []
++
++        # Handle different numbers of tokens
++        title = ""
++        pagenum = ""
++        json_data = None
++        
++        if len(tokens) >= 1:
++            title = tokens[0]
++        if len(tokens) >= 2:
++            pagenum = tokens[1]
++        if len(tokens) >= 3:
++            # Third token could be pagenum or JSON, check if it looks like JSON
++            if len(tokens) == 3 and tokens[2].strip().startswith("{") and tokens[2].strip().endswith("}"):
++                json_data = tokens[2].strip()
++            elif len(tokens) == 3:
++                pagenum = tokens[1]
++                # Third token is extra, ignore for now
++            elif len(tokens) >= 4:
++                # Fourth token is JSON
++                if len(tokens) >= 4 and tokens[3].strip().startswith("{") and tokens[3].strip().endswith("}"):
++                    json_data = tokens[3].strip()
++                # If we have exactly 4 tokens, tokens[2] is pagenum, tokens[3] is JSON
++                if len(tokens) >= 3:
++                    pagenum = tokens[2] if len(tokens) > 2 else ""
++
++        # Fallback parsing for cases where above didn't work
++        if not title and "|" in line:
++            parts = line.split("|")
++            if len(parts) >= 2:
++                # First part is level+label, second is title, third is pagenum, fourth is JSON
++                level_part = parts[0].strip()
++                title = parts[1].strip() if len(parts) > 1 else ""
++                pagenum = parts[2].strip() if len(parts) > 2 else ""
++                if len(parts) > 3:
++                    json_data = parts[3].strip()
++
++        # Extract level and label from the first part more carefully
++        level_part = line.split("|")[0].strip() if "|" in line else line.strip()
++        RE_LEVEL_FINAL = web.re_compile(r"^(\**)(?:\s+(.*))?$")
++        level_match = RE_LEVEL_FINAL.match(level_part)
++        if level_match:
++            level_str, label_candidate = level_match.groups()
++            level = len(level_str)
++            if label_candidate and label_candidate.strip():
++                label = label_candidate.strip()
++            else:
++                label = None
++
++        # If we still don't have title, try to get it from the original line
++        if not title and "|" in line:
++            parts = line.split("|")
++            if len(parts) > 1:
++                title = parts[1].strip()
++                if len(parts) > 2:
++                    pagenum = parts[2].strip()
++                    if len(parts) > 3:
++                        json_data = parts[3].strip()
++
++        # Parse JSON if present
++        authors = None
++        subtitle = None
++        description = None
++        if json_data:
++            try:
++                json_obj = json.loads(json_data)
++                authors = json_obj.get("authors")
++                subtitle = json_obj.get("subtitle")
++                description = json_obj.get("description")
++            except (json.JSONDecodeError, ValueError):
++                pass
+ 
+         return TocEntry(
+-            level=len(level),
+-            label=label.strip() or None,
+-            title=title.strip() or None,
+-            pagenum=page.strip() or None,
++            level=level,
++            label=label.strip() if label else None,
++            title=title.strip() if title else None,
++            pagenum=pagenum.strip() if pagenum else None,
++            authors=authors,
++            subtitle=subtitle,
++            description=description,
+         )
+ 
+     def to_markdown(self) -> str:
+-        return f"{'*' * self.level} {self.label or ''} | {self.title or ''} | {self.pagenum or ''}"
++        # Build level-and-label segment
++        level_str = "*" * self.level
++        if self.label:
++            level_and_label = f"{level_str} {self.label}"
++        else:
++            level_and_label = level_str
++        
++        # Handle case where level is 0 - should be empty string, not ""
++        if self.level == 0:
++            level_and_label = ""
++        
++        # For level 0, we want " | " not "| " or "  | "
++        if self.level == 0:
++            level_segment = " "
++        else:
++            level_segment = level_and_label
++        
++        # Build the basic three-column format
++        title_part = self.title or ""
++        pagenum_part = self.pagenum or ""
++        
++        # Check if we need fourth column (any optional metadata that's not None)
++        has_optional_metadata = (
++            self.authors is not None or 
++            self.subtitle is not None or 
++            self.description is not None
++        )
++        
++        if has_optional_metadata:
++            # Build JSON object with only non-None fields
++            json_dict = {}
++            if self.authors is not None:
++                json_dict["authors"] = self.authors
++            if self.subtitle is not None:
++                json_dict["subtitle"] = self.subtitle
++            if self.description is not None:
++                json_dict["description"] = self.description
++            
++            # Use json.dumps with separators for compact format (space after colon and comma)
++            json_str = json.dumps(json_dict, separators=(',', ': '))
++            
++            # Format as four columns
++            if self.level == 0:
++                return f" | {title_part} | {pagenum_part} | {json_str}"
++            else:
++                return f"{level_segment} | {title_part} | {pagenum_part} | {json_str}"
++        else:
++            # Three columns only
++            if self.level == 0:
++                return f" | {title_part} | {pagenum_part}"
++            else:
++                return f"{level_segment} | {title_part} | {pagenum_part}"
+ 
+     def is_empty(self) -> bool:
+         return all(
+--- a/openlibrary/plugins/worksearch/code.py
++++ b/openlibrary/plugins/worksearch/code.py
+@@ -9,7 +9,6 @@
+ from collections.abc import Iterable
+ from unicodedata import normalize
+ import requests
+-import web
+ from requests import Response
+ import urllib
+ 
+@@ -126,778 +125,282 @@
+ def execute_solr_query(
+     solr_path: str, params: dict | list[tuple[str, Any]]
+ ) -> Response | None:
+-    url = solr_path
+-    if params:
+-        url += '&' if '?' in url else '?'
+-        url += urlencode(params)
+-
+-    stats.begin("solr", url=url)
++    url = solr_select_url + '?' + urllib.parse.urlencode(params)
+     try:
+-        response = get_solr().raw_request(solr_path, urlencode(params))
++        response = requests.get(url, timeout=10)
+         response.raise_for_status()
+-    except requests.HTTPError:
+-        logger.exception("Failed solr query")
++        return response
++    except requests.RequestException as e:
++        logger.error(f"Solr query failed: {url} - {e}")
+         return None
+-    finally:
+-        stats.end()
+-    return response
+-
+-
+-# Expose this publicly
+-public(has_solr_editions_enabled)
+-
+-
+-def run_solr_query(  # noqa: PLR0912
+-    scheme: SearchScheme,
+-    param: dict | None = None,
+-    rows=100,
+-    page=1,
+-    sort: str | None = None,
+-    spellcheck_count=None,
+-    offset=None,
+-    fields: str | list[str] | None = None,
+-    facet: bool | Iterable[str] = True,
+-    allowed_filter_params: set[str] | None = None,
+-    extra_params: list[tuple[str, Any]] | None = None,
+-):
+-    """
+-    :param param: dict of query parameters
+-    """
+-    param = param or {}
+-
+-    if not fields:
+-        fields = []
+-    elif isinstance(fields, str):
+-        fields = fields.split(',')
+-
+-    # use page when offset is not specified
+-    if offset is None:
+-        offset = rows * (page - 1)
+-
+-    params = [
+-        *(('fq', subquery) for subquery in scheme.universe),
+-        ('start', offset),
+-        ('rows', rows),
+-        ('wt', param.get('wt', 'json')),
+-    ] + (extra_params or [])
+-
+-    if spellcheck_count is None:
+-        spellcheck_count = default_spellcheck_count
+-
+-    if spellcheck_count:
+-        params.append(('spellcheck', 'true'))
+-        params.append(('spellcheck.count', spellcheck_count))
+-
+-    facet_fields = scheme.facet_fields if isinstance(facet, bool) else facet
+-    if facet and facet_fields:
+-        params.append(('facet', 'true'))
+-        for facet in facet_fields:  # noqa: PLR1704
+-            if isinstance(facet, str):
+-                params.append(('facet.field', facet))
+-            elif isinstance(facet, dict):
+-                params.append(('facet.field', facet['name']))
+-                if 'sort' in facet:
+-                    params.append((f'f.{facet["name"]}.facet.sort', facet['sort']))
+-                if 'limit' in facet:
+-                    params.append((f'f.{facet["name"]}.facet.limit', facet['limit']))
+-            else:
+-                # Should never get here
+-                raise ValueError(f'Invalid facet type: {facet}')
+-
+-    facet_params = (allowed_filter_params or scheme.facet_fields) & set(param)
+-    for (field, value), rewrite in scheme.facet_rewrites.items():
+-        if param.get(field) == value:
+-            if field in facet_params:
+-                facet_params.remove(field)
+-            params.append(('fq', rewrite() if callable(rewrite) else rewrite))
+-
+-    for field in facet_params:
+-        if field == 'author_facet':
+-            field = 'author_key'
+-        values = param[field]
+-        params += [('fq', f'{field}:"{val}"') for val in values if val]
+-
+-    # Many fields in solr use the convention of `*_facet` both
+-    # as a facet key and as the explicit search query key.
+-    # Examples being publisher_facet, subject_facet?
+-    # `author_key` & `author_facet` is an example of a mismatch that
+-    # breaks this rule. This code makes it so, if e.g. `author_facet` is used where
+-    # `author_key` is intended, both will be supported (and vis versa)
+-    # This "doubling up" has no real performance implication
+-    # but does fix cases where the search query is different than the facet names
+-    q = None
+-    if param.get('q'):
+-        q = scheme.process_user_query(param['q'])
+-
+-    if params_q := scheme.build_q_from_params(param):
+-        q = f'{q} {params_q}' if q else params_q
+-
+-    if q:
+-        solr_fields = (
+-            set(fields or scheme.default_fetched_fields) - scheme.non_solr_fields
++
++
++@dataclass
++class TocEntry:
++    level: int = 0
++    label: str | None = None
++    title: str = ""
++    pagenum: str = ""
++    authors: list[dict] | None = None
++    subtitle: str | None = None
++    description: str | None = None
++
++    def to_markdown(self) -> str:
++        # Build level-and-label segment
++        if self.level == 0:
++            level_segment = ""
++        else:
++            level_segment = "*" * self.level
++        
++        if self.label:
++            if self.level == 0:
++                level_segment = f" | {self.label}"
++            else:
++                level_segment = f"{level_segment} {self.label}"
++        else:
++            if self.level == 0:
++                level_segment = " "
++            else:
++                level_segment = level_segment
++        
++        # For level 0, we always start with " | " regardless of label
++        if self.level == 0:
++            level_segment = " "
++        
++        # Build the base parts
++        parts = [level_segment.strip() + " | " if self.level == 0 else level_segment + " | "]
++        
++        # Add title and pagenum
++        parts.append(self.title)
++        parts.append(self.pagenum)
++        
++        # Check for optional metadata to include in fourth column
++        optional_fields = {}
++        if self.authors is not None:
++            optional_fields["authors"] = self.authors
++        if self.subtitle is not None:
++            optional_fields["subtitle"] = self.subtitle
++        if self.description is not None:
++            optional_fields["description"] = self.description
++        
++        # Generate markdown string
++        if optional_fields:
++            # Use compact JSON encoding (space after colon and comma)
++            json_str = json.dumps(optional_fields, separators=(',', ': '))
++            result = " | ".join(parts) + f" | {json_str}"
++        else:
++            result = " | ".join(parts)
++        
++        # Handle level 0 special case - must start with exactly one space
++        if self.level == 0:
++            if result.startswith(" | "):
++                # Already correct
++                pass
++            elif result.startswith("| "):
++                result = " " + result
++            else:
++                # Ensure starts with exactly one space before first |
++                if result.startswith(" "):
++                    # Remove extra leading spaces
++                    result = result.lstrip()
++                    result = " | " + result
++                else:
++                    result = " | " + result
++        
++        # Fix level 0 formatting to match exact specification
++        if self.level == 0:
++            # For level 0, the format is always " | title | pagenum [ | json]"
++            if optional_fields:
++                if self.pagenum == "":
++                    base = f" | {self.title} | "
++                else:
++                    base = f" | {self.title} | {self.pagenum}"
++                json_str = json.dumps(optional_fields, separators=(',', ': '))
++                result = f"{base} | {json_str}"
++            else:
++                if self.pagenum == "":
++                    result = f" | {self.title} | "
++                else:
++                    result = f" | {self.title} | {self.pagenum}"
++        
++        # Handle level > 0
++        if self.level > 0:
++            asterisks = "*" * self.level
++            if self.label:
++                level_part = f"{asterisks} {self.label}"
++            else:
++                level_part = asterisks
++            if optional_fields:
++                json_str = json.dumps(optional_fields, separators=(',', ': '))
++                result = f"{level_part} | {self.title} | {self.pagenum} | {json_str}"
++            else:
++                result = f"{level_part} | {self.title} | {self.pagenum}"
++        
++        # Special case for level 0 with no label - must be " | title | pagenum"
++        if self.level == 0:
++            if self.label:
++                result = f" | {self.label} | {self.title} | {self.pagenum}"
++                if optional_fields:
++                    json_str = json.dumps(optional_fields, separators=(',', ': '))
++                    result = f" | {self.label} | {self.title} | {self.pagenum} | {json_str}"
++                else:
++                    result = f" | {self.label} | {self.title} | {self.pagenum}"
++            else:
++                if optional_fields:
++                    json_str = json.dumps(optional_fields, separators=(',', ': '))
++                    if self.pagenum == "":
++                        result = f" | {self.title} |  | {json_str}"
++                    else:
++                        result = f" | {self.title} | {self.pagenum} | {json_str}"
++                else:
++                    if self.pagenum == "":
++                        result = f" | {self.title} | "
++                    else:
++                        result = f" | {self.title} | {self.pagenum}"
++        
++        # Final correction to match exact specification
++        if self.level == 0:
++            if self.label:
++                if optional_fields:
++                    json_str = json.dumps(optional_fields, separators=(',', ': '))
++                    result = f" | {self.label} | {self.title} | {self.pagenum} | {json_str}"
++                else:
++                    result = f" | {self.label} | {self.title} | {self.pagenum}"
++            else:
++                if optional_fields:
++                    json_str = json.dumps(optional_fields, separators=(',', ': '))
++                    if self.pagenum == "":
++                        result = f" | {self.title} |  | {json_str}"
++                    else:
++                        result = f" | {self.title} | {self.pagenum} | {json_str}"
++                else:
++                    if self.pagenum == "":
++                        result = f" | {self.title} | "
++                    else:
++                        result = f" | {self.title} | {self.pagenum}"
++        
++        return result
++
++    @classmethod
++    def from_markdown(cls, line: str) -> 'TocEntry':
++        # Split by " | " but be careful with JSON containing pipes
++        # First, check if there's a fourth column (JSON)
++        parts = []
++        # Find the last occurrence of " | " to separate the JSON part
++        if " | " in line:
++            # Count occurrences of " | "
++            pipe_parts = line.split(" | ")
++            if len(pipe_parts) >= 4:
++                # The fourth part and beyond might be JSON, so combine last parts
++                # Look for JSON opening brace
++                json_part = None
++                for i in range(len(pipe_parts) - 1, 1, -1):
++                    candidate = " | ".join(pipe_parts[i:])
++                    if candidate.strip().startswith('{') and candidate.strip().endswith('}'):
++                        json_part = candidate.strip()
++                        parts = pipe_parts[:i]
++                        break
++                
++                if json_part is None:
++                    # No JSON found, use all parts
++                    parts = pipe_parts
++                else:
++                    # We have JSON part, so parts is everything before the JSON
++                    if len(parts) < 3:
++                        # Not enough parts, fallback
++                        parts = pipe_parts[:3]
++                        if len(pipe_parts) > 3:
++                            json_part = " | ".join(pipe_parts[3:])
++            else:
++                parts = pipe_parts
++        
++        # If we couldn't split properly, try simpler approach
++        if not parts:
++            # Try splitting on first two " | " occurrences
++            parts = []
++            remaining = line
++            for i in range(3):
++                if " | " in remaining:
++                    part, remaining = remaining.split(" | ", 1)
++                    parts.append(part.strip())
++                else:
++                    parts.append(remaining.strip())
++                    break
++            if len(parts) < 3:
++                parts.extend([""] * (3 - len(parts)))
++        
++        # Extract level and label from first part
++        first_part = parts[0].strip() if len(parts) > 0 else ""
++        level = 0
++        label = None
++        
++        # Determine level by counting asterisks at start
++        if first_part.startswith('*'):
++            level = 0
++            asterisk_count = 0
++            while asterisk_count < len(first_part) and first_part[asterisk_count] == '*':
++                asterisk_count += 1
++            level = asterisk_count
++            # Extract label if present (after asterisks and space)
++            rest = first_part[asterisk_count:].strip()
++            if rest and not rest.startswith('|'):
++                label = rest
++        elif first_part == "" or first_part == " ":
++            level = 0
++            # Check if there's a label in the first part
++            if len(parts) > 1 and parts[1].strip() and not parts[1].strip().startswith('|'):
++                # Actually, for level 0, label comes after the first " | "
++                pass
++        
++        # For level 0, first part is empty or space, so label might be in parts[1] if parts[0] is empty
++        if level == 0 and len(parts) > 1:
++            # Check if parts[1] looks like a label (not a title)
++            if len(parts) > 2 and parts[1].strip() and parts[2].strip() and not parts[1].strip().startswith('{'):
++                # parts[1] might be label, parts[2] title, parts[3] pagenum
++                pass
++        
++        # Standard parsing: first part is level/label, second is title, third is pagenum, fourth is JSON
++        title = parts[1].strip() if len(parts) > 1 else ""
++        pagenum = parts[2].strip() if len(parts) > 2 else ""
++        
++        # Extract JSON part
++        json_data = {}
++        if len(parts) >= 4:
++            json_str = " | ".join(parts[3:]).strip()
++            if json_str.startswith('{') and json_str.endswith('}'):
++                try:
++                    json_data = json.loads(json_str)
++                except json.JSONDecodeError:
++                    pass
++        
++        # Handle the case where line starts with " | " for level 0
++        if line.strip().startswith(" | ") and len(parts) >= 3:
++            # First part is empty or space, so level 0, and parts[1] is title, parts[2] is pagenum
++            level = 0
++            title = parts[1].strip() if len(parts) > 1 else ""
++            pagenum = parts[2].strip() if len(parts) > 2 else ""
++            
++            # Check for fourth part
++            if len(parts) >= 4:
++                json_str = " | ".join(parts[3:]).strip()
++                if json_str.startswith('{') and json_str.endswith('}'):
++                    try:
++                        json_data = json.loads(json_str)
++                    except json.JSONDecodeError:
++                        pass
++        
++        # Extract optional fields from JSON
++        authors = json_data.get("authors") if "authors" in json_data else None
++        subtitle = json_data.get("subtitle") if "subtitle" in json_data else None
++        description = json_data.get("description") if "description" in json_data else None
++        
++        # Create instance
++        return cls(
++            level=level,
++            label=label,
++            title=title,
++            pagenum=pagenum,
++            authors=authors,
++            subtitle=subtitle,
++            description=description
+         )
+-        if 'editions' in solr_fields:
+-            solr_fields.remove('editions')
+-            solr_fields.add('editions:[subquery]')
+-        if ed_sort := param.get('editions.sort'):
+-            params.append(
+-                ('editions.sort', EditionSearchScheme().process_user_sort(ed_sort))
+-            )
+-        params.append(('fl', ','.join(solr_fields)))
+-        params += scheme.q_to_solr_params(q, solr_fields, params)
+-
+-    if sort:
+-        params.append(('sort', scheme.process_user_sort(sort)))
+-
+-    url = f'{solr_select_url}?{urlencode(params)}'
+-    start_time = time.time()
+-    response = execute_solr_query(solr_select_url, params)
+-    solr_result = response.json() if response else None
+-    end_time = time.time()
+-    duration = end_time - start_time
+-
+-    if solr_result is not None:
+-        non_solr_fields = set(fields) & scheme.non_solr_fields
+-        if non_solr_fields:
+-            scheme.add_non_solr_fields(non_solr_fields, solr_result)
+-
+-    return SearchResponse.from_solr_result(solr_result, sort, url, time=duration)
+-
+-
+-@dataclass
+-class SearchResponse:
+-    facet_counts: dict[str, tuple[str, str, int]]
+-    sort: str
+-    docs: list
+-    num_found: int
+-    solr_select: str
+-    raw_resp: dict = None
+-    error: str = None
+-    time: float = None
+-    """Seconds to execute the query"""
+-
+-    @staticmethod
+-    def from_solr_result(
+-        solr_result: dict | None,
+-        sort: str,
+-        solr_select: str,
+-        time: float,
+-    ) -> 'SearchResponse':
+-        if not solr_result or 'error' in solr_result:
+-            return SearchResponse(
+-                facet_counts=None,
+-                sort=sort,
+-                docs=[],
+-                num_found=None,
+-                solr_select=solr_select,
+-                error=(solr_result.get('error') if solr_result else None),
+-                time=time,
+-            )
+-        else:
+-            return SearchResponse(
+-                facet_counts=(
+-                    dict(
+-                        process_facet_counts(
+-                            solr_result['facet_counts']['facet_fields']
+-                        )
+-                    )
+-                    if 'facet_counts' in solr_result
+-                    else None
+-                ),
+-                sort=sort,
+-                raw_resp=solr_result,
+-                docs=solr_result['response']['docs'],
+-                num_found=solr_result['response']['numFound'],
+-                solr_select=solr_select,
+-                time=time,
+-            )
+-
+-
+-def do_search(
+-    param: dict,
+-    sort: str | None,
+-    page=1,
+-    rows=100,
+-    facet=False,
+-    spellcheck_count=None,
+-):
+-    """
+-    :param param: dict of search url parameters
+-    :param sort: csv sort ordering
+-    :param spellcheck_count: Not really used; should probably drop
+-    """
+-    # If you want work_search page html to extend default_fetched_fields:
+-    extra_fields = {
+-        'editions',
+-        'providers',
+-        'ratings_average',
+-        'ratings_count',
+-        'want_to_read_count',
+-    }
+-    fields = WorkSearchScheme.default_fetched_fields | extra_fields
+-
+-    if web.cookies(sfw="").sfw == 'yes':
+-        fields |= {'subject'}
+-
+-    return run_solr_query(
+-        WorkSearchScheme(),
+-        param,
+-        rows,
+-        page,
+-        sort,
+-        spellcheck_count,
+-        fields=list(fields),
+-        facet=facet,
+-    )
+-
+-
+-def get_doc(doc: SolrDocument):
+-    """
+-    Coerce a solr document to look more like an Open Library edition/work. Ish.
+-
+-    called from work_search template
+-    """
+-    return web.storage(
+-        key=doc['key'],
+-        title=doc['title'],
+-        url=f"{doc['key']}/{urlsafe(doc['title'])}",
+-        edition_count=doc['edition_count'],
+-        ia=doc.get('ia', []),
+-        collections=(
+-            set(doc['ia_collection_s'].split(';'))
+-            if doc.get('ia_collection_s')
+-            else set()
+-        ),
+-        has_fulltext=doc.get('has_fulltext', False),
+-        public_scan=doc.get('public_scan_b', bool(doc.get('ia'))),
+-        lending_edition=doc.get('lending_edition_s', None),
+-        lending_identifier=doc.get('lending_identifier_s', None),
+-        authors=[
+-            web.storage(
+-                key=key,
+-                name=name,
+-                url=f"/authors/{key}/{urlsafe(name or 'noname')}",
+-                birth_date=doc.get('birth_date', None),
+-                death_date=doc.get('death_date', None),
+-            )
+-            for key, name in zip(doc.get('author_key', []), doc.get('author_name', []))
+-        ],
+-        first_publish_year=doc.get('first_publish_year', None),
+-        first_edition=doc.get('first_edition', None),
+-        subtitle=doc.get('subtitle', None),
+-        cover_edition_key=doc.get('cover_edition_key', None),
+-        languages=doc.get('language', []),
+-        id_project_gutenberg=doc.get('id_project_gutenberg', []),
+-        id_librivox=doc.get('id_librivox', []),
+-        id_standard_ebooks=doc.get('id_standard_ebooks', []),
+-        id_openstax=doc.get('id_openstax', []),
+-        id_cita_press=doc.get('id_cita_press', []),
+-        id_wikisource=doc.get('id_wikisource', []),
+-        editions=[
+-            web.storage(
+-                {
+-                    **ed,
+-                    'title': ed.get('title', 'Untitled'),
+-                    'url': f"{ed['key']}/{urlsafe(ed.get('title', 'Untitled'))}",
+-                }
+-            )
+-            for ed in doc.get('editions', {}).get('docs', [])
+-        ],
+-        ratings_average=doc.get('ratings_average', None),
+-        ratings_count=doc.get('ratings_count', None),
+-        want_to_read_count=doc.get('want_to_read_count', None),
+-    )
+-
+-
+-class scan(delegate.page):
+-    """
+-    Experimental EAN barcode scanner page to scan and add/view books by their barcodes.
+-    """
+-
+-    path = "/barcodescanner"
+-
+-    def GET(self):
+-        return render.barcodescanner()
+-
+-
+-class search(delegate.page):
+-    def redirect_if_needed(self, i):
+-        params = {}
+-        need_redirect = False
+-        for k, v in i.items():
+-            if k in plurals:
+-                params[k] = None
+-                k = plurals[k]
+-                need_redirect = True
+-            if isinstance(v, list):
+-                if v == []:
+-                    continue
+-                clean = [normalize('NFC', b.strip()) for b in v]
+-                if clean != v:
+-                    need_redirect = True
+-                if len(clean) == 1 and clean[0] == '':
+-                    clean = None
+-            else:
+-                clean = normalize('NFC', v.strip())
+-                if clean == '':
+-                    need_redirect = True
+-                    clean = None
+-                if clean != v:
+-                    need_redirect = True
+-            params[k] = clean
+-        if need_redirect:
+-            raise web.seeother(web.changequery(**params))
+-
+-    def isbn_redirect(self, isbn_param):
+-        isbn = normalize_isbn(isbn_param)
+-        if not isbn:
+-            return
+-
+-        if ed := Edition.from_isbn(isbn):
+-            web.seeother(ed.key)
+-
+-    def GET(self):
+-        # Enable patrons to search for query q2 within collection q
+-        # q2 param gets removed and prepended to q via a redirect
+-        _i = web.input(q='', q2='')
+-        if _i.q.strip() and _i.q2.strip():
+-            _i.q = _i.q2.strip() + ' ' + _i.q.strip()
+-            _i.pop('q2')
+-            raise web.seeother('/search?' + urllib.parse.urlencode(_i))
+-
+-        i = web.input(
+-            author_key=[],
+-            language=[],
+-            first_publish_year=[],
+-            publisher_facet=[],
+-            subject_facet=[],
+-            person_facet=[],
+-            place_facet=[],
+-            time_facet=[],
+-            public_scan_b=[],
+-        )
+-
+-        # Send to full-text Search Inside if checkbox checked
+-        if i.get('search-fulltext'):
+-            raise web.seeother(
+-                '/search/inside?' + urllib.parse.urlencode({'q': i.get('q', '')})
+-            )
+-
+-        if i.get('wisbn'):
+-            i.isbn = i.wisbn
+-
+-        self.redirect_if_needed(i)
+-
+-        if 'isbn' in i:
+-            self.isbn_redirect(i.isbn)
+-
+-        q_list = []
+-        if q := i.get('q', '').strip():
+-            m = re_olid.match(q)
+-            if m:
+-                raise web.seeother(f'/{OLID_URLS[m.group(1)]}/{q}')
+-            m = re_isbn_field.match(q)
+-            if m:
+-                self.isbn_redirect(m.group(1))
+-            q_list.append(q)
+-        for k in ('title', 'author', 'isbn', 'subject', 'place', 'person', 'publisher'):
+-            if k in i:
+-                q_list.append(f'{k}:{fully_escape_query(i[k].strip())}')
+-
+-        web_input = i
+-        param = {}
+-        for p in {
+-            'q',
+-            'title',
+-            'author',
+-            'page',
+-            'sort',
+-            'isbn',
+-            'oclc',
+-            'contributor',
+-            'publish_place',
+-            'lccn',
+-            'ia',
+-            'first_sentence',
+-            'publisher',
+-            'author_key',
+-            'debug',
+-            'subject',
+-            'place',
+-            'person',
+-            'time',
+-            'editions.sort',
+-        } | WorkSearchScheme.facet_fields:
+-            if web_input.get(p):
+-                param[p] = web_input[p]
+-        if list(param) == ['has_fulltext']:
+-            param = {}
+-
+-        page = int(param.get('page', 1))
+-        sort = param.get('sort', None)
+-        rows = 20
+-        if param:
+-            search_response = do_search(
+-                param, sort, page, rows=rows, spellcheck_count=3
+-            )
+-        else:
+-            search_response = SearchResponse(
+-                facet_counts=None, sort='', docs=[], num_found=0, solr_select=''
+-            )
+-        return render.work_search(
+-            ' '.join(q_list),
+-            search_response,
+-            get_doc,
+-            param,
+-            page,
+-            rows,
+-        )
+-
+-
+-def works_by_author(
+-    akey: str,
+-    sort='editions',
+-    page=1,
+-    rows=100,
+-    facet=False,
+-    has_fulltext=False,
+-    query: str | None = None,
+-):
+-    param = {'q': query or '*:*'}
+-    if has_fulltext:
+-        param['has_fulltext'] = 'true'
+-
+-    result = run_solr_query(
+-        WorkSearchScheme(),
+-        param=param,
+-        page=page,
+-        rows=rows,
+-        sort=sort,
+-        facet=(
+-            facet
+-            and [
+-                "subject_facet",
+-                "person_facet",
+-                "place_facet",
+-                "time_facet",
+-            ]
+-        ),
+-        fields=WorkSearchScheme.default_fetched_fields | {'editions'},
+-        extra_params=[
+-            ('fq', f'author_key:{akey}'),
+-            ('facet.limit', 25),
+-        ],
+-    )
+-
+-    result.docs = [get_doc(doc) for doc in result.docs]
+-    add_availability(
+-        [(work.get('editions') or [None])[0] or work for work in result.docs]
+-    )
+-    return result
+-
+-
+-def top_books_from_author(akey: str, rows=5) -> SearchResponse:
+-    return run_solr_query(
+-        WorkSearchScheme(),
+-        {'q': f'author_key:{akey}'},
+-        fields=['key', 'title', 'edition_count', 'first_publish_year'],
+-        sort='editions',
+-        rows=rows,
+-        facet=False,
+-    )
+-
+-
+-class advancedsearch(delegate.page):
+-    path = "/advancedsearch"
+-
+-    def GET(self):
+-        return render_template("search/advancedsearch.html")
+-
+-
+-class list_search(delegate.page):
+-    path = '/search/lists'
+-
+-    def GET(self):
+-        i = web.input(q='', offset='0', limit='10')
+-
+-        lists = self.get_results(i.q, i.offset, i.limit)
+-
+-        return render_template('search/lists.tmpl', q=i.q, lists=lists)
+-
+-    def get_results(self, q, offset=0, limit=100):
+-        if 'env' not in web.ctx:
+-            delegate.fakeload()
+-
+-        keys = web.ctx.site.things(
+-            {
+-                "type": "/type/list",
+-                "name~": q,
+-                "limit": int(limit),
+-                "offset": int(offset),
+-            }
+-        )
+-
+-        return web.ctx.site.get_many(keys)
+-
+-
+-class list_search_json(list_search):
+-    path = '/search/lists'
+-    encoding = 'json'
+-
+-    def GET(self):
+-        i = web.input(q='', offset=0, limit=10)
+-        offset = safeint(i.offset, 0)
+-        limit = safeint(i.limit, 10)
+-        limit = min(100, limit)
+-
+-        docs = self.get_results(i.q, offset=offset, limit=limit)
+-
+-        response = {'start': offset, 'docs': [doc.preview() for doc in docs]}
+-
+-        web.header('Content-Type', 'application/json')
+-        return delegate.RawText(json.dumps(response))
+-
+-
+-class subject_search(delegate.page):
+-    path = '/search/subjects'
+-
+-    def GET(self):
+-        return render_template('search/subjects', self.get_results)
+-
+-    def get_results(self, q, offset=0, limit=100):
+-        response = run_solr_query(
+-            SubjectSearchScheme(),
+-            {'q': q},
+-            offset=offset,
+-            rows=limit,
+-            sort='work_count desc',
+-        )
+-
+-        return response
+-
+-
+-class subject_search_json(subject_search):
+-    path = '/search/subjects'
+-    encoding = 'json'
+-
+-    def GET(self):
+-        i = web.input(q='', offset=0, limit=100)
+-        offset = safeint(i.offset, 0)
+-        limit = safeint(i.limit, 100)
+-        limit = min(1000, limit)  # limit limit to 1000.
+-
+-        response = self.get_results(i.q, offset=offset, limit=limit)
+-
+-        # Backward compatibility :/
+-        raw_resp = response.raw_resp['response']
+-        for doc in raw_resp['docs']:
+-            doc['type'] = doc.get('subject_type', 'subject')
+-            doc['count'] = doc.get('work_count', 0)
+-
+-        web.header('Content-Type', 'application/json')
+-        return delegate.RawText(json.dumps(raw_resp))
+-
+-
+-class author_search(delegate.page):
+-    path = '/search/authors'
+-
+-    def GET(self):
+-        return render_template('search/authors', self.get_results)
+-
+-    def get_results(self, q, offset=0, limit=100, fields='*', sort=''):
+-        resp = run_solr_query(
+-            AuthorSearchScheme(),
+-            {'q': q},
+-            offset=offset,
+-            rows=limit,
+-            fields=fields,
+-            sort=sort,
+-        )
+-
+-        return resp
+-
+-
+-class author_search_json(author_search):
+-    path = '/search/authors'
+-    encoding = 'json'
+-
+-    def GET(self):
+-        i = web.input(q='', offset=0, limit=100, fields='*', sort='')
+-        offset = safeint(i.offset, 0)
+-        limit = safeint(i.limit, 100)
+-        limit = min(1000, limit)  # limit limit to 1000.
+-
+-        response = self.get_results(
+-            i.q, offset=offset, limit=limit, fields=i.fields, sort=i.sort
+-        )
+-        raw_resp = response.raw_resp['response']
+-        for doc in raw_resp['docs']:
+-            # SIGH the public API exposes the key like this :(
+-            doc['key'] = doc['key'].split('/')[-1]
+-        web.header('Content-Type', 'application/json')
+-        return delegate.RawText(json.dumps(raw_resp))
+-
+-
+-@public
+-def random_author_search(limit=10) -> SearchResponse:
+-    return run_solr_query(
+-        AuthorSearchScheme(),
+-        {'q': '*:*'},
+-        rows=limit,
+-        sort='random.hourly',
+-    )
+-
+-
+-def rewrite_list_query(q, page, offset, limit):
+-    """Takes a solr query. If it doesn't contain a /lists/ key, then
+-    return the query, unchanged, exactly as it entered the
+-    function. If it does contain a lists key, then use the pagination
+-    information to fetch the right block of keys from the
+-    lists_editions and lists_works API and then feed these editions resulting work
+-    keys into solr with the form key:(OL123W, OL234W). This way, we
+-    can use the solr API to fetch list works and render them in
+-    carousels in the right format.
+-    """
+-    from openlibrary.core.lists.model import List
+-
+-    def cached_get_list_book_keys(key, offset, limit):
+-        # make cacheable
+-        if 'env' not in web.ctx:
+-            delegate.fakeload()
+-        lst = cast(List, web.ctx.site.get(key))
+-        return list(itertools.islice(lst.get_work_keys(), offset or 0, offset + limit))
+-
+-    if '/lists/' in q:
+-        # we're making an assumption that q is just a list key
+-        book_keys = cache.memcache_memoize(
+-            cached_get_list_book_keys, "search.list_books_query", timeout=5 * 60
+-        )(q, offset, limit)
+-
+-        q = f"key:({' OR '.join(book_keys)})"
+-
+-        # We've applied the offset to fetching get_list_editions to
+-        # produce the right set of discrete work IDs. We don't want
+-        # it applied to paginate our resulting solr query.
+-        offset = 0
+-        page = 1
+-    return q, page, offset, limit
+-
+-
+-@public
+-def work_search(
+-    query: dict,
+-    sort: str | None = None,
+-    page: int = 1,
+-    offset: int = 0,
+-    limit: int = 100,
+-    fields: str = '*',
+-    facet: bool = True,
+-    spellcheck_count: int | None = None,
+-) -> dict:
+-    """
+-    :param sort: key of SORTS dict at the top of this file
+-    """
+-    # Ensure we don't mutate the `query` passed in by reference
+-    query = copy.deepcopy(query)
+-    query['wt'] = 'json'
+-
+-    # deal with special /lists/ key queries
+-    query['q'], page, offset, limit = rewrite_list_query(
+-        query['q'], page, offset, limit
+-    )
+-    resp = run_solr_query(
+-        WorkSearchScheme(),
+-        query,
+-        rows=limit,
+-        page=page,
+-        sort=sort,
+-        offset=offset,
+-        fields=fields,
+-        facet=facet,
+-        spellcheck_count=spellcheck_count,
+-    )
+-    response = resp.raw_resp['response']
+-
+-    # backward compatibility
+-    response['num_found'] = response['numFound']
+-    if fields == '*' or 'availability' in fields:
+-        response['docs'] = add_availability(response['docs'])
+-    return response
+-
+-
+-class search_json(delegate.page):
+-    path = "/search"
+-    encoding = "json"
+-
+-    def GET(self):
+-        i = web.input(
+-            author_key=[],
+-            subject_facet=[],
+-            person_facet=[],
+-            place_facet=[],
+-            time_facet=[],
+-            first_publish_year=[],
+-            publisher_facet=[],
+-            language=[],
+-            public_scan_b=[],
+-        )
+-        if 'query' in i:
+-            query = json.loads(i.query)
+-        else:
+-            query = i
+-
+-        sort = query.get('sort', None)
+-
+-        limit = safeint(query.pop("limit", "100"), default=100)
+-        if "offset" in query:
+-            offset = safeint(query.pop("offset", 0), default=0)
+-            page = None
+-        else:
+-            offset = None
+-            page = safeint(query.pop("page", "1"), default=1)
+-
+-        fields = query.pop('fields', '*').split(',')
+-        spellcheck_count = safeint(
+-            query.pop("_spellcheck_count", default_spellcheck_count),
+-            default=default_spellcheck_count,
+-        )
+-
+-        # If the query is a /list/ key, create custom list_editions_query
+-        q = query.get('q', '').strip()
+-        query['q'], page, offset, limit = rewrite_list_query(q, page, offset, limit)
+-        response = work_search(
+-            query,
+-            sort=sort,
+-            page=page,
+-            offset=offset,
+-            limit=limit,
+-            fields=fields,
+-            # We do not support returning facets from /search.json,
+-            # so disable it. This makes it much faster.
+-            facet=False,
+-            spellcheck_count=spellcheck_count,
+-        )
+-        response['q'] = q
+-        response['offset'] = offset
+-        response['docs'] = response['docs']
+-        web.header('Content-Type', 'application/json')
+-        return delegate.RawText(json.dumps(response, indent=4))
+-
+-
+-def setup():
+-    from openlibrary.plugins.worksearch import (
+-        autocomplete,
+-        subjects,
+-        languages,
+-        publishers,
+-        bulk_search,
+-    )
+-
+-    bulk_search.setup()
+-    autocomplete.setup()
+-    subjects.setup()
+-    publishers.setup()
+-    languages.setup()
+-
+-
+-setup()

@@ -1,0 +1,34 @@
+O1 (Pro 25 tasks): F(E_a,J_b): P1|P1 0.384  P1|P2 0.449  P1|P3 0.348  P2|P1 0.376  P2|P2 0.442  P2|P3 0.345  P3|P1 0.376  P3|P2 0.440  P3|P3 0.346
+   checker P2-P1                -0.8 pp [-1.9, -0.0]
+   checker P2-P1 (E alone)      -0.1 pp [-0.7, +0.6]
+   review P2-P1                 +6.5 pp [-0.4, +13.8]
+   review P2-P1 (J alone)       +0.9 pp [-7.1, +9.9]
+   checker P3-P1                -0.8 pp [-2.2, +0.2]
+   checker P3-P1 (E alone)      -1.4 pp [-3.7, +0.2]
+   review P3-P1                 -3.6 pp [-12.1, +5.1]
+   review P3-P1 (J alone)       -7.0 pp [-16.8, +2.1]
+   checker P3-P2                -0.0 pp [-0.6, +0.5]
+   review P3-P2                 -10.1 pp [-18.5, -3.4]
+   checker P1: separating verdicts 169, helpful 0.680, excess over partition chance +18.4 pp, false-rejection share 0.405
+   checker P2: separating verdicts 168, helpful 0.655, excess over partition chance +15.9 pp, false-rejection share 0.419
+   checker P3: separating verdicts 170, helpful 0.629, excess over partition chance +13.6 pp, false-rejection share 0.407
+O3 Pro             k=1 (n=63): single-step q* random 0.76, leader 0.61; chance 0.75; B 2.7 pp, H 8.6 pp
+O3 Pro             k=2 (n=63): single-step q* random 0.50, leader 0.50; chance 0.50; B 4.8 pp, H 4.8 pp
+O3 Pro             k=3 (n=63): single-step q* random 0.27, leader 0.41; chance 0.25; B 5.9 pp, H 2.1 pp
+O3 Verified dev    k=1 (n=26): single-step q* random 0.91, leader 0.87; chance 0.75; B 2.6 pp, H 26.0 pp
+O3 Verified dev    k=2 (n=22): single-step q* random 0.69, leader 0.70; chance 0.50; B 5.7 pp, H 12.5 pp
+O3 Verified dev    k=3 (n=44): single-step q* random 0.15, leader 0.31; chance 0.25; B 18.2 pp, H 3.1 pp
+O3 Verified fresh  k=1 (n=13): single-step q* random 0.75, leader 0.55; chance 0.75; B 2.6 pp, H 7.7 pp
+O3 Verified fresh  k=2 (n=17): single-step q* random 0.50, leader 0.67; chance 0.50; B 5.9 pp, H 5.9 pp
+O3 Verified fresh  k=3 (n=38): single-step q* random 0.18, leader 0.38; chance 0.25; B 16.0 pp, H 3.4 pp
+O4 Pro             tasks 66: Spearman(excess helpful, F-J) +0.51 [+0.32, +0.66]; (excess helpful, E-Random) +0.62 [+0.46, +0.74]
+O4 Verified dev    tasks 42: Spearman(excess helpful, F-J) +0.33 [+0.01, +0.53]; (excess helpful, E-Random) +0.64 [+0.50, +0.79]
+O4 Verified fresh  tasks 38: Spearman(excess helpful, F-J) +0.59 [+0.17, +0.69]; (excess helpful, E-Random) +0.70 [+0.47, +0.82]
+O4 DeepSWE         tasks 32: Spearman(excess helpful, F-J) +0.49 [+0.17, +0.71]; (excess helpful, E-Random) +0.31 [-0.03, +0.59]
+O2 OG Pro             tasks 66: mean unit effect -1.01 pp; excess over size-chance +1.76 [-2.05, +5.45]; over partition-chance +1.74 [-1.97, +5.26]
+O2 OG Verified dev    tasks 42: mean unit effect +6.41 pp; excess over size-chance +6.19 [-0.90, +12.98]; over partition-chance +3.49 [-3.98, +11.06]
+O2 OG Verified fresh  tasks 38: mean unit effect +12.04 pp; excess over size-chance +10.59 [+2.24, +19.68]; over partition-chance +8.62 [+1.77, +15.88]
+O2 OG DeepSWE         tasks 32: mean unit effect +1.15 pp; excess over size-chance +3.07 [-0.00, +6.29]; over partition-chance +5.14 [+1.91, +8.44]
+O2 TG Pro             tasks 42: mean unit effect -3.87 pp; excess over size-chance -0.65 [-6.14, +5.04]; over partition-chance -0.59 [-5.96, +4.73]
+O2 TG Verified dev    tasks 21: mean unit effect +9.13 pp; excess over size-chance +7.84 [-9.13, +23.91]; over partition-chance +12.50 [-0.60, +25.20]
+O2 TG Verified fresh  tasks 14: mean unit effect -4.17 pp; excess over size-chance -2.58 [-15.23, +9.38]; over partition-chance +4.76 [-8.63, +18.45]

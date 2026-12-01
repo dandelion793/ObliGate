@@ -1,0 +1,45 @@
+/usr/local/lib/python3.11/site-packages/pytest_asyncio/plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.3.2, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, rerunfailures-14.0, asyncio-0.24.0, cov-4.1.0
+asyncio: mode=Mode.STRICT, default_loop_scope=None
+collected 7 items
+
+openlibrary/plugins/upstream/tests/test_obligate_m4.py sRRRFsRRRFRRRFss  [100%]
+
+=================================== FAILURES ===================================
+_____________ test_obligation_o02_addbook_sets_none_for_empty_toc ______________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:76: in test_obligation_o02_addbook_sets_none_for_empty_toc
+    edition = MockEdition()
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:69: in __init__
+    super().__init__()
+E   TypeError: Thing.__init__() missing 2 required positional arguments: 'site' and 'key'
+___________________ test_obligation_o04_tocentry_to_markdown ___________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:157: in test_obligation_o04_tocentry_to_markdown
+    assert entry.to_markdown() == " | Chapter 1 | 1"
+E   AttributeError: 'TocEntry' object has no attribute 'to_markdown'
+_____________________ test_obligation_o05_tocentry_to_dict _____________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:187: in test_obligation_o05_tocentry_to_dict
+    result = entry.to_dict()
+E   AttributeError: 'TocEntry' object has no attribute 'to_dict'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/babel/messages/checkers.py:160
+  /usr/local/lib/python3.11/site-packages/babel/messages/checkers.py:160: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import working_set
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] openlibrary/plugins/upstream/tests/test_obligate_m4.py:17: Required modules not available in current codebase
+SKIPPED [1] openlibrary/plugins/upstream/tests/test_obligate_m4.py:97: Required modules not available in current codebase
+SKIPPED [1] openlibrary/plugins/upstream/tests/test_obligate_m4.py:214: Required modules not available in current codebase
+SKIPPED [1] openlibrary/plugins/upstream/tests/test_obligate_m4.py:258: Required modules not available in current codebase
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o02_addbook_sets_none_for_empty_toc
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o04_tocentry_to_markdown
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o05_tocentry_to_dict
+=============== 3 failed, 4 skipped, 1 warning, 9 rerun in 0.17s ===============

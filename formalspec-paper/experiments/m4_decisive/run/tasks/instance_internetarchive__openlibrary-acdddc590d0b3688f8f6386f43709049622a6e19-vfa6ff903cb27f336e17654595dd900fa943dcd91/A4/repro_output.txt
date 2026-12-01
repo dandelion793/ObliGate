@@ -1,0 +1,144 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-6.2.4, py-1.10.0, pluggy-1.0.0.dev0
+rootdir: /app
+plugins: rerunfailures-10.0
+collected 8 items
+
+openlibrary/tests/solr/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRFRRRFR [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+________________ TestObligateM4.test_O01_constructor_parameters ________________
+openlibrary/tests/solr/test_obligate_m4.py:42: in test_O01_constructor_parameters
+    provider = BetterDataProvider(site=site, db=db, ia_db=ia_db)
+E   TypeError: __init__() got an unexpected keyword argument 'site'
+_________________ TestObligateM4.test_O02_caching_get_document _________________
+openlibrary/tests/solr/test_obligate_m4.py:59: in test_O02_caching_get_document
+    provider = BetterDataProvider()
+openlibrary/solr/data_provider.py:144: in __init__
+    self.db = get_db()
+/usr/local/lib/python3.9/site-packages/web/utils.py:510: in __call__
+    update(block=True)
+/usr/local/lib/python3.9/site-packages/web/utils.py:505: in update
+    self.cache[key] = (self.func(*args, **keywords), time.time())
+openlibrary/solr/process_stats.py:31: in get_db
+    return web.database(**web.config.db_parameters)
+E   TypeError: web.db.database() argument after ** must be a mapping, not NoneType
+_______________ TestObligateM4.test_O03_clear_cache_resets_cache _______________
+openlibrary/tests/solr/test_obligate_m4.py:78: in test_O03_clear_cache_resets_cache
+    provider = BetterDataProvider()
+openlibrary/solr/data_provider.py:144: in __init__
+    self.db = get_db()
+/usr/local/lib/python3.9/site-packages/web/utils.py:510: in __call__
+    update(block=True)
+/usr/local/lib/python3.9/site-packages/web/utils.py:505: in update
+    self.cache[key] = (self.func(*args, **keywords), time.time())
+openlibrary/solr/process_stats.py:31: in get_db
+    return web.database(**web.config.db_parameters)
+E   TypeError: web.db.database() argument after ** must be a mapping, not NoneType
+__________ TestObligateM4.test_O04_cache_observability_via_call_count __________
+openlibrary/tests/solr/test_obligate_m4.py:101: in test_O04_cache_observability_via_call_count
+    provider = BetterDataProvider()
+openlibrary/solr/data_provider.py:144: in __init__
+    self.db = get_db()
+/usr/local/lib/python3.9/site-packages/web/utils.py:510: in __call__
+    update(block=True)
+/usr/local/lib/python3.9/site-packages/web/utils.py:505: in update
+    self.cache[key] = (self.func(*args, **keywords), time.time())
+openlibrary/solr/process_stats.py:31: in get_db
+    return web.database(**web.config.db_parameters)
+E   TypeError: web.db.database() argument after ** must be a mapping, not NoneType
+_______ TestObligateM4.test_O03_clear_cache_works_on_LegacyDataProvider ________
+openlibrary/tests/solr/test_obligate_m4.py:125: in test_O03_clear_cache_works_on_LegacyDataProvider
+    assert hasattr(provider, 'clear_cache')
+E   AssertionError: assert False
+E    +  where False = hasattr(<openlibrary.solr.data_provider.LegacyDataProvider object at 0x70db3e328e20>, 'clear_cache')
+_______ TestObligateM4.test_O03_clear_cache_works_on_BetterDataProvider ________
+openlibrary/tests/solr/test_obligate_m4.py:138: in test_O03_clear_cache_works_on_BetterDataProvider
+    provider = BetterDataProvider()
+openlibrary/solr/data_provider.py:144: in __init__
+    self.db = get_db()
+/usr/local/lib/python3.9/site-packages/web/utils.py:510: in __call__
+    update(block=True)
+/usr/local/lib/python3.9/site-packages/web/utils.py:505: in update
+    self.cache[key] = (self.func(*args, **keywords), time.time())
+openlibrary/solr/process_stats.py:31: in get_db
+    return web.database(**web.config.db_parameters)
+E   TypeError: web.db.database() argument after ** must be a mapping, not NoneType
+___________ TestObligateM4.test_O01_constructor_with_site_parameter ____________
+openlibrary/tests/solr/test_obligate_m4.py:158: in test_O01_constructor_with_site_parameter
+    provider = BetterDataProvider(site=site)
+E   TypeError: __init__() got an unexpected keyword argument 'site'
+__________ TestObligateM4.test_O02_caching_works_across_multiple_keys __________
+openlibrary/tests/solr/test_obligate_m4.py:174: in test_O02_caching_works_across_multiple_keys
+    provider = BetterDataProvider()
+openlibrary/solr/data_provider.py:144: in __init__
+    self.db = get_db()
+/usr/local/lib/python3.9/site-packages/web/utils.py:510: in __call__
+    update(block=True)
+/usr/local/lib/python3.9/site-packages/web/utils.py:505: in update
+    self.cache[key] = (self.func(*args, **keywords), time.time())
+openlibrary/solr/process_stats.py:31: in get_db
+    return web.database(**web.config.db_parameters)
+E   TypeError: web.db.database() argument after ** must be a mapping, not NoneType
+=============================== warnings summary ===============================
+openlibrary/i18n/__init__.py:45
+  /app/openlibrary/i18n/__init__.py:45: DeprecationWarning: invalid escape sequence \$
+    cleaned_string = instring.replace('\$', '')
+
+../usr/local/lib/python3.9/site-packages/genshi/template/interpolation.py:34
+  /usr/local/lib/python3.9/site-packages/genshi/template/interpolation.py:34: DeprecationWarning: Flags not at the start of the expression '[uU]?[rR]?("""|\\\'\\\'\\' (truncated) but at position 994
+    token_re = re.compile('%s|%s(?s)' % (
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O01_constructor_parameters
+FAILED openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O02_caching_get_document
+FAILED openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O03_clear_cache_resets_cache
+FAILED openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O04_cache_observability_via_call_count
+FAILED openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O03_clear_cache_works_on_LegacyDataProvider
+FAILED openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O03_clear_cache_works_on_BetterDataProvider
+FAILED openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O01_constructor_with_site_parameter
+FAILED openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O02_caching_works_across_multiple_keys
+=================== 8 failed, 2 warnings, 24 rerun in 0.59s ====================
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-acdddc590d0b3688f8f6386f43709049622a6e19-vfa6ff903cb27f336e17654595dd90' locally
+internetarchive.openlibrary-internetarchive__openlibrary-acdddc590d0b3688f8f6386f43709049622a6e19-vfa6ff903cb27f336e17654595dd90: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+b73a592742ab: Already exists
+710d06b8662f: Already exists
+3a36dc9f4d24: Already exists
+ec33171339a0: Already exists
+4f4fb700ef54: Already exists
+4fc5668ae782: Already exists
+adb35bb15da1: Already exists
+3b451f4fe8aa: Already exists
+41c6ba6e0827: Already exists
+23117ce137ce: Already exists
+f0778f9620ce: Already exists
+12de92b120ca: Already exists
+2fb43410fdb1: Pulling fs layer
+e066664bf69b: Pulling fs layer
+00d00daa3f1a: Pulling fs layer
+0c1488434bab: Pulling fs layer
+ac52d9a52760: Pulling fs layer
+f065c220a5c6: Pulling fs layer
+0c1488434bab: Waiting
+ac52d9a52760: Waiting
+f065c220a5c6: Waiting
+2fb43410fdb1: Download complete
+e066664bf69b: Verifying Checksum
+e066664bf69b: Download complete
+2fb43410fdb1: Pull complete
+e066664bf69b: Pull complete
+00d00daa3f1a: Download complete
+ac52d9a52760: Download complete
+00d00daa3f1a: Pull complete
+0c1488434bab: Verifying Checksum
+0c1488434bab: Download complete
+0c1488434bab: Pull complete
+ac52d9a52760: Pull complete
+f065c220a5c6: Verifying Checksum
+f065c220a5c6: Download complete
+f065c220a5c6: Pull complete
+Digest: sha256:80f04575ba047a6ce3c2ba086a00340eec2f37df8a34550225cbb1e9d15548e7
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-acdddc590d0b3688f8f6386f43709049622a6e19-vfa6ff903cb27f336e17654595dd90

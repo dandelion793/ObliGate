@@ -1,0 +1,8 @@
+{
+ "task": "sympy__sympy-20916",
+ "dataset": "verified",
+ "relations": {},
+ "functions": [
+  "probe_mr1_unicode_subscript_greek"
+ ]
+}

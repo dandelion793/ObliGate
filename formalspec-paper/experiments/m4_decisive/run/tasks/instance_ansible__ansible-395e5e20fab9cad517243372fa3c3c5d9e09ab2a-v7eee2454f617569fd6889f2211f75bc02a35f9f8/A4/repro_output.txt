@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-6.2.5, py-1.10.0, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.4.0, forked-1.3.0, rerunfailures-10.2
+collected 8 items
+
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py R [ 12%]
+RRFRRRFRRRFRRRFRRRFRRRF.R                                                [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+__________ test_iterating_states_enum_exists_and_has_correct_members ___________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:16: in test_iterating_states_enum_exists_and_has_correct_members
+    from ansible.executor.play_iterator import IteratingStates
+E   ImportError: cannot import name 'IteratingStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:39: in test_iterating_states_enum_exists_and_has_correct_members
+    pytest.fail("IteratingStates enum not found in ansible.executor.play_iterator")
+E   Failed: IteratingStates enum not found in ansible.executor.play_iterator
+__________ test_failed_states_intflag_exists_and_has_correct_members ___________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:45: in test_failed_states_intflag_exists_and_has_correct_members
+    from ansible.executor.play_iterator import FailedStates
+E   ImportError: cannot import name 'FailedStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:67: in test_failed_states_intflag_exists_and_has_correct_members
+    pytest.fail("FailedStates IntFlag not found in ansible.executor.play_iterator")
+E   Failed: FailedStates IntFlag not found in ansible.executor.play_iterator
+_________ test_legacy_attribute_access_works_with_deprecation_warning __________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:74: in test_legacy_attribute_access_works_with_deprecation_warning
+    value = PlayIterator.ITERATING_TASKS
+E   Failed: DID NOT WARN. No warnings of type (<class 'DeprecationWarning'>,) was emitted. The list of emitted warnings is: [].
+_______________ test_hoststate_str_returns_readable_state_names ________________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:92: in test_hoststate_str_returns_readable_state_names
+    from ansible.executor.play_iterator import IteratingStates, FailedStates
+E   ImportError: cannot import name 'IteratingStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:118: in test_hoststate_str_returns_readable_state_names
+    pytest.fail("IteratingStates or FailedStates not available for testing __str__ behavior")
+E   Failed: IteratingStates or FailedStates not available for testing __str__ behavior
+______________ test_playiterator_state_transitions_use_new_enums _______________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:124: in test_playiterator_state_transitions_use_new_enums
+    from ansible.executor.play_iterator import IteratingStates, FailedStates
+E   ImportError: cannot import name 'IteratingStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:149: in test_playiterator_state_transitions_use_new_enums
+    pytest.fail("IteratingStates or FailedStates not available for testing state transitions")
+E   Failed: IteratingStates or FailedStates not available for testing state transitions
+___________________ test_hoststate_equality_with_enum_values ___________________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:155: in test_hoststate_equality_with_enum_values
+    from ansible.executor.play_iterator import IteratingStates, FailedStates
+E   ImportError: cannot import name 'IteratingStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:187: in test_hoststate_equality_with_enum_values
+    pytest.fail("IteratingStates or FailedStates not available for testing equality and bitwise operations")
+E   Failed: IteratingStates or FailedStates not available for testing equality and bitwise operations
+____________ test_hoststate_str_shows_enum_names_not_numeric_values ____________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:228: in test_hoststate_str_shows_enum_names_not_numeric_values
+    from ansible.executor.play_iterator import IteratingStates, FailedStates
+E   ImportError: cannot import name 'IteratingStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py:259: in test_hoststate_str_shows_enum_names_not_numeric_values
+    pytest.fail("Required enums not available for testing __str__ output format")
+E   Failed: Required enums not available for testing __str__ output format
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_meta_playiterator_redirects_legacy_attributes
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_iterating_states_enum_exists_and_has_correct_members
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_failed_states_intflag_exists_and_has_correct_members
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_legacy_attribute_access_works_with_deprecation_warning
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_str_returns_readable_state_names
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_playiterator_state_transitions_use_new_enums
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_equality_with_enum_values
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_str_shows_enum_names_not_numeric_values
+==================== 7 failed, 1 passed, 21 rerun in 0.67s =====================

@@ -1,0 +1,49 @@
+{
+  "attempt": 1,
+  "test_path": "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/iptables.py"
+    ],
+    "style_test_file": "test/integration/targets/ansible-doc/library/test_docs.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Add a 'destination_ports' parameter to the iptables module that accepts a list of ports or port ranges, allowing a single rule to target multiple destination ports. The parameter must have a default value of an empty list.\\n\\n- The functionality must use the iptables multiport module through the `append_match` and `append_csv` functions.\\n\\n- The parameter must be compatible only with the tcp, udp, udplite, dccp, and sctp protocols\""
+    }
+  ],
+  "test_obligations": {
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_compatibility": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_multiport_usage": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_default_value": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_parameter_type": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_protocol_restriction": "O01"
+  },
+  "fail_on_base": [
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_compatibility",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_default_value",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_multiport_usage",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_parameter_type",
+    "test/integration/targets/ansible-doc/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4_protocol_restriction"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-83fb24b923064d3576d473747ebbe62e4535c9e3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/modules/iptables.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 5570,
+    "completion_tokens": 1432,
+    "total_tokens": 7002
+  }
+}

@@ -1,0 +1,82 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-6.2.1, py-1.10.0, pluggy-0.13.1
+rootdir: /app
+plugins: forked-1.3.0, xdist-2.2.0, rerunfailures-9.1.1, cov-2.10.1, mock-3.5.1
+collected 6 items
+
+test/units/modules/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFR             [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+____ TestIptablesObligateM4.test_match_set_and_flags_required_together_O01 _____
+test/units/modules/test_obligate_m4.py:41: in test_match_set_and_flags_required_together_O01
+    self.assertIn('match_set and match_set_flags must both be specified', result.exception.args[0]['msg'])
+E   AssertionError: 'match_set and match_set_flags must both be specified' not found in 'Unsupported parameters for (basic.py) module: match_set Supported parameters include: action, chain, comment, ctstate, destination, destination_port, destination_ports, dst_range, flush, fragment, gateway, gid_owner, goto, icmp_type, in_interface, ip_version, jump, limit, limit_burst, log_level, log_prefix, match, out_interface, policy, protocol, reject_with, rule_num, set_counters, set_dscp_mark, set_dscp_mark_class, source, source_port, src_range, state, syn, table, tcp_flags, to_destination, to_ports, to_source, uid_owner, wait'
+_________ TestIptablesObligateM4.test_match_set_flags_valid_values_O01 _________
+test/units/modules/test_obligate_m4.py:70: in test_match_set_flags_valid_values_O01
+    iptables.main()
+lib/ansible/modules/iptables.py:679: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:736: in __init__
+    self._check_arguments()
+lib/ansible/module_utils/basic.py:1573: in _check_arguments
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: match_set, match_set_flags Supported parameters include: action, chain, comment, ctstate, destination, destination_port, destination_ports, dst_range, flush, fragment, gateway, gid_owner, goto, icmp_type, in_interface, ip_version, jump, limit, limit_burst, log_level, log_prefix, match, out_interface, policy, protocol, reject_with, rule_num, set_counters, set_dscp_mark, set_dscp_mark_class, source, source_port, src_range, state, syn, table, tcp_flags, to_destination, to_ports, to_source, uid_owner, wait', 'failed': True}
+__________ TestIptablesObligateM4.test_match_set_rule_generation_O01 ___________
+test/units/modules/test_obligate_m4.py:100: in test_match_set_rule_generation_O01
+    iptables.main()
+lib/ansible/modules/iptables.py:679: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:736: in __init__
+    self._check_arguments()
+lib/ansible/module_utils/basic.py:1573: in _check_arguments
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: match_set, match_set_flags Supported parameters include: action, chain, comment, ctstate, destination, destination_port, destination_ports, dst_range, flush, fragment, gateway, gid_owner, goto, icmp_type, in_interface, ip_version, jump, limit, limit_burst, log_level, log_prefix, match, out_interface, policy, protocol, reject_with, rule_num, set_counters, set_dscp_mark, set_dscp_mark_class, source, source_port, src_range, state, syn, table, tcp_flags, to_destination, to_ports, to_source, uid_owner, wait', 'failed': True}
+___________ TestIptablesObligateM4.test_match_set_with_inversion_O01 ___________
+test/units/modules/test_obligate_m4.py:196: in test_match_set_with_inversion_O01
+    iptables.main()
+lib/ansible/modules/iptables.py:679: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:736: in __init__
+    self._check_arguments()
+lib/ansible/module_utils/basic.py:1573: in _check_arguments
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: match_set, match_set_flags Supported parameters include: action, chain, comment, ctstate, destination, destination_port, destination_ports, dst_range, flush, fragment, gateway, gid_owner, goto, icmp_type, in_interface, ip_version, jump, limit, limit_burst, log_level, log_prefix, match, out_interface, policy, protocol, reject_with, rule_num, set_counters, set_dscp_mark, set_dscp_mark_class, source, source_port, src_range, state, syn, table, tcp_flags, to_destination, to_ports, to_source, uid_owner, wait', 'failed': True}
+_________ TestIptablesObligateM4.test_match_set_with_other_options_O01 _________
+test/units/modules/test_obligate_m4.py:138: in test_match_set_with_other_options_O01
+    iptables.main()
+lib/ansible/modules/iptables.py:679: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:736: in __init__
+    self._check_arguments()
+lib/ansible/module_utils/basic.py:1573: in _check_arguments
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: match_set, match_set_flags Supported parameters include: action, chain, comment, ctstate, destination, destination_port, destination_ports, dst_range, flush, fragment, gateway, gid_owner, goto, icmp_type, in_interface, ip_version, jump, limit, limit_burst, log_level, log_prefix, match, out_interface, policy, protocol, reject_with, rule_num, set_counters, set_dscp_mark, set_dscp_mark_class, source, source_port, src_range, state, syn, table, tcp_flags, to_destination, to_ports, to_source, uid_owner, wait', 'failed': True}
+_______ TestIptablesObligateM4.test_match_set_without_explicit_match_O01 _______
+test/units/modules/test_obligate_m4.py:224: in test_match_set_without_explicit_match_O01
+    iptables.main()
+lib/ansible/modules/iptables.py:679: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:736: in __init__
+    self._check_arguments()
+lib/ansible/module_utils/basic.py:1573: in _check_arguments
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: match_set, match_set_flags Supported parameters include: action, chain, comment, ctstate, destination, destination_port, destination_ports, dst_range, flush, fragment, gateway, gid_owner, goto, icmp_type, in_interface, ip_version, jump, limit, limit_burst, log_level, log_prefix, match, out_interface, policy, protocol, reject_with, rule_num, set_counters, set_dscp_mark, set_dscp_mark_class, source, source_port, src_range, state, syn, table, tcp_flags, to_destination, to_ports, to_source, uid_owner, wait', 'failed': True}
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_match_set_and_flags_required_together_O01
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_match_set_flags_valid_values_O01
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_match_set_rule_generation_O01
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_match_set_with_inversion_O01
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_match_set_with_other_options_O01
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_match_set_without_explicit_match_O01
+========================= 6 failed, 18 rerun in 1.21s ==========================

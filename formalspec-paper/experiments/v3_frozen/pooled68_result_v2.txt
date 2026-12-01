@@ -1,0 +1,18 @@
+tasks evaluated 68 / 68; missing probes []; with TestGRAD result 52
+tasks with probe evidence: generic 28, union 38
+  Random          0.592
+  J               0.509
+  E_generic       0.623
+  F(E_generic,J)  0.564
+  E_union         0.631
+  F(E_union,J)    0.571
+  TestGRAD        0.595   (on 52 tasks; F(E_union,J) on same: 0.575, Random 0.587)
+H1: F(E_union,J) - Random: -0.021 [-0.123, +0.077] -> NOT CONFIRMED   (n=68)
+H2: F(E_union,J) - TestGRAD: -0.019 [-0.139, +0.103] -> NOT CONFIRMED   (n=52)
+H3: F(E_union,J) - F(E_generic,J): +0.007 [-0.049, +0.061] -> CONSISTENT   (n=68)
+post hoc (not a hypothesis): E_union - Random: +0.039 [-0.039, +0.118]
+  1 of 4 correct (n=13): Random 0.250  E_union 0.449  F(E_union,J) 0.346
+  2 of 4 correct (n=17): Random 0.500  E_union 0.422  F(E_union,J) 0.363
+  3 of 4 correct (n=38): Random 0.750  E_union 0.787  F(E_union,J) 0.741
+probe-generation prompt tokens per task (both sets): mean 24,159
+TestGRAD tokens per task: prompt 170,542, completion 13,405; wall 489 s

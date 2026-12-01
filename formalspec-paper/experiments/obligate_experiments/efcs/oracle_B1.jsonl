@@ -1,0 +1,45 @@
+{"instance_id": "astropy__astropy-14182", "probe": "probe_b1g0_12_data_start_line_calculation", "tag": "O02 [A vs B ", "samples": [], "checker_ok": ["RET 3"]}
+{"instance_id": "astropy__astropy-14182", "probe": "probe_b1g1_13_rst_write_method_behavior", "tag": "O05 [A vs B ", "samples": [], "checker_ok": ["RET {\"has_getattr\": true, \"has_idx_var\": false, \"has_separator_pos\": true, \"has_start_line\": false}"]}
+{"instance_id": "astropy__astropy-14182", "probe": "probe_b1g1_14_simple_rst_data_start_line", "tag": "O03 [A vs B ", "samples": [], "checker_ok": ["RET 3"]}
+{"instance_id": "astropy__astropy-14182", "probe": "probe_b1g1_20_rst_header_rows_validation", "tag": "O04 [A vs B ", "samples": [], "checker_ok": ["RET \"accepts_invalid_types\""]}
+{"instance_id": "django__django-12663", "probe": "probe_b1g0_04_integerfield_get_prep_value_simplelazyobject", "tag": "O01", "samples": [], "checker_ok": ["RET [42, 123]"]}
+{"instance_id": "django__django-12663", "probe": "probe_b1g0_05_integerfield_get_prep_value_simplelazyobject_none", "tag": "O01", "samples": [], "checker_ok": ["EXC TypeError: Field 'None' expected a number but got <SimpleLazyObject: None>."]}
+{"instance_id": "django__django-14534", "probe": "probe_b1g0_02_id_fallback_when_missing", "tag": "O02", "samples": [], "checker_ok": ["RET \"id_test_field_0\""]}
+{"instance_id": "django__django-14534", "probe": "probe_b1g0_05_backward_compatibility_no_id", "tag": "O05", "samples": [], "checker_ok": ["RET \"id_legacy_field_1\""]}
+{"instance_id": "django__django-14534", "probe": "probe_b1g0_08_boundwidget_with_empty_attrs_dict", "tag": "O02 [B vs ot", "samples": [], "checker_ok": ["RET \"id_empty_attrs_0\""]}
+{"instance_id": "django__django-14534", "probe": "probe_b1g0_13_boundwidget_id_for_label_direct_call", "tag": "O01/O02", "samples": [], "checker_ok": ["RET {\"none_attrs\": \"error\", \"with_id\": \"explicit_id\", \"without_id\": \"id_test_0\"}"]}
+{"instance_id": "matplotlib__matplotlib-25775", "probe": "probe_b1g0_09_set_antialiased_none_falls_back", "tag": "O03 [A vs C ", "samples": [], "checker_ok": ["RET false"]}
+{"instance_id": "pylint-dev__pylint-7080", "probe": "probe_b1g0_11_ignore_paths_trailing_slash", "tag": "O03", "samples": [], "checker_ok": ["RET {\"no_slash\": true, \"with_file\": true, \"with_slash\": false}"]}
+{"instance_id": "pylint-dev__pylint-7080", "probe": "probe_b1g0_16_ignore_paths_symlink_resolution", "tag": "O01", "samples": [], "checker_ok": ["RET {\"dot_segments\": false, \"double_slash\": false, \"original\": true}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g0_04_regexp_csv_transformer_complex", "tag": "O02", "samples": [], "checker_ok": ["RET [\"(foo{1,3})\"]"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g0_05_regexp_csv_transformer_mixed", "tag": "O02 [A vs B ", "samples": [], "checker_ok": ["RET [\"(foo{1,3})\", \"bar\"]"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g0_06_regexp_csv_transformer_quoted", "tag": "O05 [A vs D]", "samples": [], "checker_ok": ["RET [\"foo{1,3}\", \"bar\"]"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g0_08_regexp_csv_transformer_char_class", "tag": "O02 [C]", "samples": [], "checker_ok": ["RET \"ERROR: ArgumentTypeError\""]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g0_09_regexp_csv_transformer_escaped_comma", "tag": "O05 [C]", "samples": [], "checker_ok": ["RET \"ERROR: ArgumentTypeError\""]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g0_17_regexp_csv_transformer_backslash_in_class", "tag": "O02 [C]", "samples": [], "checker_ok": ["RET [\"[a\\\\,b]\"]"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g0_18_regexp_csv_transformer_curly_in_parens", "tag": "O02 [C]", "samples": [], "checker_ok": ["RET [\"(a{1,2}){3,4}\"]"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g0_20_regexp_csv_transformer_long_pattern", "tag": "O02 [C]", "samples": [], "checker_ok": ["RET [\"(?P<name>[a-zA-Z_][a-zA-Z0-9_]*){1,3}\\\\.(?P<attr>[a-zA-Z_][a-zA-Z0-9_]*)\"]"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_01_comma_in_quantifier", "tag": "O02", "samples": [], "checker_ok": ["RET \"error: ArgumentTypeError\""]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_06_character_class_comma", "tag": "O02 [C]", "samples": [], "checker_ok": ["RET \"error: ArgumentTypeError\""]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_07_escaped_comma", "tag": "O05 [A vs D]", "samples": [], "checker_ok": ["RET \"error: ArgumentTypeError\""]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_08_quoted_pattern", "tag": "O05 [A vs D]", "samples": [], "checker_ok": ["RET [\"foo{1,3}\", \"bar\"]"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_09_multiple_quoted_patterns", "tag": "O05 [A vs D]", "samples": [], "checker_ok": ["RET [\"foo,bar\", \"baz,qux\"]"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_11_backslash_in_quantifier", "tag": "O02 [C]", "samples": [], "checker_ok": ["RET 1"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_12_complex_regex", "tag": "O02 [C]", "samples": [], "checker_ok": ["RET \"error: ArgumentTypeError\""]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_18_roundtrip_quoting", "tag": "O05 [A]", "samples": [], "checker_ok": ["RET \"\\\"foo{1,3}\\\",bar\""]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_19_nested_quantifiers", "tag": "O02 [C]", "samples": [], "checker_ok": ["RET \"error: ArgumentTypeError\""]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_b1g1_20_malformed_csv", "tag": "O04", "samples": [], "checker_ok": ["RET 2"]}
+{"instance_id": "sphinx-doc__sphinx-9258", "probe": "probe_b1g1_09_make_xrefs_union", "tag": "O01 [B vs C ", "samples": [], "checker_ok": ["RET {\"first_item_type\": \"inline\", \"length\": 1, \"result_type\": \"list\"}"]}
+{"instance_id": "sphinx-doc__sphinx-9258", "probe": "probe_b1g1_14_union_in_napoleon_context", "tag": "O04 [A]", "samples": [], "checker_ok": ["RET {\"result\": \":class:`bytes` | :class:`str`\", \"type\": \"str\"}"]}
+{"instance_id": "sphinx-doc__sphinx-9258", "probe": "probe_b1g1_15_union_with_custom_translations", "tag": "O01 [A]", "samples": [], "checker_ok": ["RET {\"contains_pipe\": true, \"result\": \":class:`bytes` | :class:`str`\"}"]}
+{"instance_id": "sympy__sympy-14248", "probe": "probe_b1g0_11_str_negative_coefficient", "tag": "O02 [A vs D]", "samples": [], "checker_ok": ["RET \"-2*A*B\""]}
+{"instance_id": "sympy__sympy-14248", "probe": "probe_b1g0_14_str_single_negative_term", "tag": "O02 [A vs C ", "samples": [], "checker_ok": ["RET \"-A\""]}
+{"instance_id": "sympy__sympy-14248", "probe": "probe_b1g0_16_latex_single_negative_term", "tag": "O03 [A vs D]", "samples": [], "checker_ok": ["RET \"- A\"", "RET \"-A\""]}
+{"instance_id": "sympy__sympy-15017", "probe": "probe_b1g0_07_zeros_rank0", "tag": "O01 [A vs B ", "samples": [], "checker_ok": ["RET 1"]}
+{"instance_id": "sympy__sympy-15017", "probe": "probe_b1g0_12_reshape_rank0_to_rank1", "tag": "O02 [A vs B ", "samples": [], "checker_ok": ["RET \"no_error\""]}
+{"instance_id": "sympy__sympy-15017", "probe": "probe_b1g0_13_reshape_rank1_to_rank0", "tag": "O01 [A vs B ", "samples": [], "checker_ok": ["RET 1"]}
+{"instance_id": "sympy__sympy-15017", "probe": "probe_b1g1_07_zeros_rank0", "tag": "O01 [A vs B ", "samples": [], "checker_ok": ["RET 1"]}
+{"instance_id": "sympy__sympy-15017", "probe": "probe_b1g2_07_zeros_rank0", "tag": "PRESERVE", "samples": [], "checker_ok": ["RET [0, 1, [0]]"]}
+{"instance_id": "sympy__sympy-15017", "probe": "probe_b1g2_10_reshape_rank0_to_rank1", "tag": "O02 [A vs B ", "samples": [], "checker_ok": ["RET [\"success\", 1, 1]"]}
+{"instance_id": "sympy__sympy-15017", "probe": "probe_b1g2_12_indexing_rank0", "tag": "O01 [C vs ot", "samples": [], "checker_ok": ["RET [[\"empty_tuple\", \"Integer:99\"], [\"int_index\", \"Integer:99\"]]"]}
+{"instance_id": "sympy__sympy-23950", "probe": "probe_b1g1_16_contains_as_set_docstring", "tag": "O03/O04 docu", "samples": [], "checker_ok": ["RET {\"doc_length\": 248, \"has_docstring_with_examples\": false}", "RET {\"doc_length\": 462, \"has_docstring_with_examples\": false}"]}

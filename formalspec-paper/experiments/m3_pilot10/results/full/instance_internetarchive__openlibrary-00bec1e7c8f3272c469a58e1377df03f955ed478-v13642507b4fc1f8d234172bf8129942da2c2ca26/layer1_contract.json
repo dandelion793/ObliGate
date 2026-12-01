@@ -1,0 +1,63 @@
+{
+  "change_type": "R2",
+  "semantic_intent": "Modify the import validator to accept records that are either complete (all core metadata present) or differentiable (title, source_records, and at least one strong identifier), instead of rejecting differentiable records missing non-essential fields.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "Records with valid strong identifiers (e.g., non-empty isbn_10, isbn_13, or lccn), non-empty title and source_records \u2014 but missing authors, publish_date, or publishers \u2014 are rejected as invalid.",
+      "trigger": "A record like {'title': 'Foo', 'source_records': ['ia:bar'], 'isbn_13': ['9780393000000']} is passed to import_validator.validate().",
+      "expected_behavior": "validate() returns True for such a record, because it satisfies the differentiable criterion.",
+      "must_not_break": [
+        "Records satisfying the complete criterion (non-empty title, authors, publish_date, publishers, source_records) must still return True.",
+        "Records failing both criteria must raise pydantic.ValidationError (not return False or raise other exceptions).",
+        "Only isbn_10, isbn_13, and lccn are recognized as strong identifiers \u2014 no other keys (e.g., 'oclc', 'doi') may trigger differentiable acceptance."
+      ]
+    }
+  ],
+  "root_files": [
+    "openlibrary/plugins/importapi/import_validator.py"
+  ],
+  "target_edits": [
+    {
+      "file": "openlibrary/plugins/importapi/import_validator.py",
+      "function": "validate",
+      "action": "modify",
+      "description": "Replace current validation logic with two-stage attempt: first validate against CompleteBookPlus model; if ValidationError is raised, attempt StrongIdentifierBookPlus model; if both fail, re-raise the first ValidationError.",
+      "implementation_hint": "# Import required modules at top if not already present:\n# from pydantic import ValidationError\n# from . import CompleteBookPlus, StrongIdentifierBookPlus\n#\n# Inside validate(data: dict[str, Any]) -> bool:\ntry:\n    CompleteBookPlus.model_validate(data)\n    return True\nexcept ValidationError as e1:\n    try:\n        StrongIdentifierBookPlus.model_validate(data)\n        return True\n    except ValidationError as e2:\n        raise e1",
+      "suspicious_spans": [
+        {
+          "function": "import_validator.validate",
+          "short_name": "validate",
+          "owner": "import_validator",
+          "decl_start": 25,
+          "decl_end": 36,
+          "start": 25,
+          "end": 25
+        },
+        {
+          "function": "import_validator.validate",
+          "short_name": "validate",
+          "owner": "import_validator",
+          "decl_start": 25,
+          "decl_end": 36,
+          "start": 31,
+          "end": 34
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "consistency_rules": [
+    "CompleteBookPlus must require: title: str, authors: list[Author], publishers: list[str], publish_date: str, source_records: list[str]. All string fields must be non-empty; all lists must be non-empty and contain only non-empty strings.",
+    "StrongIdentifierBookPlus must require: title: str, source_records: list[str], isbn_10: list[str], isbn_13: list[str], lccn: list[str]; and must include a @model_validator(mode='after') method named 'at_least_one_valid_strong_identifier' that raises ValueError unless at least one of isbn_10, isbn_13, or lccn is a non-empty list.",
+    "The set of strong identifiers is closed: only isbn_10, isbn_13, and lccn count \u2014 no other field names may satisfy the differentiable criterion.",
+    "validate() must never return False; it must return True on success or raise ValidationError on total failure."
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "Import API rejects differentiable records with valid strong identifiers when other metadata is missing; validation must accept records that are either complete or differentiable.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "## Title:\n\nImport API rejects differentiable records when other metadata is missing\n\n#### Description:\n\nIn the OpenLibrary import flow, records that include at least one strong identifier (e.g., ISBN-10/ISBN-13/LCCN) but lack some bibliographic metadata are being rejected. This prevents the incorporation of editions that, while not complete, are differentiable and could be further enriched through concordance/lookup processes. This behavior affects ingestion, re-import, and discovery by blocking",
+  "requirements": "- The decision to accept a record rests with `import_validator.validate(data: dict[str, Any]) -> bool`, which should return `True` if the record meets at least one of the defined criteria and should raise `pydantic.ValidationError` if it meets none.\n\n- A record is complete only if `title` is non-empty, `authors` contains at least one author with a non-empty `name`, `publish_date` is non-empty, `publishers` contains at least one non-empty element, and `source_records` contains at least one non-empty element.\n\n- A record is differentiable only if `title` is non-empty, `source_records` contains at least one non-empty element, and at least one of the strong identifiers `isbn_10`, `isbn_13`, or `lccn` is present with a non-empty list.\n\n- The set of recognized strong identifiers must be exactly `{isbn_10, isbn_13, lccn}`, and only these qualify for the differentiable criterion.\n\n- The validation in `validate` must first attempt the full record criterion and, if it fails, attempt the differentiable record criterion.\n\n- If both criteria fail, `validate` must raise the first `ValidationError` encountered; if either criterion passes, `validate` must return `True`.\n\n- All string fields involved in the criteria must be non-empty, and all involved collections must contain at least one non-empty element.\n\n- Validation should not impose data sanity checks beyond the structural integrity required by the criteria above.\n\n- There should be two public validation models that represent the criteria described, one for the complete record (e.g., `CompleteBookPlus`) and one for the differentiable record (e.g., `StrongIdentifierBookPlus`), accurately reflecting the required fields indicated.",
+  "interface_note": "- Path: `openlibrary/plugins/importapi/import_validator.py`\n- Name: `import_validator.CompleteBookPlus`\n- Type: class\n- Input: title: str, source_records: list[str], authors: list[Author], publishers: list[str], publish_date: str\n- Output: N/A\n- Description: Pydantic model for a complete book record"
+}

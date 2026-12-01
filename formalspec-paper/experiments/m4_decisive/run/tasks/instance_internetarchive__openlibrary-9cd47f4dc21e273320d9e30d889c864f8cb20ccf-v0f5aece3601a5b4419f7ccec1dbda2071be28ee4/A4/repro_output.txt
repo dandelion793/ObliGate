@@ -1,0 +1,73 @@
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.3.4, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, asyncio-0.25.0, rerunfailures-15.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collected 8 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFR [ 62%]
+RRFRRRFRRRFRRRF                                                          [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_process_cover_url_missing_cover _____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:6: in test_process_cover_url_missing_cover
+    from openlibrary.catalog.add_book import process_cover_url
+E   ImportError: cannot import name 'process_cover_url' from 'openlibrary.catalog.add_book' (/app/openlibrary/catalog/add_book/__init__.py)
+__________________ test_process_cover_url_supported_host_http __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:20: in test_process_cover_url_supported_host_http
+    from openlibrary.catalog.add_book import process_cover_url
+E   ImportError: cannot import name 'process_cover_url' from 'openlibrary.catalog.add_book' (/app/openlibrary/catalog/add_book/__init__.py)
+_________________ test_process_cover_url_supported_host_https __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:37: in test_process_cover_url_supported_host_https
+    from openlibrary.catalog.add_book import process_cover_url
+E   ImportError: cannot import name 'process_cover_url' from 'openlibrary.catalog.add_book' (/app/openlibrary/catalog/add_book/__init__.py)
+___________________ test_process_cover_url_unsupported_host ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:54: in test_process_cover_url_unsupported_host
+    from openlibrary.catalog.add_book import process_cover_url
+E   ImportError: cannot import name 'process_cover_url' from 'openlibrary.catalog.add_book' (/app/openlibrary/catalog/add_book/__init__.py)
+____________ test_process_cover_url_case_insensitive_host_matching _____________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:71: in test_process_cover_url_case_insensitive_host_matching
+    from openlibrary.catalog.add_book import process_cover_url
+E   ImportError: cannot import name 'process_cover_url' from 'openlibrary.catalog.add_book' (/app/openlibrary/catalog/add_book/__init__.py)
+__________________ test_process_cover_url_empty_allowed_hosts __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:88: in test_process_cover_url_empty_allowed_hosts
+    from openlibrary.catalog.add_book import process_cover_url
+E   ImportError: cannot import name 'process_cover_url' from 'openlibrary.catalog.add_book' (/app/openlibrary/catalog/add_book/__init__.py)
+___________________ test_process_cover_url_none_cover_value ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:105: in test_process_cover_url_none_cover_value
+    from openlibrary.catalog.add_book import process_cover_url
+E   ImportError: cannot import name 'process_cover_url' from 'openlibrary.catalog.add_book' (/app/openlibrary/catalog/add_book/__init__.py)
+________________ test_process_cover_url_non_string_cover_value _________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:122: in test_process_cover_url_non_string_cover_value
+    from openlibrary.catalog.add_book import process_cover_url
+E   ImportError: cannot import name 'process_cover_url' from 'openlibrary.catalog.add_book' (/app/openlibrary/catalog/add_book/__init__.py)
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_cover_url_missing_cover
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_cover_url_supported_host_http
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_cover_url_supported_host_https
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_cover_url_unsupported_host
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_cover_url_case_insensitive_host_matching
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_cover_url_empty_allowed_hosts
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_cover_url_none_cover_value
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_cover_url_non_string_cover_value
+=================== 8 failed, 3 warnings, 24 rerun in 0.12s ====================

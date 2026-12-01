@@ -1,0 +1,67 @@
+{
+ "B2_search": {
+  "attempts": 105,
+  "valid": 81,
+  "mutation_validity_rate": 0.771,
+  "differing": 18,
+  "mutation_disagreement_rate": 0.222,
+  "seeds": 58,
+  "seeds_turned_differing": 18
+ },
+ "B1": {
+  "probes_defined": 764,
+  "probes_ran": 654,
+  "probes_valid": 577,
+  "probe_validity_rate": 0.755,
+  "valid_differing_per_valid_probe": 0.078,
+  "new_probes": 654,
+  "new_valid_differing_probes": 45,
+  "task_level_gain": 10,
+  "judged_verdicts": 45,
+  "helpful": 20,
+  "harmful": 25,
+  "correct_elimination_tasks": 6,
+  "false_eliminations": 32,
+  "usd": 0.347,
+  "accuracy_B0": 0.667,
+  "accuracy_with_arm": 0.604,
+  "differing_tasks_per_usd": 28.8,
+  "correct_elimination_tasks_per_usd": 17.3
+ },
+ "B2": {
+  "probes_defined": 105,
+  "probes_ran": 89,
+  "probes_valid": 82,
+  "probe_validity_rate": 0.781,
+  "valid_differing_per_valid_probe": 0.207,
+  "new_probes": 89,
+  "new_valid_differing_probes": 17,
+  "task_level_gain": 9,
+  "judged_verdicts": 16,
+  "helpful": 8,
+  "harmful": 8,
+  "correct_elimination_tasks": 5,
+  "false_eliminations": 11,
+  "usd": 0.271,
+  "accuracy_B0": 0.667,
+  "accuracy_with_arm": 0.621,
+  "differing_tasks_per_usd": 33.2,
+  "correct_elimination_tasks_per_usd": 18.5
+ },
+ "task_gain_B2_minus_B1": [
+  -0.05,
+  -0.3,
+  0.2
+ ],
+ "accuracy_B2_minus_B1": [
+  0.017,
+  0.0,
+  0.046
+ ],
+ "continue_rule": {
+  "(1) B2 task gain > B1": false,
+  "(2) B2 correct-elimination tasks > B1": false,
+  "(3) B2 false eliminations < B2 correct-elimination tasks": false,
+  "CONTINUE": false
+ }
+}

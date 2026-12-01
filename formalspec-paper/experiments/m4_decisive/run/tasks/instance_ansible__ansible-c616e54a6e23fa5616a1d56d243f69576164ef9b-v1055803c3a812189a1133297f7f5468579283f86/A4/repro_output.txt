@@ -1,0 +1,95 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.2.0, cov-2.10.0, forked-1.2.0, xdist-1.33.0, rerunfailures-9.0
+collected 15 items
+
+test/units/executor/module_common/test_obligate_m4.py RRRFRRRFRRRFRRRFRR [ 33%]
+RFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFR                                  [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+__________ TestObligateM4.test_O01_queue_based_dependency_resolution ___________
+test/units/executor/module_common/test_obligate_m4.py:27: in test_O01_queue_based_dependency_resolution
+    finder = amc.ModuleDepFinder()
+E   TypeError: __init__() missing 1 required positional argument: 'module_fqn'
+_________ TestObligateM4.test_O01_locator_classes_for_different_paths __________
+test/units/executor/module_common/test_obligate_m4.py:38: in test_O01_locator_classes_for_different_paths
+    from ansible.executor.module_common import LegacyModuleUtilLocator, CollectionModuleUtilLocator
+E   ImportError: cannot import name 'LegacyModuleUtilLocator' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+______________ TestObligateM4.test_O01_ambiguous_import_handling _______________
+test/units/executor/module_common/test_obligate_m4.py:49: in test_O01_ambiguous_import_handling
+    from ansible.executor.module_common import ModuleUtilLocatorBase
+E   ImportError: cannot import name 'ModuleUtilLocatorBase' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+______________ TestObligateM4.test_O01_missing_init_py_synthesis _______________
+test/units/executor/module_common/test_obligate_m4.py:62: in test_O01_missing_init_py_synthesis
+    finder = amc.ModuleDepFinder()
+E   TypeError: __init__() missing 1 required positional argument: 'module_fqn'
+_________ TestObligateM4.test_O01_redirect_resolution_with_shim_files __________
+test/units/executor/module_common/test_obligate_m4.py:72: in test_O01_redirect_resolution_with_shim_files
+    from ansible.executor.module_common import CollectionModuleUtilLocator
+E   ImportError: cannot import name 'CollectionModuleUtilLocator' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+_____________ TestObligateM4.test_O01_redirect_expansion_for_fqcn ______________
+test/units/executor/module_common/test_obligate_m4.py:84: in test_O01_redirect_expansion_for_fqcn
+    from ansible.executor.module_common import CollectionModuleUtilLocator
+E   ImportError: cannot import name 'CollectionModuleUtilLocator' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+_____________ TestObligateM4.test_O01_deprecation_warning_emission _____________
+test/units/executor/module_common/test_obligate_m4.py:95: in test_O01_deprecation_warning_emission
+    from ansible.executor.module_common import CollectionModuleUtilLocator
+E   ImportError: cannot import name 'CollectionModuleUtilLocator' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+_______________ TestObligateM4.test_O01_tombstone_error_raising ________________
+test/units/executor/module_common/test_obligate_m4.py:106: in test_O01_tombstone_error_raising
+    from ansible.executor.module_common import CollectionModuleUtilLocator
+E   ImportError: cannot import name 'CollectionModuleUtilLocator' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+___________ TestObligateM4.test_O01_relative_import_handling_in_init ___________
+test/units/executor/module_common/test_obligate_m4.py:116: in test_O01_relative_import_handling_in_init
+    finder = amc.ModuleDepFinder()
+E   TypeError: __init__() missing 1 required positional argument: 'module_fqn'
+__________ TestObligateM4.test_O01_unresolved_dependency_error_format __________
+test/units/executor/module_common/test_obligate_m4.py:125: in test_O01_unresolved_dependency_error_format
+    from ansible.executor.module_common import ModuleUtilLocatorBase
+E   ImportError: cannot import name 'ModuleUtilLocatorBase' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+__________ TestObligateM4.test_O01_collection_location_error_message ___________
+test/units/executor/module_common/test_obligate_m4.py:137: in test_O01_collection_location_error_message
+    from ansible.executor.module_common import CollectionModuleUtilLocator
+E   ImportError: cannot import name 'CollectionModuleUtilLocator' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+________________ TestObligateM4.test_O01_base_package_inclusion ________________
+test/units/executor/module_common/test_obligate_m4.py:147: in test_O01_base_package_inclusion
+    finder = amc.ModuleDepFinder()
+E   TypeError: __init__() missing 1 required positional argument: 'module_fqn'
+_____________ TestObligateM4.test_O01_six_submodule_normalization ______________
+test/units/executor/module_common/test_obligate_m4.py:155: in test_O01_six_submodule_normalization
+    from ansible.executor.module_common import LegacyModuleUtilLocator
+E   ImportError: cannot import name 'LegacyModuleUtilLocator' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+_________ TestObligateM4.test_O01_redirect_first_vs_local_first_modes __________
+test/units/executor/module_common/test_obligate_m4.py:166: in test_O01_redirect_first_vs_local_first_modes
+    from ansible.executor.module_common import LegacyModuleUtilLocator, CollectionModuleUtilLocator
+E   ImportError: cannot import name 'LegacyModuleUtilLocator' from 'ansible.executor.module_common' (/app/lib/ansible/executor/module_common.py)
+_____________ TestObligateM4.test_O01_collection_package_synthesis _____________
+test/units/executor/module_common/test_obligate_m4.py:179: in test_O01_collection_package_synthesis
+    finder = amc.ModuleDepFinder()
+E   TypeError: __init__() missing 1 required positional argument: 'module_fqn'
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_queue_based_dependency_resolution
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_locator_classes_for_different_paths
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_ambiguous_import_handling
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_missing_init_py_synthesis
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_redirect_resolution_with_shim_files
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_redirect_expansion_for_fqcn
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_deprecation_warning_emission
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_tombstone_error_raising
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_relative_import_handling_in_init
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_unresolved_dependency_error_format
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_collection_location_error_message
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_base_package_inclusion
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_six_submodule_normalization
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_redirect_first_vs_local_first_modes
+FAILED test/units/executor/module_common/test_obligate_m4.py::TestObligateM4::test_O01_collection_package_synthesis
+=================== 15 failed, 1 warning, 45 rerun in 1.22s ====================

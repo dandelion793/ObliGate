@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-6.1.2, py-1.9.0, pluggy-0.13.1
+rootdir: /app
+plugins: forked-1.3.0, xdist-2.1.0, rerunfailures-9.1.1, mock-3.3.1
+collected 8 items
+
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py RRRFRRRFRRRFR [ 50%]
+RRFRRRFRRRFRRRFR                                                         [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_____ TestRoleMixinBuildDoc.test_build_doc_returns_tuple_with_fqcn_and_doc _____
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py:19: in test_build_doc_returns_tuple_with_fqcn_and_doc
+    fqcn, doc = mixin._build_doc('myrole', '/path/to/role', '', argspec)
+E   AttributeError: 'RoleMixin' object has no attribute '_build_doc'
+_ TestRoleMixinBuildDoc.test_build_doc_returns_fqcn_without_collection_when_collection_empty _
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py:29: in test_build_doc_returns_fqcn_without_collection_when_collection_empty
+    fqcn, doc = mixin._build_doc('myrole', '/path/to/role', '', argspec)
+E   AttributeError: 'RoleMixin' object has no attribute '_build_doc'
+_ TestRoleMixinBuildDoc.test_build_doc_returns_fqcn_with_collection_when_collection_provided _
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py:39: in test_build_doc_returns_fqcn_with_collection_when_collection_provided
+    fqcn, doc = mixin._build_doc('myrole', '/path/to/collection', 'mycollection', argspec)
+E   AttributeError: 'RoleMixin' object has no attribute '_build_doc'
+_________ TestRoleMixinBuildDoc.test_build_doc_filters_by_entry_point __________
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py:50: in test_build_doc_filters_by_entry_point
+    fqcn, doc = mixin._build_doc('myrole', '/path/to/role', '', argspec, entry_point='main')
+E   AttributeError: 'RoleMixin' object has no attribute '_build_doc'
+_ TestRoleMixinBuildDoc.test_build_doc_returns_none_when_no_matching_entry_points _
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py:67: in test_build_doc_returns_none_when_no_matching_entry_points
+    fqcn, doc = mixin._build_doc('myrole', '/path/to/role', '', argspec, entry_point='missing')
+E   AttributeError: 'RoleMixin' object has no attribute '_build_doc'
+_ TestRoleMixinBuildDoc.test_build_doc_entry_points_contains_full_spec_objects _
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py:84: in test_build_doc_entry_points_contains_full_spec_objects
+    fqcn, doc = mixin._build_doc('myrole', '/path/to/role', '', argspec, entry_point='main')
+E   AttributeError: 'RoleMixin' object has no attribute '_build_doc'
+_ TestRoleMixinBuildDoc.test_build_doc_preserves_path_and_collection_unchanged _
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py:97: in test_build_doc_preserves_path_and_collection_unchanged
+    fqcn, doc = mixin._build_doc('myrole', '/custom/path/to/role', 'mycollection', argspec)
+E   AttributeError: 'RoleMixin' object has no attribute '_build_doc'
+_____ TestRoleMixinBuildDoc.test_build_doc_returns_none_for_empty_argspec ______
+test/lib/ansible_test/_internal/sanity/test_obligate_m4.py:108: in test_build_doc_returns_none_for_empty_argspec
+    fqcn, doc = mixin._build_doc('myrole', '/path/to/role', '', {})
+E   AttributeError: 'RoleMixin' object has no attribute '_build_doc'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_tuple_with_fqcn_and_doc
+FAILED test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_fqcn_without_collection_when_collection_empty
+FAILED test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_fqcn_with_collection_when_collection_provided
+FAILED test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_filters_by_entry_point
+FAILED test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_none_when_no_matching_entry_points
+FAILED test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_entry_points_contains_full_spec_objects
+FAILED test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_preserves_path_and_collection_unchanged
+FAILED test/lib/ansible_test/_internal/sanity/test_obligate_m4.py::TestRoleMixinBuildDoc::test_build_doc_returns_none_for_empty_argspec
+========================= 8 failed, 24 rerun in 0.36s ==========================

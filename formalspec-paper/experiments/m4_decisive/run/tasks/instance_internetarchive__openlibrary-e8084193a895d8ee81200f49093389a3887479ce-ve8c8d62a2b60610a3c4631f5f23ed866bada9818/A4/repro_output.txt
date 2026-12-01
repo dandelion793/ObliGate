@@ -1,0 +1,82 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.2.2, pluggy-1.0.0
+rootdir: /app, configfile: pyproject.toml
+plugins: anyio-4.10.0, rerunfailures-11.1.2, asyncio-0.20.3
+asyncio: mode=Mode.STRICT
+collected 6 items
+
+openlibrary/catalog/marc/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFR [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_____________________ TestObligateM4.test_s_n_in_260_field _____________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:33: in test_s_n_in_260_field
+    root = etree.fromstring(xml_content)
+src/lxml/etree.pyx:3254: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1908: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+_____________________ TestObligateM4.test_s_n_in_264_field _____________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:60: in test_s_n_in_264_field
+    root = etree.fromstring(xml_content)
+src/lxml/etree.pyx:3254: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1908: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+_______________ TestObligateM4.test_already_bracketed_s_n_in_260 _______________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:87: in test_already_bracketed_s_n_in_260
+    root = etree.fromstring(xml_content)
+src/lxml/etree.pyx:3254: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1908: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+_______________ TestObligateM4.test_already_bracketed_s_n_in_264 _______________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:114: in test_already_bracketed_s_n_in_264
+    root = etree.fromstring(xml_content)
+src/lxml/etree.pyx:3254: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1908: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+________________ TestObligateM4.test_mixed_publishers_with_s_n _________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:145: in test_mixed_publishers_with_s_n
+    root = etree.fromstring(xml_content)
+src/lxml/etree.pyx:3254: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1908: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+_________________ TestObligateM4.test_s_n_with_other_subfields _________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:173: in test_s_n_with_other_subfields
+    root = etree.fromstring(xml_content)
+src/lxml/etree.pyx:3254: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1908: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+../usr/local/lib/python3.11/site-packages/pkg_resources/__init__.py:121
+  /usr/local/lib/python3.11/site-packages/pkg_resources/__init__.py:121: DeprecationWarning: pkg_resources is deprecated as an API
+    warnings.warn("pkg_resources is deprecated as an API", DeprecationWarning)
+
+../usr/local/lib/python3.11/site-packages/pkg_resources/__init__.py:2870
+  /usr/local/lib/python3.11/site-packages/pkg_resources/__init__.py:2870: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('ruamel')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_s_n_in_260_field
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_s_n_in_264_field
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_already_bracketed_s_n_in_260
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_already_bracketed_s_n_in_264
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_mixed_publishers_with_s_n
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_s_n_with_other_subfields
+=================== 6 failed, 3 warnings, 18 rerun in 0.17s ====================

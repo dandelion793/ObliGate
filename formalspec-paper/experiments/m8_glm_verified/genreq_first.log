@@ -1,0 +1,133 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[done] django__django-11141 reqs 5 calls 6 $0.73
+[done] django__django-10973 reqs 11 calls 10 $0.82
+[done] django__django-11149 reqs 7 calls 10 $0.83
+[done] astropy__astropy-14598 reqs 7 calls 10 $0.90
+[done] django__django-11265 reqs 4 calls 10 $0.98
+[done] django__django-11239 reqs 5 calls 10 $0.99
+[done] django__django-11433 reqs 5 calls 10 $1.02
+[done] django__django-11490 reqs 8 calls 10 $1.08
+[done] django__django-11885 reqs 7 calls 10 $1.14
+[done] django__django-11790 reqs 5 calls 10 $1.18
+[done] django__django-11964 reqs 10 calls 11 $1.31
+[done] django__django-12193 reqs 4 calls 10 $1.35
+[done] django__django-12663 reqs 5 calls 11 $1.42
+[done] astropy__astropy-14369 reqs 7 calls 10 $1.46
+[done] django__django-13023 reqs 5 calls 10 $1.54
+[done] django__django-11206 reqs 8 calls 7 $1.62
+[done] django__django-10097 reqs 6 calls 10 $1.64
+[done] django__django-13512 reqs 6 calls 10 $1.71
+[done] django__django-12273 reqs 6 calls 10 $1.83
+[done] django__django-13925 reqs 4 calls 10 $1.84
+[done] django__django-14053 reqs 10 calls 10 $2.03
+[done] django__django-14170 reqs 10 calls 10 $2.06
+[done] django__django-14349 reqs 5 calls 10 $2.10
+[done] django__django-14140 reqs 6 calls 10 $2.12
+[done] django__django-13344 reqs 7 calls 10 $2.18
+[done] django__django-14351 reqs 7 calls 10 $2.24
+[done] django__django-14404 reqs 5 calls 9 $2.25
+[done] django__django-14534 reqs 5 calls 10 $2.31
+[done] django__django-15127 reqs 5 calls 10 $2.41
+[done] django__django-14725 reqs 8 calls 10 $2.42
+[done] django__django-15554 reqs 7 calls 10 $2.48
+[done] django__django-15022 reqs 5 calls 10 $2.52
+[done] django__django-15503 reqs 7 calls 10 $2.55
+[done] django__django-15563 reqs 9 calls 11 $2.66
+[done] django__django-15732 reqs 5 calls 10 $2.74
+[done] django__django-16454 reqs 6 calls 10 $2.81
+[done] django__django-15973 reqs 6 calls 10 $2.81
+[done] django__django-16560 reqs 20 calls 10 $2.95
+[done] django__django-15695 reqs 5 calls 10 $2.95
+[done] django__django-15916 reqs 7 calls 10 $2.99
+[done] django__django-16642 reqs 5 calls 10 $3.00
+[done] django__django-16938 reqs 8 calls 10 $3.04
+[done] django__django-16950 reqs 5 calls 10 $3.05
+[done] matplotlib__matplotlib-24870 reqs 6 calls 10 $3.15
+[done] matplotlib__matplotlib-25775 reqs 11 calls 10 $3.30
+[done] psf__requests-1142 reqs 7 calls 10 $3.34
+[done] psf__requests-1724 reqs 4 calls 10 $3.38
+[done] psf__requests-2317 reqs 6 calls 10 $3.44
+[done] psf__requests-1921 reqs 5 calls 10 $3.47
+[done] matplotlib__matplotlib-20676 reqs 6 calls 10 $3.54
+[done] pydata__xarray-4687 reqs 8 calls 10 $3.76
+[done] pylint-dev__pylint-4970 reqs 6 calls 10 $3.82
+[done] pylint-dev__pylint-8898 reqs 7 calls 10 $3.83
+[done] pydata__xarray-6599 reqs 5 calls 9 $3.86
+[done] pytest-dev__pytest-10356 reqs 8 calls 10 $3.93
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] pylint-dev__pylint-7080 reqs 5 calls 10 $4.05
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] pytest-dev__pytest-7205 reqs 4 calls 7 $4.09
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] scikit-learn__scikit-learn-25747 reqs 5 calls 10 $4.25
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] scikit-learn__scikit-learn-25102 reqs 16 calls 10 $4.30
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] sphinx-doc__sphinx-7440 reqs 5 calls 10 $4.34
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] sphinx-doc__sphinx-10673 reqs 7 calls 10 $4.40
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] sphinx-doc__sphinx-8595 reqs 4 calls 6 $4.41
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] sphinx-doc__sphinx-8548 reqs 6 calls 10 $4.44
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] sphinx-doc__sphinx-8638 reqs 7 calls 10 $4.59
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] sphinx-doc__sphinx-9258 reqs 7 calls 10 $4.61
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] psf__requests-6028 reqs 6 calls 10 $4.64
+[done] sphinx-doc__sphinx-9461 reqs 13 calls 10 $4.66
+[done] sphinx-doc__sphinx-9591 reqs 5 calls 10 $4.67
+[done] sphinx-doc__sphinx-9711 reqs 6 calls 10 $4.77
+[done] sympy__sympy-14248 reqs 7 calls 12 $4.79
+[done] sphinx-doc__sphinx-9602 reqs 7 calls 10 $4.86
+[done] sympy__sympy-15599 reqs 5 calls 5 $4.90
+[done] sympy__sympy-13974 reqs 9 calls 10 $4.93
+[done] sympy__sympy-15017 reqs 6 calls 10 $4.94
+[done] sympy__sympy-13031 reqs 8 calls 10 $4.96
+[done] sympy__sympy-16792 reqs 5 calls 10 $5.25
+[done] sympy__sympy-18763 reqs 4 calls 10 $5.26
+[done] sympy__sympy-15976 reqs 9 calls 10 $5.28
+[done] sympy__sympy-18211 reqs 8 calls 10 $5.31
+[done] sympy__sympy-17630 reqs 7 calls 10 $5.38
+[done] sympy__sympy-21379 reqs 7 calls 10 $5.56
+[done] sympy__sympy-22456 reqs 8 calls 10 $5.65
+[done] sympy__sympy-23950 reqs 5 calls 10 $5.67
+[done] sympy__sympy-20916 reqs 7 calls 10 $5.74
+[done] sympy__sympy-19495 reqs 8 calls 10 $5.77
+[done] sympy__sympy-21612 reqs 6 calls 10 $5.86
+[done] sphinx-doc__sphinx-10323 reqs 8 calls 10 $5.92
+spend {'prompt': 3434039, 'completion': 253236, 'usd': 5.9219}

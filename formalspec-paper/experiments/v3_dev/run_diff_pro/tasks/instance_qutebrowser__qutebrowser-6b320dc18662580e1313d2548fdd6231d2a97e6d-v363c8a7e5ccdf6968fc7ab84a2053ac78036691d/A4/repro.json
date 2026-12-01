@@ -1,0 +1,59 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/config/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/config/configtypes.py",
+      "qutebrowser/config/configexc.py"
+    ],
+    "style_test_file": "tests/unit/config/test_configtypes.py"
+  },
+  "symbol_locations": [
+    "QtColor: qutebrowser/config/configtypes.py:990",
+    "ValidationError: qutebrowser/config/configexc.py:70",
+    "_parse_value: qutebrowser/config/configtypes.py:1004",
+    "to_py: qutebrowser/config/configtypes.py:261",
+    "to_py: qutebrowser/config/configtypes.py:335",
+    "to_py: qutebrowser/config/configtypes.py:397"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Ensure that the `QtColor` class in `qutebrowser/config/configtypes.py` correctly parses `hsv`, `hsva`, `rgb`, and `rgba` color configuration strings in the `to_py` method and constructs corresponding `QColor` objects, maintaining existing behavior for RGB/A. \\n- Ensure that hue components specified as percentages are scaled to the `0\u2013359` range, so 100% hue corresponds to 359, while saturation, value, and alpha components scale to `0\u2013255`. \\n- Update the `_parse_value` method to distinguish between hue and other color components, applying the appropriate scaling factor based on the component type. \\n- Ensure that the `to_py` method validates both the number of components for each color function (`hsv`, `hsva`, `rgb`, `rgba`) and the function name itself, raising a `ValidationError` for any invalid count or unsupported/incorrect color function name.\""
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/config/test_obligate_m4.py::test_hsv_hue_100_percent": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_hsv_hue_50_percent": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_hsv_hue_0_percent": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_hsva_hue_100_percent": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_hsv_hue_numeric_vs_percentage": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_invalid_color_function_name": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_invalid_component_count_hsv": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_invalid_component_count_hsva": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_rgb_rgba_behavior_unchanged": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 0,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-6b320dc18662580e1313d2548fdd6231d2a97e6d-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/config/configexc.py",
+    "qutebrowser/config/configtypes.py"
+  ],
+  "regression_changed_symbols": [
+    "QtColor",
+    "ValidationError",
+    "_parse_value",
+    "to_py"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 13576,
+    "completion_tokens": 3189,
+    "total_tokens": 16765
+  }
+}

@@ -1,0 +1,89 @@
+# Exp1: oracle upper bounds (expected accuracy; per-task means; Pro/DeepSWE over 120 1+3 subsets)
+
+  RQ1 reproduction check Pro: OK
+== Pro (n=80)
+  Random=0.250  R1=0.341  R2=0.350  R3=0.392  R4=0.378  R5=0.398  R6=0.386  R7=0.378  E_generic=0.305  F(E_generic,J)=0.376  R4_generic=0.365  R5_generic=0.379  R6_generic=0.375  R7_generic=0.365  G0=0.392  G1=0.451  G1s=0.604  G2=0.631  G2max=0.632  G3=0.569  G4=0.767  G4_lt1=0.374
+  B* = R5 0.398; G2 - B* = +23.3 pp [+18.9, +28.1]; G1-G0 +5.8, G1s-G0 +21.2, G2-G0 +23.8, G3-G0 +17.6, G4-B* +36.9 pp
+  RQ1 reproduction check Verified dev: OK
+== Verified dev (n=92)
+  Random=0.549  R1=0.589  R2=0.569  R3=0.612  R4=0.606  R5=0.584  R6=0.614  R7=0.606  E_generic=0.572  F(E_generic,J)=0.593  R4_generic=0.599  R5_generic=0.579  R6_generic=0.593  R7_generic=0.599  G0=0.612  G1=0.652  G1s=0.654  G2=0.670  G2max=0.670  G3=0.737  G4=0.817  G4_lt1=0.402
+  B* = R6 0.614; G2 - B* = +5.6 pp [+1.9, +10.1]; G1-G0 +4.0, G1s-G0 +4.2, G2-G0 +5.8, G3-G0 +12.5, G4-B* +20.3 pp
+  RQ1 reproduction check Verified fresh: OK
+== Verified fresh (n=68)
+  Random=0.592  R1=0.631  R2=0.509  R3=0.571  R4=0.589  R5=0.567  R6=0.583  R7=0.589  E_generic=0.623  F(E_generic,J)=0.564  R4_generic=0.550  R5_generic=0.550  R6_generic=0.556  R7_generic=0.550  G0=0.571  G1=0.636  G1s=0.662  G2=0.685  G2max=0.685  G3=0.740  G4=0.843  G4_lt1=0.324
+  B* = R1 0.631; G2 - B* = +5.4 pp [-4.7, +15.1]; G1-G0 +6.5, G1s-G0 +9.1, G2-G0 +11.4, G3-G0 +16.9, G4-B* +21.2 pp
+  RQ1 reproduction check DeepSWE: OK
+== DeepSWE (n=33)
+  Random=0.250  R1=0.341  R2=0.289  R3=0.303  R4=0.345  R5=0.313  R6=0.303  R7=0.341  E_generic=0.279  F(E_generic,J)=0.295  R4_generic=0.313  R5_generic=0.292  R6_generic=0.295  R7_generic=0.313  G0=0.303  G1=0.344  G1s=0.491  G2=0.534  G2max=0.537  G3=0.552  G4=0.753  G4_lt1=0.403
+  B* = R4 0.345; G2 - B* = +19.0 pp [+7.9, +28.6]; G1-G0 +4.1, G1s-G0 +18.8, G2-G0 +23.1, G3-G0 +24.9, G4-B* +40.8 pp
+
+GATE: mean D over collections = +13.3 pp -> go (8-15pp)
+
+# Exp2(b): diff-targeted units added alone to generic evidence, per rule
+  Pro             R1: correct n=234.8 flips=71.8 eff/flip=+0.273 leaderOK|flip=0.22 | false n=38.6 flips=6.2 eff/flip=-0.406 leaderOK|flip=0.48 | mixed n=131.9 flips=45.5 eff/flip=-0.252 leaderOK|flip=0.33
+  Pro             R2: correct n=234.8 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=38.6 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=131.9 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Pro             R3: correct n=234.8 flips=47.5 eff/flip=+0.309 leaderOK|flip=0.21 | false n=38.6 flips=4.4 eff/flip=-0.502 leaderOK|flip=0.60 | mixed n=131.9 flips=29.2 eff/flip=-0.260 leaderOK|flip=0.35
+  Pro             R4: correct n=234.8 flips=41.6 eff/flip=+0.382 leaderOK|flip=0.18 | false n=38.6 flips=3.4 eff/flip=-0.638 leaderOK|flip=0.65 | mixed n=131.9 flips=32.2 eff/flip=-0.374 leaderOK|flip=0.40
+  Pro             R5: correct n=234.8 flips=34.9 eff/flip=+0.272 leaderOK|flip=0.24 | false n=38.6 flips=3.1 eff/flip=-0.454 leaderOK|flip=0.56 | mixed n=131.9 flips=18.5 eff/flip=-0.246 leaderOK|flip=0.31
+  Pro             R6: correct n=234.8 flips=45.8 eff/flip=+0.318 leaderOK|flip=0.21 | false n=38.6 flips=4.2 eff/flip=-0.507 leaderOK|flip=0.60 | mixed n=131.9 flips=29.5 eff/flip=-0.302 leaderOK|flip=0.38
+  Pro             R7: correct n=234.8 flips=41.6 eff/flip=+0.382 leaderOK|flip=0.18 | false n=38.6 flips=3.5 eff/flip=-0.625 leaderOK|flip=0.64 | mixed n=131.9 flips=32.3 eff/flip=-0.372 leaderOK|flip=0.40
+  Verified dev    R1: correct n=71.0 flips=30.0 eff/flip=+0.556 leaderOK|flip=0.23 | false n=44.0 flips=18.0 eff/flip=-0.426 leaderOK|flip=0.62 | mixed n=33.0 flips=6.0 eff/flip=-0.014 leaderOK|flip=0.51
+  Verified dev    R2: correct n=71.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=44.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=33.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified dev    R3: correct n=71.0 flips=8.0 eff/flip=+0.542 leaderOK|flip=0.06 | false n=44.0 flips=4.0 eff/flip=-0.583 leaderOK|flip=0.79 | mixed n=33.0 flips=4.0 eff/flip=+0.167 leaderOK|flip=0.58
+  Verified dev    R4: correct n=71.0 flips=8.0 eff/flip=+0.750 leaderOK|flip=0.00 | false n=44.0 flips=4.0 eff/flip=-0.583 leaderOK|flip=0.79 | mixed n=33.0 flips=6.0 eff/flip=-0.222 leaderOK|flip=0.72
+  Verified dev    R5: correct n=71.0 flips=3.0 eff/flip=+0.444 leaderOK|flip=0.22 | false n=44.0 flips=2.0 eff/flip=-0.167 leaderOK|flip=0.58 | mixed n=33.0 flips=3.0 eff/flip=+0.222 leaderOK|flip=0.78
+  Verified dev    R6: correct n=71.0 flips=8.0 eff/flip=+0.542 leaderOK|flip=0.06 | false n=44.0 flips=4.0 eff/flip=-0.583 leaderOK|flip=0.79 | mixed n=33.0 flips=6.0 eff/flip=-0.111 leaderOK|flip=0.72
+  Verified dev    R7: correct n=71.0 flips=8.0 eff/flip=+0.750 leaderOK|flip=0.00 | false n=44.0 flips=4.0 eff/flip=-0.583 leaderOK|flip=0.79 | mixed n=33.0 flips=6.0 eff/flip=-0.222 leaderOK|flip=0.72
+  Verified fresh  R1: correct n=66.0 flips=21.0 eff/flip=+0.298 leaderOK|flip=0.51 | false n=68.0 flips=33.0 eff/flip=-0.237 leaderOK|flip=0.71 | mixed n=56.0 flips=29.0 eff/flip=-0.112 leaderOK|flip=0.49
+  Verified fresh  R2: correct n=66.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=68.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=56.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified fresh  R3: correct n=66.0 flips=6.0 eff/flip=+0.667 leaderOK|flip=0.08 | false n=68.0 flips=1.0 eff/flip=-0.250 leaderOK|flip=1.00 | mixed n=56.0 flips=9.0 eff/flip=+0.333 leaderOK|flip=0.33
+  Verified fresh  R4: correct n=66.0 flips=6.0 eff/flip=+0.917 leaderOK|flip=0.08 | false n=68.0 flips=6.0 eff/flip=-0.500 leaderOK|flip=1.00 | mixed n=56.0 flips=9.0 eff/flip=+0.611 leaderOK|flip=0.33
+  Verified fresh  R5: correct n=66.0 flips=1.0 eff/flip=+0.500 leaderOK|flip=0.50 | false n=68.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=56.0 flips=3.0 eff/flip=+0.167 leaderOK|flip=0.67
+  Verified fresh  R6: correct n=66.0 flips=6.0 eff/flip=+0.917 leaderOK|flip=0.08 | false n=68.0 flips=3.0 eff/flip=-0.500 leaderOK|flip=1.00 | mixed n=56.0 flips=9.0 eff/flip=+0.537 leaderOK|flip=0.33
+  Verified fresh  R7: correct n=66.0 flips=6.0 eff/flip=+0.917 leaderOK|flip=0.08 | false n=68.0 flips=6.0 eff/flip=-0.500 leaderOK|flip=1.00 | mixed n=56.0 flips=9.0 eff/flip=+0.611 leaderOK|flip=0.33
+  DeepSWE         R1: correct n=108.3 flips=51.0 eff/flip=+0.276 leaderOK|flip=0.23 | false n=7.4 flips=4.1 eff/flip=-0.340 leaderOK|flip=0.36 | mixed n=52.6 flips=37.8 eff/flip=-0.233 leaderOK|flip=0.28
+  DeepSWE         R2: correct n=108.3 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=7.4 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=52.6 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  DeepSWE         R3: correct n=108.3 flips=27.9 eff/flip=+0.287 leaderOK|flip=0.17 | false n=7.4 flips=2.3 eff/flip=-0.677 leaderOK|flip=0.73 | mixed n=52.6 flips=23.8 eff/flip=-0.348 leaderOK|flip=0.45
+  DeepSWE         R4: correct n=108.3 flips=27.6 eff/flip=+0.439 leaderOK|flip=0.12 | false n=7.4 flips=2.3 eff/flip=-0.797 leaderOK|flip=0.80 | mixed n=52.6 flips=29.0 eff/flip=-0.516 leaderOK|flip=0.53
+  DeepSWE         R5: correct n=108.3 flips=16.6 eff/flip=+0.257 leaderOK|flip=0.20 | false n=7.4 flips=0.9 eff/flip=-0.448 leaderOK|flip=0.48 | mixed n=52.6 flips=8.6 eff/flip=-0.197 leaderOK|flip=0.23
+  DeepSWE         R6: correct n=108.3 flips=28.0 eff/flip=+0.297 leaderOK|flip=0.15 | false n=7.4 flips=2.2 eff/flip=-0.704 leaderOK|flip=0.74 | mixed n=52.6 flips=27.6 eff/flip=-0.391 leaderOK|flip=0.50
+  DeepSWE         R7: correct n=108.3 flips=27.1 eff/flip=+0.425 leaderOK|flip=0.12 | false n=7.4 flips=2.3 eff/flip=-0.797 leaderOK|flip=0.80 | mixed n=52.6 flips=29.0 eff/flip=-0.516 leaderOK|flip=0.53
+
+# Exp2(c): break-even q* per rule (random / leader placement)
+  Pro             R1: k=1 rand 0.757  k=1 lead 0.649  k=2 rand 0.504  k=2 lead 0.498  k=3 rand <0.3  k=3 lead 0.308
+  Pro             R3: k=1 rand 0.766  k=1 lead 0.621  k=2 rand 0.493  k=2 lead 0.507  k=3 rand <0.3  k=3 lead 0.391
+  Pro             R4: k=1 rand 0.79  k=1 lead 0.639  k=2 rand 0.53  k=2 lead 0.532  k=3 rand <0.3  k=3 lead 0.376
+  Pro             R5: k=1 rand 0.757  k=1 lead 0.618  k=2 rand 0.508  k=2 lead 0.517  k=3 rand <0.3  k=3 lead 0.428
+  Pro             R6: k=1 rand 0.773  k=1 lead 0.631  k=2 rand 0.48  k=2 lead 0.496  k=3 rand <0.3  k=3 lead 0.392
+  Verified dev    R1: k=1 rand 0.763  k=1 lead 0.686  k=2 rand 0.509  k=2 lead 0.517  k=3 rand <0.3  k=3 lead <0.3
+  Verified dev    R3: k=1 rand 0.899  k=1 lead 0.829  k=2 rand 0.669  k=2 lead 0.676  k=3 rand <0.3  k=3 lead <0.3
+  Verified dev    R4: k=1 rand 0.857  k=1 lead 0.755  k=2 rand 0.603  k=2 lead 0.604  k=3 rand <0.3  k=3 lead <0.3
+  Verified dev    R5: k=1 rand 0.758  k=1 lead 0.647  k=2 rand 0.529  k=2 lead 0.545  k=3 rand <0.3  k=3 lead <0.3
+  Verified dev    R6: k=1 rand 0.894  k=1 lead 0.813  k=2 rand 0.626  k=2 lead 0.634  k=3 rand <0.3  k=3 lead 0.304
+  Verified fresh  R1: k=1 rand 0.827  k=1 lead 0.79  k=2 rand 0.53  k=2 lead 0.51  k=3 rand <0.3  k=3 lead 0.312
+  Verified fresh  R3: k=1 rand 0.658  k=1 lead 0.47  k=2 rand 0.463  k=2 lead 0.464  k=3 rand <0.3  k=3 lead 0.394
+  Verified fresh  R4: k=1 rand 0.633  k=1 lead 0.474  k=2 rand 0.567  k=2 lead 0.526  k=3 rand <0.3  k=3 lead 0.364
+  Verified fresh  R5: k=1 rand 0.852  k=1 lead 0.734  k=2 rand 0.524  k=2 lead 0.505  k=3 rand 0.343  k=3 lead 0.494
+  Verified fresh  R6: k=1 rand 0.65  k=1 lead 0.459  k=2 rand 0.564  k=2 lead 0.532  k=3 rand <0.3  k=3 lead 0.405
+
+# Exp3: real-evidence replay under R3 from the J-only state
+  Pro             random   units/task   9.6  benefit 0.323  harm 0.281  redundant 87%  curve 0.350 0.364 0.382 0.385 0.392 0.392  harmful-with-sibling 67%
+  Pro             leader   units/task   9.6  benefit 0.622  harm 0.579  redundant 75%  curve 0.350 0.370 0.383 0.391 0.398 0.392
+  Pro             disagree units/task   9.6  benefit 0.311  harm 0.269  redundant 87%  curve 0.350 0.363 0.379 0.376 0.385 0.392
+  Pro             minority units/task   9.6  benefit 0.285  harm 0.242  redundant 88%  curve 0.350 0.330 0.357 0.364 0.389 0.392
+  Pro             oracle   units/task   9.6  benefit 0.310  harm 0.267  redundant 88%  curve 0.350 0.590 0.588 0.538 0.481 0.392
+  Verified dev    random   units/task   2.9  benefit 0.121  harm 0.078  redundant 87%  curve 0.569 0.589 0.593 0.598 0.607 0.612  harmful-with-sibling 76%
+  Verified dev    leader   units/task   2.9  benefit 0.246  harm 0.203  redundant 77%  curve 0.569 0.613 0.604 0.604 0.616 0.612
+  Verified dev    disagree units/task   2.9  benefit 0.109  harm 0.065  redundant 88%  curve 0.569 0.610 0.593 0.606 0.602 0.612
+  Verified dev    minority units/task   2.9  benefit 0.118  harm 0.074  redundant 88%  curve 0.569 0.619 0.598 0.601 0.621 0.612
+  Verified dev    oracle   units/task   2.9  benefit 0.101  harm 0.058  redundant 89%  curve 0.569 0.663 0.639 0.641 0.627 0.612
+  Verified fresh  random   units/task   4.7  benefit 0.202  harm 0.140  redundant 89%  curve 0.509 0.548 0.545 0.571 0.569 0.571  harmful-with-sibling 72%
+  Verified fresh  leader   units/task   4.7  benefit 0.498  harm 0.435  redundant 70%  curve 0.509 0.552 0.555 0.547 0.553 0.571
+  Verified fresh  disagree units/task   4.7  benefit 0.200  harm 0.137  redundant 88%  curve 0.509 0.558 0.577 0.585 0.567 0.571
+  Verified fresh  minority units/task   4.7  benefit 0.156  harm 0.093  redundant 90%  curve 0.509 0.609 0.587 0.603 0.588 0.571
+  Verified fresh  oracle   units/task   4.7  benefit 0.176  harm 0.114  redundant 91%  curve 0.509 0.656 0.615 0.625 0.610 0.571
+  DeepSWE         random   units/task   8.4  benefit 0.285  harm 0.271  redundant 86%  curve 0.289 0.290 0.297 0.304 0.308 0.303  harmful-with-sibling 58%
+  DeepSWE         leader   units/task   8.4  benefit 0.535  harm 0.521  redundant 76%  curve 0.289 0.272 0.288 0.302 0.310 0.303
+  DeepSWE         disagree units/task   8.4  benefit 0.292  harm 0.278  redundant 86%  curve 0.289 0.281 0.286 0.299 0.306 0.303
+  DeepSWE         minority units/task   8.4  benefit 0.261  harm 0.248  redundant 87%  curve 0.289 0.289 0.300 0.301 0.314 0.303
+  DeepSWE         oracle   units/task   8.4  benefit 0.301  harm 0.287  redundant 86%  curve 0.289 0.506 0.506 0.476 0.416 0.303

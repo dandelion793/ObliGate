@@ -1,0 +1,8 @@
+ImportError while loading conftest '/app/tests/conftest.py'.
+tests/conftest.py:35: in <module>
+    from helpers.messagemock import message_mock
+tests/helpers/messagemock.py:25: in <module>
+    from qutebrowser.qt.core import pyqtSlot, pyqtSignal, QObject
+qutebrowser/qt/core.py:12: in <module>
+    from PyQt5.QtCore import *
+E   ModuleNotFoundError: No module named 'PyQt5'

@@ -1,0 +1,39 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{inp}{HTML}{EDEFF2}
+\definecolor{llm}{HTML}{DCE9F7}
+\definecolor{exe}{HTML}{DDF0E3}
+\definecolor{res}{HTML}{FBE7C6}
+\definecolor{edge}{HTML}{4A5560}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=edge, rounded corners=2pt, line width=0.5pt, align=center, inner sep=4pt, minimum height=20mm,
+              execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  arr/.style={-{Latex[length=2.2mm]}, draw=edge, line width=0.7pt},
+  lab/.style={font=\scriptsize, text=edge, fill=white, inner sep=1.5pt}]
+\def\ytop{3.2} \def\ybot{0}\coordinate (mid) at (0,1.6);
+\node[box, fill=inp, text width=27mm, minimum height=52mm] (in) at (1.5,1.6)
+  {\textbf{Inputs}\\[8pt]Task\\\footnotesize request, requirements, base code\\[12pt]\small Candidates\\\footnotesize patches $p_1,\dots,p_k$};
+\node[box, fill=llm, text width=33mm] (gen) at (6.1,\ytop) {\textbf{1\ Probe generation}\\[2pt]\footnotesize 12--20 functions that observe and never assert};
+\node[box, fill=exe, text width=36mm] (run) at (10.6,\ytop) {\textbf{2\ Differential execution}\\[2pt]\footnotesize run on base (twice) and on each candidate; keep stable probes that differ};
+\node[box, fill=llm, text width=36mm] (ev) at (15.3,\ytop) {\textbf{3\ Evidence}\\[2pt]\footnotesize LLM checker names acceptable outputs; \texttt{PRESERVE} probes must match base};
+\node[box, fill=res, text width=24mm] (e) at (19.4,\ytop) {\textbf{Probe score}\\[2pt]\footnotesize $E(p)=-$rejections};
+\node[box, fill=llm, text width=78mm, minimum height=16mm] (rev) at (10.75,\ybot) {\textbf{4\ Execution-free review}\\[2pt]\footnotesize one LLM call per candidate reads the request and its source diff};
+\node[box, fill=res, text width=24mm, minimum height=16mm] (j) at (19.4,\ybot) {\textbf{Review score}\\[2pt]\footnotesize $J(p)=P(\mathrm{correct})$};
+\node[box, fill=res, text width=24mm, minimum height=52mm] (f) at (23.4,1.6) {\textbf{5\ Rank fusion}\\[2pt]\footnotesize mean of within-task ranks of $E$ and $J$;\\no fitted parameter\\[14pt]\small\textbf{Selected patch}};
+\draw[arr] (in.east |- gen) -- node[lab, above=1pt]{task} (gen);
+\draw[arr] (gen) -- node[lab, above=1pt]{probes} (run);
+\draw[arr] (run) -- node[lab, above=1pt]{diffs} (ev);
+\draw[arr] (ev) -- (e);
+\draw[arr] (e) -- (f.west |- e);
+\draw[arr] (in.east |- mid) -- node[lab, above=1pt, pos=0.25]{candidates} (10.6,1.6) -- (run.south);
+\draw[arr] (in.east |- rev) -- node[lab, above=1pt]{both} (rev);
+\draw[arr] (rev) -- (j);
+\draw[arr] (j) -- (f.west |- j);
+\node[font=\scriptsize, text=edge, anchor=west] at (-0.15,-1.35) {Hidden tests and candidate labels are used in no step.\qquad
+  \tikz\fill[llm] (0,0) rectangle (2.4mm,2.4mm);\ LLM step\qquad \tikz\fill[exe] (0,0) rectangle (2.4mm,2.4mm);\ execution in Docker, no network\qquad \tikz\fill[res] (0,0) rectangle (2.4mm,2.4mm);\ score};
+\end{tikzpicture}
+\end{document}

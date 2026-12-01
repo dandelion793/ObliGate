@@ -1,0 +1,124 @@
+--- a/openlibrary/plugins/upstream/table_of_contents.py
++++ b/openlibrary/plugins/upstream/table_of_contents.py
+@@ -33,17 +33,113 @@
+         return [r.to_dict() for r in self.entries]
+ 
+     @staticmethod
+-    def from_markdown(text: str) -> 'TableOfContents':
+-        return TableOfContents(
+-            [
+-                TocEntry.from_markdown(line)
+-                for line in text.splitlines()
+-                if line.strip(" |")
+-            ]
++    def from_markdown(line: str) -> 'TocEntry':
++        # Handle lines with no '|' as level-0 plain title
++        if '|' not in line:
++            return TocEntry(level=0, title=line.strip(), pagenum="")
++
++        # Split by " | " to get columns
++        parts = [part.strip() for part in line.split(" | ")]
++
++        # Parse level-and-label segment (first column)
++        level_and_label = parts[0] if len(parts) > 0 else ""
++        level = 0
++        label = None
++
++        # Count asterisks for level
++        if level_and_label.startswith('*'):
++            level = 0
++            i = 0
++            while i < len(level_and_label) and level_and_label[i] == '*':
++                level += 1
++                i += 1
++            # Extract label if present (after asterisks and space)
++            remaining = level_and_label[i:].strip()
++            if remaining and not remaining.startswith('|'):
++                label = remaining
++
++        # For level 0, the first part might be empty string or just spaces
++        elif level_and_label == "" or level_and_label.isspace():
++            level = 0
++            label = None
++        # If first part is just spaces or empty, level is 0
++        elif level_and_label.strip() == "":
++            level = 0
++            label = None
++
++        # Get title and pagenum
++        title = parts[1].strip() if len(parts) > 1 else ""
++        pagenum = parts[2].strip() if len(parts) > 2 else ""
++
++        # Initialize optional metadata
++        authors = None
++        subtitle = None
++        description = None
++
++        # Parse fourth column if exists (JSON metadata)
++        if len(parts) > 3:
++            import json
++            try:
++                metadata = json.loads(parts[3])
++                authors = metadata.get("authors")
++                subtitle = metadata.get("subtitle")
++                description = metadata.get("description")
++            except (json.JSONDecodeError, ValueError):
++                # If JSON parsing fails, ignore the fourth column
++                pass
++
++        return TocEntry(
++            level=level,
++            label=label,
++            title=title,
++            pagenum=pagenum,
++            authors=authors,
++            subtitle=subtitle,
++            description=description
+         )
+ 
+     def to_markdown(self) -> str:
+-        return "\n".join(r.to_markdown() for r in self.entries)
++        # Build level-and-label segment
++        level_segment = "*" * self.level
++        if self.label:
++            level_segment += " " + self.label
++
++        # Handle level 0 with no label: should be empty string, so line starts with " | "
++        if self.level == 0 and not self.label:
++            level_segment = ""
++
++        # Build base columns
++        columns = [level_segment, self.title or "", self.pagenum or ""]
++
++        # Add fourth JSON column if there's optional metadata
++        optional_fields = {}
++        if self.authors is not None:
++            optional_fields["authors"] = self.authors
++        if self.subtitle is not None:
++            optional_fields["subtitle"] = self.subtitle
++        if self.description is not None:
++            optional_fields["description"] = self.description
++
++        if optional_fields:
++            import json
++            json_str = json.dumps(optional_fields, separators=(',', ': '))
++            columns.append(json_str)
++
++        # Join columns with " | "
++        result = " | ".join(columns)
++
++        # Ensure level 0 with no label starts with exactly one space before first "|"
++        # If level_segment is empty (level 0, no label), we need " | " at start
++        if self.level == 0 and not self.label:
++            if not result.startswith(" | "):
++                # Prepend the leading space for level 0 no-label case
++                # But only if it doesn't already have it (shouldn't happen with our logic above)
++                if result.startswith("| "):
++                    result = " " + result
++                elif not result.startswith(" "):
++                    result = " " + result
++
++        return result
+ 
+ 
+ class AuthorRecord(TypedDict, total=False):

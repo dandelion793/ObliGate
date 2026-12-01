@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/views/defaults.py", "django/http/request.py", "django/conf/urls.py", "django/core/handlers/base.py"], "style_test_file": "tests/absolute_url_overrides/tests.py"}, "symbol_locations": []}

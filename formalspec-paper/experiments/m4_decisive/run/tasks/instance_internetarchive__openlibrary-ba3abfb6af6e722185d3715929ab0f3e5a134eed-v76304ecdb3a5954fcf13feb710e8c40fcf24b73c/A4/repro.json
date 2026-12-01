@@ -1,0 +1,85 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/plugins/importapi/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/catalog/utils/__init__.py"
+    ],
+    "style_test_file": "openlibrary/plugins/importapi/tests/test_code.py"
+  },
+  "symbol_locations": [
+    "validate_record: openlibrary/catalog/add_book/__init__.py:774"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `validate_record` function must accept a boolean argument named `override_validation` with a default value of `False`. - When `override_validation` is `True`, the `validate_record` function must skip validation errors related to publication year being too old or in the future. - When `override_validation` is `True`, the `validate_record` function must skip validation errors raised when the publisher is \u201cIndependently Published\u201d. - When `override_validation` is `True`, the `validate_record` function must skip validation errors related to missing ISBNs, even if the source normally requires one. - When `override_validation` is `False`, the original validation logic must be preserved, and all checks must raise their respective exceptions as before. - The `POST` method in `openlibrary/plugins/importapi/code.py` must extract the `override-validation` URL query parameter from the request input and interpret it as a boolean. - The extracted `override_validation` value must be passed from the `POST` method into the `load()` function. - The `load()` function must forward the `override_validation` argument to the `validate_record` function. - A new function must be added to determine whether a record is a \"promise item\" by returning `True` if any entry in the `source_records` list starts with `\"promise:\"`, and `False` otherwise."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_defaults_to_false": "O01",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_publication_year_checks": "O01",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_independently_published_check": "O01",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_isbn_requirement_check": "O01",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_preserves_original_behavior_when_false": "O01",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_importapi_post_extracts_override_validation_parameter": "O01",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_is_promise_item_function_exists_and_works": "O01",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_load_function_passes_override_validation_to_validate_record": "O01"
+  },
+  "fail_on_base": [
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_importapi_post_extracts_override_validation_parameter",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_load_function_passes_override_validation_to_validate_record",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_defaults_to_false",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_preserves_original_behavior_when_false",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_independently_published_check",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_isbn_requirement_check",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_publication_year_checks"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-ba3abfb6af6e722185d3715929ab0f3e5a134eed-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/add_book/__init__.py",
+    "openlibrary/plugins/importapi/code.py"
+  ],
+  "regression_changed_symbols": [
+    "validate_record"
+  ],
+  "regression_tests": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_handles_very_short_books[3-3]",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_handles_very_short_books[4-4]",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_handles_very_short_books[5-1]",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_logs_warning_when_language_has_multiple_matches[Fake Lang-No language matches]",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_logs_warning_when_language_has_multiple_matches[Frisian-Multiple language matches]",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_cover_upload::test_build_url",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_prepare_input_data"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_handles_very_short_books[3-3]",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_handles_very_short_books[4-4]",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_handles_very_short_books[5-1]",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_logs_warning_when_language_has_multiple_matches[Fake Lang-No language matches]",
+    "openlibrary/plugins/importapi/tests/test_code.py::test_get_ia_record_logs_warning_when_language_has_multiple_matches[Frisian-Multiple language matches]",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_cover_upload::test_build_url",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_prepare_input_data"
+  ],
+  "tokens": {
+    "prompt_tokens": 12904,
+    "completion_tokens": 1849,
+    "total_tokens": 14753
+  }
+}

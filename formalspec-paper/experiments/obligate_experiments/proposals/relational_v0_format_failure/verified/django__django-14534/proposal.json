@@ -1,0 +1,8 @@
+{
+ "task": "django__django-14534",
+ "dataset": "verified",
+ "relations": {},
+ "functions": [
+  "probe_mr1_x"
+ ]
+}

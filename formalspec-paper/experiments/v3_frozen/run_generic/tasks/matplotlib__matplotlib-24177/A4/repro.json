@@ -1,0 +1,1 @@
+{"context": {"source_files": ["lib/matplotlib/axes/_axes.py"], "style_test_file": "lib/matplotlib/tests/test_axes.py"}, "symbol_locations": ["hist: lib/matplotlib/axes/_axes.py:6453", "hist: lib/matplotlib/pyplot.py:2558", "save: lib/matplotlib/animation.py:914", "scale: lib/matplotlib/table.py:541", "scale: lib/matplotlib/transforms.py:2051"]}

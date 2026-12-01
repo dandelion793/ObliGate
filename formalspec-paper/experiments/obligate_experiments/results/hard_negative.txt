@@ -1,0 +1,26 @@
+
+== Verified dev 92
+  k=2 tasks 22: P(incorrect first) E 0.447 J 0.432 F 0.333 (chance 0.50); F - chance -0.167 [-0.326, -0.008]
+       wrong-winner mechanism (share of F's wrong mass 0.333): E-induced 0%, J-induced 0%, jointly 100%, fusion 0%; deceptive-patch items 50%
+  k=3 tasks 44: P(incorrect first) E 0.263 J 0.366 F 0.337 (chance 0.25); F - chance +0.087 [-0.040, +0.218]
+       wrong-winner mechanism (share of F's wrong mass 0.337): E-induced 7%, J-induced 3%, jointly 90%, fusion 0%; deceptive-patch items 39%
+       feature means incorrect vs correct: size 16.34/18.55, similarity 0.14/0.36, crashes 0.09/0.11, consensus 0.68/0.84, E -1.70/-1.06, J 45.57/43.01
+       within-task AUC (lone incorrect more suspicious): size 0.56 [0.44,0.68], similarity 0.77 [0.69,0.85], crashes 0.50 [0.49,0.50], consensus 0.64 [0.57,0.71], E 0.55 [0.47,0.63], J 0.49 [0.38,0.61]
+
+== Verified fresh 68
+  k=2 tasks 17: P(incorrect first) E 0.578 J 0.578 F 0.637 (chance 0.50); F - chance +0.137 [-0.059, +0.324]
+       wrong-winner mechanism (share of F's wrong mass 0.637): E-induced 14%, J-induced 9%, jointly 77%, fusion 0%; deceptive-patch items 59%
+  k=3 tasks 38: P(incorrect first) E 0.213 J 0.346 F 0.259 (chance 0.25); F - chance +0.009 [-0.112, +0.140]
+       wrong-winner mechanism (share of F's wrong mass 0.259): E-induced 0%, J-induced 18%, jointly 82%, fusion 0%; deceptive-patch items 26%
+       feature means incorrect vs correct: size 62.61/43.22, similarity 0.06/0.11, crashes 0.05/0.04, consensus 0.49/0.71, E -2.50/-2.23, J 45.39/44.24
+       within-task AUC (lone incorrect more suspicious): size 0.59 [0.47,0.71], similarity 0.59 [0.49,0.70], crashes 0.50 [0.47,0.54], consensus 0.68 [0.59,0.77], E 0.62 [0.52,0.71], J 0.45 [0.34,0.57]
+
+== Pro same-task recompositions (20 subsets/task/k)
+  k=2 tasks 63: P(incorrect first) E 0.395 J 0.404 F 0.340 (chance 0.50); F - chance -0.160 [-0.225, -0.096]
+       wrong-winner mechanism (share of F's wrong mass 0.340): E-induced 15%, J-induced 12%, jointly 73%, fusion 1%; deceptive-patch items 34%
+  k=3 tasks 63: P(incorrect first) E 0.219 J 0.195 F 0.155 (chance 0.25); F - chance -0.095 [-0.131, -0.059]
+       wrong-winner mechanism (share of F's wrong mass 0.155): E-induced 15%, J-induced 8%, jointly 76%, fusion 0%; deceptive-patch items 21%
+       feature means incorrect vs correct: size 168.27/126.38, similarity 0.13/0.16, crashes 0.24/0.31, consensus 0.43/0.58, E -4.36/-3.20, J 71.84/81.31
+       within-task AUC (lone incorrect more suspicious): size 0.52 [0.48,0.56], similarity 0.67 [0.62,0.71], crashes 0.50 [0.49,0.52], consensus 0.69 [0.65,0.73], E 0.61 [0.56,0.67], J 0.60 [0.56,0.64]
+
+Features meeting rule (2): ['similarity', 'consensus']

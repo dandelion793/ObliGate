@@ -1,0 +1,132 @@
+[task] adaptix-name-mapping-aliases generic
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] adaptix-name-mapping-aliases diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] aiomonitor-task-snapshots-diff generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] aiomonitor-task-snapshots-diff diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] bandit-incremental-cache-control generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 34}]
+[task] bandit-incremental-cache-control diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] bandit-interprocedural-taint-checks generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] bandit-interprocedural-taint-checks diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] cattrs-partial-structuring-recovery generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] cattrs-partial-structuring-recovery diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] dateutil-rfc5545-timezone-interop generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 23}]
+[task] dateutil-rfc5545-timezone-interop diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] fastapi-deprecation-response-headers generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] fastapi-deprecation-response-headers diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] fastapi-implicit-head-options generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] fastapi-implicit-head-options diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] gql-incremental-graphql-delivery generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] gql-incremental-graphql-delivery diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] httpx-multipart-response-parsing generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] httpx-multipart-response-parsing diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] httpx-streaming-json-iteration generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 23}]
+[task] httpx-streaming-json-iteration diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] igel-persist-feature-schema generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 23}]
+[task] igel-persist-feature-schema diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] ipython-session-bundle-replay generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] ipython-session-bundle-replay diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] kombu-single-active-consumer-priority generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] kombu-single-active-consumer-priority diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] kombu-virtual-queue-dead-lettering generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] kombu-virtual-queue-dead-lettering diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] koota-entity-snapshot-rollback generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] koota-entity-snapshot-rollback diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] langchain-request-coalescing generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] langchain-request-coalescing diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] mashumaro-flattened-dataclass-fields generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] mashumaro-flattened-dataclass-fields diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] mnamer-daemon-watch-lifecycle generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 24}]
+[task] mnamer-daemon-watch-lifecycle diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] mobly-grouped-test-barriers generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 19}]
+[task] mobly-grouped-test-barriers diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] narwhals-rolling-window-suite generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] narwhals-rolling-window-suite diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] numba-stencil-boundary-modes generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] numba-stencil-boundary-modes diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psd-tools-blend-range-api generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psd-tools-blend-range-api diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pwntools-tube-multiplexing generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pwntools-tube-multiplexing diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] python-statemachine-state-data-scoping generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 24}]
+[task] python-statemachine-state-data-scoping diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] returns-validated-error-accumulation generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] returns-validated-error-accumulation diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] skrub-duration-encoding generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] skrub-duration-encoding diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sqlfmt-create-table-ddl-formatting generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sqlfmt-create-table-ddl-formatting diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sqlite-utils-safe-import-checkpoints generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sqlite-utils-safe-import-checkpoints diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] textual-kitty-key-phases generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] textual-kitty-key-phases diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] textual-richlog-follow-state generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] textual-richlog-follow-state diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] tomlkit-toml-table-converters generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] tomlkit-toml-table-converters diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] vulture-persistent-analysis-cache generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] vulture-persistent-analysis-cache diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]

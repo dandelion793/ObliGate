@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/backends/postgresql/schema.py", "django/db/backends/base/schema.py", "django/db/migrations/operations/models.py", "django/db/migrations/operations/special.py"], "style_test_file": "tests/migrations/test_operations.py"}, "symbol_locations": []}

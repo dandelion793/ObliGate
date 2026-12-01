@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/parsing/latex/_parse_latex_antlr.py", "sympy/parsing/latex/__init__.py"], "style_test_file": "sympy/parsing/tests/test_latex.py"}, "symbol_locations": ["convert_frac: sympy/parsing/latex/_parse_latex_antlr.py:345"]}

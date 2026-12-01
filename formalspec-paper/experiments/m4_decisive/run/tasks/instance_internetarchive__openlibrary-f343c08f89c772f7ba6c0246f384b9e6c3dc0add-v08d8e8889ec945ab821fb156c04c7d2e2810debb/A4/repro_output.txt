@@ -1,0 +1,96 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.4.4, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.23.6
+asyncio: mode=Mode.STRICT
+collected 30 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py ..............RRR [ 50%]
+F.RRRFRRRFRRRFRRRFRRRFRRRF.RRRF..RRRF...                                 [100%]
+
+=================================== FAILURES ===================================
+_____________ test_remove_author_honorifics[dr. oetker-dr. oetker] _____________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_remove_author_honorifics
+    assert result["name"] == expected_output
+E   AssertionError: assert 'oetker' == 'dr. oetker'
+E     - dr. oetker
+E     ? ----
+E     + oetker
+____________________ test_remove_author_honorifics[Mr.-Mr.] ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_remove_author_honorifics
+    assert result["name"] == expected_output
+E   AssertionError: assert '' == 'Mr.'
+E     - Mr.
+____________________ test_remove_author_honorifics[mr.-mr.] ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_remove_author_honorifics
+    assert result["name"] == expected_output
+E   AssertionError: assert '' == 'mr.'
+E     - mr.
+_____________________ test_remove_author_honorifics[Dr-Dr] _____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_remove_author_honorifics
+    assert result["name"] == expected_output
+E   AssertionError: assert '' == 'Dr'
+E     - Dr
+_____________________ test_remove_author_honorifics[dr-dr] _____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_remove_author_honorifics
+    assert result["name"] == expected_output
+E   AssertionError: assert '' == 'dr'
+E     - dr
+____________________ test_remove_author_honorifics[Mrs-Mrs] ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_remove_author_honorifics
+    assert result["name"] == expected_output
+E   AssertionError: assert '' == 'Mrs'
+E     - Mrs
+____________________ test_remove_author_honorifics[mrs-mrs] ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_remove_author_honorifics
+    assert result["name"] == expected_output
+E   AssertionError: assert '' == 'mrs'
+E     - mrs
+__ test_remove_author_honorifics[Dr. Seuss and Friends-Dr. Seuss and Friends] __
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_remove_author_honorifics
+    assert result["name"] == expected_output
+E   AssertionError: assert 'Seuss and Friends' == 'Dr. Seuss and Friends'
+E     - Dr. Seuss and Friends
+E     ? ----
+E     + Seuss and Friends
+___________________ test_find_entity_requires_matching_years ___________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:154: in test_find_entity_requires_matching_years
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:202: in find_entity
+    key = a['key']
+E   TypeError: 'MockAuthor' object is not subscriptable
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Mr. John Smith-John Smith]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[MR. John Smith-John Smith]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[mr. John Smith-John Smith]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Dr. Jane Doe-Jane Doe]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[DR. Jane Doe-Jane Doe]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[dr. Jane Doe-Jane Doe]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Herr Schmidt-Schmidt]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[herr Schmidt-Schmidt]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Frau M\xfcller-M\xfcller]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[frau M\xfcller-M\xfcller]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Dr. Seuss-Dr. Seuss]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[dr seuss-dr seuss]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[DR. SEUSS-DR. SEUSS]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Dr Seuss-Dr Seuss]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Doctor Oetker-Doctor Oetker]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[John Mr. Smith-John Mr. Smith]
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_extract_year
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_build_query_applies_remove_author_honorifics
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_asterisk_escaping_in_queries
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_surname_matching_with_years
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_new_author_creation_preserves_wildcards
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[dr. oetker-dr. oetker]
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Mr.-Mr.]
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[mr.-mr.]
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Dr-Dr]
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[dr-dr]
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Mrs-Mrs]
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[mrs-mrs]
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_remove_author_honorifics[Dr. Seuss and Friends-Dr. Seuss and Friends]
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_find_entity_requires_matching_years
+==================== 9 failed, 21 passed, 27 rerun in 0.15s ====================

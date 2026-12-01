@@ -1,0 +1,159 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.4.4, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.23.6
+asyncio: mode=Mode.STRICT
+collected 12 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py .RRRFRRRFRRRFRRRF [ 41%]
+RRRFRRRFRRRFRRRFRRRFRRRFR                                                [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+________________ test_O01_name_with_birth_death_dates_priority _________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:74: in test_O01_name_with_birth_death_dates_priority
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+___________ test_O01_alternate_names_with_birth_death_dates_fallback ___________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:89: in test_O01_alternate_names_with_birth_death_dates_fallback
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+____________ test_O01_surname_with_birth_death_dates_final_fallback ____________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:108: in test_O01_surname_with_birth_death_dates_final_fallback
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+______________________ test_O01_case_insensitive_matching ______________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:129: in test_O01_case_insensitive_matching
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+_________________________ test_O01_comma_name_flipping _________________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:143: in test_O01_comma_name_flipping
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+__________________________ test_O01_wildcard_support ___________________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:165: in test_O01_wildcard_support
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+_________________ test_O01_missing_dates_fallback_to_name_only _________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:179: in test_O01_missing_dates_fallback_to_name_only
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+_____________________ test_O01_exact_year_match_precedence _____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:207: in test_O01_exact_year_match_precedence
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+___________________ test_O01_no_match_returns_new_candidate ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:220: in test_O01_no_match_returns_new_candidate
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+______________ test_O01_alternate_names_match_requires_both_dates ______________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:236: in test_O01_alternate_names_match_requires_both_dates
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+__________________ test_O01_surname_match_requires_both_dates __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:248: in test_O01_surname_match_requires_both_dates
+    result = find_entity(author)
+openlibrary/catalog/add_book/load_book.py:170: in find_entity
+    things = find_author(name)
+openlibrary/catalog/add_book/load_book.py:152: in find_author
+    reply = list(web.ctx.site.things(q))
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_name_with_birth_death_dates_priority
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_alternate_names_with_birth_death_dates_fallback
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_surname_with_birth_death_dates_final_fallback
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_case_insensitive_matching
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_comma_name_flipping
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_wildcard_support
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_missing_dates_fallback_to_name_only
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_exact_year_match_precedence
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_no_match_returns_new_candidate
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_alternate_names_match_requires_both_dates
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_surname_match_requires_both_dates
+==================== 11 failed, 1 passed, 33 rerun in 0.24s ====================
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7' locally
+internetarchive.openlibrary-internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7: Pulling from jefzda/sweap-images
+01b5b2efb836: Already exists
+5dda314a937a: Already exists
+09f5525c15a3: Already exists
+99cdff813800: Already exists
+7648ab525d5f: Already exists
+df969da2534f: Already exists
+4f4fb700ef54: Already exists
+17378ed82675: Already exists
+978e7b85f79f: Already exists
+19217822426c: Already exists
+cffbaf9bbb34: Already exists
+098b7439d0fa: Already exists
+1fc52a488d29: Already exists
+c9017921c967: Pulling fs layer
+65c7d6e3ac6d: Pulling fs layer
+78a0d5e1132c: Pulling fs layer
+0b01a0705440: Pulling fs layer
+c8f2c9e44620: Pulling fs layer
+6b7b20b175c2: Pulling fs layer
+0b01a0705440: Waiting
+c8f2c9e44620: Waiting
+6b7b20b175c2: Waiting
+65c7d6e3ac6d: Verifying Checksum
+65c7d6e3ac6d: Download complete
+c9017921c967: Verifying Checksum
+c9017921c967: Download complete
+c9017921c967: Pull complete
+65c7d6e3ac6d: Pull complete
+0b01a0705440: Verifying Checksum
+0b01a0705440: Download complete
+c8f2c9e44620: Download complete
+78a0d5e1132c: Verifying Checksum
+78a0d5e1132c: Download complete
+78a0d5e1132c: Pull complete
+0b01a0705440: Pull complete
+c8f2c9e44620: Pull complete
+6b7b20b175c2: Verifying Checksum
+6b7b20b175c2: Download complete
+6b7b20b175c2: Pull complete
+Digest: sha256:829f43b296d200bd14cc644c4e30400c473cee92b177070595f864b06febcd88
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7

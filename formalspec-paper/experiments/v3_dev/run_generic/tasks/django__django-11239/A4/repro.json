@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/core/management/commands/dbshell.py", "django/db/backends/postgresql/base.py", "django/db/backends/postgresql/client.py", "django/db/utils.py"], "style_test_file": "tests/dbshell/test_dbshell.py"}, "symbol_locations": []}

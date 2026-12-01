@@ -1,0 +1,4 @@
+Pro             tasks 66 verdicts 1111: pooled +15.1  task-mean +13.6; top-5 tasks hold 185 verdicts, their excess [2, -58, 33, 67, 52]
+Verified dev    tasks 42 verdicts 242: pooled +15.8  task-mean +14.8; top-5 tasks hold 84 verdicts, their excess [43, 29, 28, -6, -8]
+Verified fresh  tasks 38 verdicts 317: pooled +1.1  task-mean +11.8; top-5 tasks hold 87 verdicts, their excess [-21, 33, -44, -31, -12]
+DeepSWE         tasks 32 verdicts 461: pooled +20.2  task-mean +21.7; top-5 tasks hold 156 verdicts, their excess [41, 37, -9, 24, 20]

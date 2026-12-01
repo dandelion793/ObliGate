@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-6.2.5, py-1.11.0, pluggy-1.0.0
+rootdir: /app
+plugins: mock-3.6.1, anyio-4.10.0, rerunfailures-10.2
+collected 7 items
+
+test/units/modules/test_obligate_s3_m4.py RRRFRRRFRRRFRRRF.RRRFR         [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestIptablesChainManagement.test_chain_management_absent_deletes_chain_when_empty _
+test/units/modules/test_obligate_s3_m4.py:110: in test_chain_management_absent_deletes_chain_when_empty
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: reject_with, gid_owner, icmp_type, tcp_flags, limit_burst, chain, match, match_set_flags, limit, fragment, set_counters, log_prefix, protocol, state, goto, src_range, destination_port, rule_num, source, set_dscp_mark_class, wait, set_dscp_mark, ctstate, uid_owner, comment, table, log_level, to_ports, to_destination, syn, to_source, in_interface, action, match_set, policy, gateway, ip_version, destination, destination_ports, out_interface, jump, source_port, dst_range, flush.', 'failed': True}
+_ TestIptablesChainManagement.test_chain_management_absent_noop_when_chain_does_not_exist _
+test/units/modules/test_obligate_s3_m4.py:130: in test_chain_management_absent_noop_when_chain_does_not_exist
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: reject_with, gid_owner, icmp_type, tcp_flags, limit_burst, chain, match, match_set_flags, limit, fragment, set_counters, log_prefix, protocol, state, goto, src_range, destination_port, rule_num, source, set_dscp_mark_class, wait, set_dscp_mark, ctstate, uid_owner, comment, table, log_level, to_ports, to_destination, syn, to_source, in_interface, action, match_set, policy, gateway, ip_version, destination, destination_ports, out_interface, jump, source_port, dst_range, flush.', 'failed': True}
+_____ TestIptablesChainManagement.test_chain_management_check_mode_absent ______
+test/units/modules/test_obligate_s3_m4.py:175: in test_chain_management_check_mode_absent
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: reject_with, gid_owner, icmp_type, tcp_flags, limit_burst, chain, match, match_set_flags, limit, fragment, set_counters, log_prefix, protocol, state, goto, src_range, destination_port, rule_num, source, set_dscp_mark_class, wait, set_dscp_mark, ctstate, uid_owner, comment, table, log_level, to_ports, to_destination, syn, to_source, in_interface, action, match_set, policy, gateway, ip_version, destination, destination_ports, out_interface, jump, source_port, dst_range, flush.', 'failed': True}
+_____ TestIptablesChainManagement.test_chain_management_check_mode_present _____
+test/units/modules/test_obligate_s3_m4.py:152: in test_chain_management_check_mode_present
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: reject_with, gid_owner, icmp_type, tcp_flags, limit_burst, chain, match, match_set_flags, limit, fragment, set_counters, log_prefix, protocol, state, goto, src_range, destination_port, rule_num, source, set_dscp_mark_class, wait, set_dscp_mark, ctstate, uid_owner, comment, table, log_level, to_ports, to_destination, syn, to_source, in_interface, action, match_set, policy, gateway, ip_version, destination, destination_ports, out_interface, jump, source_port, dst_range, flush.', 'failed': True}
+_ TestIptablesChainManagement.test_chain_management_present_creates_chain_when_absent _
+test/units/modules/test_obligate_s3_m4.py:63: in test_chain_management_present_creates_chain_when_absent
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: reject_with, gid_owner, icmp_type, tcp_flags, limit_burst, chain, match, match_set_flags, limit, fragment, set_counters, log_prefix, protocol, state, goto, src_range, destination_port, rule_num, source, set_dscp_mark_class, wait, set_dscp_mark, ctstate, uid_owner, comment, table, log_level, to_ports, to_destination, syn, to_source, in_interface, action, match_set, policy, gateway, ip_version, destination, destination_ports, out_interface, jump, source_port, dst_range, flush.', 'failed': True}
+_ TestIptablesChainManagement.test_chain_management_present_noop_when_chain_exists _
+test/units/modules/test_obligate_s3_m4.py:83: in test_chain_management_present_noop_when_chain_exists
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: reject_with, gid_owner, icmp_type, tcp_flags, limit_burst, chain, match, match_set_flags, limit, fragment, set_counters, log_prefix, protocol, state, goto, src_range, destination_port, rule_num, source, set_dscp_mark_class, wait, set_dscp_mark, ctstate, uid_owner, comment, table, log_level, to_ports, to_destination, syn, to_source, in_interface, action, match_set, policy, gateway, ip_version, destination, destination_ports, out_interface, jump, source_port, dst_range, flush.', 'failed': True}
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_default_false
+FAILED test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_absent_deletes_chain_when_empty
+FAILED test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_absent_noop_when_chain_does_not_exist
+FAILED test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_check_mode_absent
+FAILED test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_check_mode_present
+FAILED test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_present_creates_chain_when_absent
+FAILED test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_present_noop_when_chain_exists
+==================== 6 failed, 1 passed, 18 rerun in 0.51s =====================

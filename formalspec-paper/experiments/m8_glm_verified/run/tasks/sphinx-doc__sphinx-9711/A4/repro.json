@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/extension.py", "sphinx/config.py", "sphinx/errors.py"], "style_test_file": "tests/test_config.py"}, "symbol_locations": ["VersionRequirementError: sphinx/errors.py:97", "verify_needs_extensions: sphinx/extension.py:42"]}

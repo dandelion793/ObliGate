@@ -1,0 +1,73 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.1.2, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.5.0, rerunfailures-10.2, mock-3.8.2, cov-3.0.0, forked-1.4.0
+collected 12 items
+
+test/units/executor/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRFs...RRRF [ 91%]
+R                                                                        [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+______ TestObligateM4.test_O01_dedicated_handlers_phase_and_failed_states ______
+test/units/executor/test_obligate_m4.py:74: in test_O01_dedicated_handlers_phase_and_failed_states
+    assert hasattr(IteratingStates, 'HANDLERS')
+E   AssertionError: assert False
+E    +  where False = hasattr(IteratingStates, 'HANDLERS')
+______________ TestObligateM4.test_O01_host_state_fields_tracking ______________
+test/units/executor/test_obligate_m4.py:98: in test_O01_host_state_fields_tracking
+    assert hasattr(hs, 'handlers')
+E   AssertionError: assert False
+E    +  where False = hasattr(HostState([]), 'handlers')
+_ TestObligateM4.test_O01_play_iterator_exposes_host_states_and_get_state_for_host _
+test/units/executor/test_obligate_m4.py:137: in test_O01_play_iterator_exposes_host_states_and_get_state_for_host
+    assert hasattr(pi, 'host_states')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.executor.play_iterator.PlayIterator object at 0x7b1fc65a7f10>, 'host_states')
+________ TestObligateM4.test_O01_block_get_tasks_flattened_ordered_list ________
+test/units/executor/test_obligate_m4.py:176: in test_O01_block_get_tasks_flattened_ordered_list
+    tasks = block.get_tasks()
+E   AttributeError: 'Block' object has no attribute 'get_tasks'
+
+During handling of the above exception, another exception occurred:
+test/units/executor/test_obligate_m4.py:185: in test_O01_block_get_tasks_flattened_ordered_list
+    pytest.fail("Block.get_tasks() method not found")
+E   Failed: Block.get_tasks() method not found
+_ TestObligateM4.test_O01_play_iterator_handlers_flattened_list_and_reset_behavior _
+test/units/executor/test_obligate_m4.py:200: in test_O01_play_iterator_handlers_flattened_list_and_reset_behavior
+    assert hasattr(pi, 'handlers')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.executor.play_iterator.PlayIterator object at 0x7b1fc6537c70>, 'handlers')
+______ TestObligateM4.test_O01_handler_execution_honors_any_errors_fatal _______
+test/units/executor/test_obligate_m4.py:228: in test_O01_handler_execution_honors_any_errors_fatal
+    hs = pi.get_state_for_host('host1')
+E   AttributeError: 'PlayIterator' object has no attribute 'get_state_for_host'
+______ TestObligateM4.test_O01_handler_remove_host_clears_notified_hosts _______
+test/units/executor/test_obligate_m4.py:309: in test_O01_handler_remove_host_clears_notified_hosts
+    handler.remove_host(mock_host)
+E   AttributeError: 'Handler' object has no attribute 'remove_host'
+
+During handling of the above exception, another exception occurred:
+test/units/executor/test_obligate_m4.py:313: in test_O01_handler_remove_host_clears_notified_hosts
+    pytest.fail("Handler.remove_host() method not found")
+E   Failed: Handler.remove_host() method not found
+_________________ TestObligateM4.test_O01_new_interfaces_exist _________________
+test/units/executor/test_obligate_m4.py:327: in test_O01_new_interfaces_exist
+    assert hasattr(pi, 'clear_host_errors')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.executor.play_iterator.PlayIterator object at 0x7b1fc6454ee0>, 'clear_host_errors')
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_meta_tasks_as_handlers_and_flush_handlers_conditional_support
+PASSED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_force_handlers_compile_inserts_flush_blocks
+PASSED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_task_copy_preserves_uuid
+SKIPPED [1] test/units/executor/test_obligate_m4.py:248: LinearStrategy not available for testing
+FAILED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_dedicated_handlers_phase_and_failed_states
+FAILED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_host_state_fields_tracking
+FAILED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_play_iterator_exposes_host_states_and_get_state_for_host
+FAILED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_block_get_tasks_flattened_ordered_list
+FAILED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_play_iterator_handlers_flattened_list_and_reset_behavior
+FAILED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_handler_execution_honors_any_errors_fatal
+FAILED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_handler_remove_host_clears_notified_hosts
+FAILED test/units/executor/test_obligate_m4.py::TestObligateM4::test_O01_new_interfaces_exist
+=============== 8 failed, 3 passed, 1 skipped, 24 rerun in 0.82s ===============

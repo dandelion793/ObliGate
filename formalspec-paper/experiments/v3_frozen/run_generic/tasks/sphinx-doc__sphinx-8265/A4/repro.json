@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/ext/autodoc/__init__.py", "sphinx/domains/python.py", "sphinx/util/inspect.py", "sphinx/pycode/__init__.py"], "style_test_file": "tests/roots/test-apidoc-pep420/a/b/c/__init__.py"}, "symbol_locations": []}

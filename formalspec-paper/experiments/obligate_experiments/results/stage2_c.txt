@@ -1,0 +1,21 @@
+
+#### (c) counterfactual error injection (accuracy change vs injected precision p)
+  DV random k=1: p0.3 -0.049 p0.4 -0.026 p0.5 -0.006 p0.6 +0.016 p0.7 +0.039 p0.8 +0.061 p0.9 +0.086  break-even p 0.53
+  DV random k=2: p0.3 -0.082 p0.4 -0.049 p0.5 -0.011 p0.6 +0.019 p0.7 +0.050 p0.8 +0.086 p0.9 +0.114  break-even p 0.54
+  DV random k=4: p0.3 -0.112 p0.4 -0.060 p0.5 -0.010 p0.6 +0.043 p0.7 +0.085 p0.8 +0.124 p0.9 +0.161  break-even p 0.52
+  DV leader k=1: p0.3 -0.077 p0.4 -0.049 p0.5 -0.025 p0.6 +0.002 p0.7 +0.030 p0.8 +0.059 p0.9 +0.082  break-even p 0.59
+  DV leader k=2: p0.3 -0.123 p0.4 -0.075 p0.5 -0.035 p0.6 +0.007 p0.7 +0.044 p0.8 +0.082 p0.9 +0.115  break-even p 0.58
+  DV leader k=4: p0.3 -0.160 p0.4 -0.093 p0.5 -0.027 p0.6 +0.038 p0.7 +0.092 p0.8 +0.142 p0.9 +0.178  break-even p 0.54
+  DF random k=1: p0.3 -0.002 p0.4 +0.015 p0.5 +0.031 p0.6 +0.047 p0.7 +0.063 p0.8 +0.077 p0.9 +0.094  break-even p 0.31
+  DF random k=2: p0.3 -0.009 p0.4 +0.021 p0.5 +0.045 p0.6 +0.068 p0.7 +0.090 p0.8 +0.109 p0.9 +0.129  break-even p 0.33
+  DF random k=4: p0.3 -0.023 p0.4 +0.019 p0.5 +0.056 p0.6 +0.084 p0.7 +0.112 p0.8 +0.138 p0.9 +0.161  break-even p 0.35
+  DF leader k=1: p0.3 -0.045 p0.4 -0.019 p0.5 -0.001 p0.6 +0.026 p0.7 +0.047 p0.8 +0.066 p0.9 +0.090  break-even p 0.50
+  DF leader k=2: p0.3 -0.060 p0.4 -0.019 p0.5 +0.023 p0.6 +0.059 p0.7 +0.096 p0.8 +0.133 p0.9 +0.167  break-even p 0.44
+  DF leader k=4: p0.3 -0.086 p0.4 -0.025 p0.5 +0.026 p0.6 +0.071 p0.7 +0.115 p0.8 +0.152 p0.9 +0.186  break-even p 0.45
+  DP random k=1: p0.3 -0.109 p0.4 -0.089 p0.5 -0.068 p0.6 -0.046 p0.7 -0.023 p0.8 -0.005 p0.9 +0.016  break-even p 0.82
+  DP random k=2: p0.3 -0.167 p0.4 -0.141 p0.5 -0.110 p0.6 -0.078 p0.7 -0.042 p0.8 -0.007 p0.9 +0.034  break-even p 0.82
+  DP random k=4: p0.3 -0.247 p0.4 -0.208 p0.5 -0.163 p0.6 -0.115 p0.7 -0.060 p0.8 +0.003 p0.9 +0.068  break-even p 0.80
+  DP leader k=1: p0.3 -0.100 p0.4 -0.074 p0.5 -0.054 p0.6 -0.028 p0.7 -0.006 p0.8 +0.017 p0.9 +0.040  break-even p 0.73
+  DP leader k=2: p0.3 -0.156 p0.4 -0.124 p0.5 -0.088 p0.6 -0.053 p0.7 -0.010 p0.8 +0.034 p0.9 +0.078  break-even p 0.72
+  DP leader k=4: p0.3 -0.233 p0.4 -0.187 p0.5 -0.133 p0.6 -0.073 p0.7 -0.006 p0.8 +0.064 p0.9 +0.134  break-even p 0.71
+  (Pro: 10 subsets/task x 30 simulations; Verified: 200 simulations; computational reduction from plan)

@@ -1,0 +1,42 @@
+== Pro (n=80; B* = R5, best observed non-oracle rule, post hoc)
+  greedy G2 0.631  exact G2x 0.648  E-only exact 0.667  G4x 0.767
+  EvidenceSel G2x-R3   +25.6 pp [+20.6, +31.3]  tasks improved 78%
+  Competitive G2x-B*   +25.1 pp [+20.2, +29.7]  tasks improved 78%
+  Fusion G3-B*         +17.1 pp [+13.8, +20.6]  tasks improved 90%
+  Joint G4x-B*         +36.9 pp [+31.3, +43.0]  tasks improved 92%
+  overlap (tasks improved over B*): G2x|G3 0.81  G1s|G2x 0.97  G1s|G3 0.78  only_G2x 0.03  only_G3 0.15  both 0.75  neither 0.07
+  interactions from J-only: complementary pairs 0.4%, redundant pairs 11.9%; from full evidence: harmful (LOO) 2.8% of units, masked by an identical sibling 8.3%; mean recovery per harmful unit LOO +0.496 vs group-out +0.568
+== Verified dev (n=92; B* = R6, best observed non-oracle rule, post hoc)
+  greedy G2 0.670  exact G2x 0.670  E-only exact 0.703  G4x 0.817
+  EvidenceSel G2x-R3    +5.8 pp [+1.9, +10.7]  tasks improved 9%
+  Competitive G2x-B*    +5.6 pp [+1.8, +10.3]  tasks improved 8%
+  Fusion G3-B*         +12.3 pp [+7.4, +17.8]  tasks improved 24%
+  Joint G4x-B*         +20.3 pp [+13.7, +27.3]  tasks improved 33%
+  k=1 (n=26): G2x-B* +3.8  G3-B* +7.7  G4x-B* +17.9
+  k=2 (n=22): G2x-B* +3.0  G3-B* +6.1  G4x-B* +12.1
+  k=3 (n=44): G2x-B* +8.0  G3-B* +18.2  G4x-B* +25.8
+  overlap (tasks improved over B*): G2x|G3 0.12  G1s|G2x 1.00  G1s|G3 0.12  only_G2x 0.04  only_G3 0.21  both 0.03  neither 0.72
+  interactions from J-only: complementary pairs 0.0%, redundant pairs 11.2%; from full evidence: harmful (LOO) 1.9% of units, masked by an identical sibling 7.1%; mean recovery per harmful unit LOO +0.467 vs group-out +0.667
+== Verified fresh (n=68; B* = R1, best observed non-oracle rule, post hoc)
+  greedy G2 0.685  exact G2x 0.685  E-only exact 0.787  G4x 0.843
+  EvidenceSel G2x-R3   +11.4 pp [+5.1, +18.8]  tasks improved 13%
+  Competitive G2x-B*    +5.4 pp [-4.8, +15.3]  tasks improved 31%
+  Fusion G3-B*         +10.9 pp [+5.6, +16.8]  tasks improved 25%
+  Joint G4x-B*         +21.2 pp [+13.4, +30.0]  tasks improved 35%
+  k=1 (n=13): G2x-B* -10.3  G3-B* +1.9  G4x-B* +17.3
+  k=2 (n=17): G2x-B* +17.6  G3-B* +19.6  G4x-B* +34.3
+  k=3 (n=38): G2x-B* +5.3  G3-B* +10.1  G4x-B* +16.7
+  overlap (tasks improved over B*): G2x|G3 0.81  G1s|G2x 0.95  G1s|G3 0.85  only_G2x 0.06  only_G3 0.00  both 0.25  neither 0.69
+  interactions from J-only: complementary pairs 0.0%, redundant pairs 11.5%; from full evidence: harmful (LOO) 1.9% of units, masked by an identical sibling 15.8%; mean recovery per harmful unit LOO +0.708 vs group-out +0.708
+== DeepSWE (n=33; B* = R4, best observed non-oracle rule, post hoc)
+  greedy G2 0.534  exact G2x 0.577  E-only exact 0.642  G4x 0.753
+  EvidenceSel G2x-R3   +27.4 pp [+20.0, +34.6]  tasks improved 88%
+  Competitive G2x-B*   +23.2 pp [+12.6, +33.4]  tasks improved 79%
+  Fusion G3-B*         +20.7 pp [+16.0, +25.7]  tasks improved 94%
+  Joint G4x-B*         +40.8 pp [+32.9, +49.1]  tasks improved 94%
+  overlap (tasks improved over B*): G2x|G3 0.84  G1s|G2x 0.96  G1s|G3 0.81  only_G2x 0.00  only_G3 0.15  both 0.79  neither 0.06
+  interactions from J-only: complementary pairs 0.5%, redundant pairs 6.1%; from full evidence: harmful (LOO) 3.5% of units, masked by an identical sibling 5.2%; mean recovery per harmful unit LOO +0.488 vs group-out +0.539
+Competitive G2x-B*   equal-weight mean +14.8 pp; task-weighted +13.4 pp
+Fusion G3-B*         equal-weight mean +15.3 pp; task-weighted +14.4 pp
+Joint G4x-B*         equal-weight mean +29.8 pp; task-weighted +27.9 pp
+EvidenceSel G2x-R3   equal-weight mean +17.5 pp; task-weighted +15.6 pp

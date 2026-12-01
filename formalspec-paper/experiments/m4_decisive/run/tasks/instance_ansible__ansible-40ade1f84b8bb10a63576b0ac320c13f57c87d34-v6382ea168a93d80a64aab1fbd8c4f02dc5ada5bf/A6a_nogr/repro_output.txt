@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-8.3.3, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, rerunfailures-14.0, xdist-3.6.1
+collected 5 items
+
+test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py RR [ 20%]
+RFRRRFRRRFRRRFRRRF                                                       [100%]
+
+=================================== FAILURES ===================================
+__________________ test_get_mount_facts_includes_gpfs_mounts ___________________
+test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py:58: in test_get_mount_facts_includes_gpfs_mounts
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_includes_gpfs_mounts.<locals>.<lambda>() takes 1 positional argument but 2 were given
+___________ test_get_mount_facts_excludes_non_gpfs_non_slash_devices ___________
+test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py:114: in test_get_mount_facts_excludes_non_gpfs_non_slash_devices
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_excludes_non_gpfs_non_slash_devices.<locals>.<lambda>() takes 1 positional argument but 2 were given
+__________ test_get_mount_facts_handles_mtab_with_colon_slash_pattern __________
+test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py:160: in test_get_mount_facts_handles_mtab_with_colon_slash_pattern
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_handles_mtab_with_colon_slash_pattern.<locals>.<lambda>() takes 1 positional argument but 2 were given
+______________ test_get_mount_facts_includes_multiple_gpfs_mounts ______________
+test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py:207: in test_get_mount_facts_includes_multiple_gpfs_mounts
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_includes_multiple_gpfs_mounts.<locals>.<lambda>() takes 1 positional argument but 2 were given
+_____________ test_get_mount_facts_preserves_original_ext4_mounts ______________
+test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py:257: in test_get_mount_facts_preserves_original_ext4_mounts
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_preserves_original_ext4_mounts.<locals>.<lambda>() takes 1 positional argument but 2 were given
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py::test_get_mount_facts_includes_gpfs_mounts
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py::test_get_mount_facts_excludes_non_gpfs_non_slash_devices
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py::test_get_mount_facts_handles_mtab_with_colon_slash_pattern
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py::test_get_mount_facts_includes_multiple_gpfs_mounts
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_nogr_m4.py::test_get_mount_facts_preserves_original_ext4_mounts
+========================= 5 failed, 15 rerun in 0.39s ==========================

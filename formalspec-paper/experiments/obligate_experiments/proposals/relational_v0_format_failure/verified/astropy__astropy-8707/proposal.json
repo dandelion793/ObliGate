@@ -1,0 +1,10 @@
+{
+ "task": "astropy__astropy-8707",
+ "dataset": "verified",
+ "relations": {},
+ "functions": [
+  "probe_mr1_fromstring_bytes_unicode_equivalence",
+  "probe_mr2_card_fromstring_bytes_unicode_equivalence",
+  "probe_mr3_fromstring_idempotence_with_bytes"
+ ]
+}

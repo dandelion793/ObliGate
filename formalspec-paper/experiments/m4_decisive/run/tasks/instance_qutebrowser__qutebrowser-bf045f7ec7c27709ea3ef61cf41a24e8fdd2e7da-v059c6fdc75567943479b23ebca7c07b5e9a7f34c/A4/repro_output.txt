@@ -1,0 +1,91 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.1.2, pluggy-1.0.0
+benchmark: 3.4.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.6 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+backend: QtWebEngine 5.15.2, based on Chromium 83.0.4103.122 (from ELF)
+rootdir: /app, configfile: pytest.ini
+plugins: xdist-2.5.0, anyio-4.10.0, rerunfailures-10.2, benchmark-3.4.1, xvfb-2.0.0, repeat-0.9.1, mock-3.7.0, bdd-4.1.0, cov-3.0.0, instafail-0.4.2, forked-1.4.0, qt-4.0.2, hypothesis-6.47.2
+collected 7 items
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+__________ TestWebEngineSearchObligations.test_O01_FindFlags_contract __________
+tests/unit/browser/webengine/test_obligate_m4.py:94: in test_O01_FindFlags_contract
+    assert str(flags_none) == "<no find flags>"
+E   AssertionError: assert '<PyQt5.QtWeb...73efc96bdbd0>' == '<no find flags>'
+E     - <no find flags>
+E     + <PyQt5.QtWebEngineWidgets.QWebEnginePage.FindFlags object at 0x73efc96bdbd0>
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+______ TestWebEngineSearchObligations.test_O02_convert_at_execution_time _______
+tests/unit/browser/webengine/test_obligate_m4.py:127: in test_O02_convert_at_execution_time
+    search.search("test", reverse=True, ignore_case=usertypes.IgnoreCase.never)
+qutebrowser/browser/webengine/webenginetab.py:213: in search
+    self._find(text, self._flags, result_cb, 'search')
+qutebrowser/browser/webengine/webenginetab.py:188: in _find
+    self._widget.page().findText(text, flags, wrapped_callback)
+tests/unit/browser/webengine/test_obligate_m4.py:48: in findText
+    callback(True)
+qutebrowser/browser/webengine/webenginetab.py:167: in wrapped_callback
+    if sip.isdeleted(self._widget):
+E   TypeError: isdeleted() argument 1 must be sip.simplewrapper, not MockWebEngineView
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+__ TestWebEngineSearchObligations.test_O03_prev_next_without_modifying_state ___
+tests/unit/browser/webengine/test_obligate_m4.py:151: in test_O03_prev_next_without_modifying_state
+    search.search("test", reverse=True, ignore_case=usertypes.IgnoreCase.never)
+qutebrowser/browser/webengine/webenginetab.py:213: in search
+    self._find(text, self._flags, result_cb, 'search')
+qutebrowser/browser/webengine/webenginetab.py:188: in _find
+    self._widget.page().findText(text, flags, wrapped_callback)
+tests/unit/browser/webengine/test_obligate_m4.py:48: in findText
+    callback(True)
+qutebrowser/browser/webengine/webenginetab.py:167: in wrapped_callback
+    if sip.isdeleted(self._widget):
+E   TypeError: isdeleted() argument 1 must be sip.simplewrapper, not MockWebEngineView
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+____ TestWebEngineSearchObligations.test_O04_search_log_messages_with_flags ____
+tests/unit/browser/webengine/test_obligate_m4.py:187: in test_O04_search_log_messages_with_flags
+    search.search("test", reverse=True, ignore_case=usertypes.IgnoreCase.never)
+qutebrowser/browser/webengine/webenginetab.py:213: in search
+    self._find(text, self._flags, result_cb, 'search')
+qutebrowser/browser/webengine/webenginetab.py:188: in _find
+    self._widget.page().findText(text, flags, wrapped_callback)
+tests/unit/browser/webengine/test_obligate_m4.py:48: in findText
+    callback(True)
+qutebrowser/browser/webengine/webenginetab.py:167: in wrapped_callback
+    if sip.isdeleted(self._widget):
+E   TypeError: isdeleted() argument 1 must be sip.simplewrapper, not MockWebEngineView
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+_ TestWebEngineSearchObligations.test_O01_and_O03_combined_direction_switching _
+tests/unit/browser/webengine/test_obligate_m4.py:213: in test_O01_and_O03_combined_direction_switching
+    search.search("foo", reverse=True, ignore_case=usertypes.IgnoreCase.never)
+qutebrowser/browser/webengine/webenginetab.py:213: in search
+    self._find(text, self._flags, result_cb, 'search')
+qutebrowser/browser/webengine/webenginetab.py:188: in _find
+    self._widget.page().findText(text, flags, wrapped_callback)
+tests/unit/browser/webengine/test_obligate_m4.py:48: in findText
+    callback(True)
+qutebrowser/browser/webengine/webenginetab.py:167: in wrapped_callback
+    if sip.isdeleted(self._widget):
+E   TypeError: isdeleted() argument 1 must be sip.simplewrapper, not MockWebEngineView
+
+tests/unit/browser/webengine/test_obligate_m4.py ..                      [100%]
+
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O02_type_safety_in_pyqt5_environments
+PASSED tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O04_exact_string_representation
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O01_FindFlags_contract
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O02_convert_at_execution_time
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O03_prev_next_without_modifying_state
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O04_search_log_messages_with_flags
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O01_and_O03_combined_direction_switching
+==================== 5 failed, 2 passed, 15 rerun in 0.57s =====================

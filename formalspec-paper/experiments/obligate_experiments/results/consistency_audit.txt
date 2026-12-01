@@ -1,0 +1,65 @@
+# Part A: comparability of the candidate collections
+
+## Pro: 80 tasks, 3 repos (max 34 tasks/repo)
+source: SWEPatchTest v2 correct_patches/incorrect_patches, dedup; types {('swebench-pro', 'Python'): 80}
+pool file == SWEPatchTest dedup lists: 80/80
+pool correct median 54 [min 1, max 128]; incorrect median 127 [min 4, max 128]
+balanced pool (c0-7/w0-7) correct median 8 [min 1, max 8]; incorrect median 8 [min 4, max 8]
+tasks usable for 1-correct+3-incorrect subsets: 80/80
+patch files changed: correct median 2 [min 1, max 233]; incorrect median 2 [min 1, max 300]
+patch lines changed: correct median 66 [min 2, max 8719]; incorrect median 98 [min 0, max 41278]
+tasks with an identical patch labelled both correct and incorrect: 0
+tasks with a non-empty requirements field: 80/80
+top repos: [('qutebrowser/qutebrowser', 34), ('internetarchive/openlibrary', 32), ('ansible/ansible', 14)]
+
+## DeepSWE: 33 tasks, 28 repos (max 2 tasks/repo)
+source: SWEPatchTest v2 correct_patches/incorrect_patches, dedup; types {('deepswe', 'python'): 33}
+pool file == SWEPatchTest dedup lists: 33/33
+pool correct median 13 [min 3, max 59]; incorrect median 73 [min 30, max 85]
+balanced pool (c0-7/w0-7) correct median 8 [min 3, max 8]; incorrect median 8 [min 8, max 8]
+tasks usable for 1-correct+3-incorrect subsets: 33/33
+patch files changed: correct median 7 [min 1, max 27]; incorrect median 5 [min 1, max 222]
+patch lines changed: correct median 903.5 [min 259, max 9065]; incorrect median 879 [min 0, max 13859]
+tasks with an identical patch labelled both correct and incorrect: 0
+tasks with a non-empty requirements field: 0/33
+top repos: [('PyCQA/bandit', 2), ('fastapi/fastapi', 2), ('encode/httpx', 2), ('celery/kombu', 2), ('Textualize/textual', 2)]
+
+## Verified-fresh: 68 tasks, 11 repos (max 30 tasks/repo)
+source: SWE-bench Verified agent submissions (VERIFIED_AGENTS), one 4-candidate pool per task, natural k
+pool correct median 3 [min 1, max 3]; incorrect median 1 [min 1, max 3]
+balanced pool (c0-7/w0-7) correct median 3 [min 1, max 3]; incorrect median 1 [min 1, max 3]
+tasks usable for 1-correct+3-incorrect subsets: 13/68
+patch files changed: correct median 1 [min 1, max 20]; incorrect median 1 [min 0, max 15]
+patch lines changed: correct median 12 [min 1, max 1719]; incorrect median 26 [min 0, max 1705]
+tasks with an identical patch labelled both correct and incorrect: 0
+tasks with a non-empty requirements field: 0/68
+top repos: [('django/django', 30), ('sympy/sympy', 11), ('sphinx-doc/sphinx', 6), ('matplotlib/matplotlib', 4), ('scikit-learn/scikit-learn', 4)]
+
+## Duplicates
+problem-statement pairs with token Jaccard >= 0.6 (within or across collections): 0
+repo overlap Pro-DeepSWE: []; Pro-Verified: []; DeepSWE-Verified: []
+
+## Method configuration actually recorded in the probe runs
+Pro             generic  tasks 80/80; probes/set median 20 [min 16, max 24]; attempts median 1 [min 1, max 2]; candidates executed median 16 [min 9, max 16]; gen tokens prompt median 7524.5 [min 2264, max 25443], completion median 2748.5 [min 964, max 6963]
+Pro             diff     tasks 80/80; probes/set median 20 [min 6, max 30]; attempts median 1 [min 1, max 2]; candidates executed median 22 [min 12, max 22]; gen tokens prompt median 21426 [min 12111, max 57018], completion median 2748.5 [min 1503, max 7036]
+DeepSWE         generic  tasks 33/33; probes/set median 20 [min 18, max 34]; attempts median 1 [min 1, max 2]; candidates executed median 22 [min 17, max 22]; gen tokens prompt median 7405 [min 762, max 14536], completion median 2490 [min 1501, max 5094]
+DeepSWE         diff     tasks 33/33; probes/set median 20 [min 20, max 20]; attempts median 1 [min 1, max 1]; candidates executed median 22 [min 17, max 22]; gen tokens prompt median 20803 [min 13632, max 30395], completion median 3306 [min 1723, max 5245]
+Verified-fresh  generic  tasks 68/68; probes/set median 20 [min 15, max 20]; attempts median 1 [min 1, max 2]; candidates executed median 4 [min 4, max 4]; gen tokens prompt median 10522.5 [min 1890, max 29240], completion median 2890 [min 1242, max 7663]
+Verified-fresh  diff     tasks 68/68; probes/set median 20 [min 12, max 20]; attempts median 1 [min 1, max 2]; candidates executed median 4 [min 4, max 4]; gen tokens prompt median 13170 [min 4041, max 31380], completion median 3147 [min 1033, max 9147]
+
+# Part B: unified end-to-end cost (Verified fresh 68; TestGRAD on 52)
+
+ObliGate F(E_union,J), per task (n=68); totals from run logs / per-task records:
+  requirement ledger                         prompt    53,585  completion   1,619  $0.0234
+  checker (2 sets)                           prompt    10,336  completion      46  $0.0042
+  review J                                   prompt    11,548  completion     872  $0.0057
+  probe generation (2 sets, incl. retries)   prompt    23,457  completion   6,324  $0.0170
+  context selection                          prompt         0  completion       0  $0.0000
+  TOTAL                                      prompt    98,925  completion   8,861  $0.0502
+  container executions per task (candidates + base, both sets): 10.0 (each executes ~20 probes)
+
+TestGRAD reimpl, per task (n=52 tasks with a result):
+  prompt   170,542  completion  13,405  $0.0843; wall 489 s; test executions 24.5
+  (TestGRAD 38-task run spend file: $4.5023; pilot log $2.39; TestGRAD spend on 22 rest tasks ended at the $4.50 cap)
+
+Wall clock for ObliGate is not instrumented per task (probe logs carry no timestamps).

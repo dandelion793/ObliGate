@@ -1,0 +1,54 @@
+{
+  "attempt": 1,
+  "test_path": "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/plugins/vars/host_group_vars.py"
+    ],
+    "style_test_file": "test/integration/targets/old_style_vars_plugins/vars_plugins/auto_enabled.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Skip implicit `meta: flush_handlers` when a host has no handler notifications and no other handler has been notified.\\n\\n- Always run explicit `meta: flush_handlers`.\\n\\n- Handler chains must execute so that when h2 notifies h1 both h2\\\\_ran and h1\\\\_ran appear exactly once.\\n\\n- Handler chains must execute so that when h3 notifies h4 both h3\\\\_ran and h4\\\\_ran appear exactly once.\\n\\n- Linear strategy must not insert noop tasks for idle hosts.\\n\\n- Linear strategy must return an empty list when no host has a runnable task.\\n\\n- After both hosts run debug task1 and host01 is marked failed: batch one returns host00 with action debug and name task2, batch two returns host01 with action debug and name rescue1, batch three returns host01 with action debug and name rescue2, end of iteration returns empty list.\\n\\n- Play iterator must not yield implicit `meta: flush_handlers` between tasks, nested blocks, always, or post phases.\\n\\n- The callback subsystem must emit a deterministic set of lifecycle events for a run, including start/end, play starts, includes, handler notifications, and handler task starts. No unexpected or duplicate lifecycle callbacks must be produced, and the event stream must be consistent across runs with identical inputs.\\n\\n- For any handler execution, the callbacks must include a single \u201chandler task start\u201d notification for each handler actually run, and must not emit handler callbacks when no handlers are scheduled.\\n\\n- When no hosts match or no hosts remain, the callback output must include the corresponding notifications exactly once per occurrence in the run.\\n\\n- The vars loader, when ANSIBLE_DEBUG is true, must log a one-line summary including counts for host_group_vars, require_enabled, and auto_enabled. When ANSIBLE_VARS_ENABLED restricts vars plugins to ansible.builtin.host_group_vars, the summary must show that require_enabled decreases relative to the baseline run while auto_enabled remains unchanged; host_group_vars discovery must still be reported.\\n\\n- The task engine must emit a single implicit meta step only to finalize a role\u2019s execution scope, and it must not emit any other implicit meta steps in between normal tasks or phases.\\n\\n- The linear scheduling/iteration logic must return only concrete (host, task) pairs\u2014never placeholders\u2014and must preserve the canonical phase ordering (pre-tasks \u2192 roles and their blocks/always \u2192 includes \u2192 normal tasks \u2192 block/rescue/always \u2192 post-tasks) for each host.\\n\\n- Hosts that encounter errors handled by a rescue block must not be considered failed after the block completes; their final state must reflect successful handling.\""
+    }
+  ],
+  "test_obligations": {
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_require_enabled_count": "O01",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_get_vars_signature": "O01",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_debug_logging_summary": "O01",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_stateless_property": "O01",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_error_handling": "O01",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_path_processing": "O01",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_combine_vars_usage": "O01",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_cache_behavior": "O01"
+  },
+  "fail_on_base": [
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_get_vars_signature"
+  ],
+  "pass_on_base": [
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_cache_behavior",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_combine_vars_usage",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_debug_logging_summary",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_error_handling",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_path_processing",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_require_enabled_count",
+    "test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_stateless_property"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-d6d2251929c84c3aa883bad7db0f19cc9ff0339e-v30a923fb5c164d6cd18280c02422f75e611e8fb2/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/plugins/vars/host_group_vars.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 4108,
+    "completion_tokens": 2165,
+    "total_tokens": 6273
+  }
+}

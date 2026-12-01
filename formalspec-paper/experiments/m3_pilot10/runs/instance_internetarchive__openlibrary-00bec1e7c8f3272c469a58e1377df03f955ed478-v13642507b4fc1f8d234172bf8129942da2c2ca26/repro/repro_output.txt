@@ -1,0 +1,121 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-7.4.4, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.23.6
+asyncio: mode=Mode.STRICT
+collected 8 items
+
+openlibrary/plugins/importapi/tests/test_leakfree_repro.py .RRRF.RRRFRRR [ 62%]
+FRRRF.R                                                                  [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+______ test_validate_returns_true_if_record_meets_differentiable_criteria ______
+openlibrary/plugins/importapi/tests/test_leakfree_repro.py:35: in test_validate_returns_true_if_record_meets_differentiable_criteria
+    assert validator.validate(differentiable_record) is True
+openlibrary/plugins/importapi/import_validator.py:34: in validate
+    raise e
+openlibrary/plugins/importapi/import_validator.py:32: in validate
+    Book.model_validate(data)
+E   pydantic_core._pydantic_core.ValidationError: 3 validation errors for Book
+E   authors
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou..._13': ['9780520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+E   publishers
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou..._13': ['9780520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+E   publish_date
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou..._13': ['9780520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+______ test_validate_accepts_record_with_title_source_records_and_isbn_10 ______
+openlibrary/plugins/importapi/tests/test_leakfree_repro.py:62: in test_validate_accepts_record_with_title_source_records_and_isbn_10
+    assert validator.validate(record_with_isbn_10) is True
+openlibrary/plugins/importapi/import_validator.py:34: in validate
+    raise e
+openlibrary/plugins/importapi/import_validator.py:32: in validate
+    Book.model_validate(data)
+E   pydantic_core._pydantic_core.ValidationError: 3 validation errors for Book
+E   authors
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou...sbn_10': ['0520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+E   publishers
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou...sbn_10': ['0520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+E   publish_date
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou...sbn_10': ['0520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+______ test_validate_accepts_record_with_title_source_records_and_isbn_13 ______
+openlibrary/plugins/importapi/tests/test_leakfree_repro.py:76: in test_validate_accepts_record_with_title_source_records_and_isbn_13
+    assert validator.validate(record_with_isbn_13) is True
+openlibrary/plugins/importapi/import_validator.py:34: in validate
+    raise e
+openlibrary/plugins/importapi/import_validator.py:32: in validate
+    Book.model_validate(data)
+E   pydantic_core._pydantic_core.ValidationError: 3 validation errors for Book
+E   authors
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou..._13': ['9780520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+E   publishers
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou..._13': ['9780520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+E   publish_date
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou..._13': ['9780520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+_______ test_validate_accepts_record_with_title_source_records_and_lccn ________
+openlibrary/plugins/importapi/tests/test_leakfree_repro.py:90: in test_validate_accepts_record_with_title_source_records_and_lccn
+    assert validator.validate(record_with_lccn) is True
+openlibrary/plugins/importapi/import_validator.py:34: in validate
+    raise e
+openlibrary/plugins/importapi/import_validator.py:32: in validate
+    Book.model_validate(data)
+E   pydantic_core._pydantic_core.ValidationError: 3 validation errors for Book
+E   authors
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou... 'lccn': ['2005048923']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+E   publishers
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou... 'lccn': ['2005048923']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+E   publish_date
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou... 'lccn': ['2005048923']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+_____ test_validate_attempts_complete_criterion_first_then_differentiable ______
+openlibrary/plugins/importapi/tests/test_leakfree_repro.py:121: in test_validate_attempts_complete_criterion_first_then_differentiable
+    assert validator.validate(partial_record) is True
+openlibrary/plugins/importapi/import_validator.py:34: in validate
+    raise e
+openlibrary/plugins/importapi/import_validator.py:32: in validate
+    Book.model_validate(data)
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for Book
+E   publishers
+E     Field required [type=missing, input_value={'title': 'Beowulf', 'sou..._13': ['9780520246374']}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.1/v/missing
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160
+  /usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import working_set
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_returns_true_if_record_meets_complete_criteria
+PASSED openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_raises_validation_error_if_neither_criteria_is_met
+PASSED openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_rejects_record_with_title_source_records_but_no_strong_identifier
+FAILED openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_returns_true_if_record_meets_differentiable_criteria
+FAILED openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_accepts_record_with_title_source_records_and_isbn_10
+FAILED openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_accepts_record_with_title_source_records_and_isbn_13
+FAILED openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_accepts_record_with_title_source_records_and_lccn
+FAILED openlibrary/plugins/importapi/tests/test_leakfree_repro.py::test_validate_attempts_complete_criterion_first_then_differentiable
+============== 5 failed, 3 passed, 4 warnings, 15 rerun in 0.14s ===============

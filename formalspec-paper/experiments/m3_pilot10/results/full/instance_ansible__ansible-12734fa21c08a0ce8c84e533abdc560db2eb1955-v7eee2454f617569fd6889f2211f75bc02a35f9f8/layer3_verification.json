@@ -1,0 +1,210 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(to_nice_yaml)",
+        "passed": true,
+        "detail": "'to_nice_yaml' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(to_yaml)",
+        "passed": true,
+        "detail": "'to_yaml' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(to_unsafe_bytes)",
+        "passed": true,
+        "detail": "'to_unsafe_bytes' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(to_unsafe_text)",
+        "passed": true,
+        "detail": "'to_unsafe_text' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(unicode_wrap)",
+        "passed": true,
+        "detail": "'unicode_wrap' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(core.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(unsafe_proxy.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(unicode.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(core.py)",
+        "passed": true,
+        "detail": "-0 lines from 656 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(unsafe_proxy.py)",
+        "passed": true,
+        "detail": "-0 lines from 146 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(unicode.py)",
+        "passed": true,
+        "detail": "-1 lines from 33 total (3%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['ansibledumper', 'yaml', 'represent', 'object'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_nice_yaml)",
+        "passed": true,
+        "detail": "hunks [(47, 58)] overlap suspicious spans [(51, 57), (53, 59)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_yaml)",
+        "passed": true,
+        "detail": "hunks [(47, 58)] overlap suspicious spans [(44, 50), (46, 53)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_unsafe_bytes)",
+        "passed": true,
+        "detail": "hunks [(139, 146)] overlap suspicious spans [(138, 144)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_unsafe_text)",
+        "passed": true,
+        "detail": "hunks [(139, 146)] overlap suspicious spans [(142, 148)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(unicode_wrap)",
+        "passed": true,
+        "detail": "hunks [(30, 33)] overlap suspicious spans [(25, 31)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.966,
+    "issues": []
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(to_nice_yaml)",
+        "passed": true,
+        "detail": "'to_nice_yaml' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(to_yaml)",
+        "passed": true,
+        "detail": "'to_yaml' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(to_unsafe_bytes)",
+        "passed": true,
+        "detail": "'to_unsafe_bytes' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(to_unsafe_text)",
+        "passed": true,
+        "detail": "'to_unsafe_text' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(unicode_wrap)",
+        "passed": true,
+        "detail": "'unicode_wrap' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(core.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(unsafe_proxy.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(unicode.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(core.py)",
+        "passed": true,
+        "detail": "-0 lines from 656 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(unsafe_proxy.py)",
+        "passed": true,
+        "detail": "-0 lines from 146 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(unicode.py)",
+        "passed": true,
+        "detail": "-1 lines from 33 total (3%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['ansibledumper', 'yaml', 'object'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_nice_yaml)",
+        "passed": true,
+        "detail": "hunks [(47, 58)] overlap suspicious spans [(51, 57), (53, 59)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_yaml)",
+        "passed": true,
+        "detail": "hunks [(47, 58)] overlap suspicious spans [(44, 50), (46, 53)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_unsafe_bytes)",
+        "passed": true,
+        "detail": "hunks [(139, 146)] overlap suspicious spans [(138, 144)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_unsafe_text)",
+        "passed": true,
+        "detail": "hunks [(139, 146)] overlap suspicious spans [(142, 148)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(unicode_wrap)",
+        "passed": true,
+        "detail": "hunks [(30, 33)] overlap suspicious spans [(25, 31)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.982,
+    "issues": []
+  }
+]

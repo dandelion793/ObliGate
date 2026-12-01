@@ -1,0 +1,12 @@
+{"instance_id": "astropy__astropy-8707", "cid": "c0", "label": 1, "p_correct": 20}
+{"instance_id": "astropy__astropy-8707", "cid": "w0", "label": 0, "p_correct": 20}
+{"instance_id": "astropy__astropy-8707", "cid": "w1", "label": 0, "p_correct": 90}
+{"instance_id": "astropy__astropy-8707", "cid": "w2", "label": 0, "p_correct": 20}
+{"instance_id": "django__django-10097", "cid": "c0", "label": 1, "p_correct": 95}
+{"instance_id": "django__django-10097", "cid": "c1", "label": 1, "p_correct": 95}
+{"instance_id": "django__django-10097", "cid": "w0", "label": 0, "p_correct": 98}
+{"instance_id": "django__django-10097", "cid": "w1", "label": 0, "p_correct": 0}
+{"instance_id": "django__django-11239", "cid": "c0", "label": 1, "p_correct": 0}
+{"instance_id": "django__django-11239", "cid": "c1", "label": 1, "p_correct": 0}
+{"instance_id": "django__django-11239", "cid": "c2", "label": 1, "p_correct": 0}
+{"instance_id": "django__django-11239", "cid": "w0", "label": 0, "p_correct": 0}

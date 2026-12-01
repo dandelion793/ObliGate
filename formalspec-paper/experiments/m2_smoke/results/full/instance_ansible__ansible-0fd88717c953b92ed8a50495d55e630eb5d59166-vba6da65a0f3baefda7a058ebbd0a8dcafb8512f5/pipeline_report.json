@@ -1,0 +1,90 @@
+{
+  "instance_id": "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "elapsed_s": 194.6,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/plugins/lookup/password.py",
+      "lib/ansible/utils/encrypt.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/utils/path.py",
+      "lib/ansible/parsing/splitter.py",
+      "lib/ansible/parsing/yaml/objects.py",
+      "lib/ansible/utils/display.py",
+      "lib/ansible/module_utils/six/__init__.py",
+      "lib/ansible/utils/color.py",
+      "lib/ansible/errors/yaml_strings.py",
+      "lib/ansible/plugins/lookup/__init__.py",
+      "lib/ansible/module_utils/distro/_distro.py",
+      "lib/ansible/parsing/quoting.py",
+      "lib/ansible/config/manager.py",
+      "lib/ansible/module_utils/common/yaml.py",
+      "lib/ansible/utils/unsafe_proxy.py",
+      "lib/ansible/module_utils/parsing/convert_bool.py",
+      "lib/ansible/module_utils/common/text/converters.py",
+      "lib/ansible/utils/singleton.py",
+      "lib/ansible/module_utils/_text.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Fix _parse_content to correctly extract password, salt, and ident from stored content using strict 'salt=' and 'ident=' delimiters, returning None for missing markers and handling empty input safely.",
+    "parameters": [],
+    "n_target_edits": 1,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/plugins/lookup/password.py"
+      ],
+      "1": [
+        "lib/ansible/plugins/lookup/password.py"
+      ],
+      "debug_0": 1,
+      "debug_1": 1
+    }
+  },
+  "verification": {
+    "scores": [
+      0.8,
+      0.8,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "best_spec_score": 0.8
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py\n--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -195,20 +195,33 @@\n     :arg content: The data read from the file\n     :returns: password and salt\n     '''\n-    password = content\n+    if not content:\n+        return '', None, None\n+    # Extract password as everything before first 'salt=' or 'ident='\n+    salt_idx = content.find('salt=')\n+    ident_idx = content.find('ident=')\n+    # Determine password boundary: earliest of salt= or ident=, or full string if neither\n+    pw_end = len(content)\n+    if salt_idx != -1 and ident_idx != -1:\n+        pw_end = min(salt_idx, ident_idx)\n+    elif salt_idx != -1:\n+        pw_end = salt_idx\n+    elif ident_idx != -1:\n+        pw_end = ident_idx\n+    password = content[:pw_end].strip()\n+    # Extract salt: after 'salt=' up to next 'ident=' or end\n     salt = None\n-\n-    salt_slug = u' salt='\n-    try:\n-        sep = content.rindex(salt_slug)\n-    except ValueError:\n-        # No salt\n-        pass\n-    else:\n-        salt = password[sep + len(salt_slug):]\n-        password = content[:sep]\n-\n-    return password, salt\n+    if salt_idx != -1:\n+        start_salt = salt_idx + 5\n+        end_salt = len(content)\n+        if ident_idx != -1 and ident_idx > salt_idx:\n+            end_salt = ident_idx\n+        salt = content[start_salt:end_salt].strip()\n+    # Extract ident: after 'ident=' to end\n+    ident = None\n+    if ident_idx != -1:\n+        ident = content[ident_idx + 6:].strip()\n+    return password, salt, ident\n \n \n def _format_content(password, salt, encrypt=None, ident=None):\n",
+    "combined_score": 0.83,
+    "ftp_score": 0.824,
+    "spec_score": 0.8,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 28,
+    "fail_to_pass_total": 34,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Repair obligation 2 not clearly reflected in patch"
+    ],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 20307,
+    "completion_tokens": 5068,
+    "total_tokens": 25375
+  },
+  "elapsed_seconds": 194.6
+}

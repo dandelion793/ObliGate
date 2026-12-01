@@ -1,0 +1,119 @@
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.3.3, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, asyncio-0.24.0, cov-4.1.0, rerunfailures-15.0
+asyncio: mode=Mode.STRICT, default_loop_scope=None
+collected 9 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFR [ 55%]
+RRFRRRFRRRFRRRFRRRF                                                      [100%]
+
+=================================== FAILURES ===================================
+___________________ test_get_wikipedia_link_O01_en_available ___________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:23: in test_get_wikipedia_link_O01_en_available
+    assert hasattr(entity, '_get_wikipedia_link')
+E   AssertionError: assert False
+E    +  where False = hasattr(WikidataEntity(id='Q123', type='item', labels={'en': 'Test Author'}, descriptions={'en': 'Author description'}, aliase...or', 'url': 'https://en.wikipedia.org/wiki/Test_Author'}}, _updated=datetime.datetime(2026, 10, 31, 9, 56, 52, 462536)), '_get_wikipedia_link')
+__________________ test_get_wikipedia_link_O01_fallback_to_en __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:45: in test_get_wikipedia_link_O01_fallback_to_en
+    result = entity._get_wikipedia_link('fr')
+E   AttributeError: 'WikidataEntity' object has no attribute '_get_wikipedia_link'
+________________ test_get_wikipedia_link_O01_no_links_available ________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:64: in test_get_wikipedia_link_O01_no_links_available
+    result = entity._get_wikipedia_link('fr')
+E   AttributeError: 'WikidataEntity' object has no attribute '_get_wikipedia_link'
+__________________ test_get_statement_values_O02_single_value __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:92: in test_get_statement_values_O02_single_value
+    assert hasattr(entity, '_get_statement_values')
+E   AssertionError: assert False
+E    +  where False = hasattr(WikidataEntity(id='Q123', type='item', labels={'en': 'Test Author'}, descriptions={'en': 'Author description'}, aliase...'datavalue': {'value': {'id': 'Q456'}}}}]}}, sitelinks={}, _updated=datetime.datetime(2026, 10, 31, 9, 56, 52, 502766)), '_get_statement_values')
+________________ test_get_statement_values_O02_multiple_values _________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:126: in test_get_statement_values_O02_multiple_values
+    result = entity._get_statement_values('P123')
+E   AttributeError: 'WikidataEntity' object has no attribute '_get_statement_values'
+________________ test_get_statement_values_O02_property_absent _________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:144: in test_get_statement_values_O02_property_absent
+    result = entity._get_statement_values('P123')
+E   AttributeError: 'WikidataEntity' object has no attribute '_get_statement_values'
+_______________ test_get_statement_values_O02_malformed_entries ________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:189: in test_get_statement_values_O02_malformed_entries
+    result = entity._get_statement_values('P123')
+E   AttributeError: 'WikidataEntity' object has no attribute '_get_statement_values'
+____________ test_get_external_profiles_O03_and_O04_basic_structure ____________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:225: in test_get_external_profiles_O03_and_O04_basic_structure
+    assert hasattr(entity, 'get_external_profiles')
+E   AssertionError: assert False
+E    +  where False = hasattr(WikidataEntity(id='Q123', type='item', labels={'en': 'Test Author'}, descriptions={'en': 'Author description'}, aliase...or', 'url': 'https://en.wikipedia.org/wiki/Test_Author'}}, _updated=datetime.datetime(2026, 10, 31, 9, 56, 52, 552085)), 'get_external_profiles')
+_________________ test_get_external_profiles_O03_no_wikipedia __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:267: in test_get_external_profiles_O03_no_wikipedia
+    profiles = entity.get_external_profiles('fr')
+E   AttributeError: 'WikidataEntity' object has no attribute 'get_external_profiles'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_en_available
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_fallback_to_en
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_no_links_available
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_single_value
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_multiple_values
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_property_absent
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_malformed_entries
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_external_profiles_O03_and_O04_basic_structure
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_external_profiles_O03_no_wikipedia
+=================== 9 failed, 3 warnings, 27 rerun in 0.16s ====================
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-5fb312632097be7e9ac6ab657964af115224d15d-v0f5aece3601a5b4419f7ccec1dbda' locally
+internetarchive.openlibrary-internetarchive__openlibrary-5fb312632097be7e9ac6ab657964af115224d15d-v0f5aece3601a5b4419f7ccec1dbda: Pulling from jefzda/sweap-images
+8a1e25ce7c4f: Already exists
+1103112ebfc4: Already exists
+e71929d49167: Already exists
+c529235f83c8: Already exists
+a47354887c31: Already exists
+dcc68f45bc6f: Already exists
+4f4fb700ef54: Already exists
+a45e3761a997: Already exists
+d4b7d6fc8b43: Already exists
+a4796643e69e: Already exists
+ad12ea682dfc: Already exists
+8383a954b424: Pulling fs layer
+1325dc6a38c1: Pulling fs layer
+d1bb285773eb: Pulling fs layer
+c5a9c4d05ae5: Pulling fs layer
+855009319c73: Pulling fs layer
+2d83b2405a27: Pulling fs layer
+855009319c73: Waiting
+2d83b2405a27: Waiting
+c5a9c4d05ae5: Waiting
+8383a954b424: Download complete
+d1bb285773eb: Verifying Checksum
+d1bb285773eb: Download complete
+8383a954b424: Pull complete
+1325dc6a38c1: Pull complete
+c5a9c4d05ae5: Verifying Checksum
+855009319c73: Verifying Checksum
+855009319c73: Download complete
+d1bb285773eb: Pull complete
+c5a9c4d05ae5: Pull complete
+855009319c73: Pull complete
+2d83b2405a27: Verifying Checksum
+2d83b2405a27: Download complete
+2d83b2405a27: Pull complete
+Digest: sha256:ca80aa6fa0f9d2261874121ff3fc446347a809450c8b509a9c68a225f026f8ad
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-5fb312632097be7e9ac6ab657964af115224d15d-v0f5aece3601a5b4419f7ccec1dbda

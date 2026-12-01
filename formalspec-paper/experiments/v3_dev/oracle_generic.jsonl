@@ -1,0 +1,116 @@
+{"instance_id": "astropy__astropy-14539", "probe": "probe_19_vla_unicode_strings", "tag": "O02", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-10097", "probe": "probe_01_unencoded_colon_in_username", "tag": "O01", "samples": [], "checker_ok": ["RET \"ValidationError\""]}
+{"instance_id": "django__django-10097", "probe": "probe_11_unencoded_colon_in_password", "tag": "O01", "samples": [], "checker_ok": ["RET \"ValidationError\""]}
+{"instance_id": "django__django-10097", "probe": "probe_16_malformed_auth_separator", "tag": "Edge case", "samples": [], "checker_ok": ["RET \"ValidationError\""]}
+{"instance_id": "django__django-11964", "probe": "probe_01_textchoices_str_returns_value", "tag": "O01", "samples": [], "checker_ok": ["RET \"first\""]}
+{"instance_id": "django__django-11964", "probe": "probe_02_integerchoices_str_returns_value", "tag": "O03", "samples": [], "checker_ok": ["RET \"1\""]}
+{"instance_id": "django__django-11964", "probe": "probe_05_textchoices_member_str_vs_value", "tag": "O01", "samples": [], "checker_ok": ["RET {\"equal\": true, \"str_result\": \"first\", \"value\": \"first\"}"]}
+{"instance_id": "django__django-11964", "probe": "probe_06_integerchoices_member_str_vs_value", "tag": "O03", "samples": [], "checker_ok": ["RET {\"equal\": true, \"str_result\": \"1\", \"value\": 1}"]}
+{"instance_id": "django__django-12193", "probe": "probe_01_checkbox_input_modifies_attrs", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-12193", "probe": "probe_02_splitarraywidget_reuses_attrs", "tag": "O02", "samples": [], "checker_ok": ["RET {\"attrs_modified\": false, \"first_checked\": true, \"second_checked\": null}"]}
+{"instance_id": "django__django-12193", "probe": "probe_04_checkboxinput_still_sets_checked", "tag": "O04", "samples": [], "checker_ok": ["RET {\"checked_in_context\": true, \"checked_in_passed_attrs\": null}"]}
+{"instance_id": "django__django-12193", "probe": "probe_09_splitarraywidget_mixed_initial", "tag": "O01/O02", "samples": [], "checker_ok": ["RET {\"first_checked\": true, \"second_checked\": null, \"shared_attrs_final\": {\"class\": \"test\"}, \"third_checked\": null}"]}
+{"instance_id": "django__django-12663", "probe": "probe_05_integerfield_get_prep_value_simplelazyobject", "tag": "O01", "samples": [], "checker_ok": ["RET 123"]}
+{"instance_id": "django__django-12663", "probe": "probe_06_integerfield_get_prep_value_simplelazyobject_string", "tag": "O01", "samples": [], "checker_ok": ["RET 456"]}
+{"instance_id": "django__django-12663", "probe": "probe_07_integerfield_get_prep_value_simplelazyobject_float", "tag": "O01", "samples": [], "checker_ok": ["RET 789"]}
+{"instance_id": "django__django-14140", "probe": "probe_02_single_tuple_child", "tag": "O02", "samples": [], "checker_ok": ["RET [\"django.db.models.Q\", [], {\"x\": 1}]"]}
+{"instance_id": "django__django-14140", "probe": "probe_03_single_list_child", "tag": "O02", "samples": [], "checker_ok": ["RET [\"django.db.models.Q\", [], {\"y\": 2}]"]}
+{"instance_id": "django__django-14140", "probe": "probe_07_negated_single_child", "tag": "O05", "samples": [], "checker_ok": ["RET [\"django.db.models.Q\", [[\"x\", 1]], {\"_negated\": true}]"]}
+{"instance_id": "django__django-14140", "probe": "probe_10_negated_and_connector", "tag": "O05", "samples": [], "checker_ok": ["RET [\"django.db.models.Q\", [[\"x\", 1]], {\"_connector\": \"OR\", \"_negated\": true}]"]}
+{"instance_id": "django__django-14140", "probe": "probe_13_single_dict_child", "tag": "O02", "samples": [], "checker_ok": ["RET [\"django.db.models.Q\", [], {\"x\": 1}]"]}
+{"instance_id": "django__django-14140", "probe": "probe_15_single_child_with_connector", "tag": "O05", "samples": [], "checker_ok": ["RET [\"django.db.models.Q\", [[\"x\", 1]], {\"_connector\": \"OR\"}]"]}
+{"instance_id": "django__django-14140", "probe": "probe_20_single_child_none_value", "tag": "O02", "samples": [], "checker_ok": ["RET [\"django.db.models.Q\", [], {\"x\": null}]"]}
+{"instance_id": "django__django-14534", "probe": "probe_02_id_for_label_without_attrs_id", "tag": "O02", "samples": [], "checker_ok": ["EXC TypeError: 'NoneType' object is not callable"]}
+{"instance_id": "django__django-14534", "probe": "probe_05_backward_compatibility_no_id_in_attrs", "tag": "O05", "samples": [], "checker_ok": []}
+{"instance_id": "django__django-14534", "probe": "probe_07_checkboxselectmultiple_subwidget_without_id", "tag": "O02", "samples": [], "checker_ok": ["EXC TypeError: 'NoneType' object is not callable"]}
+{"instance_id": "django__django-14534", "probe": "probe_08_empty_name_in_data", "tag": "O02", "samples": [], "checker_ok": ["EXC TypeError: 'NoneType' object is not callable"]}
+{"instance_id": "django__django-14534", "probe": "probe_09_zero_index_in_data", "tag": "O02", "samples": [], "checker_ok": ["EXC TypeError: 'NoneType' object is not callable"]}
+{"instance_id": "django__django-14534", "probe": "probe_10_negative_index_in_data", "tag": "O02", "samples": [], "checker_ok": ["EXC TypeError: 'NoneType' object is not callable"]}
+{"instance_id": "django__django-14534", "probe": "probe_20_id_for_label_with_numeric_name_and_index", "tag": "O02", "samples": [], "checker_ok": []}
+{"instance_id": "django__django-14725", "probe": "probe_16_edit_only_none_attribute_presence_on_instance", "tag": "O05", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-14725", "probe": "probe_17_total_form_count_method_overridden_in_base_model_formset", "tag": "O04", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-15127", "probe": "probe_04_level_tags_dynamic_update", "tag": "O04", "samples": [], "checker_ok": ["EXC ImproperlyConfigured: Requested setting MESSAGE_TAGS, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings."]}
+{"instance_id": "django__django-15127", "probe": "probe_15_preserve_message_creation", "tag": "PRESERVE", "samples": [], "checker_ok": ["RET \"error: ImproperlyConfigured\""]}
+{"instance_id": "django__django-16454", "probe": "probe_01_subparser_inherits_missing_args_message", "tag": "O01", "samples": [], "checker_ok": ["RET \"Parent missing\""]}
+{"instance_id": "django__django-16454", "probe": "probe_11_subparser_nested_subparsers", "tag": "O05", "samples": [], "checker_ok": ["RET {\"child1_cli\": false, \"child1_missing\": \"parent\", \"child2_cli\": false, \"child2_missing\": \"parent\"}"]}
+{"instance_id": "django__django-16454", "probe": "probe_19_subparser_inheritance_consistency", "tag": "O01", "samples": [], "checker_ok": ["RET {\"child1_cli\": true, \"child1_missing\": \"consistent\", \"child2_cli\": true, \"child2_missing\": \"consistent\", \"consistent\": true}"]}
+{"instance_id": "matplotlib__matplotlib-20676", "probe": "probe_18_span_stays_true_equivalent", "tag": "O03", "samples": [], "checker_ok": ["RET {\"equivalent\": true, \"span_stays_true_works\": true, \"xlim_after_interactive\": [9.5, 20.5], \"xlim_after_span_stays\": [9.5, 20.5]}"]}
+{"instance_id": "matplotlib__matplotlib-25775", "probe": "probe_11_text_set_antialiased_none_handling", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "psf__requests-1142", "probe": "probe_11_get_with_none_data", "tag": "O03", "samples": [], "checker_ok": ["RET {\"content_length_in_headers\": false, \"content_length_value\": null}"]}
+{"instance_id": "psf__requests-1142", "probe": "probe_13_head_with_none_data", "tag": "O03", "samples": [], "checker_ok": ["RET {\"content_length_in_headers\": false, \"content_length_value\": null}"]}
+{"instance_id": "psf__requests-2317", "probe": "probe_01_bytes_method_decoding", "tag": "O01", "samples": [], "checker_ok": ["RET \"GET\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_03_none_method_preserved", "tag": "O03", "samples": [], "checker_ok": ["RET null"]}
+{"instance_id": "psf__requests-2317", "probe": "probe_04_bytes_get_to_string", "tag": "O04", "samples": [], "checker_ok": ["RET \"GET\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_06_bytes_post_to_string", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"POST\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_07_bytes_put_to_string", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"PUT\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_08_bytes_delete_to_string", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"DELETE\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_09_bytes_head_to_string", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"HEAD\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_10_bytes_options_to_string", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"OPTIONS\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_11_empty_bytes_method", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_12_unicode_bytes_method", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"GET\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_13_int_method_preserved", "tag": "O03", "samples": [], "checker_ok": ["EXC AttributeError: 'int' object has no attribute 'upper'"]}
+{"instance_id": "psf__requests-2317", "probe": "probe_14_float_method_preserved", "tag": "O03", "samples": [], "checker_ok": ["EXC AttributeError: 'float' object has no attribute 'upper'"]}
+{"instance_id": "psf__requests-2317", "probe": "probe_15_list_method_preserved", "tag": "O03", "samples": [], "checker_ok": ["EXC AttributeError: 'list' object has no attribute 'decode'"]}
+{"instance_id": "psf__requests-2317", "probe": "probe_16_uppercase_bytes_method", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"GET\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_17_mixed_case_bytes_method", "tag": "O01, O04", "samples": [], "checker_ok": ["RET \"GET\""]}
+{"instance_id": "psf__requests-2317", "probe": "probe_18_utf8_non_ascii_bytes", "tag": "O01", "samples": [], "checker_ok": []}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_01_dataarray_attrs_preserved", "tag": "O01", "samples": [], "checker_ok": ["RET {\"test\": \"value\"}"]}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_03_variable_attrs_preserved", "tag": "O03", "samples": [], "checker_ok": ["RET {\"test\": \"value\"}"]}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_11_multidim_dataarray_attrs", "tag": "O01", "samples": [], "checker_ok": ["RET {\"multi\": \"dim\"}"]}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_12_dataset_with_vars_attrs", "tag": "O02", "samples": [], "checker_ok": ["RET {\"dataset\": \"test\"}"]}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_13_variable_with_coords_attrs", "tag": "O03", "samples": [], "checker_ok": ["RET {\"var_attr\": \"test\"}"]}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_14_mixed_inputs_dataarray_first", "tag": "O01", "samples": [], "checker_ok": ["RET {\"first\": \"da\"}"]}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_16_nested_where_calls", "tag": "O01/O02/O03", "samples": [], "checker_ok": ["RET {\"nested\": \"test\"}"]}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_17_bool_condition_dataarray", "tag": "O01", "samples": [], "checker_ok": ["RET {\"data\": \"test\"}"]}
+{"instance_id": "pydata__xarray-4687", "probe": "probe_18_string_attrs_preserved", "tag": "O01", "samples": [], "checker_ok": ["RET {\"int_key\": 42, \"str_key\": \"string_value\"}"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_01_timedelta64_polyval_result_values", "tag": "O01", "samples": [], "checker_ok": ["RET {\"dims\": [\"axis\", \"azimuth_time\"], \"dtype\": \"float64\", \"first_value\": 4447392.16, \"last_value\": 5049926.342233363, \"shape\": [3, 6]}"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_03_timedelta64_ensure_numeric_conversion", "tag": "O02", "samples": [], "checker_ok": ["EXC AttributeError: 'numpy.ndarray' object has no attribute 'dims'"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_04_datetime64_ensure_numeric_preservation", "tag": "O03", "samples": [], "checker_ok": ["EXC AttributeError: 'numpy.ndarray' object has no attribute 'dims'"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_07_empty_timedelta64_coordinate", "tag": "PRESERVE", "samples": [], "checker_ok": ["RET {\"dims\": [\"azimuth_time\"], \"dtype\": \"float64\", \"shape\": [0], \"size\": 0}"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_09_single_element_timedelta64", "tag": "PRESERVE", "samples": [], "checker_ok": ["RET {\"dims\": [\"azimuth_time\"], \"shape\": [1], \"value\": 1.5241578997104104e+16}"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_10_negative_timedelta64", "tag": "O02", "samples": [], "checker_ok": ["EXC AttributeError: 'numpy.ndarray' object has no attribute 'dims'"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_11_timedelta64_different_units", "tag": "O02", "samples": [], "checker_ok": ["EXC AttributeError: 'numpy.ndarray' object has no attribute 'dims'"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_14_timedelta64_large_values", "tag": "O02", "samples": [], "checker_ok": []}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_15_timedelta64_zero_duration", "tag": "O02", "samples": [], "checker_ok": ["EXC AttributeError: 'numpy.ndarray' object has no attribute 'dims'"]}
+{"instance_id": "pydata__xarray-6599", "probe": "probe_17_timedelta64_with_missing_values", "tag": "O02", "samples": [], "checker_ok": ["EXC AttributeError: 'numpy.ndarray' object has no attribute 'dims'"]}
+{"instance_id": "pylint-dev__pylint-4970", "probe": "probe_11_configuration_option_definition", "tag": "O05", "samples": [], "checker_ok": ["RET {\"checker_has_options_attr\": true, \"option_defined_in_checker\": true, \"option_definition\": {\"default\": 4, \"help\": \"Minimum lines number of a similarity. Set to 0 to disable the check.\", \"metavar\": \"<int>\", \"type\": \"int\"}}", "RET {\"checker_has_options_attr\": true, \"option_defined_in_checker\": true, \"option_definition\": {\"default\": 4, \"help\": \"Minimum lines number of a similarity. Setting to 0 disables the duplicate code check.\", \"metavar\": \"<int>\", \"type\": \"int\"}}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_01_comma_in_regex_crash", "tag": "O02", "samples": [], "checker_ok": ["RET {\"count\": 1, \"patterns\": [\"(foo{1,3})\"], \"success\": true}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_05_multiple_patterns_with_commas", "tag": "O01", "samples": [], "checker_ok": ["RET {\"count\": 3, \"patterns\": [\"a\", \"(foo{1,3})\", \"b\"], \"success\": true}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_06_nested_parentheses_comma", "tag": "O02", "samples": [], "checker_ok": ["RET {\"error_message\": \"Error in provided regular expression: (a{1 beginning at index 0: missing ), unterminated subpattern\", \"error_type\": \"ArgumentTypeError\", \"success\": false}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_07_bracket_comma", "tag": "O02", "samples": [], "checker_ok": ["RET {\"count\": 1, \"patterns\": [\"[a,b,c]\"], \"success\": true}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_08_escape_comma", "tag": "O05", "samples": [], "checker_ok": ["RET {\"count\": 1, \"patterns\": [\"a\\\\,b\"], \"success\": true}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_09_mixed_valid_invalid", "tag": "O04", "samples": [], "checker_ok": ["RET {\"count\": 3, \"patterns\": [\"foo\", \"bar\", \"(baz{1,2})\"], \"success\": true}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_13_long_comma_sequence", "tag": "O02", "samples": [], "checker_ok": ["RET {\"count\": 1, \"patterns\": [\"(a{1,10}|b{5,15}|c{2,8})\"], \"success\": true}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_14_config_file_simulation", "tag": "O05", "samples": [], "checker_ok": ["RET {\"count\": 1, \"patterns\": [\"(foo{1,3})\"], \"success\": true}"]}
+{"instance_id": "pylint-dev__pylint-8898", "probe": "probe_15_multiple_complex_patterns", "tag": "O01", "samples": [], "checker_ok": ["RET {\"error_message\": \"Error in provided regular expression: ([0-9]{1 beginning at index 0: missing ), unterminated subpattern\", \"error_type\": \"ArgumentTypeError\", \"success\": false}"]}
+{"instance_id": "pytest-dev__pytest-10356", "probe": "probe_06_mro_deduplication_same_name", "tag": "O04", "samples": [], "checker_ok": ["RET {\"count_foo\": 1, \"names\": [\"foo\"]}"]}
+{"instance_id": "pytest-dev__pytest-7205", "probe": "probe_01_bytes_param_setupshow", "tag": "O01", "samples": [], "checker_ok": ["RET \"\\n    SETUP    F data[b'Hello World']\""]}
+{"instance_id": "pytest-dev__pytest-7205", "probe": "probe_09_empty_bytes_param_setupshow", "tag": "O01", "samples": [], "checker_ok": ["RET \"\\n    SETUP    F data[b'']\""]}
+{"instance_id": "pytest-dev__pytest-7205", "probe": "probe_10_unicode_bytes_param_setupshow", "tag": "O01", "samples": [], "checker_ok": ["RET \"\\n    SETUP    F data[b'\\\\xc3\\\\xa9\\\\xc3\\\\xa0']\""]}
+{"instance_id": "pytest-dev__pytest-7205", "probe": "probe_13_teardown_with_bytes_param", "tag": "O01", "samples": [], "checker_ok": ["RET \"\\n    TEARDOWN F data[b'Hello World']\""]}
+{"instance_id": "pytest-dev__pytest-7205", "probe": "probe_15_fixture_with_deps_setupshow", "tag": "O02", "samples": [], "checker_ok": ["RET \"\\n    SETUP    F data (fixtures used: other_fixture)['Hello World']\""]}
+{"instance_id": "pytest-dev__pytest-7205", "probe": "probe_20_complex_nested_param", "tag": "O02", "samples": [], "checker_ok": ["RET \"\\n    SETUP    F complex_data[{'dict': {'key': 'v...ple': (True, False)}]\""]}
+{"instance_id": "scikit-learn__scikit-learn-25102", "probe": "probe_01_wrap_in_pandas_container_signature", "tag": "O01", "samples": [], "checker_ok": ["RET {\"dtypes_default_is_none\": true, \"has_dtypes_param\": true}"]}
+{"instance_id": "scikit-learn__scikit-learn-25102", "probe": "probe_02_wrap_in_pandas_container_ndarray_dtypes_preserve", "tag": "O01", "samples": [], "checker_ok": ["RET {\"dtypes_preserved\": {\"col0\": \"Float16DType:dtype('float16')\", \"col1\": \"Float16DType:dtype('float16')\"}}"]}
+{"instance_id": "scikit-learn__scikit-learn-25102", "probe": "probe_04_wrap_in_pandas_container_none_dtypes_behavior", "tag": "O01", "samples": [], "checker_ok": ["RET {\"current_behavior_only\": true, \"dtype\": \"float64\"}", "RET {\"result1_dtype\": \"float64\", \"result2_dtype\": \"float64\", \"same_behavior\": true}"]}
+{"instance_id": "scikit-learn__scikit-learn-25747", "probe": "probe_04_wrap_in_pandas_container_index_mismatch", "tag": "O02", "samples": [], "checker_ok": ["RET {\"index_length\": 4, \"shape\": [4, 1], \"success\": true, \"type\": \"DataFrame\"}"]}
+{"instance_id": "scikit-learn__scikit-learn-25747", "probe": "probe_12_feature_union_with_get_feature_names_out", "tag": "O03", "samples": [], "checker_ok": ["RET {\"columns\": [\"namedtransformer__aggregated_value\"], \"has_columns\": true, \"shape\": [0, 1], \"success\": true, \"type\": \"DataFrame\"}"]}
+{"instance_id": "sympy__sympy-13974", "probe": "probe_02_pow_tensorproduct_noninteger_preserved", "tag": "O01", "samples": [], "checker_ok": ["RET {\"base_type\": \"<class 'sympy.physics.quantum.tensorproduct.TensorProduct'>\", \"exp\": \"1/2\", \"is_pow\": true, \"type\": \"<class 'sympy.core.power.Pow'>\"}"]}
+{"instance_id": "sympy__sympy-13974", "probe": "probe_03_pow_tensorproduct_symbolic_exponent_preserved", "tag": "O01", "samples": [], "checker_ok": ["RET {\"exp_type\": \"<class 'sympy.core.symbol.Symbol'>\", \"is_pow\": true, \"type\": \"<class 'sympy.core.power.Pow'>\"}"]}
+{"instance_id": "sympy__sympy-13974", "probe": "probe_04_pow_tensorproduct_nested_simplifies", "tag": "O01", "samples": [], "checker_ok": ["RET {\"has_tensorproduct\": true, \"str\": \"(a**2)x(b**2)x(c**2)x(d**2)\", \"type\": \"<class 'sympy.physics.quantum.tensorproduct.TensorProduct'>\"}"]}
+{"instance_id": "sympy__sympy-13974", "probe": "probe_14_pow_tensorproduct_negative_integer", "tag": "O01", "samples": [], "checker_ok": ["RET {\"is_pow\": false, \"is_tensorproduct\": true, \"str\": \"(a**(-1))x(b**(-1))\", \"type\": \"<class 'sympy.physics.quantum.tensorproduct.TensorProduct'>\"}"]}
+{"instance_id": "sympy__sympy-14248", "probe": "probe_19_str_single_term_negative", "tag": "O02", "samples": [], "checker_ok": ["RET \"-A\""]}
+{"instance_id": "sympy__sympy-15017", "probe": "probe_06_empty_shape_len_zero", "tag": "PRESERVE", "samples": [], "checker_ok": ["RET 1"]}
+{"instance_id": "sympy__sympy-15599", "probe": "probe_01_mod_3i_2_integer_symbol", "tag": "O01", "samples": [], "checker_ok": ["RET \"Mod(i, 2)\""]}
+{"instance_id": "sympy__sympy-15599", "probe": "probe_17_mod_sympify_string", "tag": "O01", "samples": [], "checker_ok": ["RET \"Mod(k, 2)\""]}
+{"instance_id": "sympy__sympy-15599", "probe": "probe_20_mod_test_inclusion", "tag": "O05", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "sympy__sympy-18763", "probe": "probe_06_subs_mul_expr", "tag": "O01", "samples": [], "checker_ok": ["RET \"7 \\\\left. \\\\left(x y\\\\right) \\\\right|_{\\\\substack{ x=3 }}\""]}
+{"instance_id": "sympy__sympy-18763", "probe": "probe_09_subs_simple_mul_no_paren", "tag": "O02", "samples": [], "checker_ok": ["RET \"\\\\left. x y \\\\right|_{\\\\substack{ x=1 }}\""]}
+{"instance_id": "sympy__sympy-22456", "probe": "probe_01_arg_invariance_holds", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "sympy__sympy-22456", "probe": "probe_02_args_contains_text", "tag": "O02", "samples": [], "checker_ok": ["RET [\"hello\"]"]}
+{"instance_id": "sympy__sympy-22456", "probe": "probe_06_empty_string_args", "tag": "O02", "samples": [], "checker_ok": ["RET [\"\"]"]}
+{"instance_id": "sympy__sympy-22456", "probe": "probe_07_whitespace_string_args", "tag": "O02", "samples": [], "checker_ok": ["RET [\"  \\t\\n  \"]"]}
+{"instance_id": "sympy__sympy-22456", "probe": "probe_11_copy_method_works", "tag": "PRESERVE", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "sympy__sympy-22456", "probe": "probe_16_args_length", "tag": "O02", "samples": [], "checker_ok": ["RET 1"]}
+{"instance_id": "sympy__sympy-22456", "probe": "probe_17_args_element_type", "tag": "O02", "samples": [], "checker_ok": ["RET [\"type:<class 'str'>\", \"test\"]"]}
+{"instance_id": "sympy__sympy-22456", "probe": "probe_20_unicode_string", "tag": "O02/O03", "samples": [], "checker_ok": ["RET [\"caf\\u00e9 na\\u00efve\"]"]}

@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard 02f647f7d525286b6e3a661133c3772649e585cd",
+    "returncode": 0,
+    "stdout": "HEAD is now at 02f647f7d WIP: Feature: add Graphite stats to promise item import\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q 02f647f7d525286b6e3a661133c3772649e585cd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:16: trailing whitespace.\n    \n/output/repro.patch:25: trailing whitespace.\n    \n/output/repro.patch:32: trailing whitespace.\n    \n/output/repro.patch:39: trailing whitespace.\n    \n/output/repro.patch:46: trailing whitespace.\n    \nwarning: squelched 11 whitespace errors\nwarning: 16 lines add whitespace errors.\n"
+  }
+]

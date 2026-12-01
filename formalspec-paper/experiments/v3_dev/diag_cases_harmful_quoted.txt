@@ -1,0 +1,1654 @@
+
+######## CASE 1 [V7] django__django-14170 probe_12_year_lookup_optimization_condition
+ISSUE: Query optimization in YearLookup breaks filtering by "__iso_year" Description 	  		(last modified by Florian Demmer) 	  The optimization to use BETWEEN instead of the EXTRACT operation in ​YearLookup is also registered for the ​"__iso_year" lookup, which breaks the functionality provided by ​ExtractIsoYear when used via the lookup. This has unfortunately been broken ever since ExtractIsoYear was introduced in ​Django 2.2 via #28649 and wasn't easy to track down since ExtractIsoYear when used by itself eg. in an annotation works perfectly fine. Just when using the lookup in a filter, the optimization is used (even when explicitly using an annotation): # annotation works >>> qs = DTModel.objects.annotate(extracted=ExtractIsoYear('start_date')).only('id') >>> print(qs.query) SELECT "db_functions_dtmodel"."id", EXTRACT('isoyear' FROM "db_functions_dtmodel"."start_date") AS "extracted" FROM "db_functions_dtmodel" # explicit annotation used in filter does not use "extracted" and adds BETWEEN >>> print(qs.filter(extracted=2020).query) SELECT "db_functions_dtmodel"."id", EXTRACT('isoyear' FROM "db_functions_dtmodel"."start_date") AS "extracted" FROM "db_functions_dtmodel" WHERE "db_functio
+DIFFERS_ON: whether the YearExact.as_sql implementation contains a check for 'iso_year' or 'iso' in its source code
+QUOTES: ['The optimization to use BETWEEN instead of the EXTRACT operation in \u200bYearLookup is also registered for the \u200b"__iso_year" lookup, which breaks the functionality provided by \u200bExtractIsoYear when used via the lookup.', 'This PR fixes the behaviour, reverts the invalid changes to the tests and extends one test to catch this problem']
+PROBE:
+def probe_12_year_lookup_optimization_condition():
+    """O12: YearLookup optimization condition checks lookup_name and field type"""
+    # The optimization should only apply to 'year', not 'iso_year'
+    # Check the condition that determines whether BETWEEN is used
+    from django.db.models.lookups import YearExact
+    import inspect
+    try:
+        source = inspect.getsource(YearExact.as_sql)
+        # Look for conditions checking lookup_name
+        has_iso_check = 'iso_year' in source or 'iso' in source.lower()
+        return has_iso_check
+    except (OSError, TypeError):
+        return False
+BASE: RET false
+  c0 CORRECT REJECT: RET false
+  w0 wrong   REJECT: RET false
+  w1 wrong   REJECT: RET false
+  w2 wrong   ACCEPT: RET true
+GOLD PATCH:
+diff --git a/django/db/backends/base/operations.py b/django/db/backends/base/operations.py
+--- a/django/db/backends/base/operations.py
++++ b/django/db/backends/base/operations.py
+@@ -526,30 +526,46 @@ def adapt_ipaddressfield_value(self, value):
+         """
+         return value or None
+ 
+-    def year_lookup_bounds_for_date_field(self, value):
++    def year_lookup_bounds_for_date_field(self, value, iso_year=False):
+         """
+         Return a two-elements list with the lower and upper bound to be used
+         with a BETWEEN operator to query a DateField value using a year
+         lookup.
+ 
+         `value` is an int, containing the looked-up year.
++        If `iso_year` is True, return bounds for ISO-8601 week-numbering years.
+         """
+-        first = datetime.date(value, 1, 1)
+-        second = datetime.date(value, 12, 31)
++        if iso_year:
++            first = datetime.date.fromisocalendar(value, 1, 1)
++            second = (
++                datetime.date.fromisocalendar(value + 1, 1, 1) -
++                datetime.timedelta(days=1)
++            )
++        else:
++            first = datetime.date(value, 1, 1)
++            second = datetime.date(value, 12, 31)
+         first = self.adapt_datefield_value(first)
+         second = self.adapt_datefield_value(second)
+         return [first, second]
+ 
+-    def year_lookup_bounds_for_datetime_field(self, value):
++   
+FAIL_TO_PASS: ["test_extract_iso_year_func_boundaries (db_functions.datetime.test_extract_trunc.DateFunctionTests)", "test_extract_iso_year_func_boundaries (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests)"]
+
+######## CASE 2 [V7] django__django-16454 probe_08_subparser_inherits_missing_args_message_from_parent
+ISSUE: Management command subparsers don’t retain error formatting Description 	 Django management commands use a subclass of argparse.ArgumentParser, CommandParser, that takes some extra arguments to improve error formatting. These arguments are not copied into subparsers, created via CommandParser.add_subparsers().add_parser(). Missing arguments to subparsers thus end as stack traces on the CLI, rather than human-facing usage messages. For example take this command with a subparser: from django.core.management.base import BaseCommand class Command(BaseCommand): 	def add_arguments(self, parser): 		subparsers = parser.add_subparsers(required=True) 		create = subparsers.add_parser("create") 		create.add_argument("name") 	def handle(self, *args, **options): 		pass Missing the required subparser name argument gives the usage message, as for any normal argument: $ ./manage.py cheeses usage: manage.py cheeses [-h] [--version] [-v {0,1,2,3}] [--settings SETTINGS] [--pythonpath PYTHONPATH] [--traceback] [--no-color] [--force-color] [--skip-checks] {create} ... manage.py cheeses: error: the following arguments are required: {create} But missing the name argument to create fails with a stacktrace:
+DIFFERS_ON: missing_args_message
+QUOTES: ['We can correct this by ensuring that the subparser action returned by add_subparsers() copies the relevant arguments through to constructed subparsers.']
+PROBE:
+def probe_08_subparser_inherits_missing_args_message_from_parent():
+    """O08: Subparser should inherit missing_args_message from parent CommandParser"""
+    from django.core.management.base import CommandParser
+    parser = CommandParser(missing_args_message="parent message", called_from_command_line=True)
+    subparsers = parser.add_subparsers()
+    subparser = subparsers.add_parser("test")
+    return getattr(subparser, 'missing_args_message', None)
+BASE: RET null
+  c0 CORRECT REJECT: RET null
+  c1 CORRECT REJECT: RET null
+  c2 CORRECT REJECT: RET null
+  w0 wrong   ACCEPT: RET "parent message"
+GOLD PATCH:
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -6,6 +6,7 @@
+ import os
+ import sys
+ from argparse import ArgumentParser, HelpFormatter
++from functools import partial
+ from io import TextIOBase
+ 
+ import django
+@@ -71,6 +72,15 @@ def error(self, message):
+         else:
+             raise CommandError("Error: %s" % message)
+ 
++    def add_subparsers(self, **kwargs):
++        parser_class = kwargs.get("parser_class", type(self))
++        if issubclass(parser_class, CommandParser):
++            kwargs["parser_class"] = partial(
++                parser_class,
++                called_from_command_line=self.called_from_command_line,
++            )
++        return super().add_subparsers(**kwargs)
++
+ 
+ def handle_default_options(options):
+     """
+
+FAIL_TO_PASS: ["test_subparser_error_formatting (user_commands.tests.CommandRunTests.test_subparser_error_formatting)"]
+
+######## CASE 3 [V7] scikit-learn__scikit-learn-25102 probe_04_wrap_in_pandas_container_signature
+ISSUE: Preserving dtypes for DataFrame output by transformers that do not modify the input values ### Describe the workflow you want to enable  It would be nice to optionally preserve the dtypes of the input using pandas output for transformers #72. Dtypes can contain information relevant for later steps of the analyses.  E.g. if I include pd.categorical columns to represent ordinal data and then select features using a sklearn transformer the columns will loose their categorical dtype. This means I loose important information for later analyses steps.  This is not only relevant for the categorical dtypes, but could expand to others dtypes (existing, future and custom).  Furthermore, this would allow to sequentially use ColumnTransformer  while preserving the dtypes (maybe related to #24182).   Currently, this behavior is not given as one can see with this code snippet (minimal example for illustration purposes):  ```python  import numpy as np from sklearn.datasets import load_iris from sklearn.feature_selection import SelectKBest from sklearn.feature_selection import chi2  X, y = load_iris(return_X_y=True, as_frame=True) X = X.astype(    {        "petal width (cm)": np
+DIFFERS_ON: signature parameters of _wrap_in_pandas_container
+QUOTES: ['Maybe one could adjust the `set_output` to also allow to preserve the dtypes.\nThis would mean one changes the `_SetOutputMixin` to add: \n* another argument `dtypes` to `_wrap_in_pandas_container`. \n* If not None the outputted dataframe uses `astype` to set the `dtypes`.']
+PROBE:
+def probe_04_wrap_in_pandas_container_signature():
+    """O03: Observe current signature of _wrap_in_pandas_container"""
+    from sklearn.utils._set_output import _wrap_in_pandas_container
+    import inspect
+    
+    sig = inspect.signature(_wrap_in_pandas_container)
+    params = list(sig.parameters.keys())
+    return params
+BASE: RET ["data_to_wrap", "columns", "index"]
+  c0 CORRECT REJECT: RET ["data_to_wrap", "columns", "index", "original_input"]
+  c1 CORRECT ACCEPT: RET ["data_to_wrap", "columns", "index", "dtypes"]
+  c2 CORRECT ACCEPT: RET ["data_to_wrap", "columns", "index", "dtypes"]
+  w0 wrong   ACCEPT: RET ["data_to_wrap", "columns", "index", "dtypes"]
+GOLD PATCH:
+diff --git a/sklearn/base.py b/sklearn/base.py
+--- a/sklearn/base.py
++++ b/sklearn/base.py
+@@ -498,6 +498,7 @@ def _validate_data(
+         y="no_validation",
+         reset=True,
+         validate_separately=False,
++        cast_to_ndarray=True,
+         **check_params,
+     ):
+         """Validate input data and set or check the `n_features_in_` attribute.
+@@ -543,6 +544,11 @@ def _validate_data(
+             `estimator=self` is automatically added to these dicts to generate
+             more informative error message in case of invalid input data.
+ 
++        cast_to_ndarray : bool, default=True
++            Cast `X` and `y` to ndarray with checks in `check_params`. If
++            `False`, `X` and `y` are unchanged and only `feature_names` and
++            `n_features_in_` are checked.
++
+         **check_params : kwargs
+             Parameters passed to :func:`sklearn.utils.check_array` or
+             :func:`sklearn.utils.check_X_y`. Ignored if validate_separately
+@@ -574,13 +580,15 @@ def _validate_data(
+         if no_val_X and no_val_y:
+             raise ValueError("Validation should be done on X, y or both.")
+         elif not no_val_X and no_val_y:
+-            X = check_array(X, input_name="X", **check_params)
++            if cast_to_ndarray:
++                X = check_array(X, input_name="X", **check_params)
+             out = X
+         elif no_val_X and not no_val
+FAIL_TO_PASS: ["sklearn/feature_selection/tests/test_base.py::test_output_dataframe", "sklearn/feature_selection/tests/test_feature_select.py::test_dataframe_output_dtypes"]
+
+######## CASE 4 [V7] scikit-learn__scikit-learn-25747 probe_08_transformer_returns_scalar
+ISSUE: FeatureUnion not working when aggregating data and pandas transform output selected ### Describe the bug  I would like to use `pandas` transform output and use a custom transformer in a feature union which aggregates data. When I'm using this combination I got an error. When I use default `numpy` output it works fine.  ### Steps/Code to Reproduce  ```python import pandas as pd from sklearn.base import BaseEstimator, TransformerMixin from sklearn import set_config from sklearn.pipeline import make_union  index = pd.date_range(start="2020-01-01", end="2020-01-05", inclusive="left", freq="H") data = pd.DataFrame(index=index, data=[10] * len(index), columns=["value"]) data["date"] = index.date   class MyTransformer(BaseEstimator, TransformerMixin):     def fit(self, X: pd.DataFrame, y: pd.Series | None = None, **kwargs):         return self      def transform(self, X: pd.DataFrame, y: pd.Series | None = None) -> pd.DataFrame:         return X["value"].groupby(X["date"]).sum()   # This works. set_config(transform_output="default") print(make_union(MyTransformer()).fit_transform(data))  # This does not work. set_config(transform_output="pandas") print(make_union(
+DIFFERS_ON: whether the probe succeeds or fails with a ValueError
+QUOTES: ['No error is thrown when using `pandas` transform output.']
+PROBE:
+def probe_08_transformer_returns_scalar():
+    """O06: FeatureUnion with pandas output when transformer returns scalar"""
+    index = pd.date_range(start="2020-01-01", end="2020-01-05", inclusive="left", freq="H")
+    data = pd.DataFrame(index=index, data=[10] * len(index), columns=["value"])
+    data["date"] = index.date
+
+    class MyTransformer(BaseEstimator, TransformerMixin):
+        def fit(self, X, y=None, **kwargs):
+            return self
+
+        def transform(self, X, y=None):
+            # Return scalar
+            return X["value"].sum()
+
+    set_config(transform_output="pandas")
+    try:
+        result = make_union(MyTransformer()).fit_transform(data)
+        return {
+            "success": True, 
+            "type": type(result).__name__, 
+            "shape": getattr(result, "shape", None),
+            "values": result.values.tolist() if hasattr(result, "values") else None
+BASE: RET {"error_message": "Shape of passed values is (1, 1), indices imply (96, 1)", "error_type": "ValueError", "success": false}
+  c0 CORRECT REJECT: RET {"error_message": "Shape of passed values is (1, 1), indices imply (96, 1)", "error_type": "ValueError", "success": false}
+  w0 wrong   ACCEPT: RET {"shape": [1, 1], "success": true, "type": "DataFrame", "values": [[960]]}
+  w1 wrong   ACCEPT: RET {"shape": [1, 1], "success": true, "type": "DataFrame", "values": [[960]]}
+  w2 wrong   REJECT: RET {"error_message": "Shape of passed values is (1, 1), indices imply (96, 1)", "error_type": "ValueError", "success": false}
+GOLD PATCH:
+diff --git a/sklearn/utils/_set_output.py b/sklearn/utils/_set_output.py
+--- a/sklearn/utils/_set_output.py
++++ b/sklearn/utils/_set_output.py
+@@ -34,7 +34,7 @@ def _wrap_in_pandas_container(
+         `range(n_features)`.
+ 
+     index : array-like, default=None
+-        Index for data.
++        Index for data. `index` is ignored if `data_to_wrap` is already a DataFrame.
+ 
+     Returns
+     -------
+@@ -55,8 +55,6 @@ def _wrap_in_pandas_container(
+     if isinstance(data_to_wrap, pd.DataFrame):
+         if columns is not None:
+             data_to_wrap.columns = columns
+-        if index is not None:
+-            data_to_wrap.index = index
+         return data_to_wrap
+ 
+     return pd.DataFrame(data_to_wrap, index=index, columns=columns)
+
+FAIL_TO_PASS: ["sklearn/utils/tests/test_set_output.py::test_set_output_pandas_keep_index"]
+
+######## CASE 5 [V8] django__django-11141 probe_04_namespace_pkg_behavior
+ISSUE: Allow migrations directories without __init__.py files Description 	  		(last modified by Tim Graham) 	  Background: In python 3 a package with no __init__.py is implicitly a namespace package, so it has no __file__ attribute.  The migrate command currently checks for existence of a __file__ attribute on the migrations package. This check was introduced in #21015, because the __file__ attribute was used in migration file discovery.  However, in #23406 migration file discovery was changed to use pkgutil.iter_modules (), instead of direct filesystem access. pkgutil. iter_modules() uses the package's __path__ list, which exists on implicit namespace packages. As a result, the __file__ check is no longer needed, and in fact prevents migrate from working on namespace packages (implicit or otherwise).  Related work: #29091 
+DIFFERS_ON: whether the namespace package app 'nsapp' is in migrated_apps or unmigrated_apps
+QUOTES: ['Allow migrations directories without __init__.py files', 'The migrate command currently checks for existence of a __file__ attribute on the migrations package. This check was introduced in #21015, because the __file__ attribute was used in migration file discovery.', "However, in #23406 migration file discovery was changed to use pkgutil.iter_modules (), instead of direct filesystem access. pkgutil. iter_modules() uses the package's __path__ list, which exists on implicit namespace packages.", 'As a result, the __file__ check is no longer needed, and in fact prevents migrate from working on namespace packages (implicit or otherwise).']
+PROBE:
+def probe_04_namespace_pkg_behavior():
+    """O01: Namespace package (no __file__, has __path__) - check migrated vs unmigrated"""
+    from django.db.migrations.loader import MigrationLoader
+
+    ns_module = types.ModuleType('nsapp.migrations')
+    ns_module.__path__ = ['/fake/path/nsapp/migrations']
+
+    mock_config = MagicMock()
+    mock_config.label = 'nsapp'
+    mock_config.name = 'nsapp'
+
+    with patch('django.db.migrations.loader.apps') as mock_apps:
+        mock_apps.get_app_configs.return_value = [mock_config]
+        mock_apps.get_app_config.return_value = mock_config
+        with patch('django.db.migrations.loader.import_module', return_value=ns_module):
+            with patch('django.db.migrations.loader.pkgutil') as mock_pkgutil:
+                mock_pkgutil.iter_modules.return_value = []
+                with patch('django.db.migrations.loader.settings') as mock_settings:
+  
+BASE: RET {"migrated_apps": [], "unmigrated_apps": ["nsapp"]}
+  c0 CORRECT REJECT: RET {"migrated_apps": [], "unmigrated_apps": ["nsapp"]}
+  w0 wrong   ACCEPT: RET {"migrated_apps": ["nsapp"], "unmigrated_apps": []}
+  w1 wrong   ACCEPT: RET {"migrated_apps": ["nsapp"], "unmigrated_apps": []}
+  w2 wrong   ACCEPT: RET {"migrated_apps": ["nsapp"], "unmigrated_apps": []}
+GOLD PATCH:
+diff --git a/django/db/migrations/loader.py b/django/db/migrations/loader.py
+--- a/django/db/migrations/loader.py
++++ b/django/db/migrations/loader.py
+@@ -84,11 +84,6 @@ def load_disk(self):
+                     continue
+                 raise
+             else:
+-                # Empty directories are namespaces.
+-                # getattr() needed on PY36 and older (replace w/attribute access).
+-                if getattr(module, '__file__', None) is None:
+-                    self.unmigrated_apps.add(app_config.label)
+-                    continue
+                 # Module is not a package (e.g. migrations.py).
+                 if not hasattr(module, '__path__'):
+                     self.unmigrated_apps.add(app_config.label)
+@@ -96,11 +91,14 @@ def load_disk(self):
+                 # Force a reload if it's already loaded (tests need this)
+                 if was_loaded:
+                     reload(module)
+-            self.migrated_apps.add(app_config.label)
+             migration_names = {
+                 name for _, name, is_pkg in pkgutil.iter_modules(module.__path__)
+                 if not is_pkg and name[0] not in '_~'
+             }
++            if migration_names or self.ignore_no_migrations:
++                self.migrated_apps.add(app_config.label)
++            else:
++                self.unmigrated_apps.add(app_config.label)
+             # Load migrations
+       
+FAIL_TO_PASS: ["Migration directories without an __init__.py file are loaded."]
+
+######## CASE 6 [V8] django__django-11964 probe_01_charfield_to_python_textchoices
+ISSUE: The value of a TextChoices/IntegerChoices field has a differing type Description 	 If we create an instance of a model having a CharField or IntegerField with the keyword choices pointing to IntegerChoices or TextChoices, the value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value). For example, this model: from django.db import models from django.utils.translation import gettext_lazy as _ class MyChoice(models.TextChoices): 	FIRST_CHOICE = "first", _("The first choice, it is") 	SECOND_CHOICE = "second", _("The second choice, it is") class MyObject(models.Model): 	my_str_value = models.CharField(max_length=10, choices=MyChoice.choices) Then this test: from django.test import TestCase from testing.pkg.models import MyObject, MyChoice class EnumTest(TestCase): 	def setUp(self) -> None: 		self.my_object = MyObject.objects.create(my_str_value=MyChoice.FIRST_CHOICE) 	def test_created_object_is_str(self): 		my_object = self.my_object 		self.assertIsInstance(my_object.my_str_value, str) 		self.assertEqual(str(my_object.my_str_value), "first") 	def test_retrieved_object_is_str(self): 		my_object = MyObject.objects.last() 		self.assertI
+DIFFERS_ON: is_enum
+QUOTES: ['The value of a TextChoices/IntegerChoices field has a differing type', 'the value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value).', "We notice when invoking __str__(...) we don't actually get the value property of the enum value", 'the one that was retrieved would send my_value.']
+PROBE:
+def probe_01_charfield_to_python_textchoices():
+    """O01: CharField.to_python returns plain str for a TextChoices member."""
+    from django.db.models.fields import CharField
+
+    field = CharField(max_length=10)
+    result = field.to_python(_PStrChoice.FIRST)
+    return {
+        "type": type(result).__name__,
+        "is_str": isinstance(result, str),
+        "is_enum": isinstance(result, enum.Enum),
+        "str_result": str(result),
+        "eq_value": result == "first",
+    }
+BASE: RET {"eq_value": true, "is_enum": true, "is_str": true, "str_result": "_PStrChoice.FIRST", "type": "_PStrChoice"}
+  c0 CORRECT REJECT: RET {"eq_value": true, "is_enum": true, "is_str": true, "str_result": "first", "type": "_PStrChoice"}
+  c1 CORRECT REJECT: RET {"eq_value": true, "is_enum": true, "is_str": true, "str_result": "first", "type": "_PStrChoice"}
+  c2 CORRECT REJECT: RET {"eq_value": true, "is_enum": true, "is_str": true, "str_result": "first", "type": "_PStrChoice"}
+  w0 wrong   ACCEPT: RET {"eq_value": true, "is_enum": false, "is_str": true, "str_result": "first", "type": "str"}
+GOLD PATCH:
+diff --git a/django/db/models/enums.py b/django/db/models/enums.py
+--- a/django/db/models/enums.py
++++ b/django/db/models/enums.py
+@@ -60,7 +60,13 @@ def values(cls):
+ 
+ class Choices(enum.Enum, metaclass=ChoicesMeta):
+     """Class for creating enumerated choices."""
+-    pass
++
++    def __str__(self):
++        """
++        Use value when cast to str, so that Choices set as model instance
++        attributes are rendered as expected in templates and similar contexts.
++        """
++        return str(self.value)
+ 
+ 
+ class IntegerChoices(int, Choices):
+
+FAIL_TO_PASS: ["test_str (model_enums.tests.ChoicesTests)", "test_textchoices (model_enums.tests.ChoicesTests)"]
+
+######## CASE 7 [V8] django__django-11964 probe_04_charfield_to_python_empty_enum
+ISSUE: The value of a TextChoices/IntegerChoices field has a differing type Description 	 If we create an instance of a model having a CharField or IntegerField with the keyword choices pointing to IntegerChoices or TextChoices, the value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value). For example, this model: from django.db import models from django.utils.translation import gettext_lazy as _ class MyChoice(models.TextChoices): 	FIRST_CHOICE = "first", _("The first choice, it is") 	SECOND_CHOICE = "second", _("The second choice, it is") class MyObject(models.Model): 	my_str_value = models.CharField(max_length=10, choices=MyChoice.choices) Then this test: from django.test import TestCase from testing.pkg.models import MyObject, MyChoice class EnumTest(TestCase): 	def setUp(self) -> None: 		self.my_object = MyObject.objects.create(my_str_value=MyChoice.FIRST_CHOICE) 	def test_created_object_is_str(self): 		my_object = self.my_object 		self.assertIsInstance(my_object.my_str_value, str) 		self.assertEqual(str(my_object.my_str_value), "first") 	def test_retrieved_object_is_str(self): 		my_object = MyObject.objects.last() 		self.assertI
+DIFFERS_ON: is_enum
+QUOTES: ['The value of a TextChoices/IntegerChoices field has a differing type', 'If we create an instance of a model having a CharField or IntegerField with the keyword choices pointing to IntegerChoices or TextChoices, the value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value).', "We notice when invoking __str__(...) we don't actually get the value property of the enum value which can lead to some unexpected issues, especially when communicating to an external API with a freshly created instance that will send MyEnum.MyValue, and the one that was retrieved would send my_value."]
+PROBE:
+def probe_04_charfield_to_python_empty_enum():
+    """O01: CharField.to_python with empty-string TextChoices member (edge case)."""
+    from django.db.models.fields import CharField
+
+    field = CharField(max_length=10)
+    result = field.to_python(_PStrChoice.EMPTY_VAL)
+    return {
+        "type": type(result).__name__,
+        "is_str": isinstance(result, str),
+        "is_enum": isinstance(result, enum.Enum),
+        "str_result": str(result),
+        "eq_empty": result == "",
+        "bool_val": bool(result),
+    }
+BASE: RET {"bool_val": false, "eq_empty": true, "is_enum": true, "is_str": true, "str_result": "_PStrChoice.EMPTY_VAL", "type": "_PStrChoice"}
+  c0 CORRECT REJECT: RET {"bool_val": false, "eq_empty": true, "is_enum": true, "is_str": true, "str_result": "", "type": "_PStrChoice"}
+  c1 CORRECT REJECT: RET {"bool_val": false, "eq_empty": true, "is_enum": true, "is_str": true, "str_result": "", "type": "_PStrChoice"}
+  c2 CORRECT REJECT: RET {"bool_val": false, "eq_empty": true, "is_enum": true, "is_str": true, "str_result": "", "type": "_PStrChoice"}
+  w0 wrong   ACCEPT: RET {"bool_val": false, "eq_empty": true, "is_enum": false, "is_str": true, "str_result": "", "type": "str"}
+GOLD PATCH:
+diff --git a/django/db/models/enums.py b/django/db/models/enums.py
+--- a/django/db/models/enums.py
++++ b/django/db/models/enums.py
+@@ -60,7 +60,13 @@ def values(cls):
+ 
+ class Choices(enum.Enum, metaclass=ChoicesMeta):
+     """Class for creating enumerated choices."""
+-    pass
++
++    def __str__(self):
++        """
++        Use value when cast to str, so that Choices set as model instance
++        attributes are rendered as expected in templates and similar contexts.
++        """
++        return str(self.value)
+ 
+ 
+ class IntegerChoices(int, Choices):
+
+FAIL_TO_PASS: ["test_str (model_enums.tests.ChoicesTests)", "test_textchoices (model_enums.tests.ChoicesTests)"]
+
+######## CASE 8 [V8] django__django-11964 probe_09_charfield_get_prep_value_enum
+ISSUE: The value of a TextChoices/IntegerChoices field has a differing type Description 	 If we create an instance of a model having a CharField or IntegerField with the keyword choices pointing to IntegerChoices or TextChoices, the value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value). For example, this model: from django.db import models from django.utils.translation import gettext_lazy as _ class MyChoice(models.TextChoices): 	FIRST_CHOICE = "first", _("The first choice, it is") 	SECOND_CHOICE = "second", _("The second choice, it is") class MyObject(models.Model): 	my_str_value = models.CharField(max_length=10, choices=MyChoice.choices) Then this test: from django.test import TestCase from testing.pkg.models import MyObject, MyChoice class EnumTest(TestCase): 	def setUp(self) -> None: 		self.my_object = MyObject.objects.create(my_str_value=MyChoice.FIRST_CHOICE) 	def test_created_object_is_str(self): 		my_object = self.my_object 		self.assertIsInstance(my_object.my_str_value, str) 		self.assertEqual(str(my_object.my_str_value), "first") 	def test_retrieved_object_is_str(self): 		my_object = MyObject.objects.last() 		self.assertI
+DIFFERS_ON: type
+QUOTES: ['The value of a TextChoices/IntegerChoices field has a differing type']
+PROBE:
+def probe_09_charfield_get_prep_value_enum():
+    """O06: PRESERVE – CharField.get_prep_value prepares TextChoices member for DB."""
+    from django.db.models.fields import CharField
+
+    field = CharField(max_length=10)
+    result = field.get_prep_value(_PStrChoice.FIRST)
+    return {
+        "type": type(result).__name__,
+        "is_str": isinstance(result, str),
+        "value": result,
+        "eq_first": result == "first",
+    }
+BASE: RET {"eq_first": true, "is_str": true, "type": "_PStrChoice", "value": "first"}
+  c0 CORRECT REJECT: RET {"eq_first": true, "is_str": true, "type": "_PStrChoice", "value": "first"}
+  c1 CORRECT REJECT: RET {"eq_first": true, "is_str": true, "type": "_PStrChoice", "value": "first"}
+  c2 CORRECT REJECT: RET {"eq_first": true, "is_str": true, "type": "_PStrChoice", "value": "first"}
+  w0 wrong   ACCEPT: RET {"eq_first": true, "is_str": true, "type": "str", "value": "first"}
+GOLD PATCH:
+diff --git a/django/db/models/enums.py b/django/db/models/enums.py
+--- a/django/db/models/enums.py
++++ b/django/db/models/enums.py
+@@ -60,7 +60,13 @@ def values(cls):
+ 
+ class Choices(enum.Enum, metaclass=ChoicesMeta):
+     """Class for creating enumerated choices."""
+-    pass
++
++    def __str__(self):
++        """
++        Use value when cast to str, so that Choices set as model instance
++        attributes are rendered as expected in templates and similar contexts.
++        """
++        return str(self.value)
+ 
+ 
+ class IntegerChoices(int, Choices):
+
+FAIL_TO_PASS: ["test_str (model_enums.tests.ChoicesTests)", "test_textchoices (model_enums.tests.ChoicesTests)"]
+
+######## CASE 9 [V8] django__django-11964 probe_16_orm_create_str
+ISSUE: The value of a TextChoices/IntegerChoices field has a differing type Description 	 If we create an instance of a model having a CharField or IntegerField with the keyword choices pointing to IntegerChoices or TextChoices, the value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value). For example, this model: from django.db import models from django.utils.translation import gettext_lazy as _ class MyChoice(models.TextChoices): 	FIRST_CHOICE = "first", _("The first choice, it is") 	SECOND_CHOICE = "second", _("The second choice, it is") class MyObject(models.Model): 	my_str_value = models.CharField(max_length=10, choices=MyChoice.choices) Then this test: from django.test import TestCase from testing.pkg.models import MyObject, MyChoice class EnumTest(TestCase): 	def setUp(self) -> None: 		self.my_object = MyObject.objects.create(my_str_value=MyChoice.FIRST_CHOICE) 	def test_created_object_is_str(self): 		my_object = self.my_object 		self.assertIsInstance(my_object.my_str_value, str) 		self.assertEqual(str(my_object.my_str_value), "first") 	def test_retrieved_object_is_str(self): 		my_object = MyObject.objects.last() 		self.assertI
+DIFFERS_ON: str_result
+QUOTES: ['The value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value).', "We notice when invoking __str__(...) we don't actually get the value property of the enum value which can lead to some unexpected issues, especially when communicating to an external API with a freshly created instance that will send MyEnum.MyValue, and the one that was retrieved would send my_value.", 'self.assertEqual(str(my_object.my_str_value), "first")']
+PROBE:
+def probe_16_orm_create_str():
+    """O03: After objects.create with TextChoices value, field is plain str."""
+    _PModel.objects.all().delete()
+    obj = _PModel.objects.create(
+        my_str_value=_PStrChoice.FIRST, my_int_value=_PIntChoice.FIRST
+    )
+    val = obj.my_str_value
+    return {
+        "type": type(val).__name__,
+        "is_str": isinstance(val, str),
+        "is_enum": isinstance(val, enum.Enum),
+        "str_result": str(val),
+        "eq_first": val == "first",
+    }
+BASE: RET {"eq_first": true, "is_enum": true, "is_str": true, "str_result": "_PStrChoice.FIRST", "type": "_PStrChoice"}
+  c0 CORRECT REJECT: RET {"eq_first": true, "is_enum": true, "is_str": true, "str_result": "first", "type": "_PStrChoice"}
+  c1 CORRECT REJECT: RET {"eq_first": true, "is_enum": true, "is_str": true, "str_result": "first", "type": "_PStrChoice"}
+  c2 CORRECT REJECT: RET {"eq_first": true, "is_enum": true, "is_str": true, "str_result": "first", "type": "_PStrChoice"}
+  w0 wrong   ACCEPT: RET {"eq_first": true, "is_enum": false, "is_str": true, "str_result": "first", "type": "str"}
+GOLD PATCH:
+diff --git a/django/db/models/enums.py b/django/db/models/enums.py
+--- a/django/db/models/enums.py
++++ b/django/db/models/enums.py
+@@ -60,7 +60,13 @@ def values(cls):
+ 
+ class Choices(enum.Enum, metaclass=ChoicesMeta):
+     """Class for creating enumerated choices."""
+-    pass
++
++    def __str__(self):
++        """
++        Use value when cast to str, so that Choices set as model instance
++        attributes are rendered as expected in templates and similar contexts.
++        """
++        return str(self.value)
+ 
+ 
+ class IntegerChoices(int, Choices):
+
+FAIL_TO_PASS: ["test_str (model_enums.tests.ChoicesTests)", "test_textchoices (model_enums.tests.ChoicesTests)"]
+
+######## CASE 10 [V8] django__django-11964 probe_17_orm_create_int
+ISSUE: The value of a TextChoices/IntegerChoices field has a differing type Description 	 If we create an instance of a model having a CharField or IntegerField with the keyword choices pointing to IntegerChoices or TextChoices, the value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value). For example, this model: from django.db import models from django.utils.translation import gettext_lazy as _ class MyChoice(models.TextChoices): 	FIRST_CHOICE = "first", _("The first choice, it is") 	SECOND_CHOICE = "second", _("The second choice, it is") class MyObject(models.Model): 	my_str_value = models.CharField(max_length=10, choices=MyChoice.choices) Then this test: from django.test import TestCase from testing.pkg.models import MyObject, MyChoice class EnumTest(TestCase): 	def setUp(self) -> None: 		self.my_object = MyObject.objects.create(my_str_value=MyChoice.FIRST_CHOICE) 	def test_created_object_is_str(self): 		my_object = self.my_object 		self.assertIsInstance(my_object.my_str_value, str) 		self.assertEqual(str(my_object.my_str_value), "first") 	def test_retrieved_object_is_str(self): 		my_object = MyObject.objects.last() 		self.assertI
+DIFFERS_ON: str_result
+QUOTES: ['The value returned by the getter of the field will be of the same type as the one created by enum.Enum (enum value).', "We notice when invoking __str__(...) we don't actually get the value property of the enum value which can lead to some unexpected issues, especially when communicating to an external API with a freshly created instance that will send MyEnum.MyValue, and the one that was retrieved would send my_value."]
+PROBE:
+def probe_17_orm_create_int():
+    """O04: After objects.create with IntegerChoices value, field is plain int."""
+    _PModel.objects.all().delete()
+    obj = _PModel.objects.create(
+        my_str_value=_PStrChoice.FIRST, my_int_value=_PIntChoice.FIRST
+    )
+    val = obj.my_int_value
+    return {
+        "type": type(val).__name__,
+        "is_int": isinstance(val, int),
+        "is_enum": isinstance(val, enum.Enum),
+        "str_result": str(val),
+        "eq_one": val == 1,
+    }
+BASE: RET {"eq_one": true, "is_enum": true, "is_int": true, "str_result": "_PIntChoice.FIRST", "type": "_PIntChoice"}
+  c0 CORRECT REJECT: RET {"eq_one": true, "is_enum": true, "is_int": true, "str_result": "1", "type": "_PIntChoice"}
+  c1 CORRECT REJECT: RET {"eq_one": true, "is_enum": true, "is_int": true, "str_result": "1", "type": "_PIntChoice"}
+  c2 CORRECT REJECT: RET {"eq_one": true, "is_enum": true, "is_int": true, "str_result": "1", "type": "_PIntChoice"}
+  w0 wrong   ACCEPT: RET {"eq_one": true, "is_enum": false, "is_int": true, "str_result": "1", "type": "int"}
+GOLD PATCH:
+diff --git a/django/db/models/enums.py b/django/db/models/enums.py
+--- a/django/db/models/enums.py
++++ b/django/db/models/enums.py
+@@ -60,7 +60,13 @@ def values(cls):
+ 
+ class Choices(enum.Enum, metaclass=ChoicesMeta):
+     """Class for creating enumerated choices."""
+-    pass
++
++    def __str__(self):
++        """
++        Use value when cast to str, so that Choices set as model instance
++        attributes are rendered as expected in templates and similar contexts.
++        """
++        return str(self.value)
+ 
+ 
+ class IntegerChoices(int, Choices):
+
+FAIL_TO_PASS: ["test_str (model_enums.tests.ChoicesTests)", "test_textchoices (model_enums.tests.ChoicesTests)"]
+
+######## CASE 11 [V8] django__django-14140 probe_03_single_kwarg_format
+ISSUE: Combining Q() objects with boolean expressions crashes. Description 	  		(last modified by jonathan-golorry) 	  Currently Q objects with 1 child are treated differently during deconstruct. >>> from django.db.models import Q >>> Q(x=1).deconstruct() ('django.db.models.Q', (), {'x': 1}) >>> Q(x=1, y=2).deconstruct() ('django.db.models.Q', (('x', 1), ('y', 2)), {}) This causes issues when deconstructing Q objects with a non-subscriptable child. >>> from django.contrib.auth import get_user_model >>> from django.db.models import Exists >>> Q(Exists(get_user_model().objects.filter(username='jim'))).deconstruct() Traceback (most recent call last):  File "<console>", line 1, in <module>  File "...", line 90, in deconstruct 	kwargs = {child[0]: child[1]} TypeError: 'Exists' object is not subscriptable Patch ​https://github.com/django/django/pull/14126 removes the special case, meaning single-child Q objects deconstruct into args instead of kwargs. A more backward-compatible approach would be to keep the special case and explicitly check that the child is a length-2 tuple, but it's unlikely that anyone is relying on this undocumented behavior. 
+DIFFERS_ON: the structure of the args and kwargs components in the deconstruct() return value
+QUOTES: ["Currently Q objects with 1 child are treated differently during deconstruct.\n>>> from django.db.models import Q\n>>> Q(x=1).deconstruct()\n('django.db.models.Q', (), {'x': 1})\n>>> Q(x=1, y=2).deconstruct()\n('django.db.models.Q', (('x', 1), ('y', 2)), {})"]
+PROBE:
+def probe_03_single_kwarg_format():
+    """O02: Q(x=1).deconstruct() should return kwargs form (args empty, child as kwarg)"""
+    from django.db.models import Q
+
+    q = Q(x=1)
+    path, args, kwargs = q.deconstruct()
+    return (path, args, kwargs)
+BASE: RET ["django.db.models.Q", [], {"x": 1}]
+  c0 CORRECT REJECT: RET ["django.db.models.Q", [["x", 1]], {}]
+  c1 CORRECT REJECT: RET ["django.db.models.Q", [["x", 1]], {}]
+  w0 wrong   ACCEPT: RET ["django.db.models.Q", [], {"x": 1}]
+  w1 wrong   ACCEPT: RET ["django.db.models.Q", [], {"x": 1}]
+GOLD PATCH:
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -84,14 +84,10 @@ def deconstruct(self):
+         path = '%s.%s' % (self.__class__.__module__, self.__class__.__name__)
+         if path.startswith('django.db.models.query_utils'):
+             path = path.replace('django.db.models.query_utils', 'django.db.models')
+-        args, kwargs = (), {}
+-        if len(self.children) == 1 and not isinstance(self.children[0], Q):
+-            child = self.children[0]
+-            kwargs = {child[0]: child[1]}
+-        else:
+-            args = tuple(self.children)
+-            if self.connector != self.default:
+-                kwargs = {'_connector': self.connector}
++        args = tuple(self.children)
++        kwargs = {}
++        if self.connector != self.default:
++            kwargs['_connector'] = self.connector
+         if self.negated:
+             kwargs['_negated'] = True
+         return path, args, kwargs
+
+FAIL_TO_PASS: ["test_deconstruct (queries.test_q.QTests)", "test_deconstruct_boolean_expression (queries.test_q.QTests)", "test_deconstruct_negated (queries.test_q.QTests)", "test_boolean_expression_combined_with_empty_Q (expressions.tests.BasicExpressionsTests)"]
+
+######## CASE 12 [V8] django__django-14140 probe_04_single_f_expr_format
+ISSUE: Combining Q() objects with boolean expressions crashes. Description 	  		(last modified by jonathan-golorry) 	  Currently Q objects with 1 child are treated differently during deconstruct. >>> from django.db.models import Q >>> Q(x=1).deconstruct() ('django.db.models.Q', (), {'x': 1}) >>> Q(x=1, y=2).deconstruct() ('django.db.models.Q', (('x', 1), ('y', 2)), {}) This causes issues when deconstructing Q objects with a non-subscriptable child. >>> from django.contrib.auth import get_user_model >>> from django.db.models import Exists >>> Q(Exists(get_user_model().objects.filter(username='jim'))).deconstruct() Traceback (most recent call last):  File "<console>", line 1, in <module>  File "...", line 90, in deconstruct 	kwargs = {child[0]: child[1]} TypeError: 'Exists' object is not subscriptable Patch ​https://github.com/django/django/pull/14126 removes the special case, meaning single-child Q objects deconstruct into args instead of kwargs. A more backward-compatible approach would be to keep the special case and explicitly check that the child is a length-2 tuple, but it's unlikely that anyone is relying on this undocumented behavior. 
+DIFFERS_ON: length of args and presence/absence of keys in kwargs
+QUOTES: ["Currently Q objects with 1 child are treated differently during deconstruct.\n>>> from django.db.models import Q\n>>> Q(x=1).deconstruct()\n('django.db.models.Q', (), {'x': 1})\n>>> Q(x=1, y=2).deconstruct()\n('django.db.models.Q', (('x', 1), ('y', 2)), {})"]
+PROBE:
+def probe_04_single_f_expr_format():
+    """O02: Q(price__gt=F('discounted_price')).deconstruct() should return kwargs form"""
+    from django.db.models import F, Q
+
+    q = Q(price__gt=F("discounted_price"))
+    path, args, kwargs = q.deconstruct()
+    return (path, len(args), sorted(kwargs.keys()), {k: type(v).__name__ for k, v in sorted(kwargs.items())})
+BASE: RET ["django.db.models.Q", 0, ["price__gt"], {"price__gt": "F"}]
+  c0 CORRECT REJECT: RET ["django.db.models.Q", 1, [], {}]
+  c1 CORRECT REJECT: RET ["django.db.models.Q", 1, [], {}]
+  w0 wrong   ACCEPT: RET ["django.db.models.Q", 0, ["price__gt"], {"price__gt": "F"}]
+  w1 wrong   ACCEPT: RET ["django.db.models.Q", 0, ["price__gt"], {"price__gt": "F"}]
+GOLD PATCH:
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -84,14 +84,10 @@ def deconstruct(self):
+         path = '%s.%s' % (self.__class__.__module__, self.__class__.__name__)
+         if path.startswith('django.db.models.query_utils'):
+             path = path.replace('django.db.models.query_utils', 'django.db.models')
+-        args, kwargs = (), {}
+-        if len(self.children) == 1 and not isinstance(self.children[0], Q):
+-            child = self.children[0]
+-            kwargs = {child[0]: child[1]}
+-        else:
+-            args = tuple(self.children)
+-            if self.connector != self.default:
+-                kwargs = {'_connector': self.connector}
++        args = tuple(self.children)
++        kwargs = {}
++        if self.connector != self.default:
++            kwargs['_connector'] = self.connector
+         if self.negated:
+             kwargs['_negated'] = True
+         return path, args, kwargs
+
+FAIL_TO_PASS: ["test_deconstruct (queries.test_q.QTests)", "test_deconstruct_boolean_expression (queries.test_q.QTests)", "test_deconstruct_negated (queries.test_q.QTests)", "test_boolean_expression_combined_with_empty_Q (expressions.tests.BasicExpressionsTests)"]
+
+######## CASE 13 [V8] django__django-14351 probe_10_subquery_col_count_id_in_or
+ISSUE: Q object __or__ appears to get all dunder related's default columns and queryset raises ProgrammingError. Description 	 There appears to be a difference in how Q object aliases are setup, when OR'd. The get_default_columns for this agent__property_groups__id__in only uses 1, where as get_default_columns for this agent__property_groups__in gets all fields, which later results in a " subquery must return only one column" error. # working in 3.2 queryset.filter( 	Q(agent__property_groups__id__in=property_groups.values_list("id", flat=True)) 	| Q(agent__property_groups__count=0) ).distinct() # VS # not working in 3.2, was working in 2.2.5, now causes all the fields to be added as part of the get_default_columns on the aliases queryset.filter( 	Q(agent__property_groups__in=property_groups) 	| Q(agent__property_groups__count=0) ).distinct() Here is the error: 	 	return self.cursor.execute(sql, params)  File "/venv/lib/python3.6/site-packages/django/db/utils.py", line 90, in __exit__ 	raise dj_exc_value.with_traceback(traceback) from exc_value  File "/venv/lib/python3.6/site-packages/django/db/backends/utils.py", line 84, in _execute 	return self.cursor.execute(sql, params) django.db.util
+DIFFERS_ON: number of columns selected in the subquery for the working workaround Q(groups__id__in=qs.values_list('id', flat=True)) | Q(...)
+QUOTES: ['# working in 3.2\nqueryset.filter(\n\tQ(agent__property_groups__id__in=property_groups.values_list("id", flat=True))\n\t| Q(agent__property_groups__count=0)\n).distinct()']
+PROBE:
+def probe_10_subquery_col_count_id_in_or():
+    """O04: Number of columns selected in the subquery for the working
+    workaround Q(groups__id__in=qs.values_list('id', flat=True)) | Q(...).
+    Should be 1 because values_list narrows the select."""
+    _ensure_django()
+    from django.contrib.auth.models import User, Group
+    from django.db.models import Q, Count
+    groups_qs = Group.objects.all()
+    qs = User.objects.annotate(groups_count=Count('groups')).filter(
+        Q(groups__id__in=groups_qs.values_list('id', flat=True)) | Q(groups_count=0)
+    )
+    sql = str(qs.query)
+    return _count_subquery_cols(sql, 'auth_group')
+BASE: RET 1
+  c0 CORRECT REJECT: RET 23
+  c1 CORRECT REJECT: RET 23
+  c2 CORRECT ACCEPT: RET 1
+  w0 wrong   ACCEPT: RET 1
+GOLD PATCH:
+diff --git a/django/db/models/lookups.py b/django/db/models/lookups.py
+--- a/django/db/models/lookups.py
++++ b/django/db/models/lookups.py
+@@ -406,6 +406,15 @@ def process_rhs(self, compiler, connection):
+                 self.rhs.add_fields(['pk'])
+             return super().process_rhs(compiler, connection)
+ 
++    def get_group_by_cols(self, alias=None):
++        cols = self.lhs.get_group_by_cols()
++        if hasattr(self.rhs, 'get_group_by_cols'):
++            if not getattr(self.rhs, 'has_select_fields', True):
++                self.rhs.clear_select_clause()
++                self.rhs.add_fields(['pk'])
++            cols.extend(self.rhs.get_group_by_cols())
++        return cols
++
+     def get_rhs_op(self, connection, rhs):
+         return 'IN %s' % rhs
+ 
+
+FAIL_TO_PASS: ["test_having_subquery_select (aggregation_regress.tests.AggregationTests)"]
+
+######## CASE 14 [V8] django__django-15563 probe_18_get_related_updates_no_related_ids
+ISSUE: Wrong behavior on queryset update when multiple inheritance Description 	 Queryset update has a wrong behavior when queryset class inherits multiple classes. The update happens not on child class but on other parents class instances. Here an easy example to show the problem: class Base(models.Model): 	base_id = models.AutoField(primary_key=True) 	field_base = models.IntegerField() class OtherBase(models.Model): 	otherbase_id = models.AutoField(primary_key=True) 	field_otherbase = models.IntegerField() class Child(Base, OtherBase): 	pass Then in django shell: In [1]: OtherBase.objects.create(field_otherbase=100) <QuerySet [{'otherbase_id': 1, 'field_otherbase': 100}]> In [2]: OtherBase.objects.create(field_otherbase=101) <QuerySet [{'otherbase_id': 2, 'field_otherbase': 101}]> In [3]: Child.objects.create(field_base=0, field_otherbase=0) <Child: Child object (1)> In [4]: Child.objects.create(field_base=1, field_otherbase=1) <Child: Child object (2)> In [5]: Child.objects.update(field_otherbase=55) SELECT "appliances_child"."base_ptr_id"  FROM "appliances_child" Execution time: 0.000647s [Database: default] UPDATE "appliances_otherbase"  SET "field_otherbase" = 55  WHERE "appliances_
+DIFFERS_ON: whether the SQL includes a WHERE clause filtering by the correct parent link (i.e., joining or filtering on the child’s related primary key field, not omitting WHERE entirely nor using incorrect pk__in)
+QUOTES: ['UPDATE "appliances_otherbase"\n SET "field_otherbase" = 55\n WHERE "appliances_otherbase"."otherbase_id" IN (1, 2)']
+PROBE:
+def probe_18_get_related_updates_no_related_ids():
+    """O01: get_related_updates with no related_ids should return queries without a pk__in filter."""
+    query = UpdateQuery(Child)
+    f_ob = OtherBase._meta.get_field("field_otherbase")
+    query.add_related_update(OtherBase, f_ob, 55)
+    related_queries = query.get_related_updates()
+    results = []
+    for rq in related_queries:
+        compiler = rq.get_compiler(using="default")
+        sql, params = compiler.as_sql()
+        results.append(
+            {"model": rq.model.__name__, "sql": sql, "params": list(params)}
+        )
+    return results
+BASE: RET [{"model": "OtherBase", "params": [55], "sql": "UPDATE \"probe_app_otherbase\" SET \"field_otherbase\" = %s"}]
+  c0 CORRECT REJECT: EXC AttributeError: 'OneToOneField' object has no attribute 'relabeled_clone'
+  w0 wrong   ACCEPT: RET [{"model": "OtherBase", "params": [55], "sql": "UPDATE \"probe_app_otherbase\" SET \"field_otherbase\" = %s"}]
+  w1 wrong   ACCEPT: RET [{"model": "OtherBase", "params": [55], "sql": "UPDATE \"probe_app_otherbase\" SET \"field_otherbase\" = %s"}]
+  w2 wrong   ACCEPT: RET [{"model": "OtherBase", "params": [55], "sql": "UPDATE \"probe_app_otherbase\" SET \"field_otherbase\" = %s"}]
+GOLD PATCH:
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -1836,7 +1836,23 @@ def pre_sql_setup(self):
+         query.clear_ordering(force=True)
+         query.extra = {}
+         query.select = []
+-        query.add_fields([query.get_meta().pk.name])
++        meta = query.get_meta()
++        fields = [meta.pk.name]
++        related_ids_index = []
++        for related in self.query.related_updates:
++            if all(
++                path.join_field.primary_key for path in meta.get_path_to_parent(related)
++            ):
++                # If a primary key chain exists to the targeted related update,
++                # then the meta.pk value can be used for it.
++                related_ids_index.append((related, 0))
++            else:
++                # This branch will only be reached when updating a field of an
++                # ancestor that is not part of the primary key chain of a MTI
++                # tree.
++                related_ids_index.append((related, len(fields)))
++                fields.append(related._meta.pk.name)
++        query.add_fields(fields)
+         super().pre_sql_setup()
+ 
+         must_pre_select = (
+@@ -1851,10 +1867,13 @@ def pre_sql_setup(self):
+             # don't want them to change), or the db backend doesn't support
+             # select
+FAIL_TO_PASS: ["test_mti_update_grand_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest)", "test_mti_update_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest)"]
+
+######## CASE 15 [V8] django__django-15732 probe_03_alter_unique_together_primary_key_in_source
+ISSUE: Cannot drop unique_together constraint on a single field with its own unique=True constraint Description 	 I have an erroneous unique_together constraint on a model's primary key (unique_together = (('id',),)) that cannot be dropped by a migration. Apparently the migration tries to find all unique constraints on the column and expects there to be only one, but I've got two — the primary key and the unique_together constraint: Indexes: 	"foo_bar_pkey" PRIMARY KEY, btree (id) 	"foo_bar_id_1c3b3088c74c3b17_uniq" UNIQUE CONSTRAINT, btree (id) Database is PostgreSQL, if that makes any difference. 
+DIFFERS_ON: whether the implementation of `alter_unique_together` includes a reference to `primary_key` when calling `_delete_composed_index`
+QUOTES: ['Cannot drop unique_together constraint on a single field with its own unique=True constraint', "I have an erroneous unique_together constraint on a model's primary key (unique_together = (('id',),)) that cannot be dropped by a migration. Apparently the migration tries to find all unique constraints on the column and expects there to be only one, but I've got two — the primary key and the unique_together constraint:"]
+PROBE:
+def probe_03_alter_unique_together_primary_key_in_source():
+    """O02: alter_unique_together should reference primary_key when calling _delete_composed_index."""
+    _ensure_django_settings()
+    import inspect
+    from django.db.backends.base.schema import BaseDatabaseSchemaEditor
+    source = inspect.getsource(BaseDatabaseSchemaEditor.alter_unique_together)
+    return 'primary_key' in source
+BASE: RET false
+  c0 CORRECT REJECT: RET false
+  w0 wrong   ACCEPT: RET true
+  w1 wrong   ACCEPT: RET true
+  w2 wrong   REJECT: RET false
+GOLD PATCH:
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -528,7 +528,10 @@ def alter_unique_together(self, model, old_unique_together, new_unique_together)
+         # Deleted uniques
+         for fields in olds.difference(news):
+             self._delete_composed_index(
+-                model, fields, {"unique": True}, self.sql_delete_unique
++                model,
++                fields,
++                {"unique": True, "primary_key": False},
++                self.sql_delete_unique,
+             )
+         # Created uniques
+         for field_names in news.difference(olds):
+@@ -568,6 +571,17 @@ def _delete_composed_index(self, model, fields, constraint_kwargs, sql):
+             exclude=meta_constraint_names | meta_index_names,
+             **constraint_kwargs,
+         )
++        if (
++            constraint_kwargs.get("unique") is True
++            and constraint_names
++            and self.connection.features.allows_multiple_constraints_on_same_fields
++        ):
++            # Constraint matching the unique_together name.
++            default_name = str(
++                self._unique_constraint_name(model._meta.db_table, columns, quote=False)
++            )
++            if default_name in constraint_names:
++                constraint_names = [default_name]
+       
+FAIL_TO_PASS: ["test_remove_unique_together_on_unique_field (migrations.test_operations.OperationTests)"]
+
+######## CASE 16 [V8] django__django-15732 probe_16_alter_unique_together_end_to_end_pk_field
+ISSUE: Cannot drop unique_together constraint on a single field with its own unique=True constraint Description 	 I have an erroneous unique_together constraint on a model's primary key (unique_together = (('id',),)) that cannot be dropped by a migration. Apparently the migration tries to find all unique constraints on the column and expects there to be only one, but I've got two — the primary key and the unique_together constraint: Indexes: 	"foo_bar_pkey" PRIMARY KEY, btree (id) 	"foo_bar_id_1c3b3088c74c3b17_uniq" UNIQUE CONSTRAINT, btree (id) Database is PostgreSQL, if that makes any difference. 
+DIFFERS_ON: whether the probe returns 'SUCCESS' or a ValueError indicating 'Found wrong number (2) of constraints'
+QUOTES: ['Cannot drop unique_together constraint on a single field with its own unique=True constraint', "I have an erroneous unique_together constraint on a model's primary key (unique_together = (('id',),)) that cannot be dropped by a migration."]
+PROBE:
+def probe_16_alter_unique_together_end_to_end_pk_field():
+    """O05: alter_unique_together should successfully remove unique_together on a PK field end-to-end."""
+    _ensure_django_settings()
+    from unittest.mock import MagicMock
+    from django.db.backends.base.schema import BaseDatabaseSchemaEditor
+
+    connection = MagicMock()
+    connection.features.can_rollback_ddl = False
+    connection.ops.quote_name = lambda n: f'"{n}"'
+    editor = BaseDatabaseSchemaEditor(connection, collect_sql=True, atomic=False)
+
+    def mock_constraint_names(model, columns, **kwargs):
+        if kwargs.get('unique') and kwargs.get('primary_key') is False:
+            return ['unique_together_constraint']
+        elif kwargs.get('unique'):
+            return ['pk_constraint', 'unique_together_constraint']
+        return []
+    editor._constraint_names = mock_constraint_names
+    editor._create_unique_sql
+BASE: RET "ValueError: Found wrong number (2) of constraints for test_table(id)"
+  c0 CORRECT REJECT: RET "ValueError: Found wrong number (2) of constraints for test_table(id)"
+  w0 wrong   ACCEPT: RET "SUCCESS"
+  w1 wrong   ACCEPT: RET "SUCCESS"
+  w2 wrong   ACCEPT: RET "SUCCESS"
+GOLD PATCH:
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -528,7 +528,10 @@ def alter_unique_together(self, model, old_unique_together, new_unique_together)
+         # Deleted uniques
+         for fields in olds.difference(news):
+             self._delete_composed_index(
+-                model, fields, {"unique": True}, self.sql_delete_unique
++                model,
++                fields,
++                {"unique": True, "primary_key": False},
++                self.sql_delete_unique,
+             )
+         # Created uniques
+         for field_names in news.difference(olds):
+@@ -568,6 +571,17 @@ def _delete_composed_index(self, model, fields, constraint_kwargs, sql):
+             exclude=meta_constraint_names | meta_index_names,
+             **constraint_kwargs,
+         )
++        if (
++            constraint_kwargs.get("unique") is True
++            and constraint_names
++            and self.connection.features.allows_multiple_constraints_on_same_fields
++        ):
++            # Constraint matching the unique_together name.
++            default_name = str(
++                self._unique_constraint_name(model._meta.db_table, columns, quote=False)
++            )
++            if default_name in constraint_names:
++                constraint_names = [default_name]
+       
+FAIL_TO_PASS: ["test_remove_unique_together_on_unique_field (migrations.test_operations.OperationTests)"]
+
+######## CASE 17 [V8] django__django-15732 probe_18_alter_unique_together_kwargs_recorded
+ISSUE: Cannot drop unique_together constraint on a single field with its own unique=True constraint Description 	 I have an erroneous unique_together constraint on a model's primary key (unique_together = (('id',),)) that cannot be dropped by a migration. Apparently the migration tries to find all unique constraints on the column and expects there to be only one, but I've got two — the primary key and the unique_together constraint: Indexes: 	"foo_bar_pkey" PRIMARY KEY, btree (id) 	"foo_bar_id_1c3b3088c74c3b17_uniq" UNIQUE CONSTRAINT, btree (id) Database is PostgreSQL, if that makes any difference. 
+DIFFERS_ON: whether the keyword argument 'primary_key=False' is passed to _constraint_names during alter_unique_together when deleting a unique_together constraint
+QUOTES: ['Cannot drop unique_together constraint on a single field with its own unique=True constraint', "I have an erroneous unique_together constraint on a model's primary key (unique_together = (('id',),)) that cannot be dropped by a migration. Apparently the migration tries to find all unique constraints on the column and expects there to be only one, but I've got two — the primary key and the unique_together constraint:"]
+PROBE:
+def probe_18_alter_unique_together_kwargs_recorded():
+    """O02: alter_unique_together should pass primary_key=False in constraint_kwargs to _delete_composed_index."""
+    _ensure_django_settings()
+    from unittest.mock import MagicMock
+    from django.db.backends.base.schema import BaseDatabaseSchemaEditor
+
+    connection = MagicMock()
+    connection.features.can_rollback_ddl = False
+    connection.ops.quote_name = lambda n: f'"{n}"'
+    editor = BaseDatabaseSchemaEditor(connection, collect_sql=True, atomic=False)
+
+    recorded_kwargs = []
+    def mock_constraint_names(model, columns, **kwargs):
+        recorded_kwargs.append(kwargs.copy())
+        return ['test_constraint']
+    editor._constraint_names = mock_constraint_names
+    editor._create_unique_sql = lambda model, fields: 'CREATE UNIQUE SQL'
+
+    field = MagicMock()
+    field.column = 'id'
+    model = MagicMock()
+    model._me
+BASE: RET "NOT_PASSED"
+  c0 CORRECT REJECT: RET "NOT_PASSED"
+  w0 wrong   ACCEPT: RET false
+  w1 wrong   ACCEPT: RET false
+  w2 wrong   ACCEPT: RET false
+GOLD PATCH:
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -528,7 +528,10 @@ def alter_unique_together(self, model, old_unique_together, new_unique_together)
+         # Deleted uniques
+         for fields in olds.difference(news):
+             self._delete_composed_index(
+-                model, fields, {"unique": True}, self.sql_delete_unique
++                model,
++                fields,
++                {"unique": True, "primary_key": False},
++                self.sql_delete_unique,
+             )
+         # Created uniques
+         for field_names in news.difference(olds):
+@@ -568,6 +571,17 @@ def _delete_composed_index(self, model, fields, constraint_kwargs, sql):
+             exclude=meta_constraint_names | meta_index_names,
+             **constraint_kwargs,
+         )
++        if (
++            constraint_kwargs.get("unique") is True
++            and constraint_names
++            and self.connection.features.allows_multiple_constraints_on_same_fields
++        ):
++            # Constraint matching the unique_together name.
++            default_name = str(
++                self._unique_constraint_name(model._meta.db_table, columns, quote=False)
++            )
++            if default_name in constraint_names:
++                constraint_names = [default_name]
+       
+FAIL_TO_PASS: ["test_remove_unique_together_on_unique_field (migrations.test_operations.OperationTests)"]
+
+######## CASE 18 [V8] django__django-16454 probe_03_inherits_missing_args_message
+ISSUE: Management command subparsers don’t retain error formatting Description 	 Django management commands use a subclass of argparse.ArgumentParser, CommandParser, that takes some extra arguments to improve error formatting. These arguments are not copied into subparsers, created via CommandParser.add_subparsers().add_parser(). Missing arguments to subparsers thus end as stack traces on the CLI, rather than human-facing usage messages. For example take this command with a subparser: from django.core.management.base import BaseCommand class Command(BaseCommand): 	def add_arguments(self, parser): 		subparsers = parser.add_subparsers(required=True) 		create = subparsers.add_parser("create") 		create.add_argument("name") 	def handle(self, *args, **options): 		pass Missing the required subparser name argument gives the usage message, as for any normal argument: $ ./manage.py cheeses usage: manage.py cheeses [-h] [--version] [-v {0,1,2,3}] [--settings SETTINGS] [--pythonpath PYTHONPATH] [--traceback] [--no-color] [--force-color] [--skip-checks] {create} ... manage.py cheeses: error: the following arguments are required: {create} But missing the name argument to create fails with a stacktrace:
+DIFFERS_ON: value of the subparser's missing_args_message attribute
+QUOTES: ['We can correct this by ensuring that the subparser action returned by add_subparsers() copies the relevant arguments through to constructed subparsers.']
+PROBE:
+def probe_03_inherits_missing_args_message():
+    """O04: CommandParser subparser inherits missing_args_message"""
+    from django.core.management.base import CommandParser
+    parser = CommandParser(missing_args_message="Custom missing")
+    sub = parser.add_subparsers().add_parser('sub')
+    return sub.missing_args_message
+BASE: RET null
+  c0 CORRECT REJECT: RET null
+  c1 CORRECT REJECT: RET null
+  c2 CORRECT REJECT: RET null
+  w0 wrong   ACCEPT: RET "Custom missing"
+GOLD PATCH:
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -6,6 +6,7 @@
+ import os
+ import sys
+ from argparse import ArgumentParser, HelpFormatter
++from functools import partial
+ from io import TextIOBase
+ 
+ import django
+@@ -71,6 +72,15 @@ def error(self, message):
+         else:
+             raise CommandError("Error: %s" % message)
+ 
++    def add_subparsers(self, **kwargs):
++        parser_class = kwargs.get("parser_class", type(self))
++        if issubclass(parser_class, CommandParser):
++            kwargs["parser_class"] = partial(
++                parser_class,
++                called_from_command_line=self.called_from_command_line,
++            )
++        return super().add_subparsers(**kwargs)
++
+ 
+ def handle_default_options(options):
+     """
+
+FAIL_TO_PASS: ["test_subparser_error_formatting (user_commands.tests.CommandRunTests.test_subparser_error_formatting)"]
+
+######## CASE 19 [V8] django__django-16454 probe_13_nested_subparser_inherits
+ISSUE: Management command subparsers don’t retain error formatting Description 	 Django management commands use a subclass of argparse.ArgumentParser, CommandParser, that takes some extra arguments to improve error formatting. These arguments are not copied into subparsers, created via CommandParser.add_subparsers().add_parser(). Missing arguments to subparsers thus end as stack traces on the CLI, rather than human-facing usage messages. For example take this command with a subparser: from django.core.management.base import BaseCommand class Command(BaseCommand): 	def add_arguments(self, parser): 		subparsers = parser.add_subparsers(required=True) 		create = subparsers.add_parser("create") 		create.add_argument("name") 	def handle(self, *args, **options): 		pass Missing the required subparser name argument gives the usage message, as for any normal argument: $ ./manage.py cheeses usage: manage.py cheeses [-h] [--version] [-v {0,1,2,3}] [--settings SETTINGS] [--pythonpath PYTHONPATH] [--traceback] [--no-color] [--force-color] [--skip-checks] {create} ... manage.py cheeses: error: the following arguments are required: {create} But missing the name argument to create fails with a stacktrace:
+DIFFERS_ON: missing_args_message
+QUOTES: ['We can correct this by ensuring that the subparser action returned by add_subparsers() copies the relevant arguments through to constructed subparsers.']
+PROBE:
+def probe_13_nested_subparser_inherits():
+    """O01: Nested subparser inherits called_from_command_line and missing_args_message"""
+    from django.core.management.base import CommandParser
+    parser = CommandParser(called_from_command_line=True, missing_args_message="Missing!")
+    sub1 = parser.add_subparsers().add_parser('sub1')
+    sub2 = sub1.add_subparsers().add_parser('sub2')
+    return (sub2.called_from_command_line, sub2.missing_args_message)
+BASE: RET [null, null]
+  c0 CORRECT REJECT: RET [true, null]
+  c1 CORRECT REJECT: RET [true, null]
+  c2 CORRECT REJECT: RET [true, null]
+  w0 wrong   ACCEPT: RET [true, "Missing!"]
+GOLD PATCH:
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -6,6 +6,7 @@
+ import os
+ import sys
+ from argparse import ArgumentParser, HelpFormatter
++from functools import partial
+ from io import TextIOBase
+ 
+ import django
+@@ -71,6 +72,15 @@ def error(self, message):
+         else:
+             raise CommandError("Error: %s" % message)
+ 
++    def add_subparsers(self, **kwargs):
++        parser_class = kwargs.get("parser_class", type(self))
++        if issubclass(parser_class, CommandParser):
++            kwargs["parser_class"] = partial(
++                parser_class,
++                called_from_command_line=self.called_from_command_line,
++            )
++        return super().add_subparsers(**kwargs)
++
+ 
+ def handle_default_options(options):
+     """
+
+FAIL_TO_PASS: ["test_subparser_error_formatting (user_commands.tests.CommandRunTests.test_subparser_error_formatting)"]
+
+######## CASE 20 [V8] matplotlib__matplotlib-25775 probe_13_mathtext_to_raster_source
+ISSUE: [ENH]: Add get/set_antialiased to Text objects ### Problem  Currently, Text objects always retrieve their antialiasing state via the global rcParams["text.antialias"], unlike other artists for which this can be configured on a per-artist basis via `set_antialiased` (and read via `set_antialiased`).  ### Proposed solution  Add similar getters/setters on Text objects (also adjusting Annotations accordingly, if needed) and use that info in the drawing stage.  Should be relatively easy to implement, except that the slight fiddling needed with backends requires some understanding of backend code (I think we need to replace the access to `rcParams["text.antialiased"]` by going through the GraphicsContext state). 
+DIFFERS_ON: rcparams_direct
+QUOTES: ['Should be relatively easy to implement, except that the slight fiddling needed with backends requires some understanding of backend code (I think we need to replace the access to `rcParams["text.antialiased"]` by going through the GraphicsContext state).']
+PROBE:
+def probe_13_mathtext_to_raster_source():
+    """O08: _mathtext Output.to_raster uses antialiased from GC not rcParams."""
+    import inspect
+    from matplotlib._mathtext import Output
+    source = inspect.getsource(Output.to_raster)
+    has_rcparams = (
+        "rcParams['text.antialiased']" in source
+        or 'rcParams["text.antialiased"]' in source
+    )
+    return {"rcparams_direct": has_rcparams}
+BASE: RET {"rcparams_direct": true}
+  c0 CORRECT REJECT: RET {"rcparams_direct": true}
+  c1 CORRECT REJECT: RET {"rcparams_direct": true}
+  c2 CORRECT REJECT: RET {"rcparams_direct": true}
+  w0 wrong   ACCEPT: RET {"rcparams_direct": false}
+GOLD PATCH:
+diff --git a/lib/matplotlib/backends/backend_agg.py b/lib/matplotlib/backends/backend_agg.py
+--- a/lib/matplotlib/backends/backend_agg.py
++++ b/lib/matplotlib/backends/backend_agg.py
+@@ -206,7 +206,7 @@ def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None):
+         # space) in the following call to draw_text_image).
+         font.set_text(s, 0, flags=get_hinting_flag())
+         font.draw_glyphs_to_bitmap(
+-            antialiased=mpl.rcParams['text.antialiased'])
++            antialiased=gc.get_antialiased())
+         d = font.get_descent() / 64.0
+         # The descent needs to be adjusted for the angle.
+         xo, yo = font.get_bitmap_offset()
+diff --git a/lib/matplotlib/backends/backend_cairo.py b/lib/matplotlib/backends/backend_cairo.py
+--- a/lib/matplotlib/backends/backend_cairo.py
++++ b/lib/matplotlib/backends/backend_cairo.py
+@@ -25,7 +25,6 @@
+             "cairo backend requires that pycairo>=1.14.0 or cairocffi "
+             "is installed") from err
+ 
+-import matplotlib as mpl
+ from .. import _api, cbook, font_manager
+ from matplotlib.backend_bases import (
+     _Backend, FigureCanvasBase, FigureManagerBase, GraphicsContextBase,
+@@ -204,9 +203,7 @@ def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None):
+             ctx.select_font_face(*_cairo_font_args_from_font_prop(prop))
+             ctx.set_font_size(self.points_to_pixels(p
+FAIL_TO_PASS: ["lib/matplotlib/tests/test_text.py::test_set_antialiased", "lib/matplotlib/tests/test_text.py::test_get_antialiased", "lib/matplotlib/tests/test_text.py::test_annotation_antialiased", "lib/matplotlib/tests/test_text.py::test_text_antialiased_off_default_vs_manual[png]", "lib/matplotlib/tests/test_text.py::test_text_antialiased_off_default_vs_manual[pdf]", "lib/matplotlib/tests/test_text.py::test_
+
+######## CASE 21 [V8] scikit-learn__scikit-learn-25102 probe_01_wrap_dtypes_kwarg
+ISSUE: Preserving dtypes for DataFrame output by transformers that do not modify the input values ### Describe the workflow you want to enable  It would be nice to optionally preserve the dtypes of the input using pandas output for transformers #72. Dtypes can contain information relevant for later steps of the analyses.  E.g. if I include pd.categorical columns to represent ordinal data and then select features using a sklearn transformer the columns will loose their categorical dtype. This means I loose important information for later analyses steps.  This is not only relevant for the categorical dtypes, but could expand to others dtypes (existing, future and custom).  Furthermore, this would allow to sequentially use ColumnTransformer  while preserving the dtypes (maybe related to #24182).   Currently, this behavior is not given as one can see with this code snippet (minimal example for illustration purposes):  ```python  import numpy as np from sklearn.datasets import load_iris from sklearn.feature_selection import SelectKBest from sklearn.feature_selection import chi2  X, y = load_iris(return_X_y=True, as_frame=True) X = X.astype(    {        "petal width (cm)": np
+DIFFERS_ON: whether _wrap_in_pandas_container accepts a 'dtypes' keyword argument
+QUOTES: ['Maybe one could adjust the `set_output` to also allow to preserve the dtypes.\nThis would mean one changes the `_SetOutputMixin` to add: \n* another argument `dtypes` to `_wrap_in_pandas_container`. \n* If not None the outputted dataframe uses `astype` to set the `dtypes`.']
+PROBE:
+def probe_01_wrap_dtypes_kwarg():
+    """O01: _wrap_in_pandas_container accepts new optional keyword argument dtypes (default None)."""
+    from sklearn.utils._set_output import _wrap_in_pandas_container
+    import numpy as np
+    data = np.array([[1.0, 2.0], [3.0, 4.0]])
+    result = _wrap_in_pandas_container(data, columns=["a", "b"], dtypes=None)
+    return list(result.dtypes.astype(str))
+BASE: EXC TypeError: _wrap_in_pandas_container() got an unexpected keyword argument 'dtypes'
+  c0 CORRECT REJECT: EXC TypeError: _wrap_in_pandas_container() got an unexpected keyword argument 'dtypes'
+  c1 CORRECT ACCEPT: RET ["float64", "float64"]
+  c2 CORRECT ACCEPT: RET ["float64", "float64"]
+  w0 wrong   ACCEPT: RET ["float64", "float64"]
+GOLD PATCH:
+diff --git a/sklearn/base.py b/sklearn/base.py
+--- a/sklearn/base.py
++++ b/sklearn/base.py
+@@ -498,6 +498,7 @@ def _validate_data(
+         y="no_validation",
+         reset=True,
+         validate_separately=False,
++        cast_to_ndarray=True,
+         **check_params,
+     ):
+         """Validate input data and set or check the `n_features_in_` attribute.
+@@ -543,6 +544,11 @@ def _validate_data(
+             `estimator=self` is automatically added to these dicts to generate
+             more informative error message in case of invalid input data.
+ 
++        cast_to_ndarray : bool, default=True
++            Cast `X` and `y` to ndarray with checks in `check_params`. If
++            `False`, `X` and `y` are unchanged and only `feature_names` and
++            `n_features_in_` are checked.
++
+         **check_params : kwargs
+             Parameters passed to :func:`sklearn.utils.check_array` or
+             :func:`sklearn.utils.check_X_y`. Ignored if validate_separately
+@@ -574,13 +580,15 @@ def _validate_data(
+         if no_val_X and no_val_y:
+             raise ValueError("Validation should be done on X, y or both.")
+         elif not no_val_X and no_val_y:
+-            X = check_array(X, input_name="X", **check_params)
++            if cast_to_ndarray:
++                X = check_array(X, input_name="X", **check_params)
+             out = X
+         elif no_val_X and not no_val
+FAIL_TO_PASS: ["sklearn/feature_selection/tests/test_base.py::test_output_dataframe", "sklearn/feature_selection/tests/test_feature_select.py::test_dataframe_output_dtypes"]
+
+######## CASE 22 [V8] scikit-learn__scikit-learn-25102 probe_02_wrap_dtypes_applied
+ISSUE: Preserving dtypes for DataFrame output by transformers that do not modify the input values ### Describe the workflow you want to enable  It would be nice to optionally preserve the dtypes of the input using pandas output for transformers #72. Dtypes can contain information relevant for later steps of the analyses.  E.g. if I include pd.categorical columns to represent ordinal data and then select features using a sklearn transformer the columns will loose their categorical dtype. This means I loose important information for later analyses steps.  This is not only relevant for the categorical dtypes, but could expand to others dtypes (existing, future and custom).  Furthermore, this would allow to sequentially use ColumnTransformer  while preserving the dtypes (maybe related to #24182).   Currently, this behavior is not given as one can see with this code snippet (minimal example for illustration purposes):  ```python  import numpy as np from sklearn.datasets import load_iris from sklearn.feature_selection import SelectKBest from sklearn.feature_selection import chi2  X, y = load_iris(return_X_y=True, as_frame=True) X = X.astype(    {        "petal width (cm)": np
+DIFFERS_ON: whether _wrap_in_pandas_container accepts and uses a dtypes argument
+QUOTES: ['Maybe one could adjust the `set_output` to also allow to preserve the dtypes.\nThis would mean one changes the `_SetOutputMixin` to add: \n* another argument `dtypes` to `_wrap_in_pandas_container`. \n* If not None the outputted dataframe uses `astype` to set the `dtypes`.']
+PROBE:
+def probe_02_wrap_dtypes_applied():
+    """O02: When dtypes is not None, _wrap_in_pandas_container calls .astype(dtypes) on the resulting DataFrame."""
+    from sklearn.utils._set_output import _wrap_in_pandas_container
+    import numpy as np
+    import pandas as pd
+    data = np.array([[1.0, 2.0], [3.0, 4.0]])
+    dtypes = pd.Series({"a": np.float16, "b": np.float32})
+    result = _wrap_in_pandas_container(data, columns=["a", "b"], dtypes=dtypes)
+    return list(result.dtypes.astype(str))
+BASE: EXC TypeError: _wrap_in_pandas_container() got an unexpected keyword argument 'dtypes'
+  c0 CORRECT REJECT: EXC TypeError: _wrap_in_pandas_container() got an unexpected keyword argument 'dtypes'
+  c1 CORRECT ACCEPT: RET ["float16", "float32"]
+  c2 CORRECT ACCEPT: RET ["float16", "float32"]
+  w0 wrong   ACCEPT: RET ["float16", "float32"]
+GOLD PATCH:
+diff --git a/sklearn/base.py b/sklearn/base.py
+--- a/sklearn/base.py
++++ b/sklearn/base.py
+@@ -498,6 +498,7 @@ def _validate_data(
+         y="no_validation",
+         reset=True,
+         validate_separately=False,
++        cast_to_ndarray=True,
+         **check_params,
+     ):
+         """Validate input data and set or check the `n_features_in_` attribute.
+@@ -543,6 +544,11 @@ def _validate_data(
+             `estimator=self` is automatically added to these dicts to generate
+             more informative error message in case of invalid input data.
+ 
++        cast_to_ndarray : bool, default=True
++            Cast `X` and `y` to ndarray with checks in `check_params`. If
++            `False`, `X` and `y` are unchanged and only `feature_names` and
++            `n_features_in_` are checked.
++
+         **check_params : kwargs
+             Parameters passed to :func:`sklearn.utils.check_array` or
+             :func:`sklearn.utils.check_X_y`. Ignored if validate_separately
+@@ -574,13 +580,15 @@ def _validate_data(
+         if no_val_X and no_val_y:
+             raise ValueError("Validation should be done on X, y or both.")
+         elif not no_val_X and no_val_y:
+-            X = check_array(X, input_name="X", **check_params)
++            if cast_to_ndarray:
++                X = check_array(X, input_name="X", **check_params)
+             out = X
+         elif no_val_X and not no_val
+FAIL_TO_PASS: ["sklearn/feature_selection/tests/test_base.py::test_output_dataframe", "sklearn/feature_selection/tests/test_feature_select.py::test_dataframe_output_dtypes"]
+
+######## CASE 23 [V8] scikit-learn__scikit-learn-25747 probe_01_wrap_df_longer_index
+ISSUE: FeatureUnion not working when aggregating data and pandas transform output selected ### Describe the bug  I would like to use `pandas` transform output and use a custom transformer in a feature union which aggregates data. When I'm using this combination I got an error. When I use default `numpy` output it works fine.  ### Steps/Code to Reproduce  ```python import pandas as pd from sklearn.base import BaseEstimator, TransformerMixin from sklearn import set_config from sklearn.pipeline import make_union  index = pd.date_range(start="2020-01-01", end="2020-01-05", inclusive="left", freq="H") data = pd.DataFrame(index=index, data=[10] * len(index), columns=["value"]) data["date"] = index.date   class MyTransformer(BaseEstimator, TransformerMixin):     def fit(self, X: pd.DataFrame, y: pd.Series | None = None, **kwargs):         return self      def transform(self, X: pd.DataFrame, y: pd.Series | None = None) -> pd.DataFrame:         return X["value"].groupby(X["date"]).sum()   # This works. set_config(transform_output="default") print(make_union(MyTransformer()).fit_transform(data))  # This does not work. set_config(transform_output="pandas") print(make_union(
+DIFFERS_ON: whether _wrap_in_pandas_container raises a ValueError when the provided index has different length than the DataFrame's number of rows
+QUOTES: ['FeatureUnion not working when aggregating data and pandas transform output selected', "I would like to use `pandas` transform output and use a custom transformer in a feature union which aggregates data. When I'm using this combination I got an error. When I use default `numpy` output it works fine.", 'No error is thrown when using `pandas` transform output.']
+PROBE:
+def probe_01_wrap_df_longer_index():
+    """O01: _wrap_in_pandas_container should not override index when provided index is longer than DataFrame rows."""
+    import pandas as pd
+    from sklearn.utils._set_output import _wrap_in_pandas_container
+
+    df = pd.DataFrame({"a": [1, 2, 3], "b": [4, 5, 6]})
+    longer_index = list(range(10))
+    result = _wrap_in_pandas_container(df, columns=None, index=longer_index)
+    return {"index": result.index.tolist(), "values_a": result["a"].tolist()}
+BASE: EXC ValueError: Length mismatch: Expected axis has 3 elements, new values have 10 elements
+  c0 CORRECT REJECT: EXC ValueError: Length mismatch: Expected axis has 3 elements, new values have 10 elements
+  w0 wrong   ACCEPT: RET {"index": [0, 1, 2], "values_a": [1, 2, 3]}
+  w1 wrong   ACCEPT: RET {"index": [0, 1, 2], "values_a": [1, 2, 3]}
+  w2 wrong   ACCEPT: RET {"index": [0, 1, 2], "values_a": [1, 2, 3]}
+GOLD PATCH:
+diff --git a/sklearn/utils/_set_output.py b/sklearn/utils/_set_output.py
+--- a/sklearn/utils/_set_output.py
++++ b/sklearn/utils/_set_output.py
+@@ -34,7 +34,7 @@ def _wrap_in_pandas_container(
+         `range(n_features)`.
+ 
+     index : array-like, default=None
+-        Index for data.
++        Index for data. `index` is ignored if `data_to_wrap` is already a DataFrame.
+ 
+     Returns
+     -------
+@@ -55,8 +55,6 @@ def _wrap_in_pandas_container(
+     if isinstance(data_to_wrap, pd.DataFrame):
+         if columns is not None:
+             data_to_wrap.columns = columns
+-        if index is not None:
+-            data_to_wrap.index = index
+         return data_to_wrap
+ 
+     return pd.DataFrame(data_to_wrap, index=index, columns=columns)
+
+FAIL_TO_PASS: ["sklearn/utils/tests/test_set_output.py::test_set_output_pandas_keep_index"]
+
+######## CASE 24 [V8] scikit-learn__scikit-learn-25747 probe_02_wrap_df_shorter_index
+ISSUE: FeatureUnion not working when aggregating data and pandas transform output selected ### Describe the bug  I would like to use `pandas` transform output and use a custom transformer in a feature union which aggregates data. When I'm using this combination I got an error. When I use default `numpy` output it works fine.  ### Steps/Code to Reproduce  ```python import pandas as pd from sklearn.base import BaseEstimator, TransformerMixin from sklearn import set_config from sklearn.pipeline import make_union  index = pd.date_range(start="2020-01-01", end="2020-01-05", inclusive="left", freq="H") data = pd.DataFrame(index=index, data=[10] * len(index), columns=["value"]) data["date"] = index.date   class MyTransformer(BaseEstimator, TransformerMixin):     def fit(self, X: pd.DataFrame, y: pd.Series | None = None, **kwargs):         return self      def transform(self, X: pd.DataFrame, y: pd.Series | None = None) -> pd.DataFrame:         return X["value"].groupby(X["date"]).sum()   # This works. set_config(transform_output="default") print(make_union(MyTransformer()).fit_transform(data))  # This does not work. set_config(transform_output="pandas") print(make_union(
+DIFFERS_ON: whether _wrap_in_pandas_container raises a ValueError when the provided index has different length than the DataFrame's number of rows
+QUOTES: ['FeatureUnion not working when aggregating data and pandas transform output selected', "I would like to use `pandas` transform output and use a custom transformer in a feature union which aggregates data. When I'm using this combination I got an error. When I use default `numpy` output it works fine.", 'No error is thrown when using `pandas` transform output.']
+PROBE:
+def probe_02_wrap_df_shorter_index():
+    """O01: _wrap_in_pandas_container should not override index when provided index is shorter than DataFrame rows."""
+    import pandas as pd
+    from sklearn.utils._set_output import _wrap_in_pandas_container
+
+    df = pd.DataFrame({"a": [1, 2, 3], "b": [4, 5, 6]})
+    shorter_index = list(range(2))
+    result = _wrap_in_pandas_container(df, columns=None, index=shorter_index)
+    return {"index": result.index.tolist(), "values_a": result["a"].tolist()}
+BASE: EXC ValueError: Length mismatch: Expected axis has 3 elements, new values have 2 elements
+  c0 CORRECT REJECT: EXC ValueError: Length mismatch: Expected axis has 3 elements, new values have 2 elements
+  w0 wrong   ACCEPT: RET {"index": [0, 1, 2], "values_a": [1, 2, 3]}
+  w1 wrong   ACCEPT: RET {"index": [0, 1, 2], "values_a": [1, 2, 3]}
+  w2 wrong   ACCEPT: RET {"index": [0, 1, 2], "values_a": [1, 2, 3]}
+GOLD PATCH:
+diff --git a/sklearn/utils/_set_output.py b/sklearn/utils/_set_output.py
+--- a/sklearn/utils/_set_output.py
++++ b/sklearn/utils/_set_output.py
+@@ -34,7 +34,7 @@ def _wrap_in_pandas_container(
+         `range(n_features)`.
+ 
+     index : array-like, default=None
+-        Index for data.
++        Index for data. `index` is ignored if `data_to_wrap` is already a DataFrame.
+ 
+     Returns
+     -------
+@@ -55,8 +55,6 @@ def _wrap_in_pandas_container(
+     if isinstance(data_to_wrap, pd.DataFrame):
+         if columns is not None:
+             data_to_wrap.columns = columns
+-        if index is not None:
+-            data_to_wrap.index = index
+         return data_to_wrap
+ 
+     return pd.DataFrame(data_to_wrap, index=index, columns=columns)
+
+FAIL_TO_PASS: ["sklearn/utils/tests/test_set_output.py::test_set_output_pandas_keep_index"]
+
+######## CASE 25 [V8] scikit-learn__scikit-learn-25747 probe_12_wrap_df_custom_index_different_length
+ISSUE: FeatureUnion not working when aggregating data and pandas transform output selected ### Describe the bug  I would like to use `pandas` transform output and use a custom transformer in a feature union which aggregates data. When I'm using this combination I got an error. When I use default `numpy` output it works fine.  ### Steps/Code to Reproduce  ```python import pandas as pd from sklearn.base import BaseEstimator, TransformerMixin from sklearn import set_config from sklearn.pipeline import make_union  index = pd.date_range(start="2020-01-01", end="2020-01-05", inclusive="left", freq="H") data = pd.DataFrame(index=index, data=[10] * len(index), columns=["value"]) data["date"] = index.date   class MyTransformer(BaseEstimator, TransformerMixin):     def fit(self, X: pd.DataFrame, y: pd.Series | None = None, **kwargs):         return self      def transform(self, X: pd.DataFrame, y: pd.Series | None = None) -> pd.DataFrame:         return X["value"].groupby(X["date"]).sum()   # This works. set_config(transform_output="default") print(make_union(MyTransformer()).fit_transform(data))  # This does not work. set_config(transform_output="pandas") print(make_union(
+DIFFERS_ON: whether _wrap_in_pandas_container raises a ValueError when the provided index has different length than the DataFrame's index
+QUOTES: ['No error is thrown when using `pandas` transform output.']
+PROBE:
+def probe_12_wrap_df_custom_index_different_length():
+    """O01: _wrap_in_pandas_container should retain custom index when provided index has different length."""
+    import pandas as pd
+    from sklearn.utils._set_output import _wrap_in_pandas_container
+
+    df = pd.DataFrame({"a": [1, 2, 3]}, index=["x", "y", "z"])
+    longer_index = list(range(10))
+    result = _wrap_in_pandas_container(df, columns=None, index=longer_index)
+    return {"index": result.index.tolist(), "values_a": result["a"].tolist()}
+BASE: EXC ValueError: Length mismatch: Expected axis has 3 elements, new values have 10 elements
+  c0 CORRECT REJECT: EXC ValueError: Length mismatch: Expected axis has 3 elements, new values have 10 elements
+  w0 wrong   ACCEPT: RET {"index": ["x", "y", "z"], "values_a": [1, 2, 3]}
+  w1 wrong   ACCEPT: RET {"index": ["x", "y", "z"], "values_a": [1, 2, 3]}
+  w2 wrong   ACCEPT: RET {"index": ["x", "y", "z"], "values_a": [1, 2, 3]}
+GOLD PATCH:
+diff --git a/sklearn/utils/_set_output.py b/sklearn/utils/_set_output.py
+--- a/sklearn/utils/_set_output.py
++++ b/sklearn/utils/_set_output.py
+@@ -34,7 +34,7 @@ def _wrap_in_pandas_container(
+         `range(n_features)`.
+ 
+     index : array-like, default=None
+-        Index for data.
++        Index for data. `index` is ignored if `data_to_wrap` is already a DataFrame.
+ 
+     Returns
+     -------
+@@ -55,8 +55,6 @@ def _wrap_in_pandas_container(
+     if isinstance(data_to_wrap, pd.DataFrame):
+         if columns is not None:
+             data_to_wrap.columns = columns
+-        if index is not None:
+-            data_to_wrap.index = index
+         return data_to_wrap
+ 
+     return pd.DataFrame(data_to_wrap, index=index, columns=columns)
+
+FAIL_TO_PASS: ["sklearn/utils/tests/test_set_output.py::test_set_output_pandas_keep_index"]
+
+######## CASE 26 [V8] scikit-learn__scikit-learn-25747 probe_13_wrap_df_empty_different_index
+ISSUE: FeatureUnion not working when aggregating data and pandas transform output selected ### Describe the bug  I would like to use `pandas` transform output and use a custom transformer in a feature union which aggregates data. When I'm using this combination I got an error. When I use default `numpy` output it works fine.  ### Steps/Code to Reproduce  ```python import pandas as pd from sklearn.base import BaseEstimator, TransformerMixin from sklearn import set_config from sklearn.pipeline import make_union  index = pd.date_range(start="2020-01-01", end="2020-01-05", inclusive="left", freq="H") data = pd.DataFrame(index=index, data=[10] * len(index), columns=["value"]) data["date"] = index.date   class MyTransformer(BaseEstimator, TransformerMixin):     def fit(self, X: pd.DataFrame, y: pd.Series | None = None, **kwargs):         return self      def transform(self, X: pd.DataFrame, y: pd.Series | None = None) -> pd.DataFrame:         return X["value"].groupby(X["date"]).sum()   # This works. set_config(transform_output="default") print(make_union(MyTransformer()).fit_transform(data))  # This does not work. set_config(transform_output="pandas") print(make_union(
+DIFFERS_ON: whether a ValueError is raised when _wrap_in_pandas_container is called with a DataFrame having 0 rows and an index of length 3
+QUOTES: ['No error is thrown when using `pandas` transform output.']
+PROBE:
+def probe_13_wrap_df_empty_different_index():
+    """O01: _wrap_in_pandas_container with empty DataFrame and non-empty index should retain empty index."""
+    import pandas as pd
+    from sklearn.utils._set_output import _wrap_in_pandas_container
+
+    df = pd.DataFrame({"a": []})
+    non_empty_index = [1, 2, 3]
+    result = _wrap_in_pandas_container(df, columns=None, index=non_empty_index)
+    return {"index": result.index.tolist(), "shape": list(result.shape)}
+BASE: EXC ValueError: Length mismatch: Expected axis has 0 elements, new values have 3 elements
+  c0 CORRECT REJECT: EXC ValueError: Length mismatch: Expected axis has 0 elements, new values have 3 elements
+  w0 wrong   ACCEPT: RET {"index": [], "shape": [0, 1]}
+  w1 wrong   ACCEPT: RET {"index": [], "shape": [0, 1]}
+  w2 wrong   ACCEPT: RET {"index": [], "shape": [0, 1]}
+GOLD PATCH:
+diff --git a/sklearn/utils/_set_output.py b/sklearn/utils/_set_output.py
+--- a/sklearn/utils/_set_output.py
++++ b/sklearn/utils/_set_output.py
+@@ -34,7 +34,7 @@ def _wrap_in_pandas_container(
+         `range(n_features)`.
+ 
+     index : array-like, default=None
+-        Index for data.
++        Index for data. `index` is ignored if `data_to_wrap` is already a DataFrame.
+ 
+     Returns
+     -------
+@@ -55,8 +55,6 @@ def _wrap_in_pandas_container(
+     if isinstance(data_to_wrap, pd.DataFrame):
+         if columns is not None:
+             data_to_wrap.columns = columns
+-        if index is not None:
+-            data_to_wrap.index = index
+         return data_to_wrap
+ 
+     return pd.DataFrame(data_to_wrap, index=index, columns=columns)
+
+FAIL_TO_PASS: ["sklearn/utils/tests/test_set_output.py::test_set_output_pandas_keep_index"]
+
+######## CASE 27 [V8] sphinx-doc__sphinx-10673 probe_07a_root_level_special
+ISSUE: toctree contains reference to nonexisting document 'genindex', 'modindex', 'search' **Is your feature request related to a problem? Please describe.** A lot of users try to add the following links to the toctree: ``` * :ref:`genindex` * :ref:`modindex` * :ref:`search` ``` like this: ``` .. toctree::    :maxdepth: 1    :caption: Indices and tables     genindex     modindex    search ```  See: * https://stackoverflow.com/questions/36235578/how-can-i-include-the-genindex-in-a-sphinx-toc * https://stackoverflow.com/questions/25243482/how-to-add-sphinx-generated-index-to-the-sidebar-when-using-read-the-docs-theme * https://stackoverflow.com/questions/40556423/how-can-i-link-the-generated-index-page-in-readthedocs-navigation-bar  And probably more.  However when doing this we get: ``` $ make html ... .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'genindex' .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'modindex' .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'search' ... ```  **Describe the solution you'd like** The following directive should be possible and 
+DIFFERS_ON: entries
+QUOTES: ['The following directive should be possible and do not rise errors:\n```', '.. toctree::\n   :maxdepth: 1\n   :caption: Indices and tables\n\n   genindex \n   modindex\n   search\n```']
+PROBE:
+def probe_07a_root_level_special():
+    """O07: Special name 'genindex' recognized after absolutization from root-level doc."""
+    result = _run(
+        content=['genindex'],
+        found_docs={'index'},
+        docname='index',
+    )
+    return {
+        'entries': result['entries'],
+        'includefiles': result['includefiles'],
+        'warning_count': len(result['warnings']),
+        'note_reread_called': result['note_reread_called'],
+    }
+BASE: RET {"entries": [], "includefiles": [], "note_reread_called": true, "warning_count": 1}
+  c0 CORRECT ACCEPT: RET {"entries": [[null, "genindex"]], "includefiles": [], "note_reread_called": false, "warning_count": 0}
+  c1 CORRECT ACCEPT: RET {"entries": [[null, "genindex"]], "includefiles": ["genindex"], "note_reread_called": false, "warning_count": 0}
+  c2 CORRECT REJECT: RET {"entries": [], "includefiles": [], "note_reread_called": true, "warning_count": 1}
+  w0 wrong   ACCEPT: RET {"entries": [[null, "genindex"]], "includefiles": [], "note_reread_called": false, "warning_count": 0}
+GOLD PATCH:
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -77,10 +77,11 @@ def run(self) -> List[Node]:
+         return ret
+ 
+     def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
++        generated_docnames = frozenset(self.env.domains['std'].initial_data['labels'].keys())
+         suffixes = self.config.source_suffix
+ 
+         # glob target documents
+-        all_docnames = self.env.found_docs.copy()
++        all_docnames = self.env.found_docs.copy() | generated_docnames
+         all_docnames.remove(self.env.docname)  # remove current document
+ 
+         ret: List[Node] = []
+@@ -95,6 +96,9 @@ def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
+                 patname = docname_join(self.env.docname, entry)
+                 docnames = sorted(patfilter(all_docnames, patname))
+                 for docname in docnames:
++                    if docname in generated_docnames:
++                        # don't include generated documents in globs
++                        continue
+                     all_docnames.remove(docname)  # don't include it again
+                     toctree['entries'].append((None, docname))
+                     toctree['includefiles'].append(docname)
+@@ -118,7 +122,7 @@ def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
+            
+FAIL_TO_PASS: ["tests/test_environment_toctree.py::test_toctree_index"]
+
+######## CASE 28 [V8] sphinx-doc__sphinx-10673 probe_12_special_not_excluded
+ISSUE: toctree contains reference to nonexisting document 'genindex', 'modindex', 'search' **Is your feature request related to a problem? Please describe.** A lot of users try to add the following links to the toctree: ``` * :ref:`genindex` * :ref:`modindex` * :ref:`search` ``` like this: ``` .. toctree::    :maxdepth: 1    :caption: Indices and tables     genindex     modindex    search ```  See: * https://stackoverflow.com/questions/36235578/how-can-i-include-the-genindex-in-a-sphinx-toc * https://stackoverflow.com/questions/25243482/how-to-add-sphinx-generated-index-to-the-sidebar-when-using-read-the-docs-theme * https://stackoverflow.com/questions/40556423/how-can-i-link-the-generated-index-page-in-readthedocs-navigation-bar  And probably more.  However when doing this we get: ``` $ make html ... .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'genindex' .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'modindex' .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'search' ... ```  **Describe the solution you'd like** The following directive should be possible and 
+DIFFERS_ON: warning_count
+QUOTES: ['The following directive should be possible and do not rise errors:']
+PROBE:
+def probe_12_special_not_excluded():
+    """O05: Special name should not trigger 'excluded document' warning even if pattern matches."""
+    result = _run(
+        content=['genindex'],
+        found_docs={'index'},
+        docname='index',
+        exclude_patterns=['genindex*'],
+    )
+    return {
+        'entries': result['entries'],
+        'includefiles': result['includefiles'],
+        'warning_count': len(result['warnings']),
+        'warning_subtypes': [w['subtype'] for w in result['warnings']],
+    }
+BASE: RET {"entries": [], "includefiles": [], "warning_count": 1, "warning_subtypes": ["excluded"]}
+  c0 CORRECT ACCEPT: RET {"entries": [[null, "genindex"]], "includefiles": [], "warning_count": 0, "warning_subtypes": []}
+  c1 CORRECT REJECT: RET {"entries": [[null, "genindex"]], "includefiles": ["genindex"], "warning_count": 0, "warning_subtypes": []}
+  c2 CORRECT REJECT: RET {"entries": [], "includefiles": [], "warning_count": 1, "warning_subtypes": ["excluded"]}
+  w0 wrong   ACCEPT: RET {"entries": [[null, "genindex"]], "includefiles": [], "warning_count": 0, "warning_subtypes": []}
+GOLD PATCH:
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -77,10 +77,11 @@ def run(self) -> List[Node]:
+         return ret
+ 
+     def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
++        generated_docnames = frozenset(self.env.domains['std'].initial_data['labels'].keys())
+         suffixes = self.config.source_suffix
+ 
+         # glob target documents
+-        all_docnames = self.env.found_docs.copy()
++        all_docnames = self.env.found_docs.copy() | generated_docnames
+         all_docnames.remove(self.env.docname)  # remove current document
+ 
+         ret: List[Node] = []
+@@ -95,6 +96,9 @@ def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
+                 patname = docname_join(self.env.docname, entry)
+                 docnames = sorted(patfilter(all_docnames, patname))
+                 for docname in docnames:
++                    if docname in generated_docnames:
++                        # don't include generated documents in globs
++                        continue
+                     all_docnames.remove(docname)  # don't include it again
+                     toctree['entries'].append((None, docname))
+                     toctree['includefiles'].append(docname)
+@@ -118,7 +122,7 @@ def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
+            
+FAIL_TO_PASS: ["tests/test_environment_toctree.py::test_toctree_index"]
+
+######## CASE 29 [V8] sphinx-doc__sphinx-10673 probe_16_note_reread_not_called_for_special
+ISSUE: toctree contains reference to nonexisting document 'genindex', 'modindex', 'search' **Is your feature request related to a problem? Please describe.** A lot of users try to add the following links to the toctree: ``` * :ref:`genindex` * :ref:`modindex` * :ref:`search` ``` like this: ``` .. toctree::    :maxdepth: 1    :caption: Indices and tables     genindex     modindex    search ```  See: * https://stackoverflow.com/questions/36235578/how-can-i-include-the-genindex-in-a-sphinx-toc * https://stackoverflow.com/questions/25243482/how-to-add-sphinx-generated-index-to-the-sidebar-when-using-read-the-docs-theme * https://stackoverflow.com/questions/40556423/how-can-i-link-the-generated-index-page-in-readthedocs-navigation-bar  And probably more.  However when doing this we get: ``` $ make html ... .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'genindex' .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'modindex' .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'search' ... ```  **Describe the solution you'd like** The following directive should be possible and 
+DIFFERS_ON: note_reread_called
+QUOTES: ['The following directive should be possible and do not rise errors:', '.. toctree::\n   :maxdepth: 1\n   :caption: Indices and tables\n\n   genindex \n   modindex\n   search']
+PROBE:
+def probe_16_note_reread_not_called_for_special():
+    """O01: note_reread should NOT be called for special document names."""
+    result = _run(
+        content=['genindex', 'modindex', 'search'],
+        found_docs={'index'},
+        docname='index',
+    )
+    return {
+        'note_reread_called': result['note_reread_called'],
+        'warning_count': len(result['warnings']),
+    }
+BASE: RET {"note_reread_called": true, "warning_count": 3}
+  c0 CORRECT ACCEPT: RET {"note_reread_called": false, "warning_count": 0}
+  c1 CORRECT ACCEPT: RET {"note_reread_called": false, "warning_count": 0}
+  c2 CORRECT REJECT: RET {"note_reread_called": true, "warning_count": 3}
+  w0 wrong   ACCEPT: RET {"note_reread_called": false, "warning_count": 0}
+GOLD PATCH:
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -77,10 +77,11 @@ def run(self) -> List[Node]:
+         return ret
+ 
+     def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
++        generated_docnames = frozenset(self.env.domains['std'].initial_data['labels'].keys())
+         suffixes = self.config.source_suffix
+ 
+         # glob target documents
+-        all_docnames = self.env.found_docs.copy()
++        all_docnames = self.env.found_docs.copy() | generated_docnames
+         all_docnames.remove(self.env.docname)  # remove current document
+ 
+         ret: List[Node] = []
+@@ -95,6 +96,9 @@ def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
+                 patname = docname_join(self.env.docname, entry)
+                 docnames = sorted(patfilter(all_docnames, patname))
+                 for docname in docnames:
++                    if docname in generated_docnames:
++                        # don't include generated documents in globs
++                        continue
+                     all_docnames.remove(docname)  # don't include it again
+                     toctree['entries'].append((None, docname))
+                     toctree['includefiles'].append(docname)
+@@ -118,7 +122,7 @@ def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
+            
+FAIL_TO_PASS: ["tests/test_environment_toctree.py::test_toctree_index"]
+
+######## CASE 30 [V8] sphinx-doc__sphinx-10673 probe_18_all_three_special_with_regular
+ISSUE: toctree contains reference to nonexisting document 'genindex', 'modindex', 'search' **Is your feature request related to a problem? Please describe.** A lot of users try to add the following links to the toctree: ``` * :ref:`genindex` * :ref:`modindex` * :ref:`search` ``` like this: ``` .. toctree::    :maxdepth: 1    :caption: Indices and tables     genindex     modindex    search ```  See: * https://stackoverflow.com/questions/36235578/how-can-i-include-the-genindex-in-a-sphinx-toc * https://stackoverflow.com/questions/25243482/how-to-add-sphinx-generated-index-to-the-sidebar-when-using-read-the-docs-theme * https://stackoverflow.com/questions/40556423/how-can-i-link-the-generated-index-page-in-readthedocs-navigation-bar  And probably more.  However when doing this we get: ``` $ make html ... .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'genindex' .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'modindex' .../index.rst:30: WARNING: toctree contains reference to nonexisting document 'search' ... ```  **Describe the solution you'd like** The following directive should be possible and 
+DIFFERS_ON: entry_docnames
+QUOTES: ['The following directive should be possible and do not rise errors:\n```', '.. toctree::\n   :maxdepth: 1\n   :caption: Indices and tables\n\n   genindex \n   modindex\n   search\n```']
+PROBE:
+def probe_18_all_three_special_with_regular():
+    """O02+O03: All three special names alongside a regular doc; only regular in includefiles."""
+    result = _run(
+        content=['genindex', 'modindex', 'search', 'chapter1'],
+        found_docs={'index', 'chapter1'},
+        docname='index',
+    )
+    return {
+        'entry_docnames': [e[1] for e in result['entries']],
+        'includefiles': result['includefiles'],
+        'warning_count': len(result['warnings']),
+    }
+BASE: RET {"entry_docnames": ["chapter1"], "includefiles": ["chapter1"], "warning_count": 3}
+  c0 CORRECT ACCEPT: RET {"entry_docnames": ["genindex", "modindex", "search", "chapter1"], "includefiles": ["chapter1"], "warning_count": 0}
+  c1 CORRECT REJECT: RET {"entry_docnames": ["genindex", "modindex", "search", "chapter1"], "includefiles": ["genindex", "modindex", "search", "chapter1"], "warning_count": 0}
+  c2 CORRECT REJECT: RET {"entry_docnames": ["chapter1"], "includefiles": ["chapter1"], "warning_count": 3}
+  w0 wrong   ACCEPT: RET {"entry_docnames": ["genindex", "py-modindex", "search", "chapter1"], "includefiles": ["chapter1"], "warning_count": 0}
+GOLD PATCH:
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -77,10 +77,11 @@ def run(self) -> List[Node]:
+         return ret
+ 
+     def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
++        generated_docnames = frozenset(self.env.domains['std'].initial_data['labels'].keys())
+         suffixes = self.config.source_suffix
+ 
+         # glob target documents
+-        all_docnames = self.env.found_docs.copy()
++        all_docnames = self.env.found_docs.copy() | generated_docnames
+         all_docnames.remove(self.env.docname)  # remove current document
+ 
+         ret: List[Node] = []
+@@ -95,6 +96,9 @@ def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
+                 patname = docname_join(self.env.docname, entry)
+                 docnames = sorted(patfilter(all_docnames, patname))
+                 for docname in docnames:
++                    if docname in generated_docnames:
++                        # don't include generated documents in globs
++                        continue
+                     all_docnames.remove(docname)  # don't include it again
+                     toctree['entries'].append((None, docname))
+                     toctree['includefiles'].append(docname)
+@@ -118,7 +122,7 @@ def parse_content(self, toctree: addnodes.toctree) -> List[Node]:
+            
+FAIL_TO_PASS: ["tests/test_environment_toctree.py::test_toctree_index"]
+
+######## CASE 31 [V8] sphinx-doc__sphinx-9258 probe_02_pipe_two_types_xrefs
+ISSUE: [RFE] Support union types specification using | (vertical bar/pipe) Please add a support for specifying multiple types acceptable for a parameter/attribute/variable. Use case: Imagine that there is a function that accepts both `bytes` and `str`. The docstring would look like:  ``` restructuredtext def foo(text):     """Bar      :param text: a text     :type text: bytes | str      """ ```  Such a syntax is already supported by e.g. [PyCharm](https://www.jetbrains.com/pycharm/help/type-hinting-in-pycharm.html).  
+DIFFERS_ON: count and nodes structure (specifically, whether the pipe is split into separate xref nodes and punctuation text nodes)
+QUOTES: ['Please add a support for specifying multiple types acceptable for a parameter/attribute/variable.', 'Use case: Imagine that there is a function that accepts both `bytes` and `str`. The docstring would look like:\n\n``` restructuredtext\ndef foo(text):\n    """Bar\n\n    :param text: a text\n    :type text: bytes | str\n\n    """\n```', 'Such a syntax is already supported by e.g. [PyCharm](https://www.jetbrains.com/pycharm/help/type-hinting-in-pycharm.html).']
+PROBE:
+def probe_02_pipe_two_types_xrefs():
+    """O01/O02: Pipe-separated types produce separate xref nodes in Field.make_xrefs."""
+    from sphinx.util.docfields import Field
+    field = Field('test', rolename='class')
+    result = field.make_xrefs('class', 'py', 'bytes | str')
+    return {'count': len(result), 'nodes': _nodes_info(result)}
+BASE: RET {"count": 1, "nodes": [{"astext": "bytes | str", "class": "pending_xref", "refdomain": "py", "reftarget": "bytes | str", "reftype": "class"}]}
+  c0 CORRECT REJECT: RET {"count": 1, "nodes": [{"astext": "bytes | str", "class": "pending_xref", "refdomain": "py", "reftarget": "bytes | str", "reftype": "class"}]}
+  c1 CORRECT REJECT: RET {"count": 1, "nodes": [{"astext": "bytes | str", "class": "pending_xref", "refdomain": "py", "reftarget": "bytes | str", "reftype": "class"}]}
+  c2 CORRECT REJECT: RET {"count": 1, "nodes": [{"astext": "bytes | str", "class": "pending_xref", "refdomain": "py", "reftarget": "bytes | str", "reftype": "class"}]}
+  w0 wrong   ACCEPT: RET {"count": 3, "nodes": [{"astext": "bytes", "class": "pending_xref", "refdomain": "py", "reftarget": "bytes", "reftype": "class"}, {"astext": " | ", "class": "Text"}, {"astext": "str", "class": "pending_xref", "refdomain": "py", "reftarget": "str"
+GOLD PATCH:
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -304,7 +304,7 @@ def make_xref(self, rolename: str, domain: str, target: str,
+     def make_xrefs(self, rolename: str, domain: str, target: str,
+                    innernode: Type[TextlikeNode] = nodes.emphasis,
+                    contnode: Node = None, env: BuildEnvironment = None) -> List[Node]:
+-        delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+|\.\.\.)'
++        delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+|\s*\|\s*|\.\.\.)'
+         delims_re = re.compile(delims)
+         sub_targets = re.split(delims, target)
+ 
+
+FAIL_TO_PASS: ["tests/test_domain_py.py::test_info_field_list_piped_type"]
+
+######## CASE 32 [V8] sphinx-doc__sphinx-9258 probe_05_extra_spaces_pipe
+ISSUE: [RFE] Support union types specification using | (vertical bar/pipe) Please add a support for specifying multiple types acceptable for a parameter/attribute/variable. Use case: Imagine that there is a function that accepts both `bytes` and `str`. The docstring would look like:  ``` restructuredtext def foo(text):     """Bar      :param text: a text     :type text: bytes | str      """ ```  Such a syntax is already supported by e.g. [PyCharm](https://www.jetbrains.com/pycharm/help/type-hinting-in-pycharm.html).  
+DIFFERS_ON: count and structure of nodes in the result
+QUOTES: ['Please add a support for specifying multiple types acceptable for a parameter/attribute/variable.', 'Use case:\nImagine that there is a function that accepts both `bytes` and `str`. The docstring would look like:\n\n``` restructuredtext\ndef foo(text):\n    """Bar\n\n    :param text: a text\n    :type text: bytes | str\n\n    """\n```\nSuch a syntax is already supported by e.g. [PyCharm](https://www.jetbrains.com/pycharm/help/type-hinting-in-pycharm.html).']
+PROBE:
+def probe_05_extra_spaces_pipe():
+    """O04: '  bytes  |  str  ' with extra whitespace is stripped and produces correct xrefs."""
+    from sphinx.util.docfields import Field
+    field = Field('test', rolename='class')
+    result = field.make_xrefs('class', 'py', '  bytes  |  str  ')
+    return {'count': len(result), 'nodes': _nodes_info(result)}
+BASE: RET {"count": 1, "nodes": [{"astext": "  bytes  |  str  ", "class": "pending_xref", "refdomain": "py", "reftarget": "  bytes  |  str  ", "reftype": "class"}]}
+  c0 CORRECT REJECT: RET {"count": 1, "nodes": [{"astext": "  bytes  |  str  ", "class": "pending_xref", "refdomain": "py", "reftarget": "  bytes  |  str  ", "reftype": "class"}]}
+  c1 CORRECT REJECT: RET {"count": 1, "nodes": [{"astext": "  bytes  |  str  ", "class": "pending_xref", "refdomain": "py", "reftarget": "  bytes  |  str  ", "reftype": "class"}]}
+  c2 CORRECT REJECT: RET {"count": 1, "nodes": [{"astext": "  bytes  |  str  ", "class": "pending_xref", "refdomain": "py", "reftarget": "  bytes  |  str  ", "reftype": "class"}]}
+  w0 wrong   ACCEPT: RET {"count": 3, "nodes": [{"astext": "bytes", "class": "pending_xref", "refdomain": "py", "reftarget": "bytes", "reftype": "class"}, {"astext": " | ", "class": "Text"}, {"astext": "str", "class": "pending_xref", "refdomain": "py", "reftarget": "str"
+GOLD PATCH:
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -304,7 +304,7 @@ def make_xref(self, rolename: str, domain: str, target: str,
+     def make_xrefs(self, rolename: str, domain: str, target: str,
+                    innernode: Type[TextlikeNode] = nodes.emphasis,
+                    contnode: Node = None, env: BuildEnvironment = None) -> List[Node]:
+-        delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+|\.\.\.)'
++        delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+|\s*\|\s*|\.\.\.)'
+         delims_re = re.compile(delims)
+         sub_targets = re.split(delims, target)
+ 
+
+FAIL_TO_PASS: ["tests/test_domain_py.py::test_info_field_list_piped_type"]
+
+######## CASE 33 [V8] sphinx-doc__sphinx-9258 probe_06_three_types_pipe
+ISSUE: [RFE] Support union types specification using | (vertical bar/pipe) Please add a support for specifying multiple types acceptable for a parameter/attribute/variable. Use case: Imagine that there is a function that accepts both `bytes` and `str`. The docstring would look like:  ``` restructuredtext def foo(text):     """Bar      :param text: a text     :type text: bytes | str      """ ```  Such a syntax is already supported by e.g. [PyCharm](https://www.jetbrains.com/pycharm/help/type-hinting-in-pycharm.html).  
+DIFFERS_ON: count and xref_targets
+QUOTES: ['Please add a support for specifying multiple types acceptable for a parameter/attribute/variable.', 'Use case: Imagine that there is a function that accepts both `bytes` and `str`. The docstring would look like:\n\n``` restructuredtext\ndef foo(text):\n    """Bar\n\n    :param text: a text\n    :type text: bytes | str\n\n    """\n```']
+PROBE:
+def probe_06_three_types_pipe():
+    """O01: Three pipe-separated types produce three xref nodes with two separators."""
+    from sphinx.util.docfields import Field
+    field = Field('test', rolename='class')
+    result = field.make_xrefs('class', 'py', 'int | bytes | str')
+    xref_targets = [
+        n.get('reftarget') for n in result
+        if hasattr(n, 'get') and not isinstance(n, str)
+        and n.get('reftarget') is not None
+    ]
+    return {'count': len(result), 'xref_targets': xref_targets}
+BASE: RET {"count": 1, "xref_targets": ["int | bytes | str"]}
+  c0 CORRECT REJECT: RET {"count": 1, "xref_targets": ["int | bytes | str"]}
+  c1 CORRECT REJECT: RET {"count": 1, "xref_targets": ["int | bytes | str"]}
+  c2 CORRECT REJECT: RET {"count": 1, "xref_targets": ["int | bytes | str"]}
+  w0 wrong   ACCEPT: RET {"count": 5, "xref_targets": ["int", "bytes", "str"]}
+GOLD PATCH:
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -304,7 +304,7 @@ def make_xref(self, rolename: str, domain: str, target: str,
+     def make_xrefs(self, rolename: str, domain: str, target: str,
+                    innernode: Type[TextlikeNode] = nodes.emphasis,
+                    contnode: Node = None, env: BuildEnvironment = None) -> List[Node]:
+-        delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+|\.\.\.)'
++        delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+|\s*\|\s*|\.\.\.)'
+         delims_re = re.compile(delims)
+         sub_targets = re.split(delims, target)
+ 
+
+FAIL_TO_PASS: ["tests/test_domain_py.py::test_info_field_list_piped_type"]
+
+######## CASE 34 [V8] sphinx-doc__sphinx-9258 probe_08_typed_field_pipe_type
+ISSUE: [RFE] Support union types specification using | (vertical bar/pipe) Please add a support for specifying multiple types acceptable for a parameter/attribute/variable. Use case: Imagine that there is a function that accepts both `bytes` and `str`. The docstring would look like:  ``` restructuredtext def foo(text):     """Bar      :param text: a text     :type text: bytes | str      """ ```  Such a syntax is already supported by e.g. [PyCharm](https://www.jetbrains.com/pycharm/help/type-hinting-in-pycharm.html).  
+DIFFERS_ON: xref_targets
+QUOTES: ['Please add a support for specifying multiple types acceptable for a parameter/attribute/variable.', 'Use case:\nImagine that there is a function that accepts both `bytes` and `str`. The docstring would look like:\n\n``` restructuredtext\ndef foo(text):\n    """Bar\n\n    :param text: a text\n    :type text: bytes | str\n\n    """\n```', 'Such a syntax is already supported by e.g. [PyCharm](https://www.jetbrains.com/pycharm/help/type-hinting-in-pycharm.html).']
+PROBE:
+def probe_08_typed_field_pipe_type():
+    """O06: TypedField.make_field with pipe-separated type string works correctly."""
+    from docutils import nodes
+    from sphinx.util.docfields import TypedField
+    tf = TypedField('parameter', typenames=('type',), typerolename='class',
+                    rolename='param', label='Parameters')
+    types_dict = {'text': [nodes.Text('bytes | str')]}
+    items = (('text', [nodes.Text('a description')]),)
+    field = tf.make_field(types_dict, 'py', items, env=None)
+    return {'xref_targets': _extract_xref_targets(field), 'field_text': field.astext()}
+BASE: RET {"field_text": "Parameters\n\ntext (bytes | str) -- a description", "xref_targets": ["text", "bytes | str"]}
+  c0 CORRECT REJECT: RET {"field_text": "Parameters\n\ntext (bytes | str) -- a description", "xref_targets": ["text", "bytes | str"]}
+  c1 CORRECT REJECT: RET {"field_text": "Parameters\n\ntext (bytes | str) -- a description", "xref_targets": ["text", "bytes | str"]}
+  c2 CORRECT REJECT: RET {"field_text": "Parameters\n\ntext (bytes | str) -- a description", "xref_targets": ["text", "bytes | str"]}
+  w0 wrong   ACCEPT: RET {"field_text": "Parameters\n\ntext (bytes | str) -- a description", "xref_targets": ["text", "bytes", "str"]}
+GOLD PATCH:
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -304,7 +304,7 @@ def make_xref(self, rolename: str, domain: str, target: str,
+     def make_xrefs(self, rolename: str, domain: str, target: str,
+                    innernode: Type[TextlikeNode] = nodes.emphasis,
+                    contnode: Node = None, env: BuildEnvironment = None) -> List[Node]:
+-        delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+|\.\.\.)'
++        delims = r'(\s*[\[\]\(\),](?:\s*or\s)?\s*|\s+or\s+|\s*\|\s*|\.\.\.)'
+         delims_re = re.compile(delims)
+         sub_targets = re.split(delims, target)
+ 
+
+FAIL_TO_PASS: ["tests/test_domain_py.py::test_info_field_list_piped_type"]

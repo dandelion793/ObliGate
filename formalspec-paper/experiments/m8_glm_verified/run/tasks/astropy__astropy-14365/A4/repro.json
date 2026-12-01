@@ -1,0 +1,1 @@
+{"context": {"source_files": ["astropy/io/ascii/qdp.py", "astropy/table/table.py", "astropy/io/ascii/core.py"], "style_test_file": "astropy/io/ascii/tests/test_qdp.py"}, "symbol_locations": ["Table: astropy/io/votable/tree.py:2353", "Table: astropy/table/table.py:566", "_get_tables_from_qdp_file: astropy/io/ascii/qdp.py:237", "_line_type: astropy/io/ascii/qdp.py:20"]}

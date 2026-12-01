@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 8 items
+
+test/units/modules/network/netscaler/test_obligate_nogr_m4.py RRRFRRRFRR [ 37%]
+RF.RRRFRRRF.RRRF                                                         [100%]
+
+=================================== FAILURES ===================================
+___ TestEricEccliObligations.test_get_connection_returns_cliconf_connection ____
+test/units/modules/network/netscaler/test_obligate_nogr_m4.py:32: in test_get_connection_returns_cliconf_connection
+    from ansible.module_utils.network.eric_eccli.eric_eccli import get_connection
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+__ TestEricEccliObligations.test_get_capabilities_returns_parsed_capabilities __
+test/units/modules/network/netscaler/test_obligate_nogr_m4.py:52: in test_get_capabilities_returns_parsed_capabilities
+    from ansible.module_utils.network.eric_eccli.eric_eccli import get_capabilities
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+__ TestEricEccliObligations.test_run_commands_executes_and_returns_responses ___
+test/units/modules/network/netscaler/test_obligate_nogr_m4.py:72: in test_run_commands_executes_and_returns_responses
+    from ansible.module_utils.network.eric_eccli.eric_eccli import run_commands
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+_ TestEricEccliObligations.test_terminal_plugin_handles_eccli_prompts_and_errors _
+test/units/modules/network/netscaler/test_obligate_nogr_m4.py:119: in test_terminal_plugin_handles_eccli_prompts_and_errors
+    from ansible.plugins.terminal.eric_eccli import TerminalModule
+E   ModuleNotFoundError: No module named 'ansible.plugins.terminal.eric_eccli'
+___ TestEricEccliObligations.test_cliconf_plugin_implements_required_methods ___
+test/units/modules/network/netscaler/test_obligate_nogr_m4.py:135: in test_cliconf_plugin_implements_required_methods
+    from ansible.plugins.cliconf.eric_eccli import Cliconf
+E   ModuleNotFoundError: No module named 'ansible.plugins.cliconf.eric_eccli'
+_____ TestEricEccliObligations.test_error_handling_for_connection_failures _____
+test/units/modules/network/netscaler/test_obligate_nogr_m4.py:174: in test_error_handling_for_connection_failures
+    from ansible.module_utils.network.eric_eccli.eric_eccli import run_commands
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/modules/network/netscaler/test_obligate_nogr_m4.py::TestEricEccliObligations::test_eric_eccli_command_module_entrypoint_handles_wait_for_conditions
+PASSED test/units/modules/network/netscaler/test_obligate_nogr_m4.py::TestEricEccliObligations::test_check_mode_handling_for_configuration_commands
+FAILED test/units/modules/network/netscaler/test_obligate_nogr_m4.py::TestEricEccliObligations::test_get_connection_returns_cliconf_connection
+FAILED test/units/modules/network/netscaler/test_obligate_nogr_m4.py::TestEricEccliObligations::test_get_capabilities_returns_parsed_capabilities
+FAILED test/units/modules/network/netscaler/test_obligate_nogr_m4.py::TestEricEccliObligations::test_run_commands_executes_and_returns_responses
+FAILED test/units/modules/network/netscaler/test_obligate_nogr_m4.py::TestEricEccliObligations::test_terminal_plugin_handles_eccli_prompts_and_errors
+FAILED test/units/modules/network/netscaler/test_obligate_nogr_m4.py::TestEricEccliObligations::test_cliconf_plugin_implements_required_methods
+FAILED test/units/modules/network/netscaler/test_obligate_nogr_m4.py::TestEricEccliObligations::test_error_handling_for_connection_failures
+==================== 6 failed, 2 passed, 18 rerun in 0.15s =====================

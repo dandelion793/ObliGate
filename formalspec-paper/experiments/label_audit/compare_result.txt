@@ -1,0 +1,8 @@
+cases 40; agreement 29/40 = 72%; kappa 0.59
+served by: {'gpt-6-astra'}
+claude       label correct              PATCH_WRONG 2/30 = 7% [1%, 22%]  CHECKER_WRONG 8/30 = 27% [12%, 46%]  PROBE_INVALID 18/30 = 60% [41%, 77%]  UNSURE 2/30 = 7% [1%, 22%]
+claude       control, label incorrect   PATCH_WRONG 4/10 = 40% [12%, 74%]  CHECKER_WRONG 2/10 = 20% [3%, 56%]  PROBE_INVALID 3/10 = 30% [7%, 65%]  UNSURE 1/10 = 10% [0%, 45%]
+gpt-6-astra  label correct              PATCH_WRONG 2/30 = 7% [1%, 22%]  CHECKER_WRONG 12/30 = 40% [23%, 59%]  PROBE_INVALID 13/30 = 43% [25%, 63%]  UNSURE 3/30 = 10% [2%, 27%]
+gpt-6-astra  control, label incorrect   PATCH_WRONG 3/10 = 30% [7%, 65%]  CHECKER_WRONG 2/10 = 20% [3%, 56%]  PROBE_INVALID 4/10 = 40% [12%, 74%]  UNSURE 1/10 = 10% [0%, 45%]
+agreed label-correct cases 22: {'CHECKER_WRONG': 7, 'UNSURE': 1, 'PROBE_INVALID': 13, 'PATCH_WRONG': 1}
+review queue 21 cases (11 disagreements, 10 random agreements): ['L02', 'L04', 'L05', 'L08', 'L10', 'L13', 'L14', 'L17', 'L18', 'L19', 'L21', 'L22', 'L23', 'L24', 'L26', 'L33', 'L34', 'L35', 'L38', 'L39', 'L40']

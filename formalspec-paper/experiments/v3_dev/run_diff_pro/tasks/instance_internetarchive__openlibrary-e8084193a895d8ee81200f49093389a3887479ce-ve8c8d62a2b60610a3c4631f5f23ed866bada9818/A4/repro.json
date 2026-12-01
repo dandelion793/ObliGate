@@ -1,0 +1,53 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/catalog/marc/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/marc/tests/test_parse.py",
+      "openlibrary/catalog/add_book/tests/test_add_book.py",
+      "openlibrary/catalog/add_book/tests/test_load_book.py",
+      "openlibrary/catalog/marc/tests/test_marc.py"
+    ],
+    "style_test_file": "openlibrary/catalog/marc/tests/test_parse.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- When the MARC record\u2019s publisher is \\\"s.n.\\\", the output must include exactly \\\"[s.n.]\\\" inside the \\\"publishers\\\" list.\""
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::test_s_n_in_260_field": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::test_s_n_in_264_field": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::test_already_bracketed_s_n_in_260": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::test_already_bracketed_s_n_in_264": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::test_mixed_publishers_with_s_n": "O01",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::test_s_n_with_other_subfields": "O01"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_already_bracketed_s_n_in_260",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_already_bracketed_s_n_in_264",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_mixed_publishers_with_s_n",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_s_n_in_260_field",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_s_n_in_264_field",
+    "openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_s_n_with_other_subfields"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-e8084193a895d8ee81200f49093389a3887479ce-ve8c8d62a2b60610a3c4631f5f23ed866bada9818/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/add_book/tests/test_add_book.py",
+    "openlibrary/catalog/marc/tests/test_parse.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 9933,
+    "completion_tokens": 2183,
+    "total_tokens": 12116
+  }
+}

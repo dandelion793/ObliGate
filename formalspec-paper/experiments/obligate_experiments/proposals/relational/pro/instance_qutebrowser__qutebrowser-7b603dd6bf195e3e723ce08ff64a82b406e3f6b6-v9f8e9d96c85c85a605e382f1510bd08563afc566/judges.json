@@ -1,0 +1,32 @@
+{
+ "probe_mr1_version_guard": {
+  "qwen-plus": {
+   "explicit": true,
+   "reason": "The change request explicitly states: 'Guarantee that the version check used for this workaround is executed before any MIME type logic, and that the workaround returns an empty set outside of the target Qt version window.' This unambiguously requires that when the Qt version is outside the range (6.2.2, 6.7.0), extra_suffixes_workaround must return an empty set \u2014 i.e., it is invariant under such versions. The precondition and assertion in the claim are directly and verbatim supported by this sentence."
+  },
+  "glm-5.1": {
+   "explicit": true,
+   "reason": "The change request explicitly states in the Requirements section: 'Guarantee that the version check used for this workaround is executed before any MIME type logic, and that the workaround returns an empty set outside of the target Qt version window.' This unambiguously requires that for any input (regardless of the specific MIME types or extensions provided), if the Qt version is outside the target window, the function must return an empty set. The claimed relation is a direct application of this explicit requirement."
+  }
+ },
+ "probe_mr2_deduplication": {
+  "qwen-plus": {
+   "explicit": true,
+   "reason": "The change request explicitly states: 'Validate that all extensions returned are not already listed among the originally provided suffixes, ensuring only genuinely additional suffixes are included.' This directly and unambiguously requires that the output of extra_suffixes_workaround contains no elements present in the input upstream_mimetypes \u2014 i.e., the function's return set must be disjoint from the input. The quoted sentence is a requirement, not a suggestion or implication; it uses mandatory language ('Validate that...', 'ensuring only...'), and the condition 'all extensions returned are not already listed among the originally provided suffixes' is logically equivalent to the assertion 'all(s not in upstream_mimetypes for s in extra_suffixes_workaround(upstream_mimetypes))'. No interpretation or external knowledge is needed."
+  },
+  "glm-5.1": {
+   "explicit": true,
+   "reason": "The change request explicitly states in the Requirements section: 'Validate that all extensions returned are not already listed among the originally provided suffixes, ensuring only genuinely additional suffixes are included.' This directly and unambiguously requires that the returned set of extensions does not contain any elements from the original input list, which is exactly what the claimed relation asserts."
+  }
+ },
+ "probe_mr3_wildcard_expansion": {
+  "qwen-plus": {
+   "explicit": true,
+   "reason": "The change request explicitly states: 'Ensure that any workaround for MIME suffix resolution accounts for wildcard (`*`) MIME patterns by expanding them via `mimetypes.types_map`.' This is a direct, unambiguous requirement \u2014 not merely plausible or conventional \u2014 mandating that wildcard MIME types (e.g., 'text/*', 'image/*') must be expanded using `mimetypes.types_map`. The quoted sentence uses the imperative 'Ensure' and names both the precondition (wildcard MIME patterns) and the required mechanism (`mimetypes.types_map`), leaving no room for interpretation. The New Interfaces section further confirms this by stating the function 'uses Python\u2019s mimetypes to resolve exact and wildcard (type/*) matches'. Thus, the relation is explicitly stated."
+  },
+  "glm-5.1": {
+   "explicit": true,
+   "reason": "The change request explicitly states in the Requirements section: 'Ensure that any workaround for MIME suffix resolution accounts for wildcard (`*`) MIME patterns by expanding them via `mimetypes.types_map`.' Additionally, the New Interfaces section specifies that the function accepts 'mix of extensions like .pdf and MIME types like image/png or text/*' and 'Uses Python\u2019s mimetypes to resolve exact and wildcard (type/*) matches'. This unambiguously requires that wildcard MIME types in the input are expanded via `mimetypes.types_map`, directly supporting the claimed relation."
+  }
+ }
+}

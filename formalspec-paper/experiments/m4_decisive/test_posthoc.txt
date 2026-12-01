@@ -1,0 +1,9 @@
+POST HOC, not pre-registered
+repo tasks probes_differing queried informative rejections pooled_prec taskmean_prec checker_prec preserve_prec wrong_caught_mean
+ansible 14 138 138 125 717 0.709 0.684 0.693 0.849 0.848
+openlibrary 32 277 277 259 1959 0.516 0.587 0.52 0.474 0.796
+qutebrowser 34 195 195 191 1105 0.608 0.698 0.615 0.547 0.488
+ALL 80 610 610 575 3781 0.579 0.644 0.58 0.569 0.674
+probe gen tokens/task mean 11079
+A4 tokens/task mean 17062
+Agentless tokens/task mean 99221 80

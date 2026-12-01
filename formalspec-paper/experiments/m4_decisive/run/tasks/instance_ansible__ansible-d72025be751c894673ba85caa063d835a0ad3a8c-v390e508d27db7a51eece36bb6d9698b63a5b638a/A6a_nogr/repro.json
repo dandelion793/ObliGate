@@ -1,0 +1,119 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/modules/network/nxos/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/network/nxos/nxos_interfaces.py",
+      "lib/ansible/module_utils/network/nxos/config/interfaces/interfaces.py",
+      "lib/ansible/module_utils/network/nxos/facts/interfaces/interfaces.py",
+      "lib/ansible/module_utils/network/nxos/nxos.py"
+    ],
+    "style_test_file": "test/units/modules/network/nxos/test_nxos_l3_interfaces.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `enabled` attribute in the module argument specification must not define a static default value. Its behavior must be resolved dynamically by evaluating system and interface defaults."
+    },
+    {
+      "id": "O02",
+      "text": "Facts gathering must query both `show running-config all | incl 'system default switchport'` and `show running-config | section ^interface` so that system default switchport mode and shutdown states are available, alongside individual interface configurations."
+    },
+    {
+      "id": "O03",
+      "text": "Facts must provide a `sysdefs` structure containing at least:"
+    },
+    {
+      "id": "O04",
+      "text": "`mode`: the current system default interface mode (`layer2` or `layer3`),"
+    },
+    {
+      "id": "O05",
+      "text": "`L2_enabled`: boolean representing default enabled state for L2 interfaces under current USD configuration,"
+    },
+    {
+      "id": "O06",
+      "text": "`L3_enabled`: boolean representing default enabled state for L3 interfaces, accounting for platform family (True for N3K/N6K, False for N7K/N9K)."
+    },
+    {
+      "id": "O07",
+      "text": "Facts must also include a mapping of interface names to their default enabled states (`enabled_def`). This mapping must apply to loopbacks, port-channels, Ethernet interfaces, and any existing-but-default interfaces."
+    },
+    {
+      "id": "O08",
+      "text": "A list of `default_interfaces` must be included in facts to track interfaces that exist in default state but have no explicit configuration. These must be included in later config evaluation so that desired playbook entries referring to them do not produce spurious changes."
+    },
+    {
+      "id": "O09",
+      "text": "The system and per-interface defaults must be available for use during state evaluation and command generation."
+    },
+    {
+      "id": "O10",
+      "text": "The configuration logic must incorporate `default_interfaces` into the comparison set so that playbook entries referring to them can be applied consistently."
+    },
+    {
+      "id": "O11",
+      "text": "In the `replaced` state, if the desired configuration does not explicitly specify a mode and the current mode differs from system defaults, the default system mode (`layer2` or `layer3`) must be applied."
+    },
+    {
+      "id": "O12",
+      "text": "In the `overridden` state, attributes for all interfaces not present in the playbook must be reset to system defaults (including interfaces in default-only state), and new interfaces listed in the playbook but absent from current configuration must be created."
+    },
+    {
+      "id": "O13",
+      "text": "The default administrative state (`enabled`) must be determined based on interface name, mode (current or desired), and system defaults. This determination must drive whether `shutdown` or `no shutdown` is issued when attributes are reset or added."
+    },
+    {
+      "id": "O14",
+      "text": "When resetting attributes, mode-related commands (`switchport` or `no switchport`) must precede other changes. `shutdown` or `no shutdown` must only be issued when the current enabled state differs from the computed default."
+    },
+    {
+      "id": "O15",
+      "text": "When applying new attributes, each block must begin with `interface <name>`, mode changes must precede other attributes, and `shutdown` or `no shutdown` must only be issued when the desired state differs from the existing or default state."
+    },
+    {
+      "id": "O16",
+      "text": "The configuration logic must compare desired and current interface states to generate only the necessary commands."
+    },
+    {
+      "id": "O17",
+      "text": "Repeated execution of playbooks must not result in repeated or toggling commands. Idempotence must hold across all state values (`merged`, `deleted`, `replaced`, `overridden`)."
+    }
+  ],
+  "test_obligations": {
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::test_O01_enabled_attribute_no_static_default": "O01",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::test_O02_facts_gathering_queries_system_defaults_and_interfaces": "O02",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::test_O03_O04_O05_O06_sysdefs_structure_contains_required_keys": "O03",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::test_O07_O08_O09_enabled_def_and_default_interfaces_in_facts": "O07",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::test_O10_O11_O12_configuration_logic_incorporates_default_interfaces_and_applies_system_defaults": "O10",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::test_O13_O14_O15_O16_O17_idempotent_behavior_and_correct_enabled_determination": "O13",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::test_O13_default_enabled_determination_based_on_interface_name_mode_and_system_defaults": "O13"
+  },
+  "fail_on_base": [
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O01_enabled_attribute_no_static_default",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O02_facts_gathering_queries_system_defaults_and_interfaces",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O03_O04_O05_O06_sysdefs_structure_contains_required_keys",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O07_O08_O09_enabled_def_and_default_interfaces_in_facts",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O10_O11_O12_configuration_logic_incorporates_default_interfaces_and_applies_system_defaults",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O13_O14_O15_O16_O17_idempotent_behavior_and_correct_enabled_determination",
+    "test/units/modules/network/nxos/test_obligate_nogr_m4.py::TestNxosInterfacesModule::test_O13_default_enabled_determination_based_on_interface_name_mode_and_system_defaults"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/network/nxos/config/interfaces/interfaces.py",
+    "lib/ansible/modules/network/nxos/nxos_interfaces.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 13753,
+    "completion_tokens": 3337,
+    "total_tokens": 17090
+  }
+}

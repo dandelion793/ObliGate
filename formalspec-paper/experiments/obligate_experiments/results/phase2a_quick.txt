@@ -1,0 +1,124 @@
+# A1: masking (LOO <= 0 and group-out > 0) and error enrichment, real vs matched random grouping
+  R3 Pro             A1: masked 6.3% vs random 5.5% (diff +0.9 pp [-4.4, +7.0]); harmful LOO 6.6%; masked helpful 14.3%; enrichment 0.66 [0.35, 1.04] vs random 0.94 (diff lo -0.65); masked by size 1:0% 2:0% 3-4:16% 5+:3%
+  R3 Pro             A2: masked 4.2% vs random 5.7% (diff -1.5 pp [-4.2, +1.4]); harmful LOO 6.6%; masked helpful 7.1%; enrichment 0.79 [0.57, 1.27] vs random 0.93 (diff lo -0.42); masked by size 1:0% 2:0% 3-4:8% 5+:1%
+  R3 Pro             A3: masked 17.7% vs random 19.8% (diff -2.1 pp [-4.7, -0.2]); harmful LOO 6.6%; masked helpful 15.7%; enrichment 1.02 [0.51, 2.53] vs random 1.57 (diff lo -1.27); masked by size 1:0% 2:2% 3-4:25% 5+:17%
+  R3 Verified dev    A1: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.60 [0.00, 1.00] vs random 0.60 (diff lo +0.00); masked by size 1:0% 2:0% 3-4:0%
+  R3 Verified dev    A2: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.60 [0.00, 1.00] vs random 0.60 (diff lo +0.00); masked by size 1:0% 2:0% 3-4:0%
+  R3 Verified dev    A3: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 1.67 [1.00, 3.00] vs random 1.67 (diff lo +0.00); masked by size 1:0% 2:0%
+  R3 Verified dev    A4: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 2.00 [1.00, 5.00] vs random 2.00 (diff lo +0.00); masked by size 1:0% 3-4:0%
+  R3 Verified fresh  A1: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.50 [0.00, 2.10] vs random 0.82 (diff lo -0.55); masked by size 1:0% 3-4:0% 5+:0%
+  R3 Verified fresh  A2: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.50 [0.00, 2.10] vs random 1.14 (diff lo -0.64); masked by size 1:0% 5+:0%
+  R3 Verified fresh  A3: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 1.60 [0.00, 2.13] vs random 2.50 (diff lo -1.67); masked by size 1:0% 2:0% 3-4:0% 5+:0%
+  R3 DeepSWE         A1: masked 3.3% vs random 3.9% (diff -0.6 pp [-5.7, +4.3]); harmful LOO 4.4%; masked helpful 13.7%; enrichment 0.27 [0.15, 0.44] vs random 0.71 (diff lo -0.60); masked by size 1:0% 2:2% 3-4:11% 5+:3%
+  R3 DeepSWE         A2: masked 1.8% vs random 5.0% (diff -3.2 pp [-8.9, +2.2]); harmful LOO 4.4%; masked helpful 11.6%; enrichment 0.40 [0.25, 0.60] vs random 0.63 (diff lo -0.33); masked by size 1:0% 2:0% 3-4:6% 5+:3%
+  R3 DeepSWE         A3: masked 3.5% vs random 1.7% (diff +1.8 pp [-1.0, +5.2]); harmful LOO 4.4%; masked helpful 1.9%; enrichment 1.59 [0.75, 2.85] vs random 0.98 (diff lo -0.14); masked by size 1:0% 2:0% 3-4:0% 5+:37%
+  R1 Pro             A1: masked 7.9% vs random 6.8% (diff +1.1 pp [-5.7, +9.3]); harmful LOO 6.4%; masked helpful 22.1%; enrichment 0.66 [0.33, 1.06] vs random 0.94 (diff lo -0.69); masked by size 1:0% 2:1% 3-4:19% 5+:2%
+  R1 Pro             A2: masked 7.4% vs random 6.7% (diff +0.8 pp [-1.6, +3.8]); harmful LOO 6.4%; masked helpful 9.3%; enrichment 0.79 [0.58, 1.25] vs random 0.93 (diff lo -0.45); masked by size 1:0% 2:2% 3-4:11% 5+:3%
+  R1 Pro             A3: masked 25.4% vs random 27.9% (diff -2.4 pp [-6.9, +0.0]); harmful LOO 6.4%; masked helpful 19.8%; enrichment 1.02 [0.50, 2.43] vs random 1.57 (diff lo -1.29); masked by size 1:0% 2:1% 3-4:25% 5+:26%
+  R1 Verified dev    A1: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 25.0%; masked helpful 25.0%; enrichment 0.60 [0.00, 1.00] vs random 0.60 (diff lo +0.00); masked by size 1:0% 2:0% 3-4:0%
+  R1 Verified dev    A2: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 25.0%; masked helpful 25.0%; enrichment 0.60 [0.00, 1.00] vs random 0.60 (diff lo +0.00); masked by size 1:0% 2:0% 3-4:0%
+  R1 Verified dev    A3: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 25.0%; masked helpful 0.0%; enrichment 1.67 [1.00, 3.00] vs random 1.67 (diff lo +0.00); masked by size 1:0% 2:0%
+  R1 Verified dev    A4: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 25.0%; masked helpful 0.0%; enrichment 2.00 [1.00, 5.00] vs random 2.00 (diff lo +0.00); masked by size 1:0% 3-4:0%
+  R1 Verified fresh  A1: masked 21.2% vs random 0.0% (diff +21.2 pp [+0.0, +63.6]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.50 [0.00, 2.10] vs random 0.82 (diff lo -0.55); masked by size 1:0% 3-4:0% 5+:39%
+  R1 Verified fresh  A2: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.50 [0.00, 2.10] vs random 1.14 (diff lo -0.64); masked by size 1:0% 5+:0%
+  R1 Verified fresh  A3: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 1.60 [0.00, 2.13] vs random 2.50 (diff lo -1.67); masked by size 1:0% 2:0% 3-4:0% 5+:0%
+  R1 DeepSWE         A1: masked 8.6% vs random 15.3% (diff -6.7 pp [-16.2, +0.6]); harmful LOO 13.2%; masked helpful 20.1%; enrichment 0.27 [0.16, 0.42] vs random 0.71 (diff lo -0.60); masked by size 1:0% 2:11% 3-4:0% 5+:3%
+  R1 DeepSWE         A2: masked 7.7% vs random 15.9% (diff -8.2 pp [-17.7, -0.4]); harmful LOO 13.2%; masked helpful 16.1%; enrichment 0.40 [0.26, 0.61] vs random 0.63 (diff lo -0.34); masked by size 1:0% 2:18% 3-4:1% 5+:3%
+  R1 DeepSWE         A3: masked 5.9% vs random 4.1% (diff +1.8 pp [-0.6, +4.9]); harmful LOO 13.2%; masked helpful 4.0%; enrichment 1.59 [0.71, 2.83] vs random 0.98 (diff lo -0.13); masked by size 1:0% 2:3% 3-4:0% 5+:25%
+  R4 Pro             A1: masked 5.6% vs random 5.5% (diff +0.1 pp [-5.3, +6.3]); harmful LOO 5.5%; masked helpful 18.5%; enrichment 0.66 [0.35, 1.04] vs random 0.94 (diff lo -0.70); masked by size 1:0% 2:0% 3-4:14% 5+:2%
+  R4 Pro             A2: masked 4.6% vs random 4.2% (diff +0.4 pp [-1.7, +3.0]); harmful LOO 5.5%; masked helpful 6.9%; enrichment 0.79 [0.57, 1.27] vs random 0.93 (diff lo -0.40); masked by size 1:0% 2:0% 3-4:8% 5+:1%
+  R4 Pro             A3: masked 14.5% vs random 16.5% (diff -2.0 pp [-5.9, +0.0]); harmful LOO 5.5%; masked helpful 17.6%; enrichment 1.02 [0.52, 2.53] vs random 1.57 (diff lo -1.31); masked by size 1:0% 2:1% 3-4:25% 5+:11%
+  R4 Verified dev    A1: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.60 [0.00, 1.00] vs random 0.60 (diff lo +0.00); masked by size 1:0% 2:0% 3-4:0%
+  R4 Verified dev    A2: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.60 [0.00, 1.00] vs random 0.60 (diff lo +0.00); masked by size 1:0% 2:0% 3-4:0%
+  R4 Verified dev    A3: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 1.67 [1.00, 3.00] vs random 1.67 (diff lo +0.00); masked by size 1:0% 2:0%
+  R4 Verified dev    A4: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 2.00 [1.00, 5.00] vs random 2.00 (diff lo +0.00); masked by size 1:0% 3-4:0%
+  R4 Verified fresh  A1: masked 21.2% vs random 0.0% (diff +21.2 pp [+0.0, +63.6]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.50 [0.00, 2.10] vs random 0.82 (diff lo -0.55); masked by size 1:0% 3-4:0% 5+:39%
+  R4 Verified fresh  A2: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.50 [0.00, 2.10] vs random 1.14 (diff lo -0.64); masked by size 1:0% 5+:0%
+  R4 Verified fresh  A3: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 1.60 [0.00, 2.13] vs random 2.50 (diff lo -1.67); masked by size 1:0% 2:0% 3-4:0% 5+:0%
+  R4 DeepSWE         A1: masked 0.5% vs random 4.4% (diff -3.9 pp [-9.5, -0.1]); harmful LOO 4.6%; masked helpful 15.0%; enrichment 0.27 [0.16, 0.44] vs random 0.71 (diff lo -0.60); masked by size 1:0% 2:4% 3-4:0% 5+:0%
+  R4 DeepSWE         A2: masked 0.8% vs random 6.6% (diff -5.8 pp [-11.7, -0.8]); harmful LOO 4.6%; masked helpful 9.9%; enrichment 0.40 [0.25, 0.61] vs random 0.63 (diff lo -0.33); masked by size 1:0% 2:8% 3-4:1% 5+:0%
+  R4 DeepSWE         A3: masked 2.1% vs random 0.8% (diff +1.3 pp [-0.3, +4.4]); harmful LOO 4.6%; masked helpful 3.0%; enrichment 1.59 [0.82, 2.91] vs random 0.98 (diff lo -0.13); masked by size 1:0% 2:0% 3-4:0% 5+:18%
+  R6 Pro             A1: masked 6.3% vs random 5.6% (diff +0.8 pp [-5.1, +7.2]); harmful LOO 4.9%; masked helpful 12.0%; enrichment 0.66 [0.33, 1.04] vs random 0.94 (diff lo -0.69); masked by size 1:0% 2:3% 3-4:18% 5+:2%
+  R6 Pro             A2: masked 4.4% vs random 5.3% (diff -0.9 pp [-3.0, +1.7]); harmful LOO 4.9%; masked helpful 6.6%; enrichment 0.79 [0.57, 1.29] vs random 0.93 (diff lo -0.42); masked by size 1:0% 2:0% 3-4:7% 5+:3%
+  R6 Pro             A3: masked 18.3% vs random 19.0% (diff -0.7 pp [-3.5, +1.4]); harmful LOO 4.9%; masked helpful 13.7%; enrichment 1.02 [0.53, 2.54] vs random 1.57 (diff lo -1.32); masked by size 1:0% 2:0% 3-4:25% 5+:21%
+  R6 Verified dev    A1: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.60 [0.00, 1.00] vs random 0.60 (diff lo +0.00); masked by size 1:0% 2:0% 3-4:0%
+  R6 Verified dev    A2: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.60 [0.00, 1.00] vs random 0.60 (diff lo +0.00); masked by size 1:0% 2:0% 3-4:0%
+  R6 Verified dev    A3: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 1.67 [1.00, 3.00] vs random 1.67 (diff lo +0.00); masked by size 1:0% 2:0%
+  R6 Verified dev    A4: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 2.00 [1.00, 5.00] vs random 2.00 (diff lo +0.00); masked by size 1:0% 3-4:0%
+  R6 Verified fresh  A1: masked 21.2% vs random 0.0% (diff +21.2 pp [+0.0, +63.6]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.50 [0.00, 2.10] vs random 0.82 (diff lo -0.55); masked by size 1:0% 3-4:0% 5+:39%
+  R6 Verified fresh  A2: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 0.50 [0.00, 2.10] vs random 1.14 (diff lo -0.64); masked by size 1:0% 5+:0%
+  R6 Verified fresh  A3: masked 0.0% vs random 0.0% (diff +0.0 pp [+0.0, +0.0]); harmful LOO 0.0%; masked helpful 0.0%; enrichment 1.60 [0.00, 2.13] vs random 2.50 (diff lo -1.67); masked by size 1:0% 2:0% 3-4:0% 5+:0%
+  R6 DeepSWE         A1: masked 2.5% vs random 2.5% (diff -0.0 pp [-4.3, +3.4]); harmful LOO 3.2%; masked helpful 16.0%; enrichment 0.27 [0.15, 0.43] vs random 0.71 (diff lo -0.61); masked by size 1:0% 2:6% 3-4:4% 5+:0%
+  R6 DeepSWE         A2: masked 2.4% vs random 2.9% (diff -0.5 pp [-6.5, +4.5]); harmful LOO 3.2%; masked helpful 12.9%; enrichment 0.40 [0.26, 0.61] vs random 0.63 (diff lo -0.34); masked by size 1:0% 2:5% 3-4:6% 5+:0%
+  R6 DeepSWE         A3: masked 2.1% vs random 0.7% (diff +1.5 pp [+0.0, +4.4]); harmful LOO 3.2%; masked helpful 1.9%; enrichment 1.59 [0.72, 2.82] vs random 0.98 (diff lo -0.13); masked by size 1:0% 2:0% 3-4:0% 5+:18%
+
+GATE 1 (R3; pass needs (a) and (b) in >= 3 of 4 collections, A4 Verified dev only):
+  A1: passes in 0 collection(s) -> FAIL  Pro: a=False b=False  Verified dev: a=False b=False  Verified fresh: a=False b=False  DeepSWE: a=False b=False
+  A2: passes in 0 collection(s) -> FAIL  Pro: a=False b=False  Verified dev: a=False b=False  Verified fresh: a=False b=False  DeepSWE: a=False b=False
+  A3: passes in 0 collection(s) -> FAIL  Pro: a=False b=False  Verified dev: a=False b=False  Verified fresh: a=False b=False  DeepSWE: a=False b=False
+  A4: passes in 0 collection(s) -> FAIL  Verified dev: a=False b=False
+
+# A2: training-free group scoring (accuracy; beneficial / harmful mass vs the same rule's linear version)
+  Gate 3 reference: fixed rule R4, equal-weight mean 0.480
+  none|linear|R1   Pro 0.443  Verified  0.594  Verified  0.500  DeepSWE 0.340  | mean 0.469 (-1.0 pp vs ref; worst -8.9)  ben/har 0.000/0.000 0.000/0.000 0.000/0.000 0.000/0.000
+  none|linear|R3   Pro 0.385  Verified  0.688  Verified  0.292  DeepSWE 0.247  | mean 0.403 (-7.7 pp vs ref; worst -29.8)  ben/har 0.000/0.000 0.000/0.000 0.000/0.000 0.000/0.000
+  none|linear|R4   Pro 0.445  Verified  0.688  Verified  0.292  DeepSWE 0.352  | mean 0.444 (-3.6 pp vs ref; worst -29.8)  ben/har 0.000/0.000 0.000/0.000 0.000/0.000 0.000/0.000
+  none|linear|R6   Pro 0.378  Verified  0.688  Verified  0.292  DeepSWE 0.277  | mean 0.409 (-7.1 pp vs ref; worst -29.8)  ben/har 0.000/0.000 0.000/0.000 0.000/0.000 0.000/0.000
+  A1|cap|R1        Pro 0.310  Verified  0.594  Verified  0.500  DeepSWE 0.254  | mean 0.414 (-6.5 pp vs ref; worst -9.1)  ben/har 0.005/0.138 0.000/0.000 0.000/0.000 0.021/0.107
+  A1|cap|R3        Pro 0.289  Verified  0.688  Verified  0.292  DeepSWE 0.203  | mean 0.368 (-11.2 pp vs ref; worst -29.8)  ben/har 0.013/0.109 0.000/0.000 0.000/0.000 0.000/0.044
+  A1|cap|R4        Pro 0.318  Verified  0.688  Verified  0.292  DeepSWE 0.264  | mean 0.390 (-8.9 pp vs ref; worst -29.8)  ben/har 0.005/0.133 0.000/0.000 0.000/0.000 0.016/0.103
+  A1|cap|R6        Pro 0.297  Verified  0.688  Verified  0.292  DeepSWE 0.201  | mean 0.369 (-11.0 pp vs ref; worst -29.8)  ben/har 0.005/0.086 0.000/0.000 0.000/0.000 0.000/0.077
+  A1|log|R1        Pro 0.417  Verified  0.594  Verified  0.500  DeepSWE 0.316  | mean 0.457 (-2.3 pp vs ref; worst -8.9)  ben/har 0.000/0.026 0.000/0.000 0.000/0.000 0.000/0.023
+  A1|log|R3        Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.220  | mean 0.388 (-9.1 pp vs ref; worst -29.8)  ben/har 0.000/0.031 0.000/0.000 0.000/0.000 0.000/0.027
+  A1|log|R4        Pro 0.422  Verified  0.688  Verified  0.292  DeepSWE 0.328  | mean 0.432 (-4.7 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.023
+  A1|log|R6        Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.254  | mean 0.397 (-8.3 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.023
+  A1|sqrt|R1       Pro 0.417  Verified  0.594  Verified  0.500  DeepSWE 0.311  | mean 0.455 (-2.4 pp vs ref; worst -8.9)  ben/har 0.000/0.026 0.000/0.000 0.000/0.000 0.000/0.029
+  A1|sqrt|R3       Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.215  | mean 0.387 (-9.3 pp vs ref; worst -29.8)  ben/har 0.000/0.031 0.000/0.000 0.000/0.000 0.000/0.033
+  A1|sqrt|R4       Pro 0.422  Verified  0.688  Verified  0.292  DeepSWE 0.323  | mean 0.431 (-4.9 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.029
+  A1|sqrt|R6       Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.249  | mean 0.396 (-8.4 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.029
+  A2|cap|R1        Pro 0.342  Verified  0.594  Verified  0.500  DeepSWE 0.273  | mean 0.427 (-5.2 pp vs ref; worst -8.9)  ben/har 0.017/0.117 0.000/0.000 0.000/0.000 0.021/0.087
+  A2|cap|R3        Pro 0.297  Verified  0.688  Verified  0.292  DeepSWE 0.198  | mean 0.368 (-11.1 pp vs ref; worst -29.8)  ben/har 0.013/0.102 0.000/0.000 0.000/0.000 0.000/0.049
+  A2|cap|R4        Pro 0.339  Verified  0.688  Verified  0.292  DeepSWE 0.285  | mean 0.401 (-7.9 pp vs ref; worst -29.8)  ben/har 0.021/0.128 0.000/0.000 0.000/0.000 0.016/0.082
+  A2|cap|R6        Pro 0.292  Verified  0.688  Verified  0.292  DeepSWE 0.188  | mean 0.365 (-11.5 pp vs ref; worst -29.8)  ben/har 0.010/0.096 0.000/0.000 0.000/0.000 0.000/0.090
+  A2|log|R1        Pro 0.424  Verified  0.594  Verified  0.500  DeepSWE 0.316  | mean 0.459 (-2.1 pp vs ref; worst -8.9)  ben/har 0.008/0.026 0.000/0.000 0.000/0.000 0.000/0.023
+  A2|log|R3        Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.225  | mean 0.390 (-9.0 pp vs ref; worst -29.8)  ben/har 0.000/0.031 0.000/0.000 0.000/0.000 0.000/0.022
+  A2|log|R4        Pro 0.438  Verified  0.688  Verified  0.292  DeepSWE 0.328  | mean 0.436 (-4.3 pp vs ref; worst -29.8)  ben/har 0.016/0.023 0.000/0.000 0.000/0.000 0.000/0.023
+  A2|log|R6        Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.262  | mean 0.399 (-8.1 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.016
+  A2|sqrt|R1       Pro 0.424  Verified  0.594  Verified  0.500  DeepSWE 0.311  | mean 0.457 (-2.2 pp vs ref; worst -8.9)  ben/har 0.008/0.026 0.000/0.000 0.000/0.000 0.000/0.029
+  A2|sqrt|R3       Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.220  | mean 0.388 (-9.1 pp vs ref; worst -29.8)  ben/har 0.000/0.031 0.000/0.000 0.000/0.000 0.000/0.027
+  A2|sqrt|R4       Pro 0.438  Verified  0.688  Verified  0.292  DeepSWE 0.323  | mean 0.435 (-4.5 pp vs ref; worst -29.8)  ben/har 0.016/0.023 0.000/0.000 0.000/0.000 0.000/0.029
+  A2|sqrt|R6       Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.249  | mean 0.396 (-8.4 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.029
+  A3|cap|R1        Pro 0.340  Verified  0.594  Verified  0.500  DeepSWE 0.314  | mean 0.437 (-4.3 pp vs ref; worst -8.9)  ben/har 0.055/0.158 0.000/0.000 0.000/0.000 0.029/0.055
+  A3|cap|R3        Pro 0.326  Verified  0.688  Verified  0.292  DeepSWE 0.254  | mean 0.390 (-9.0 pp vs ref; worst -29.8)  ben/har 0.095/0.155 0.000/0.000 0.000/0.000 0.042/0.035
+  A3|cap|R4        Pro 0.314  Verified  0.688  Verified  0.292  DeepSWE 0.307  | mean 0.400 (-7.9 pp vs ref; worst -29.8)  ben/har 0.035/0.167 0.000/0.000 0.000/0.000 0.018/0.062
+  A3|cap|R6        Pro 0.333  Verified  0.688  Verified  0.292  DeepSWE 0.272  | mean 0.396 (-8.3 pp vs ref; worst -29.8)  ben/har 0.085/0.129 0.000/0.000 0.000/0.000 0.026/0.031
+  A3|log|R1        Pro 0.396  Verified  0.594  Verified  0.500  DeepSWE 0.319  | mean 0.452 (-2.7 pp vs ref; worst -8.9)  ben/har 0.000/0.047 0.000/0.000 0.000/0.000 0.008/0.029
+  A3|log|R3        Pro 0.370  Verified  0.688  Verified  0.292  DeepSWE 0.230  | mean 0.395 (-8.5 pp vs ref; worst -29.8)  ben/har 0.008/0.023 0.000/0.000 0.000/0.000 0.008/0.025
+  A3|log|R4        Pro 0.383  Verified  0.688  Verified  0.292  DeepSWE 0.339  | mean 0.425 (-5.4 pp vs ref; worst -29.8)  ben/har 0.000/0.062 0.000/0.000 0.000/0.000 0.008/0.021
+  A3|log|R6        Pro 0.385  Verified  0.688  Verified  0.292  DeepSWE 0.264  | mean 0.407 (-7.2 pp vs ref; worst -29.8)  ben/har 0.023/0.016 0.000/0.000 0.000/0.000 0.008/0.021
+  A3|sqrt|R1       Pro 0.396  Verified  0.594  Verified  0.500  DeepSWE 0.319  | mean 0.452 (-2.7 pp vs ref; worst -8.9)  ben/har 0.000/0.047 0.000/0.000 0.000/0.000 0.008/0.029
+  A3|sqrt|R3       Pro 0.370  Verified  0.688  Verified  0.292  DeepSWE 0.230  | mean 0.395 (-8.5 pp vs ref; worst -29.8)  ben/har 0.008/0.023 0.000/0.000 0.000/0.000 0.008/0.025
+  A3|sqrt|R4       Pro 0.383  Verified  0.688  Verified  0.292  DeepSWE 0.339  | mean 0.425 (-5.4 pp vs ref; worst -29.8)  ben/har 0.000/0.062 0.000/0.000 0.000/0.000 0.008/0.021
+  A3|sqrt|R6       Pro 0.370  Verified  0.688  Verified  0.292  DeepSWE 0.264  | mean 0.403 (-7.6 pp vs ref; worst -29.8)  ben/har 0.008/0.016 0.000/0.000 0.000/0.000 0.008/0.021
+
+# A3: group-level oracles under R3 (labels; diagnostic)
+  Pro             R3 0.385  G2x 0.745  G2g(A1) 0.737  G2g(A2) 0.637  G4g 0.934  share of G2x-R3 recovered by G2g(A1) 98%; decision units per pool: units 12.2, A1 groups 5.0, A2 groups 4.1
+  Verified dev    R3 0.688  G2x 0.688  G2g(A1) 0.688  G2g(A2) 0.688  G4g 0.719  share of G2x-R3 recovered by G2g(A1) nan%; decision units per pool: units 0.9, A1 groups 0.5, A2 groups 0.5
+  Verified fresh  R3 0.292  G2x 0.354  G2g(A1) 0.354  G2g(A2) 0.292  G4g 0.417  share of G2x-R3 recovered by G2g(A1) 100%; decision units per pool: units 3.0, A1 groups 0.8, A2 groups 0.6
+  DeepSWE         R3 0.247  G2x 0.398  G2g(A1) 0.395  G2g(A2) 0.391  G4g 0.656  share of G2x-R3 recovered by G2g(A1) 97%; decision units per pool: units 9.5, A1 groups 3.2, A2 groups 2.6
+
+# A4: Pro recomposition (same tasks): headroom by k
+  k=1 (n=6): B*=R4 0.521; R3 0.438; H_E +31.6  H_F +8.7  H_J +36.1 pp; G2x-G1s +9.4 pp; Jaccard(G2x, G3 improved pools) 0.62
+  k=2 (n=6): B*=R4 0.757; R3 0.743; H_E +16.0  H_F +9.7  H_J +19.4 pp; G2x-G1s +6.3 pp; Jaccard(G2x, G3 improved pools) 0.80
+  k=3 (n=6): B*=R3 0.792; R3 0.792; H_E +13.9  H_F +8.3  H_J +19.8 pp; G2x-G1s +3.5 pp; Jaccard(G2x, G3 improved pools) 0.75
+  (H_F - H_E) k=3 minus k=1: +17.4 pp [-3.5, +35.8]; monotone True; Jaccard decreasing False -> composition shifts the bottleneck: False
+
+# A5: simple adaptive fusion (accuracy)
+  R1  Pro 0.443  Verified  0.594  Verified  0.500  DeepSWE 0.340  | mean 0.469 (-1.0 pp vs R4; worst -8.9)
+  R2  Pro 0.339  Verified  0.625  Verified  0.229  DeepSWE 0.285  | mean 0.369 (-11.0 pp vs R4; worst -36.0)
+  R3  Pro 0.385  Verified  0.688  Verified  0.292  DeepSWE 0.247  | mean 0.403 (-7.7 pp vs R4; worst -29.8)
+  R4  Pro 0.445  Verified  0.688  Verified  0.292  DeepSWE 0.352  | mean 0.444 (-3.6 pp vs R4; worst -29.8)
+  F4  Pro 0.430  Verified  0.625  Verified  0.292  DeepSWE 0.365  | mean 0.428 (-5.2 pp vs R4; worst -29.8)
+  F5  Pro 0.385  Verified  0.688  Verified  0.292  DeepSWE 0.247  | mean 0.403 (-7.7 pp vs R4; worst -29.8)
+  F6  Pro 0.461  Verified  0.625  Verified  0.292  DeepSWE 0.352  | mean 0.432 (-4.7 pp vs R4; worst -29.8)
+  F7  Pro 0.569  Verified  0.737  Verified  0.740  DeepSWE 0.552  | mean 0.650 (+17.0 pp vs R4; worst +13.1)

@@ -1,0 +1,92 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.2.1, pluggy-1.6.0
+rootdir: /app, configfile: pyproject.toml
+plugins: rerunfailures-15.1, anyio-3.7.1, asyncio-0.20.3
+asyncio: mode=Mode.STRICT
+collected 8 items
+
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRF [ 50%]
+RRRFRRRFRRRFR                                                            [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+______________ TestObligateNogrM4.test_100_field_with_880_linkage ______________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:58: in test_100_field_with_880_linkage
+    record = make_marc_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:21: in make_marc_record
+    return MarcXml(root)
+openlibrary/catalog/marc/marc_xml.py:99: in __init__
+    assert record.tag == record_tag
+E   AssertionError
+______________ TestObligateNogrM4.test_700_field_with_880_linkage ______________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:101: in test_700_field_with_880_linkage
+    record = make_marc_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:21: in make_marc_record
+    return MarcXml(root)
+openlibrary/catalog/marc/marc_xml.py:99: in __init__
+    assert record.tag == record_tag
+E   AssertionError
+______________ TestObligateNogrM4.test_720_field_with_880_linkage ______________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:134: in test_720_field_with_880_linkage
+    record = make_marc_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:21: in make_marc_record
+    return MarcXml(root)
+openlibrary/catalog/marc/marc_xml.py:99: in __init__
+    assert record.tag == record_tag
+E   AssertionError
+_________ TestObligateNogrM4.test_multiple_880_linkages_for_same_field _________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:176: in test_multiple_880_linkages_for_same_field
+    record = make_marc_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:21: in make_marc_record
+    return MarcXml(root)
+openlibrary/catalog/marc/marc_xml.py:99: in __init__
+    assert record.tag == record_tag
+E   AssertionError
+_____________ TestObligateNogrM4.test_880_with_multiple_subfields ______________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:211: in test_880_with_multiple_subfields
+    record = make_marc_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:21: in make_marc_record
+    return MarcXml(root)
+openlibrary/catalog/marc/marc_xml.py:99: in __init__
+    assert record.tag == record_tag
+E   AssertionError
+__________ TestObligateNogrM4.test_880_with_separators_and_whitespace __________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:242: in test_880_with_separators_and_whitespace
+    record = make_marc_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:21: in make_marc_record
+    return MarcXml(root)
+openlibrary/catalog/marc/marc_xml.py:99: in __init__
+    assert record.tag == record_tag
+E   AssertionError
+___ TestObligateNogrM4.test_no_880_linkage_should_not_create_alternate_names ___
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:264: in test_no_880_linkage_should_not_create_alternate_names
+    record = make_marc_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:21: in make_marc_record
+    return MarcXml(root)
+openlibrary/catalog/marc/marc_xml.py:99: in __init__
+    assert record.tag == record_tag
+E   AssertionError
+__________ TestObligateNogrM4.test_110_field_unaffected_by_880_logic ___________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:297: in test_110_field_unaffected_by_880_logic
+    record = make_marc_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:21: in make_marc_record
+    return MarcXml(root)
+openlibrary/catalog/marc/marc_xml.py:99: in __init__
+    assert record.tag == record_tag
+E   AssertionError
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_100_field_with_880_linkage
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_700_field_with_880_linkage
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_720_field_with_880_linkage
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_multiple_880_linkages_for_same_field
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_880_with_multiple_subfields
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_880_with_separators_and_whitespace
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_no_880_linkage_should_not_create_alternate_names
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_110_field_unaffected_by_880_logic
+==================== 8 failed, 1 warning, 24 rerun in 0.18s ====================

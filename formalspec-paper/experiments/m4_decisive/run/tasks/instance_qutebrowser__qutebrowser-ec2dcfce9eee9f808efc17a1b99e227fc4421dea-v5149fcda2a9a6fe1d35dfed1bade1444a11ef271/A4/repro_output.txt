@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.1.2, pluggy-1.0.0
+benchmark: 3.4.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.7 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+backend: QtWebEngine 5.15.2, based on Chromium 83.0.4103.122 (from ELF)
+rootdir: /app, configfile: pytest.ini
+plugins: xdist-2.5.0, anyio-4.10.0, rerunfailures-10.2, mock-3.8.2, benchmark-3.4.1, xvfb-2.0.0, repeat-0.9.1, cov-3.0.0, instafail-0.4.2, hypothesis-6.54.1, forked-1.4.0, qt-4.1.0, bdd-6.0.1
+collected 8 items
+
+tests/unit/utils/test_obligate_m4.py ..RRRF
+
+_________ TestObligateM4.test_O03_js_log_to_ui_helper_function_exists __________
+tests/unit/utils/test_obligate_m4.py:137: in test_O03_js_log_to_ui_helper_function_exists
+    from qutebrowser.browser.shared import _js_log_to_ui
+E   ImportError: cannot import name '_js_log_to_ui' from 'qutebrowser.browser.shared' (/app/qutebrowser/browser/shared.py)
+
+tests/unit/utils/test_obligate_m4.py ..RRRF
+
+______ TestObligateM4.test_O06_javascript_log_message_calls_js_log_to_ui _______
+tests/unit/utils/test_obligate_m4.py:239: in test_O06_javascript_log_message_calls_js_log_to_ui
+    mock_js_log_to_ui = mocker.patch('qutebrowser.browser.shared._js_log_to_ui')
+/usr/local/lib/python3.11/site-packages/pytest_mock/plugin.py:392: in __call__
+    return self._start_patch(
+/usr/local/lib/python3.11/site-packages/pytest_mock/plugin.py:201: in _start_patch
+    mocked = p.start()  # type: unittest.mock.MagicMock
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'qutebrowser.browser.shared' from '/app/qutebrowser/browser/shared.py'> does not have the attribute '_js_log_to_ui'
+
+tests/unit/utils/test_obligate_m4.py .R                                  [100%]R [100%]R [100%]F
+
+_____________ TestObligateM4.test_O04_exclusion_matching_behavior ______________
+tests/unit/utils/test_obligate_m4.py:292: in test_O04_exclusion_matching_behavior
+    mock_js_log_to_ui = mocker.patch('qutebrowser.browser.shared._js_log_to_ui')
+/usr/local/lib/python3.11/site-packages/pytest_mock/plugin.py:392: in __call__
+    return self._start_patch(
+/usr/local/lib/python3.11/site-packages/pytest_mock/plugin.py:201: in _start_patch
+    mocked = p.start()  # type: unittest.mock.MagicMock
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'qutebrowser.browser.shared' from '/app/qutebrowser/browser/shared.py'> does not have the attribute '_js_log_to_ui'
+                                                                         [100%]
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O01_excludes_setting_exists
+PASSED tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O02_levels_setting_used_for_eligibility
+PASSED tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O04_filtering_logic_order
+PASSED tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O05_message_format_for_ui_display
+PASSED tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O01_excludes_setting_type_validation
+FAILED tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O03_js_log_to_ui_helper_function_exists
+FAILED tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O06_javascript_log_message_calls_js_log_to_ui
+FAILED tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O04_exclusion_matching_behavior
+===================== 3 failed, 5 passed, 9 rerun in 0.43s =====================
+Unable to find image 'jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-ec2dcfce9eee9f808efc17a1b99e227fc4421dea-v5149fcda2a9a6fe1d35dfed1bade1444a11ef' locally
+qutebrowser.qutebrowser-qutebrowser__qutebrowser-ec2dcfce9eee9f808efc17a1b99e227fc4421dea-v5149fcda2a9a6fe1d35dfed1bade1444a11ef: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+91e6593878cc: Already exists
+c229bae17638: Already exists
+befce1679853: Already exists
+ec7ec98eb2d1: Already exists
+4f4fb700ef54: Already exists
+7ecba7bcb102: Already exists
+fb251038a586: Already exists
+2e01a5b5313e: Already exists
+16f9c04eae0a: Pulling fs layer
+7decff580244: Pulling fs layer
+a14459701897: Pulling fs layer
+81b715c0968c: Pulling fs layer
+db7e9adf6348: Pulling fs layer
+e05a612361ca: Pulling fs layer
+81b715c0968c: Waiting
+e05a612361ca: Waiting
+db7e9adf6348: Waiting
+16f9c04eae0a: Verifying Checksum
+16f9c04eae0a: Download complete
+7decff580244: Verifying Checksum
+7decff580244: Download complete
+a14459701897: Verifying Checksum
+a14459701897: Download complete
+81b715c0968c: Download complete
+db7e9adf6348: Verifying Checksum
+db7e9adf6348: Download complete
+16f9c04eae0a: Pull complete
+7decff580244: Pull complete
+a14459701897: Pull complete
+e05a612361ca: Download complete
+81b715c0968c: Pull complete
+db7e9adf6348: Pull complete
+e05a612361ca: Pull complete
+Digest: sha256:0da6f59abd4c66f15f805c4bb50007121ae5a1158780edd2fc743d03a736dde7
+Status: Downloaded newer image for jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-ec2dcfce9eee9f808efc17a1b99e227fc4421dea-v5149fcda2a9a6fe1d35dfed1bade1444a11ef

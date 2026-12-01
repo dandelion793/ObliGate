@@ -1,0 +1,71 @@
+{
+  "change_type": "R3",
+  "semantic_intent": "Introduce configurable multipart encoding for URI module's form-multipart payloads, enabling 'base64' (default) and '7or8bit' encodings via set_multipart_encoding and respecting multipart_encoding per-file in prepare_multipart.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "prepare_multipart always base64-encodes file-backed parts, with no way to use 7bit/8bit transfer encoding required by OpenSearch.",
+      "trigger": "A file mapping includes 'multipart_encoding': '7or8bit' or omits 'multipart_encoding' (should default to 'base64').",
+      "expected_behavior": "For file-backed parts (i.e., those with 'filename'), apply the encoder returned by set_multipart_encoding(multipart_encoding or 'base64'); for content-backed parts, leave payload unencoded and omit Content-Transfer-Encoding header.",
+      "must_not_break": [
+        "The exact byte-for-byte output of prepare_multipart for identical inputs must remain unchanged when no multipart_encoding is specified",
+        "Parts supplied via 'content' must retain their current unencoded behavior and lack Content-Transfer-Encoding"
+      ]
+    },
+    {
+      "bad_behavior": "No mechanism exists to register or resolve multipart encoding strategies; callers cannot opt into '7or8bit'.",
+      "trigger": "Calling set_multipart_encoding('7or8bit') or set_multipart_encoding('base64').",
+      "expected_behavior": "set_multipart_encoding returns a callable that mutates an email.message.Message in-place: sets Content-Transfer-Encoding and optionally encodes payload per spec.",
+      "must_not_break": [
+        "set_multipart_encoding('base64') must behave identically to current base64 logic in prepare_multipart",
+        "Calling set_multipart_encoding with unsupported string (e.g., 'quopri') must raise ValueError unchanged"
+      ]
+    }
+  ],
+  "root_files": [
+    "lib/ansible/module_utils/urls.py"
+  ],
+  "target_edits": [
+    {
+      "file": "lib/ansible/module_utils/urls.py",
+      "function": "prepare_multipart",
+      "action": "modify",
+      "description": "Modify prepare_multipart to read 'multipart_encoding' from each file mapping, default to 'base64', and apply the encoder returned by set_multipart_encoding; ensure Content-Transfer-Encoding appears before Content-Type and Content-Disposition for file-backed parts.",
+      "implementation_hint": "# At top of function, import email.mime.base, email.encoders, and email.utils if not already present\n# Before loop over fields, define default_encoder = set_multipart_encoding('base64')\n# Inside loop, for each value that is a dict and has 'filename':\n#   encoding = value.get('multipart_encoding', 'base64')\n#   try:\n#       encoder_fn = set_multipart_encoding(encoding)\n#   except ValueError as e:\n#       raise e  # propagate unchanged\n#   if 'filename' in value:\n#       with open(value['filename'], 'rb') as f:\n#           data = f.read()\n#       part = email.mime.base.MIMEBase('application', 'octet-stream')\n#       part.set_payload(data)\n#       encoder_fn(part)  # mutate in-place\n#       part.add_header('Content-Disposition', 'form-data', name=field, filename=os.path.basename(value['filename']))\n#       if 'mime_type' in value:\n#           part.add_header('Content-Type', value['mime_type'])\n#       # Ensure headers are ordered: Content-Transfer-Encoding first, then Content-Type, then Content-Disposition\n#       # (reorder headers manually if needed using _headers list or by setting in order)\n#   elif 'content' in value:\n#       # same as before: use MIMEText or similar, no encoding, no Content-Transfer-Encoding header",
+      "suspicious_spans": [
+        {
+          "function": "prepare_multipart",
+          "short_name": "prepare_multipart",
+          "owner": "",
+          "decl_start": 1007,
+          "decl_end": 1102,
+          "start": 1007,
+          "end": 1007
+        },
+        {
+          "function": "prepare_multipart",
+          "short_name": "prepare_multipart",
+          "owner": "",
+          "decl_start": 1007,
+          "decl_end": 1102,
+          "start": 1034,
+          "end": 1034
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "consistency_rules": [
+    "The encoder returned by set_multipart_encoding('base64') must set Content-Transfer-Encoding='base64' and call email.encoders.encode_base64 on the message payload.",
+    "The encoder returned by set_multipart_encoding('7or8bit') must set Content-Transfer-Encoding='7bit' if payload is pure ASCII bytes, else '8bit', and must NOT encode the payload.",
+    "set_multipart_encoding must raise ValueError with message containing the unsupported encoding string when given any string other than 'base64' or '7or8bit'.",
+    "For all file-backed parts, the final serialized part must have headers in strict order: Content-Transfer-Encoding, Content-Type, Content-Disposition."
+  ],
+  "classification": {
+    "primary": "R3",
+    "summary": "The URI module lacks control over multipart encoding type, causing OpenSearch upload failures; the fix introduces a configurable multipart encoding mechanism via set_multipart_encoding and supports 'base64' and '7or8bit' encodings in prepare_multipart.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "## Title: No option to control multipart encoding type in URI module\n\n\n### Description\nWhen using the URI module with form-multipart, the multipart body payload is always encoded as base64 without any option to change this encoding. Some platforms don't correctly handle base64-encoded multipart data. When uploading to OpenSearch using form-multipart, the operation fails because OpenSearch can't properly process base64-encoded content. The same upload works with curl.",
+  "requirements": "- The `prepare_multipart` function must support a `multipart_encoding` key in each file's mapping value that specifies the encoding type for that file.\n\n- When a file's mapping value does not include `multipart_encoding`, `prepare_multipart` must encode that file using `'base64'`.\n\n- The implementation must create a `set_multipart_encoding` function that maps encoding type strings to encoder functions.\n\n- The `set_multipart_encoding` function must support `'base64'` and `'7or8bit'` as valid encoding types.\n\n- The `set_multipart_encoding` function must raise a `ValueError` when called with an unsupported encoding type.\n\n- Encoding (default base64, or multipart_encoding) applies only to parts whose data is read from `filename`; parts supplied via `content` remain unencoded as before.\n\n- `set_multipart_encoding` must return a callable that takes a single `Message` (from `email.message`) whose payload has already been set and mutates that message in place; its return value is not used. For `'base64'` the returned callable must set the message's `Content-Transfer-Encoding` header to `base64` and base64-encode the payload; for `'7or8bit'` it must set `Content-Transfer-Encoding` to `7bit` for a pure-ASCII payload and `8bit` otherwise, leaving the payload unencoded.\n\n- For parts whose data is read from `filename`, the emitted headers must appear in the order `Content-Transfer-Encoding`, `Content-Type`, `Content-Disposition`, and the output for such parts under the default encoding must remain byte-for-byte identical to the current output for the same input.\n\n- The `ValueError` for an unsupported `multipart_encoding` must propagate unchanged out of `prepare_multipart`.",
+  "interface_note": "- Path: `lib/ansible/module_utils/urls.py`\n- Name: `set_multipart_encoding`\n- Type: function\n- Input: `encoding: str`\n- Output: `Callable`\n- Description: Returns the encoder function corresponding to the specified encoding type. Supports `'base64'` and `'7or8bit'` encoding types. Raises `ValueError`"
+}

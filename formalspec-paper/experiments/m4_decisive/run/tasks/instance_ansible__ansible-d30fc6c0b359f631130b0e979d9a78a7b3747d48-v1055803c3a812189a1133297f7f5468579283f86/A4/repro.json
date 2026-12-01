@@ -1,0 +1,119 @@
+{
+  "attempt": 2,
+  "test_path": "test/ansible_test/unit/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/galaxy/collection.py"
+    ],
+    "style_test_file": "test/ansible_test/unit/test_diff.py"
+  },
+  "symbol_locations": [
+    "_build_collection_tar: lib/ansible/galaxy/collection.py:1021",
+    "_extract_tar_file: lib/ansible/galaxy/collection.py:1363",
+    "_get_tar_file_member: lib/ansible/galaxy/collection.py:1394",
+    "_tarfile_extract: lib/ansible/galaxy/collection.py:773",
+    "_walk: lib/ansible/galaxy/collection.py:942",
+    "install_artifact: lib/ansible/galaxy/collection.py:253"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Build should preserve internal symlinks: when a collection contains symlinks whose resolved targets are inside the collection tree, `_build_collection_tar` must write symlink entries (directory and file) into the tar with a correct relative `linkname`.\\n\\n- Build should not expand symlinked directories in the manifest: `_walk` must avoid recursing into symlinked directories and the manifest must record only the symlink itself (not its children).\\n\\n- Build should not preserve external symlinks: when a symlink\u2019s resolved target is outside the collection, the built artifact must contain a regular file entry instead of a symlink.\\n\\n- Safe path validation helper: provide `_is_child_path` to determine whether a path (or a symlink target in the context of a link location) is within the collection root; use it in build/extract decisions.\\n\\n- Tar helper APIs must expose the member object: `_tarfile_extract` and `_get_tar_file_member` must return both the `TarInfo` and a readable stream so callers can distinguish symlinks from regular files.\\n\\n- Install must restore symlinks safely: during `install_artifact`, use `_extract_tar_dir` and `_extract_tar_file` so that symlink members in the tar are recreated as symlinks only when their targets resolve within the destination; otherwise they are handled as regular files.\\n\\n\\n\""
+    }
+  ],
+  "test_obligations": {
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_build_preserves_internal_symlinks": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_build_does_not_expand_symlinked_directories": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_build_does_not_preserve_external_symlinks": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_is_child_path_helper": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_tar_helper_apis_expose_member_object": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_install_restores_symlinks_safely": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-d30fc6c0b359f631130b0e979d9a78a7b3747d48-v1055803c3a812189a1133297f7f5468579283f86/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/galaxy/collection.py"
+  ],
+  "regression_changed_symbols": [
+    "_build_collection_tar",
+    "_extract_tar_file",
+    "_get_tar_file_member",
+    "_tarfile_extract",
+    "_walk",
+    "install_artifact"
+  ],
+  "regression_tests": [
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_all",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_no_valid_paths",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_one_invalid_path",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_duplicate",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_invalid_fqcn",
+    "test/units/galaxy/test_collection.py::test_build_collection_no_galaxy_yaml",
+    "test/units/galaxy/test_collection.py::test_build_copy_symlink_target_inside_collection",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_file",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_with_force",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_without_force",
+    "test/units/galaxy/test_collection.py::test_build_ignore_files_and_folders",
+    "test/units/galaxy/test_collection.py::test_build_ignore_older_release_in_root",
+    "test/units/galaxy/test_collection.py::test_build_ignore_patterns",
+    "test/units/galaxy/test_collection.py::test_build_ignore_symlink_target_outside_collection",
+    "test/units/galaxy/test_collection.py::test_build_with_symlink_inside_collection",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI_with_implicit_role",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI_with_role",
+    "test/units/galaxy/test_collection.py::test_consume_file",
+    "test/units/galaxy/test_collection.py::test_consume_file_and_write_contents",
+    "test/units/galaxy/test_collection.py::test_defaults_galaxy_yml[\\nnamespace: namespace\\nname: collection\\nauthors: Jordan\\nversion: 0.1.0\\nreadme: README.md]",
+    "test/units/galaxy/test_collection.py::test_download_file",
+    "test/units/galaxy/test_collection.py::test_download_file_hash_mismatch",
+    "test/units/galaxy/test_collection.py::test_execute_verify",
+    "test/units/galaxy/test_collection.py::test_execute_verify_with_defaults",
+    "test/units/galaxy/test_collection.py::test_find_existing_collections",
+    "test/units/galaxy/test_collection.py::test_galaxy_yml_list_value[\\nnamespace: namespace\\nname: collection\\nauthors: Jordan\\nversion: 0.1.0\\nreadme: README.md\\nlicense: MIT]",
+    "test/units/galaxy/test_collection.py::test_galaxy_yml_list_value[\\nnamespace: namespace\\nname: collection\\nauthors: Jordan\\nversion: 0.1.0\\nreadme: README.md\\nlicense:\\n- MIT]",
+    "test/units/galaxy/test_collection.py::test_get_json_from_tar_file"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_all",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_no_valid_paths",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_one_invalid_path",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_duplicate",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_invalid_fqcn",
+    "test/units/galaxy/test_collection.py::test_build_collection_no_galaxy_yaml",
+    "test/units/galaxy/test_collection.py::test_build_copy_symlink_target_inside_collection",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_file",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_with_force",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_without_force",
+    "test/units/galaxy/test_collection.py::test_build_ignore_files_and_folders",
+    "test/units/galaxy/test_collection.py::test_build_ignore_older_release_in_root",
+    "test/units/galaxy/test_collection.py::test_build_ignore_patterns",
+    "test/units/galaxy/test_collection.py::test_build_ignore_symlink_target_outside_collection",
+    "test/units/galaxy/test_collection.py::test_build_with_symlink_inside_collection",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI_with_implicit_role",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI_with_role",
+    "test/units/galaxy/test_collection.py::test_consume_file",
+    "test/units/galaxy/test_collection.py::test_consume_file_and_write_contents",
+    "test/units/galaxy/test_collection.py::test_defaults_galaxy_yml[\\nnamespace: namespace\\nname: collection\\nauthors: Jordan\\nversion: 0.1.0\\nreadme: README.md]",
+    "test/units/galaxy/test_collection.py::test_download_file",
+    "test/units/galaxy/test_collection.py::test_download_file_hash_mismatch",
+    "test/units/galaxy/test_collection.py::test_execute_verify",
+    "test/units/galaxy/test_collection.py::test_execute_verify_with_defaults",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_invalid_hash",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_missing_member",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_missing_parent_dir",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_outside_dir"
+  ],
+  "tokens": {
+    "prompt_tokens": 12572,
+    "completion_tokens": 4952,
+    "total_tokens": 17524
+  }
+}

@@ -1,0 +1,105 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-6.2.5, py-1.11.0, pluggy-1.0.0
+rootdir: /app
+plugins: mock-3.6.1, anyio-4.10.0, rerunfailures-10.2
+collected 7 items
+
+test/units/modules/test_obligate_s2_m4.py RRRFRRRFRRRFRRRFRRRFRRRFR      [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestIptablesChainManagement.test_chain_management_absent_deletes_chain_when_empty _
+test/units/modules/test_obligate_s2_m4.py:105: in test_chain_management_absent_deletes_chain_when_empty
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: in_interface, set_dscp_mark, set_counters, rule_num, chain, policy, destination, set_dscp_mark_class, gateway, ip_version, fragment, log_level, goto, log_prefix, match_set_flags, out_interface, dst_range, source_port, tcp_flags, uid_owner, state, gid_owner, to_ports, limit, jump, match, to_source, comment, reject_with, action, flush, table, destination_ports, src_range, ctstate, destination_port, source, to_destination, wait, protocol, syn, match_set, limit_burst, icmp_type.', 'failed': True}
+_ TestIptablesChainManagement.test_chain_management_absent_noop_when_chain_does_not_exist _
+test/units/modules/test_obligate_s2_m4.py:127: in test_chain_management_absent_noop_when_chain_does_not_exist
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: in_interface, set_dscp_mark, set_counters, rule_num, chain, policy, destination, set_dscp_mark_class, gateway, ip_version, fragment, log_level, goto, log_prefix, match_set_flags, out_interface, dst_range, source_port, tcp_flags, uid_owner, state, gid_owner, to_ports, limit, jump, match, to_source, comment, reject_with, action, flush, table, destination_ports, src_range, ctstate, destination_port, source, to_destination, wait, protocol, syn, match_set, limit_burst, icmp_type.', 'failed': True}
+_____ TestIptablesChainManagement.test_chain_management_check_mode_create ______
+test/units/modules/test_obligate_s2_m4.py:148: in test_chain_management_check_mode_create
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: in_interface, set_dscp_mark, set_counters, rule_num, chain, policy, destination, set_dscp_mark_class, gateway, ip_version, fragment, log_level, goto, log_prefix, match_set_flags, out_interface, dst_range, source_port, tcp_flags, uid_owner, state, gid_owner, to_ports, limit, jump, match, to_source, comment, reject_with, action, flush, table, destination_ports, src_range, ctstate, destination_port, source, to_destination, wait, protocol, syn, match_set, limit_burst, icmp_type.', 'failed': True}
+_____ TestIptablesChainManagement.test_chain_management_check_mode_delete ______
+test/units/modules/test_obligate_s2_m4.py:172: in test_chain_management_check_mode_delete
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: in_interface, set_dscp_mark, set_counters, rule_num, chain, policy, destination, set_dscp_mark_class, gateway, ip_version, fragment, log_level, goto, log_prefix, match_set_flags, out_interface, dst_range, source_port, tcp_flags, uid_owner, state, gid_owner, to_ports, limit, jump, match, to_source, comment, reject_with, action, flush, table, destination_ports, src_range, ctstate, destination_port, source, to_destination, wait, protocol, syn, match_set, limit_burst, icmp_type.', 'failed': True}
+__ TestIptablesChainManagement.test_chain_management_parameter_default_false ___
+lib/ansible/module_utils/basic.py:2021: in run_command
+    cmd = subprocess.Popen(args, **kwargs)
+/usr/local/lib/python3.11/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/local/lib/python3.11/subprocess.py:1955: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: b'/sbin/iptables'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/test_obligate_s2_m4.py:39: in test_chain_management_parameter_default_false
+    iptables.main()
+lib/ansible/modules/iptables.py:838: in main
+    rule_is_present = check_present(iptables_path, module, module.params)
+lib/ansible/modules/iptables.py:673: in check_present
+    rc, _, __ = module.run_command(cmd, check_rc=False)
+lib/ansible/module_utils/basic.py:2089: in run_command
+    self.fail_json(rc=e.errno, stdout=b'', stderr=b'', msg=to_native(e), cmd=self._clean_args(args))
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'rc': 2, 'stdout': b'', 'stderr': b'', 'msg': "[Errno 2] No such file or directory: b'/sbin/iptables'", 'cmd': '/sbin/iptables -t filter -C WHITELIST', 'failed': True}
+
+During handling of the above exception, another exception occurred:
+test/units/modules/test_obligate_s2_m4.py:41: in test_chain_management_parameter_default_false
+    self.fail(f"Module failed with default chain_management parameter: {e}")
+E   AssertionError: Module failed with default chain_management parameter: {'rc': 2, 'stdout': b'', 'stderr': b'', 'msg': "[Errno 2] No such file or directory: b'/sbin/iptables'", 'cmd': '/sbin/iptables -t filter -C WHITELIST', 'failed': True}
+_ TestIptablesChainManagement.test_chain_management_present_creates_chain_when_absent _
+test/units/modules/test_obligate_s2_m4.py:58: in test_chain_management_present_creates_chain_when_absent
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: in_interface, set_dscp_mark, set_counters, rule_num, chain, policy, destination, set_dscp_mark_class, gateway, ip_version, fragment, log_level, goto, log_prefix, match_set_flags, out_interface, dst_range, source_port, tcp_flags, uid_owner, state, gid_owner, to_ports, limit, jump, match, to_source, comment, reject_with, action, flush, table, destination_ports, src_range, ctstate, destination_port, source, to_destination, wait, protocol, syn, match_set, limit_burst, icmp_type.', 'failed': True}
+_ TestIptablesChainManagement.test_chain_management_present_noop_when_chain_exists _
+test/units/modules/test_obligate_s2_m4.py:81: in test_chain_management_present_noop_when_chain_exists
+    iptables.main()
+lib/ansible/modules/iptables.py:720: in main
+    module = AnsibleModule(
+lib/ansible/module_utils/basic.py:517: in __init__
+    self.fail_json(msg=msg)
+test/units/modules/utils.py:38: in fail_json
+    raise AnsibleFailJson(kwargs)
+E   units.modules.utils.AnsibleFailJson: {'msg': 'Unsupported parameters for (basic.py) module: chain_management. Supported parameters include: in_interface, set_dscp_mark, set_counters, rule_num, chain, policy, destination, set_dscp_mark_class, gateway, ip_version, fragment, log_level, goto, log_prefix, match_set_flags, out_interface, dst_range, source_port, tcp_flags, uid_owner, state, gid_owner, to_ports, limit, jump, match, to_source, comment, reject_with, action, flush, table, destination_ports, src_range, ctstate, destination_port, source, to_destination, wait, protocol, syn, match_set, limit_burst, icmp_type.', 'failed': True}
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/test_obligate_s2_m4.py::TestIptablesChainManagement::test_chain_management_absent_deletes_chain_when_empty
+FAILED test/units/modules/test_obligate_s2_m4.py::TestIptablesChainManagement::test_chain_management_absent_noop_when_chain_does_not_exist
+FAILED test/units/modules/test_obligate_s2_m4.py::TestIptablesChainManagement::test_chain_management_check_mode_create
+FAILED test/units/modules/test_obligate_s2_m4.py::TestIptablesChainManagement::test_chain_management_check_mode_delete
+FAILED test/units/modules/test_obligate_s2_m4.py::TestIptablesChainManagement::test_chain_management_parameter_default_false
+FAILED test/units/modules/test_obligate_s2_m4.py::TestIptablesChainManagement::test_chain_management_present_creates_chain_when_absent
+FAILED test/units/modules/test_obligate_s2_m4.py::TestIptablesChainManagement::test_chain_management_present_noop_when_chain_exists
+========================= 7 failed, 21 rerun in 0.82s ==========================

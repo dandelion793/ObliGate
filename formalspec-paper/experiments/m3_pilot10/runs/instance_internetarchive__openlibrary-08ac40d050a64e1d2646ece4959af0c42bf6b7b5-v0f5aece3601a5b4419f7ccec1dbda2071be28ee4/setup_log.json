@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard 1e32ae3ec085dc3ab8611b88b56baf6354fa0762",
+    "returncode": 0,
+    "stdout": "HEAD is now at 1e32ae3ec Merge pull request #10709 from scottbarnes/must-log-in-to-use-batch-imports\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q 1e32ae3ec085dc3ab8611b88b56baf6354fa0762",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:23: trailing whitespace.\n    \n/output/repro.patch:26: trailing whitespace.\n    \n/output/repro.patch:32: trailing whitespace.\n    \n/output/repro.patch:35: trailing whitespace.\n    \n/output/repro.patch:42: trailing whitespace.\n    \nwarning: squelched 28 whitespace errors\nwarning: 33 lines add whitespace errors.\n"
+  }
+]

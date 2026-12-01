@@ -1,0 +1,88 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/mainwindow/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/browsertab.py",
+      "qutebrowser/mainwindow/tabbedbrowser.py",
+      "qutebrowser/mainwindow/tabwidget.py",
+      "qutebrowser/mainwindow/tabbedbrowser.py"
+    ],
+    "style_test_file": "tests/unit/mainwindow/test_tabbedbrowser.py"
+  },
+  "symbol_locations": [
+    "AbstractTab: qutebrowser/browser/browsertab.py:882",
+    "TabWidget: qutebrowser/mainwindow/tabwidget.py:40",
+    "TabbedBrowser: qutebrowser/mainwindow/tabbedbrowser.py:143"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `AbstractTab` class must emit a public signal whenever its pinned state changes (`pinned_changed: bool`), so that any interested component can react without needing to know which container holds the tab."
+    },
+    {
+      "id": "O02",
+      "text": "All logic that toggles a tab\u2019s pinned status must be refactored to use the tab\u2019s own notification mechanism rather than invoking pin-setting on the container, ensuring that tabs opened or restored outside of the original browser context can still be pinned correctly."
+    },
+    {
+      "id": "O03",
+      "text": "The `TabbedBrowser` class must listen for tab-level pinned-state notifications and update its visual indicators (such as icons and titles) whenever a tab\u2019s pinned state changes."
+    },
+    {
+      "id": "O04",
+      "text": "The `TabWidget` class must no longer be responsible for managing a tab's pinned state. Any logic related to modifying a tab's pinned status must be delegated to the tab itself to ensure consistency across different contexts."
+    },
+    {
+      "id": "O05",
+      "text": "The `TabWidget` class must validate that a tab exists and is addressable before attempting to update its title or favicon, in order to prevent runtime errors when operating on invalid or non-existent tabs."
+    },
+    {
+      "id": "O06",
+      "text": "When a tab is restored via `:undo` after changing the configuration option `tabs.tabs_are_windows` to `true`, the tab\u2019s pinned status must be restored without errors so that subsequent commands (like showing a message) continue to work correctly."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/mainwindow/test_obligate_m4.py::test_abstracttab_pinned_changed_signal_exists": "O01",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_abstracttab_set_pinned_method_exists": "O02",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_tabbedbrowser_listens_to_pinned_changes_in_connect": "O03",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_tabwidget_set_tab_pinned_removed": "O04",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_tabwidget_validates_tab_before_update": "O05",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_undo_restores_pinned_state_correctly": "O06",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_pinned_changed_signal_emitted": "O01",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_tabbedbrowser_listens_to_pinned_changes": "O03",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_undo_restores_pinned_state_without_error": "O06",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_tabwidget_no_longer_has_set_tab_pinned": "O04",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_tabwidget_validates_tab_existence_before_update": "O05",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_abstracttab_has_set_pinned_method": "O02",
+    "tests/unit/mainwindow/test_obligate_m4.py::test_all_obligations_covered": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 0,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/browsertab.py",
+    "qutebrowser/mainwindow/tabbedbrowser.py",
+    "qutebrowser/mainwindow/tabwidget.py"
+  ],
+  "regression_changed_symbols": [
+    "AbstractTab",
+    "TabWidget",
+    "TabbedBrowser"
+  ],
+  "regression_tests": [
+    "tests/unit/mainwindow/test_tabbedbrowser.py::TestTabDeque::test_size_handling[-1]",
+    "tests/unit/mainwindow/test_tabbedbrowser.py::TestTabDeque::test_size_handling[5]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/mainwindow/test_tabbedbrowser.py::TestTabDeque::test_size_handling[-1]",
+    "tests/unit/mainwindow/test_tabbedbrowser.py::TestTabDeque::test_size_handling[5]"
+  ],
+  "tokens": {
+    "prompt_tokens": 31513,
+    "completion_tokens": 4416,
+    "total_tokens": 35929
+  }
+}

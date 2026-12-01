@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.2.1, pluggy-1.6.0
+rootdir: /app, configfile: pyproject.toml
+plugins: rerunfailures-15.1, anyio-3.7.1, asyncio-0.20.3
+asyncio: mode=Mode.STRICT
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+__ ERROR collecting openlibrary/plugins/upstream/tests/test_leakfree_repro.py __
+ImportError while importing test module '/app/openlibrary/plugins/upstream/tests/test_leakfree_repro.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:2: in <module>
+    from openlibrary.plugins.upstream.utils import get_location_and_publisher, get_colon_only_loc_pub
+E   ImportError: cannot import name 'get_location_and_publisher' from 'openlibrary.plugins.upstream.utils' (/app/openlibrary/plugins/upstream/utils.py)
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+../usr/local/lib/python3.11/site-packages/requests/__init__.py:109
+  /usr/local/lib/python3.11/site-packages/requests/__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (None)/charset_normalizer (2.1.1) doesn't match a supported version!
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR openlibrary/plugins/upstream/tests/test_leakfree_repro.py
+========================= 2 warnings, 1 error in 0.05s =========================

@@ -1,0 +1,1 @@
+{"context": {"source_files": ["requests/models.py", "requests/__init__.py"], "style_test_file": "test_requests.py"}, "symbol_locations": ["data: requests/packages/urllib3/response.py:104", "prepare_auth: requests/models.py:397", "prepare_body: requests/models.py:332", "prepare_content_length: requests/models.py:388"]}

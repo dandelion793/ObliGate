@@ -1,0 +1,18 @@
+{
+  "change_type": "R2",
+  "summary": "Dumping AnsibleUndefined raises a YAML representation error instead of propagating Jinja2's UndefinedError, so the fix must raise UndefinedError directly from represent_undefined.",
+  "affected_functions": [
+    "represent_undefined"
+  ],
+  "affected_classes": [
+    "AnsibleDumper"
+  ],
+  "new_parameters": [],
+  "semantic_keywords": [
+    "AnsibleUndefined",
+    "UndefinedError",
+    "to_yaml",
+    "to_nice_yaml",
+    "jinja2.exceptions"
+  ]
+}

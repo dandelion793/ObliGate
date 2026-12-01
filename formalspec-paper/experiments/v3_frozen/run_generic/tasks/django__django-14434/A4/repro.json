@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/sql/compiler.py", "django/db/models/sql/query.py", "django/db/models/sql/expressions.py", "django/db/models/sql/datastructures.py"], "style_test_file": "tests/admin_changelist/tests.py"}, "symbol_locations": []}

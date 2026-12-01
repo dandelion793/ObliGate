@@ -1,0 +1,36 @@
+diff --git a/lib/ansible/module_utils/common/text/converters.py b/lib/ansible/module_utils/common/text/converters.py
+--- a/lib/ansible/module_utils/common/text/converters.py
++++ b/lib/ansible/module_utils/common/text/converters.py
+@@ -287,7 +287,7 @@
+     if isinstance(d, text_type):
+         return to_bytes(d, encoding=encoding, errors=errors)
+     elif isinstance(d, dict):
+-        return dict(container_to_bytes(o, encoding, errors) for o in iteritems(d))
++        return {container_to_bytes(k, encoding, errors): container_to_bytes(v, encoding, errors) for k, v in iteritems(d)}
+     elif isinstance(d, list):
+         return [container_to_bytes(o, encoding, errors) for o in d]
+     elif isinstance(d, tuple):
+@@ -307,7 +307,7 @@
+         # Warning, can traceback
+         return to_text(d, encoding=encoding, errors=errors)
+     elif isinstance(d, dict):
+-        return dict(container_to_text(o, encoding, errors) for o in iteritems(d))
++        return {container_to_text(k, encoding, errors): container_to_text(v, encoding, errors) for k, v in iteritems(d)}
+     elif isinstance(d, list):
+         return [container_to_text(o, encoding, errors) for o in d]
+     elif isinstance(d, tuple):
+
+diff --git a/lib/ansible/errors/__init__.py b/lib/ansible/errors/__init__.py
+--- a/lib/ansible/errors/__init__.py
++++ b/lib/ansible/errors/__init__.py
+@@ -196,8 +196,8 @@
+                             if (len(middle) > 0 and
+                                     middle[0] in ['"', "'"] and
+                                     middle[-1] in ['"', "'"] and
+-                                    target_line.count("'") > 2 or
+-                                    target_line.count('"') > 2):
++                                    (target_line.count("'") > 2 or
++                                     target_line.count('"') > 2)):
+                                 unbalanced = True
+ 
+                             if match:

@@ -1,0 +1,15 @@
+diff --git a/openlibrary/plugins/upstream/table_of_contents.py b/openlibrary/plugins/upstream/table_of_contents.py
+--- a/openlibrary/plugins/upstream/table_of_contents.py
++++ b/openlibrary/plugins/upstream/table_of_contents.py
+@@ -98,7 +98,10 @@
+         (0, '1.1', 'Apple', None)
+         """
+         RE_LEVEL = web.re_compile(r"(\**)(.*)")
+-        level, text = RE_LEVEL.match(line.strip()).groups()
++        match = RE_LEVEL.match(line.strip())
++        if not match:
++            return TocEntry(level=0, title=line.strip() or None)
++        level, text = match.groups()
+ 
+         if "|" in text:
+             tokens = text.split("|", 2)

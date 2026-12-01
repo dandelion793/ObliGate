@@ -1,0 +1,49 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[task] django__django-11138 generic
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11138 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-12741 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 19}]
+[task] django__django-12741 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13158 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 16}]
+[task] django__django-13158 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 12}]
+[task] django__django-13551 generic
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13551 diff
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 15}]
+[task] matplotlib__matplotlib-22871 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] matplotlib__matplotlib-22871 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] psf__requests-1766 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psf__requests-1766 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pytest-dev__pytest-7490 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pytest-dev__pytest-7490 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] scikit-learn__scikit-learn-14629 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] scikit-learn__scikit-learn-14629 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] sphinx-doc__sphinx-9658 generic
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-9658 diff
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-15875 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-15875 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]

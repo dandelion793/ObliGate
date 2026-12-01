@@ -1,0 +1,197 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.1.2, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.5.0, anyio-4.10.0, rerunfailures-10.2, mock-3.8.2, forked-1.4.0
+collected 19 items
+
+test/units/module_utils/urls/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRR [ 31%]
+FRRRFRRRFRRRFRRRFRRRFsRRRFRRRFsRRRFRRRFRRRFR                             [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_____ TestGzipDecoding.test_O01_gzip_auto_decompression_enabled_by_default _____
+test/units/module_utils/urls/test_obligate_m4.py:100: in test_O01_gzip_auto_decompression_enabled_by_default
+    mock_response = mock_http_response(compressed_content, headers)
+test/units/module_utils/urls/test_obligate_m4.py:76: in mock_http_response
+    response = HTTPResponse(fp)
+/usr/local/lib/python3.11/http/client.py:263: in __init__
+    self.fp = sock.makefile("rb")
+E   AttributeError: '_io.BytesIO' object has no attribute 'makefile'
+______ TestGzipDecoding.test_O02_gzip_compression_preserved_when_disabled ______
+test/units/module_utils/urls/test_obligate_m4.py:118: in test_O02_gzip_compression_preserved_when_disabled
+    mock_response = mock_http_response(compressed_content, headers)
+test/units/module_utils/urls/test_obligate_m4.py:76: in mock_http_response
+    response = HTTPResponse(fp)
+/usr/local/lib/python3.11/http/client.py:263: in __init__
+    self.fp = sock.makefile("rb")
+E   AttributeError: '_io.BytesIO' object has no attribute 'makefile'
+___________ TestGzipDecoding.test_O03_GzipDecodedReader_class_exists ___________
+test/units/module_utils/urls/test_obligate_m4.py:131: in test_O03_GzipDecodedReader_class_exists
+    from ansible.module_utils.urls import GzipDecodedReader
+E   ImportError: cannot import name 'GzipDecodedReader' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+_ TestGzipDecoding.test_O04_MissingModuleError_constructor_accepts_module_parameter _
+test/units/module_utils/urls/test_obligate_m4.py:143: in test_O04_MissingModuleError_constructor_accepts_module_parameter
+    error = MissingModuleError("test message", module="gzip")
+E   TypeError: MissingModuleError.__init__() got an unexpected keyword argument 'module'
+_ TestGzipDecoding.test_O05_Request_constructor_accepts_unredirected_headers_and_decompress _
+test/units/module_utils/urls/test_obligate_m4.py:157: in test_O05_Request_constructor_accepts_unredirected_headers_and_decompress
+    request = Request('http://example.com', decompress=True)
+E   TypeError: Request.__init__() got an unexpected keyword argument 'decompress'
+_ TestGzipDecoding.test_O06_Request_open_method_accepts_unredirected_headers_and_decompress _
+test/units/module_utils/urls/test_obligate_m4.py:173: in test_O06_Request_open_method_accepts_unredirected_headers_and_decompress
+    request = Request('http://example.com', decompress=True)
+E   TypeError: Request.__init__() got an unexpected keyword argument 'decompress'
+________ TestGzipDecoding.test_O07_decompressed_content_fully_readable _________
+test/units/module_utils/urls/test_obligate_m4.py:197: in test_O07_decompressed_content_fully_readable
+    mock_response = mock_http_response(compressed_content, headers)
+test/units/module_utils/urls/test_obligate_m4.py:76: in mock_http_response
+    response = HTTPResponse(fp)
+/usr/local/lib/python3.11/http/client.py:263: in __init__
+    self.fp = sock.makefile("rb")
+E   AttributeError: '_io.BytesIO' object has no attribute 'makefile'
+_ TestGzipDecoding.test_O08_functions_accept_and_propagate_decompress_parameter _
+test/units/module_utils/urls/test_obligate_m4.py:211: in test_O08_functions_accept_and_propagate_decompress_parameter
+    mock_response = mock_http_response(b"test", HTTPMessage())
+test/units/module_utils/urls/test_obligate_m4.py:76: in mock_http_response
+    response = HTTPResponse(fp)
+/usr/local/lib/python3.11/http/client.py:263: in __init__
+    self.fp = sock.makefile("rb")
+E   AttributeError: '_io.BytesIO' object has no attribute 'makefile'
+______ TestGzipDecoding.test_O09_uri_module_exposes_decompress_parameter _______
+test/units/module_utils/urls/test_obligate_m4.py:229: in test_O09_uri_module_exposes_decompress_parameter
+    assert 'decompress' in url_argument_spec
+E   TypeError: argument of type 'function' is not iterable
+____ TestGzipDecoding.test_O10_get_url_module_exposes_decompress_parameter _____
+test/units/module_utils/urls/test_obligate_m4.py:241: in test_O10_get_url_module_exposes_decompress_parameter
+    assert 'decompress' in url_argument_spec
+E   TypeError: argument of type 'function' is not iterable
+________ TestGzipDecoding.test_O11_gzip_unavailable_deprecation_warning ________
+test/units/module_utils/urls/test_obligate_m4.py:250: in test_O11_gzip_unavailable_deprecation_warning
+    with patch('ansible.module_utils.urls.gzip', new=None):
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.module_utils.urls' from '/app/lib/ansible/module_utils/urls.py'> does not have the attribute 'gzip'
+_______ TestGzipDecoding.test_O13_response_header_keys_remain_lowercase ________
+test/units/module_utils/urls/test_obligate_m4.py:291: in test_O13_response_header_keys_remain_lowercase
+    mock_response = mock_http_response(compressed_content, headers)
+test/units/module_utils/urls/test_obligate_m4.py:76: in mock_http_response
+    response = HTTPResponse(fp)
+/usr/local/lib/python3.11/http/client.py:263: in __init__
+    self.fp = sock.makefile("rb")
+E   AttributeError: '_io.BytesIO' object has no attribute 'makefile'
+_____ TestGzipDecoding.test_O14_accept_encoding_header_automatically_added _____
+test/units/module_utils/urls/test_obligate_m4.py:305: in test_O14_accept_encoding_header_automatically_added
+    mock_response = mock_http_response(b"test", HTTPMessage())
+test/units/module_utils/urls/test_obligate_m4.py:76: in mock_http_response
+    response = HTTPResponse(fp)
+/usr/local/lib/python3.11/http/client.py:263: in __init__
+    self.fp = sock.makefile("rb")
+E   AttributeError: '_io.BytesIO' object has no attribute 'makefile'
+_____ TestGzipDecoding.test_O16_gzip_encoded_responses_yield_decoded_bytes _____
+test/units/module_utils/urls/test_obligate_m4.py:352: in test_O16_gzip_encoded_responses_yield_decoded_bytes
+    mock_response = mock_http_response(compressed_content, headers)
+test/units/module_utils/urls/test_obligate_m4.py:76: in mock_http_response
+    response = HTTPResponse(fp)
+/usr/local/lib/python3.11/http/client.py:263: in __init__
+    self.fp = sock.makefile("rb")
+E   AttributeError: '_io.BytesIO' object has no attribute 'makefile'
+______ TestGzipDecoding.test_O17_non_gzip_responses_yield_original_bytes _______
+test/units/module_utils/urls/test_obligate_m4.py:367: in test_O17_non_gzip_responses_yield_original_bytes
+    mock_response = mock_http_response(plain_content, headers)
+test/units/module_utils/urls/test_obligate_m4.py:76: in mock_http_response
+    response = HTTPResponse(fp)
+/usr/local/lib/python3.11/http/client.py:263: in __init__
+    self.fp = sock.makefile("rb")
+E   AttributeError: '_io.BytesIO' object has no attribute 'makefile'
+________ TestGzipDecoding.test_O18_missing_dependency_actionable_error _________
+test/units/module_utils/urls/test_obligate_m4.py:379: in test_O18_missing_dependency_actionable_error
+    with patch('ansible.module_utils.urls.gzip', new=None):
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.module_utils.urls' from '/app/lib/ansible/module_utils/urls.py'> does not have the attribute 'gzip'
+_______ TestGzipDecoding.test_O19_Request_APIs_honor_documented_defaults _______
+test/units/module_utils/urls/test_obligate_m4.py:399: in test_O19_Request_APIs_honor_documented_defaults
+    request = Request('http://example.com')
+lib/ansible/module_utils/urls.py:1251: in __init__
+    raise ValueError("headers must be a dict: %r" % self.headers)
+E   ValueError: headers must be a dict: 'http://example.com'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] test/units/module_utils/urls/test_obligate_m4.py:280: missing_gzip_error not available
+SKIPPED [1] test/units/module_utils/urls/test_obligate_m4.py:344: GzipDecodedReader not available
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O01_gzip_auto_decompression_enabled_by_default
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O02_gzip_compression_preserved_when_disabled
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O03_GzipDecodedReader_class_exists
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O04_MissingModuleError_constructor_accepts_module_parameter
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O05_Request_constructor_accepts_unredirected_headers_and_decompress
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O06_Request_open_method_accepts_unredirected_headers_and_decompress
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O07_decompressed_content_fully_readable
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O08_functions_accept_and_propagate_decompress_parameter
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O09_uri_module_exposes_decompress_parameter
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O10_get_url_module_exposes_decompress_parameter
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O11_gzip_unavailable_deprecation_warning
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O13_response_header_keys_remain_lowercase
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O14_accept_encoding_header_automatically_added
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O16_gzip_encoded_responses_yield_decoded_bytes
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O17_non_gzip_responses_yield_original_bytes
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O18_missing_dependency_actionable_error
+FAILED test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O19_Request_APIs_honor_documented_defaults
+=================== 17 failed, 2 skipped, 51 rerun in 3.12s ====================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-d58e69c82d7edd0583dd8e78d76b075c33c3151e-v173091e2e36d38c978002990795f66cfc0af30ad' locally
+ansible.ansible-ansible__ansible-d58e69c82d7edd0583dd8e78d76b075c33c3151e-v173091e2e36d38c978002990795f66cfc0af30ad: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+91e6593878cc: Already exists
+c229bae17638: Already exists
+befce1679853: Already exists
+12f4a363d8d8: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+d604a11e4b6a: Pulling fs layer
+1d1846d2a9d0: Pulling fs layer
+876318dc158e: Pulling fs layer
+1532c69b8136: Pulling fs layer
+3447283f1652: Pulling fs layer
+38c9f7361272: Pulling fs layer
+de1189303c37: Pulling fs layer
+615abd0fb8ac: Pulling fs layer
+b470777a606a: Pulling fs layer
+1532c69b8136: Waiting
+3447283f1652: Waiting
+38c9f7361272: Waiting
+de1189303c37: Waiting
+615abd0fb8ac: Waiting
+b470777a606a: Waiting
+1d1846d2a9d0: Waiting
+876318dc158e: Waiting
+4f4fb700ef54: Download complete
+12f4a363d8d8: Download complete
+876318dc158e: Verifying Checksum
+876318dc158e: Download complete
+d604a11e4b6a: Verifying Checksum
+d604a11e4b6a: Download complete
+1532c69b8136: Verifying Checksum
+1532c69b8136: Download complete
+3447283f1652: Download complete
+38c9f7361272: Verifying Checksum
+38c9f7361272: Download complete
+1d1846d2a9d0: Verifying Checksum
+1d1846d2a9d0: Download complete
+615abd0fb8ac: Download complete
+12f4a363d8d8: Pull complete
+b470777a606a: Verifying Checksum
+b470777a606a: Download complete
+de1189303c37: Verifying Checksum
+4f4fb700ef54: Pull complete
+d604a11e4b6a: Pull complete
+1d1846d2a9d0: Pull complete
+876318dc158e: Pull complete
+1532c69b8136: Pull complete
+3447283f1652: Pull complete
+38c9f7361272: Pull complete
+de1189303c37: Pull complete
+615abd0fb8ac: Pull complete
+b470777a606a: Pull complete
+Digest: sha256:adebae86f4b8f70015f7f5493f92c1e122acdc5fc47343fb2a2a685a93e4c900
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-d58e69c82d7edd0583dd8e78d76b075c33c3151e-v173091e2e36d38c978002990795f66cfc0af30ad

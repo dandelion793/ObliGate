@@ -1,0 +1,84 @@
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.3.4, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, asyncio-0.25.0, rerunfailures-15.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collected 8 items
+
+openlibrary/catalog/marc/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFR [ 75%]
+RRFRRRFRRRF                                                              [100%]
+
+=================================== FAILURES ===================================
+____ TestObligateM4.test_O01_no_contributions_key_when_100_and_700_present _____
+openlibrary/catalog/marc/tests/test_obligate_m4.py:44: in test_O01_no_contributions_key_when_100_and_700_present
+    assert len(edition['authors']) == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = len([{'birth_date': '1900', 'death_date': '1950', 'entity_type': 'person', 'name': 'Smith, John', ...}])
+______ TestObligateM4.test_O01_no_contributions_key_when_only_700_present ______
+openlibrary/catalog/marc/tests/test_obligate_m4.py:79: in test_O01_no_contributions_key_when_only_700_present
+    assert len(edition['authors']) == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = len([{'entity_type': 'person', 'name': 'Jones, Mary', 'personal_name': 'Jones, Mary', 'role': 'editor'}])
+________ TestObligateM4.test_O01_no_contributions_key_when_no_creators _________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:104: in test_O01_no_contributions_key_when_no_creators
+    assert 'authors' in edition
+E   AssertionError: assert 'authors' in {'title': 'Test title'}
+____________ TestObligateM4.test_O01_role_preserves_trailing_period ____________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:133: in test_O01_role_preserves_trailing_period
+    assert edition['authors'][0]['role'] == 'author.'
+E   AssertionError: assert 'author' == 'author.'
+E     
+E     - author.
+E     ?       -
+E     + author
+____________ TestObligateM4.test_O01_alternate_script_names_via_880 ____________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:163: in test_O01_alternate_script_names_via_880
+    assert author['name'] == 'スミス, ジョン'
+E   AssertionError: assert 'Smith, John' == 'スミス, ジョン'
+E     
+E     - スミス, ジョン
+E     + Smith, John
+________ TestObligateM4.test_O01_personal_name_omitted_when_equals_name ________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:198: in test_O01_personal_name_omitted_when_equals_name
+    assert 'personal_name' not in author
+E   AssertionError: assert 'personal_name' not in {'birth_date': '1900', 'death_date': '1950', 'entity_type': 'person', 'name': 'Smith, John', ...}
+_____ TestObligateM4.test_O01_entity_type_set_correctly_for_different_tags _____
+openlibrary/catalog/marc/tests/test_obligate_m4.py:234: in test_O01_entity_type_set_correctly_for_different_tags
+    assert len(edition['authors']) == 6
+E   AssertionError: assert 3 == 6
+E    +  where 3 = len([{'entity_type': 'person', 'name': 'Smith, John', 'personal_name': 'Smith, John'}, {'entity_type': 'org', 'name': 'United Nations'}, {'entity_type': 'event', 'name': 'International Conference on Climate Change'}])
+____________ TestObligateM4.test_O01_read_authors_function_directly ____________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:267: in test_O01_read_authors_function_directly
+    assert len(authors) == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = len([{'entity_type': 'person', 'name': 'Smith, John', 'personal_name': 'Smith, John', 'role': 'author'}])
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_O01_no_contributions_key_when_100_and_700_present
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_O01_no_contributions_key_when_only_700_present
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_O01_no_contributions_key_when_no_creators
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_O01_role_preserves_trailing_period
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_O01_alternate_script_names_via_880
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_O01_personal_name_omitted_when_equals_name
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_O01_entity_type_set_correctly_for_different_tags
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_O01_read_authors_function_directly
+=================== 8 failed, 3 warnings, 24 rerun in 0.38s ====================

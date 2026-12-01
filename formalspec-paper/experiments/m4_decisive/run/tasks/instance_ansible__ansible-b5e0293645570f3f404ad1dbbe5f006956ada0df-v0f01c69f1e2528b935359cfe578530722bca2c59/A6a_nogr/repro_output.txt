@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.3.2, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-14.0
+collected 8 items
+
+test/units/plugins/shell/test_obligate_nogr_m4.py ...RRRFRRRF.RRRFRRRF   [100%]
+
+=================================== FAILURES ===================================
+__________________ test_parse_clixml_unicode_escape_sequences __________________
+test/units/plugins/shell/test_obligate_nogr_m4.py:62: in test_parse_clixml_unicode_escape_sequences
+    assert result == expected
+E   AssertionError: assert b'smiley_x263...rscore_x005F_' == b'smiley\xe2\...d underscore_'
+E     
+E     At index 6 diff: b'_' != b'\xe2'
+E     Use -v to get more diff
+______________________ test_parse_clixml_surrogate_pairs _______________________
+test/units/plugins/shell/test_obligate_nogr_m4.py:75: in test_parse_clixml_surrogate_pairs
+    assert result == expected
+E   AssertionError: assert b'grinning face_xD83D__xDE00_' == b'grinning fa...0\x9f\x98\x80'
+E     
+E     At index 13 diff: b'_' != b'\xf0'
+E     Use -v to get more diff
+_______________________ test_parse_clixml_lowercase_hex ________________________
+test/units/plugins/shell/test_obligate_nogr_m4.py:98: in test_parse_clixml_lowercase_hex
+    assert result == expected
+E   AssertionError: assert b'smiley_x263...x000d__x000a_' == b'smiley\xe2\... and crlf\r\n'
+E     
+E     At index 6 diff: b'_' != b'\xe2'
+E     Use -v to get more diff
+__________________ test_parse_clixml_underscore_special_case ___________________
+test/units/plugins/shell/test_obligate_nogr_m4.py:111: in test_parse_clixml_underscore_special_case
+    assert result == expected
+E   AssertionError: assert b'underscore_...dalone_x005F_' == b'underscore_...dalone_x005F_'
+E     
+E     At index 24 diff: b'x' != b'\n'
+E     Use -v to get more diff
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/plugins/shell/test_obligate_nogr_m4.py::test_parse_clixml_type_annotations
+PASSED test/units/plugins/shell/test_obligate_nogr_m4.py::test_parse_clixml_stream_filtering
+PASSED test/units/plugins/shell/test_obligate_nogr_m4.py::test_parse_clixml_multiple_objs_blocks_separator
+PASSED test/units/plugins/shell/test_obligate_nogr_m4.py::test_parse_clixml_invalid_escape_sequences
+FAILED test/units/plugins/shell/test_obligate_nogr_m4.py::test_parse_clixml_unicode_escape_sequences
+FAILED test/units/plugins/shell/test_obligate_nogr_m4.py::test_parse_clixml_surrogate_pairs
+FAILED test/units/plugins/shell/test_obligate_nogr_m4.py::test_parse_clixml_lowercase_hex
+FAILED test/units/plugins/shell/test_obligate_nogr_m4.py::test_parse_clixml_underscore_special_case
+==================== 4 failed, 4 passed, 12 rerun in 0.14s =====================

@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/base.py", "django/db/models/__init__.py"], "style_test_file": "tests/model_fields/test_autofield.py"}, "symbol_locations": ["_save_parents: django/db/models/base.py:801"]}

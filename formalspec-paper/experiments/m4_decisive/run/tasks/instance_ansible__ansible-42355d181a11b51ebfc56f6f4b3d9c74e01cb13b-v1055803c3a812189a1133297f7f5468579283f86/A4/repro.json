@@ -1,0 +1,150 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/vars/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/executor/task_executor.py",
+      "lib/ansible/vars/manager.py",
+      "lib/ansible/playbook/task.py",
+      "lib/ansible/playbook/play.py"
+    ],
+    "style_test_file": "test/units/vars/test_variable_manager.py"
+  },
+  "symbol_locations": [
+    "Block: lib/ansible/playbook/block.py:36",
+    "Play: lib/ansible/playbook/play.py:45",
+    "Task: lib/ansible/playbook/task.py:48",
+    "VariableManager: lib/ansible/vars/manager.py:71"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The task executor must resolve the final `delegate_to` value for a task before any loop iteration begins, ensuring that both loop items and delegation are not redundantly recalculated."
+    },
+    {
+      "id": "O02",
+      "text": "The task executor must have access to variable management capabilities so that delegation can be handled consistently during task execution."
+    },
+    {
+      "id": "O03",
+      "text": "The variable manager must provide a way to retrieve both the delegated hostname and the delegated variables for a given task and its current variables."
+    },
+    {
+      "id": "O04",
+      "text": "The task object must provide a way to expose its play context through its parent hierarchy, allowing delegation to be resolved accurately in relation to the play."
+    },
+    {
+      "id": "O05",
+      "text": "Variable retrieval must no longer include delegation resolution by default; legacy delegation resolution methods must be clearly marked as deprecated to avoid future reliance."
+    },
+    {
+      "id": "O06",
+      "text": "Any internal mechanisms that attempt to cache loop evaluations as a workaround for redundant calculations must be removed, since delegation and loops are now resolved in a single, consistent step."
+    }
+  ],
+  "test_obligations": {
+    "test/units/vars/test_obligate_m4.py::test_O01_delegate_to_resolved_before_loop_iterations": "O01",
+    "test/units/vars/test_obligate_m4.py::test_O02_task_executor_has_variable_management_capabilities": "O02",
+    "test/units/vars/test_obligate_m4.py::test_O03_variable_manager_retrieves_delegated_hostname_and_vars": "O03",
+    "test/units/vars/test_obligate_m4.py::test_O04_task_exposes_play_context_through_parent_hierarchy": "O04",
+    "test/units/vars/test_obligate_m4.py::test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default": "O05",
+    "test/units/vars/test_obligate_m4.py::test_O06_internal_loop_caching_mechanisms_removed": "O06",
+    "test/units/vars/test_obligate_m4.py::test_O01_and_O03_combined_delegation_resolution_consistency": "O01"
+  },
+  "fail_on_base": [
+    "test/units/vars/test_obligate_m4.py::TestObligateM4::test_O01_and_O03_combined_delegation_resolution_consistency",
+    "test/units/vars/test_obligate_m4.py::TestObligateM4::test_O01_delegate_to_resolved_before_loop_iterations",
+    "test/units/vars/test_obligate_m4.py::TestObligateM4::test_O02_task_executor_has_variable_management_capabilities",
+    "test/units/vars/test_obligate_m4.py::TestObligateM4::test_O03_variable_manager_retrieves_delegated_hostname_and_vars",
+    "test/units/vars/test_obligate_m4.py::TestObligateM4::test_O04_task_exposes_play_context_through_parent_hierarchy",
+    "test/units/vars/test_obligate_m4.py::TestObligateM4::test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default",
+    "test/units/vars/test_obligate_m4.py::TestObligateM4::test_O06_internal_loop_caching_mechanisms_removed"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-42355d181a11b51ebfc56f6f4b3d9c74e01cb13b-v1055803c3a812189a1133297f7f5468579283f86/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/executor/task_executor.py",
+    "lib/ansible/playbook/block.py",
+    "lib/ansible/playbook/play.py",
+    "lib/ansible/playbook/task.py",
+    "lib/ansible/vars/manager.py"
+  ],
+  "regression_changed_symbols": [
+    "Block",
+    "Play",
+    "Task",
+    "VariableManager"
+  ],
+  "regression_tests": [
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_recursive_remove_omit",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_execute",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_action_handler",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_normal",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_prefix",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_loop_items",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_init",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_poll_async_result",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run_clean_res",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run_loop",
+    "test/units/playbook/role/test_role.py::TestHashParams::test",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_container_but_not_iterable",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_dict_tuple",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_dict_with_list_value",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_empty_set",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_generator",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_list",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_param_dict_dupe_values",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_param_dupe",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_tuple",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_tuple_dict",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_complex",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_handlers",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_metadata",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_tasks",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_tasks_dir_vs_file",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_vars",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_vars_dir_vs_file",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_vars_dirs"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_recursive_remove_omit",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_execute",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_action_handler",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_normal",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_prefix",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_loop_items",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_init",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_poll_async_result",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run_clean_res",
+    "test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run_loop",
+    "test/units/playbook/role/test_role.py::TestHashParams::test",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_container_but_not_iterable",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_dict_tuple",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_dict_with_list_value",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_empty_set",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_generator",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_list",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_param_dict_dupe_values",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_param_dupe",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_tuple",
+    "test/units/playbook/role/test_role.py::TestHashParams::test_tuple_dict",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_complex",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_handlers",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_metadata",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_tasks",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_tasks_dir_vs_file",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_vars",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_vars_dir_vs_file",
+    "test/units/playbook/role/test_role.py::TestRole::test_load_role_with_vars_dirs"
+  ],
+  "tokens": {
+    "prompt_tokens": 17716,
+    "completion_tokens": 2099,
+    "total_tokens": 19815
+  }
+}

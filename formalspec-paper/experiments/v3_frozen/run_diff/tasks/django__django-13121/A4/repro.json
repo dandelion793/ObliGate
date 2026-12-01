@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/backends/mysql/operations.py", "django/db/backends/sqlite3/operations.py", "django/db/models/expressions.py", "django/db/backends/base/operations.py"], "style_test_file": "tests/backends/mysql/tests.py"}, "symbol_locations": []}

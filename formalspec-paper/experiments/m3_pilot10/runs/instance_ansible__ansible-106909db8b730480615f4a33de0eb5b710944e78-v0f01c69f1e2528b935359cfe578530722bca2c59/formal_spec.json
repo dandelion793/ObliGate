@@ -1,0 +1,19 @@
+{
+  "change_type": "R3",
+  "summary": "The URI module lacks control over multipart encoding type, causing OpenSearch upload failures; the fix introduces a configurable multipart encoding mechanism via set_multipart_encoding and supports 'base64' and '7or8bit' encodings in prepare_multipart.",
+  "affected_functions": [
+    "prepare_multipart",
+    "set_multipart_encoding"
+  ],
+  "affected_classes": [],
+  "new_parameters": [
+    "multipart_encoding"
+  ],
+  "semantic_keywords": [
+    "form-multipart",
+    "OpenSearch",
+    "Content-Transfer-Encoding",
+    "base64",
+    "7or8bit"
+  ]
+}

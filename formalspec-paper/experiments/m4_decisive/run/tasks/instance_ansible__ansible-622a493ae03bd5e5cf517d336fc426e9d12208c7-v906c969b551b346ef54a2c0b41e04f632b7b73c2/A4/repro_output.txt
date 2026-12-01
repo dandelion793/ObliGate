@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: f5-sdk-3.0.21, mock-3.14.1, anyio-4.10.0, forked-1.6.0, rerunfailures-15.1, xdist-3.8.0
+collected 9 items
+
+test/integration/targets/async/library/test_obligate_m4.py sssssssss     [100%]
+
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:13: icx_ping module not available
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:37: icx_ping module not available
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:65: build_ping function not available
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:76: icx_ping module not available
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:93: parse_ping function not available
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:110: parse_ping function not available
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:131: parse_ping function not available
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:141: icx_ping module not available
+SKIPPED [1] test/integration/targets/async/library/test_obligate_m4.py:152: icx_ping module not available
+============================== 9 skipped in 0.10s ==============================

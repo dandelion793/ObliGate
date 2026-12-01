@@ -1,0 +1,92 @@
+{
+ "A +S4 over Original (Verified 92)": {
+  "correct": {
+   "n": 71,
+   "critical": 8,
+   "leader_correct": 0.0625,
+   "effect": 0.5416666666666666,
+   "corrob": 8
+  },
+  "false": {
+   "n": 44,
+   "critical": 4,
+   "leader_correct": 0.7916666666666666,
+   "effect": -0.5833333333333334,
+   "corrob": 3
+  },
+  "mixed": {
+   "n": 33,
+   "critical": 4,
+   "leader_correct": 0.5833333333333333,
+   "effect": 0.16666666666666669,
+   "corrob": 4
+  },
+  "policies": {
+   "M0": 0.6123188405797101,
+   "M1": 0.5932971014492754,
+   "M2": 0.6141304347826086,
+   "M3": 0.6023550724637681,
+   "Oracle": 0.6141304347826086
+  }
+ },
+ "B +EFCS B1 over Original+S4 (20)": {
+  "correct": {
+   "n": 13,
+   "critical": 0,
+   "leader_correct": null,
+   "effect": null,
+   "corrob": 0
+  },
+  "false": {
+   "n": 24,
+   "critical": 6,
+   "leader_correct": 1,
+   "effect": -0.8333333333333334,
+   "corrob": 4
+  },
+  "mixed": {
+   "n": 8,
+   "critical": 1,
+   "leader_correct": 0.25,
+   "effect": -0.25,
+   "corrob": 1
+  },
+  "policies": {
+   "M0": 0.6041666666666666,
+   "M1": 0.6666666666666666,
+   "M2": 0.6041666666666666,
+   "M3": 0.6041666666666666,
+   "Oracle": 0.6666666666666666
+  }
+ },
+ "B +EFCS B2 over Original+S4 (20)": {
+  "correct": {
+   "n": 5,
+   "critical": 1,
+   "leader_correct": 0.25,
+   "effect": 0.08333333333333331,
+   "corrob": 0
+  },
+  "false": {
+   "n": 8,
+   "critical": 4,
+   "leader_correct": 1,
+   "effect": -0.75,
+   "corrob": 3
+  },
+  "mixed": {
+   "n": 3,
+   "critical": 0,
+   "leader_correct": null,
+   "effect": null,
+   "corrob": 0
+  },
+  "policies": {
+   "M0": 0.6208333333333333,
+   "M1": 0.6666666666666666,
+   "M2": 0.6166666666666667,
+   "M3": 0.6166666666666667,
+   "Oracle": 0.6708333333333333
+  }
+ }
+}

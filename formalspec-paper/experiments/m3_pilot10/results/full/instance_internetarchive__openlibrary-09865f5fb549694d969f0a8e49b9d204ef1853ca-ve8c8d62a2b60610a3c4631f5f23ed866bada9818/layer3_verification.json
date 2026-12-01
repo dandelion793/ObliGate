@@ -1,0 +1,144 @@
+[
+  {
+    "score": 0.875,
+    "checks_passed": 7,
+    "checks_total": 8,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(from_markdown)",
+        "passed": true,
+        "detail": "'from_markdown' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(to_markdown)",
+        "passed": true,
+        "detail": "'to_markdown' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(table_of_contents.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(table_of_contents.py)",
+        "passed": true,
+        "detail": "-2 lines from 139 total (1%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['tocentry', 'to_markdown'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": true,
+        "detail": "matched keywords=['tocentry', 'to_markdown'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(3)",
+        "passed": true,
+        "detail": "matched keywords=['tocentry', 'from_markdown'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(4)",
+        "passed": false,
+        "detail": "matched keywords=[] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(from_markdown)",
+        "passed": true,
+        "detail": "hunks [(38, 49)] overlap suspicious spans [(33, 39), (78, 84)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_markdown)",
+        "passed": true,
+        "detail": "hunks [(38, 49)] overlap suspicious spans [(42, 48), (114, 121)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.971,
+    "issues": [
+      "Repair obligation 4 not clearly reflected in patch"
+    ]
+  },
+  {
+    "score": 0.875,
+    "checks_passed": 7,
+    "checks_total": 8,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(from_markdown)",
+        "passed": true,
+        "detail": "'from_markdown' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(to_markdown)",
+        "passed": true,
+        "detail": "'to_markdown' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(table_of_contents.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(table_of_contents.py)",
+        "passed": true,
+        "detail": "-2 lines from 139 total (1%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['tocentry', 'to_markdown'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": true,
+        "detail": "matched keywords=['tocentry', 'to_markdown'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(3)",
+        "passed": true,
+        "detail": "matched keywords=['tocentry', 'from_markdown'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(4)",
+        "passed": false,
+        "detail": "matched keywords=[] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(from_markdown)",
+        "passed": true,
+        "detail": "hunks [(38, 49)] overlap suspicious spans [(33, 39), (78, 84)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(to_markdown)",
+        "passed": true,
+        "detail": "hunks [(38, 49)] overlap suspicious spans [(42, 48), (114, 121)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.971,
+    "issues": [
+      "Repair obligation 4 not clearly reflected in patch"
+    ]
+  }
+]

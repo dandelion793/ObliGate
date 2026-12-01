@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.1.1, pluggy-1.4.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-14.0
+collected 1 item
+
+test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py R [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_obligate_nogr_m4 _____________________________
+test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py:131: in test_obligate_nogr_m4
+    test_o01_single_layer_unquoting()
+test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py:38: in test_o01_single_layer_unquoting
+    assert ensure_type("'\'hello\'", 'str', origin='ini') == "'hello'"
+E   assert "'hello" == "'hello'"
+E     
+E     - 'hello'
+E     ?       -
+E     + 'hello
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/integration/targets/ansible-config/files/test_obligate_nogr_m4.py::test_obligate_nogr_m4
+========================== 1 failed, 3 rerun in 0.09s ==========================

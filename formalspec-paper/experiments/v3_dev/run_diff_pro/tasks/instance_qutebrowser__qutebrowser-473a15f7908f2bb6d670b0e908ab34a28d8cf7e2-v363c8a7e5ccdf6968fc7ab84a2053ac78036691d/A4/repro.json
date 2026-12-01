@@ -1,0 +1,203 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/config/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/config/qtargs.py",
+      "qutebrowser/config/config.py",
+      "qutebrowser/config/configdata.py",
+      "qutebrowser/config/configinit.py"
+    ],
+    "style_test_file": "tests/unit/config/test_qtargs.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "A new private function named `_get_lang_override` should be created in `qutebrowser/config/qtargs.py` to encapsulate the primary workaround logic."
+    },
+    {
+      "id": "O02",
+      "text": "The workaround logic should only be triggered if all of the following activation conditions are met:"
+    },
+    {
+      "id": "O03",
+      "text": "The `"
+    },
+    {
+      "id": "O04",
+      "text": "` setting is enabled (`true`)."
+    },
+    {
+      "id": "O05",
+      "text": "The operating system is Linux."
+    },
+    {
+      "id": "O06",
+      "text": "The QtWebEngine version is exactly `5.15.3`."
+    },
+    {
+      "id": "O07",
+      "text": "The `qtwebengine_locales` directory exists in the Qt installation path."
+    },
+    {
+      "id": "O08",
+      "text": "The `.pak` file for the user's current locale (e.g., `de-CH.pak`) does not exist."
+    },
+    {
+      "id": "O09",
+      "text": "The system should skip the workaround entirely if any activation condition is not met."
+    },
+    {
+      "id": "O10",
+      "text": "The system should determine a fallback locale name using specific mapping rules if the workaround is active:"
+    },
+    {
+      "id": "O11",
+      "text": "`en`, `en-PH`, or `en-LR` should map to `en-US`."
+    },
+    {
+      "id": "O12",
+      "text": "Any other locale starting with `en-` should map to `en-GB`."
+    },
+    {
+      "id": "O13",
+      "text": "Any locale starting with `es-` should map to `es-419`."
+    },
+    {
+      "id": "O14",
+      "text": "`pt` should map to `pt-BR`."
+    },
+    {
+      "id": "O15",
+      "text": "Any other locale starting with `pt-` should map to `pt-PT`."
+    },
+    {
+      "id": "O16",
+      "text": "`zh-HK` or `zh-MO` should map to `zh-TW`."
+    },
+    {
+      "id": "O17",
+      "text": "`zh` or any other locale starting with `zh-` should map to `zh-CN`."
+    },
+    {
+      "id": "O18",
+      "text": "All other locales should use the primary language subtag (the part before a hyphen) as the fallback."
+    },
+    {
+      "id": "O19",
+      "text": "A new private helper function named `_get_locale_pak_path` should be created to construct the full path to a locale's `.pak` file."
+    },
+    {
+      "id": "O20",
+      "text": "The system should check for the existence of the corresponding `.pak` file after a fallback name is determined."
+    },
+    {
+      "id": "O21",
+      "text": "The system should use the fallback name for the `--lang` argument if its `.pak` file exists."
+    },
+    {
+      "id": "O22",
+      "text": "The system should default to using `en-US` as a final failsafe if the fallback `.pak` file does not exist."
+    },
+    {
+      "id": "O23",
+      "text": "The final chosen locale name should be passed to QtWebEngine as a command-line argument formatted as `--lang=<locale_name>`."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/config/test_obligate_m4.py::test_O01_O19_get_lang_override_and_get_locale_pak_path_exist": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O02_O09_activation_conditions_all_required": "O02",
+    "tests/unit/config/test_obligate_m4.py::test_O04_O05_O06_O07_O08_activation_conditions_not_met": "O04",
+    "tests/unit/config/test_obligate_m4.py::test_O10_O18_fallback_locale_mapping_rules": "O10",
+    "tests/unit/config/test_obligate_m4.py::test_O20_O21_O22_fallback_pak_file_checking": "O20",
+    "tests/unit/config/test_obligate_m4.py::test_O23_final_chosen_locale_passed_as_arg": "O23"
+  },
+  "fail_on_base": [
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_O19_get_lang_override_and_get_locale_pak_path_exist",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O02_O09_activation_conditions_all_required",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O04_O05_O06_O07_O08_activation_conditions_not_met",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O10_O18_fallback_locale_mapping_rules",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O20_O21_O22_fallback_pak_file_checking",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O23_final_chosen_locale_passed_as_arg"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/config/config.py",
+    "qutebrowser/config/qtargs.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[foobar]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tab]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabs.]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabss]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[confirm_quit]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs.show]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[False]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[True]",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_non_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig_default",
+    "tests/unit/config/test_config.py::TestConfig::test_get",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value0]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_dict_benchmark",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[False-expected1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[True-True]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[foobar]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tab]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabs.]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabss]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[confirm_quit]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs.show]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[False]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[True]",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_non_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig_default",
+    "tests/unit/config/test_config.py::TestConfig::test_get",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value0]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_dict_benchmark",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[False-expected1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[True-True]"
+  ],
+  "tokens": {
+    "prompt_tokens": 13235,
+    "completion_tokens": 3328,
+    "total_tokens": 16563
+  }
+}

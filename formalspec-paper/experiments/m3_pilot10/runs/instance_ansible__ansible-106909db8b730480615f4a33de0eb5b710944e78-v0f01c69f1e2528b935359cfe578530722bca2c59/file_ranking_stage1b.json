@@ -1,0 +1,253 @@
+{
+  "instance_id": "instance_ansible__ansible-106909db8b730480615f4a33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59",
+  "top_files": [
+    {
+      "file": "lib/ansible/module_utils/urls.py",
+      "score": 0.3274,
+      "tb_score": 0.45,
+      "content_score": 0.6,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/text/converters.py",
+      "score": 0.1941,
+      "tb_score": 0.3,
+      "content_score": 0.1167,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/errors/__init__.py",
+      "score": 0.186,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.57,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/parameters.py",
+      "score": 0.1749,
+      "tb_score": 0.0,
+      "content_score": 0.1167,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/basic.py",
+      "score": 0.1555,
+      "tb_score": 0.0,
+      "content_score": 0.1167,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.455
+    },
+    {
+      "file": "lib/ansible/module_utils/common/collections.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/parsing/convert_bool.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/validation.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/text/formatters.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/locale.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/compat/selinux.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/arg_spec.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/warnings.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/cli/arguments/option_helpers.py",
+      "score": 0.1346,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.12,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/plugins/loader.py",
+      "score": 0.1346,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.12,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/executor/interpreter_discovery.py",
+      "score": 0.1346,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.12,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/executor/powershell/module_manifest.py",
+      "score": 0.1346,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.12,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/executor/module_common.py",
+      "score": 0.1346,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.12,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/plugins/filter/urlsplit.py",
+      "score": 0.1346,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.12,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/galaxy/api.py",
+      "score": 0.1346,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.12,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    }
+  ],
+  "classification": {
+    "primary": "R3",
+    "summary": "The URI module lacks control over multipart encoding type, causing OpenSearch upload failures; the fix introduces a configurable multipart encoding mechanism via set_multipart_encoding and supports 'base64' and '7or8bit' encodings in prepare_multipart.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R3",
+    "summary": "The URI module lacks control over multipart encoding type, causing OpenSearch upload failures; the fix introduces a configurable multipart encoding mechanism via set_multipart_encoding and supports 'base64' and '7or8bit' encodings in prepare_multipart.",
+    "affected_functions": [
+      "prepare_multipart",
+      "set_multipart_encoding"
+    ],
+    "affected_classes": [],
+    "new_parameters": [
+      "multipart_encoding"
+    ],
+    "semantic_keywords": [
+      "form-multipart",
+      "OpenSearch",
+      "Content-Transfer-Encoding",
+      "base64",
+      "7or8bit"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 410,
+    "edge_count": 420
+  }
+}

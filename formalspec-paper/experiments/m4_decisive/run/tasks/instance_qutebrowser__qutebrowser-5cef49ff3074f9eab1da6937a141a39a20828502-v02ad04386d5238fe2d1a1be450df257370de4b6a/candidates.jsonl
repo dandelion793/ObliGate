@@ -1,0 +1,16 @@
+{"cid": "c0", "label": 1, "seconds": 100.2, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "c1", "label": 1, "seconds": 100.2, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "c2", "label": 1, "seconds": 100.4, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "c3", "label": 1, "seconds": 100.3, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "c4", "label": 1, "seconds": 100.2, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "c5", "label": 1, "seconds": 100.3, "status": "OK", "binary_hunks_dropped": 10, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "c6", "label": 1, "seconds": 100.4, "status": "OK", "binary_hunks_dropped": 17, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "c7", "label": 1, "seconds": 101.3, "status": "OK", "binary_hunks_dropped": 13, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w0", "label": 0, "seconds": 43.1, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w1", "label": 0, "seconds": 43.2, "status": "OK", "binary_hunks_dropped": 10, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w2", "label": 0, "seconds": 43.1, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w3", "label": 0, "seconds": 34.3, "status": "OK", "binary_hunks_dropped": 2, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w4", "label": 0, "seconds": 43.1, "status": "OK", "binary_hunks_dropped": 11, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w5", "label": 0, "seconds": 43.0, "status": "OK", "binary_hunks_dropped": 8, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w6", "label": 0, "seconds": 42.9, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w7", "label": 0, "seconds": 42.1, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}

@@ -1,0 +1,57 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[done] django__django-11734 reqs 8 calls 10 $0.54
+[done] astropy__astropy-13236 reqs 5 calls 10 $0.54
+[done] django__django-11532 reqs 4 calls 9 $0.55
+[done] django__django-12308 reqs 5 calls 10 $0.57
+[done] django__django-11848 reqs 5 calls 9 $0.59
+[done] astropy__astropy-14096 reqs 4 calls 7 $0.60
+[done] django__django-13195 reqs 6 calls 10 $0.60
+[done] django__django-13406 reqs 6 calls 10 $0.62
+[done] django__django-13794 reqs 6 calls 9 $0.64
+[done] django__django-14376 reqs 7 calls 7 $0.64
+[done] django__django-14122 reqs 4 calls 9 $0.65
+[done] django__django-14434 reqs 5 calls 10 $0.69
+[done] django__django-14631 reqs 8 calls 10 $0.70
+[done] django__django-15128 reqs 7 calls 10 $0.71
+[done] django__django-14771 reqs 7 calls 10 $0.71
+[done] django__django-15957 reqs 6 calls 10 $0.75
+[done] django__django-15741 reqs 4 calls 9 $0.76
+[done] django__django-16256 reqs 10 calls 10 $0.77
+[done] django__django-16877 reqs 10 calls 10 $0.80
+[done] django__django-17084 reqs 7 calls 10 $0.81
+[done] mwaskom__seaborn-3069 reqs 7 calls 10 $0.84
+[done] psf__requests-2931 reqs 5 calls 10 $0.86
+[done] pydata__xarray-2905 reqs 7 calls 10 $0.87
+[done] matplotlib__matplotlib-24177 reqs 7 calls 10 $0.87
+[done] pylint-dev__pylint-6386 reqs 6 calls 10 $0.89
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] pylint-dev__pylint-7277 reqs 4 calls 4 $0.91
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] pylint-dev__pylint-6528 reqs 7 calls 10 $0.91
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] pytest-dev__pytest-5787 reqs 6 calls 10 $0.92
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] sphinx-doc__sphinx-7889 reqs 6 calls 10 $0.96
+[done] sphinx-doc__sphinx-8056 reqs 6 calls 10 $0.96
+[done] sphinx-doc__sphinx-8265 reqs 4 calls 10 $0.98
+  [invalid submit] sphinx-doc__sphinx-8621: '{"interface": "None", "requirements": ["KeyboardTransform in sphinx/builders/html/transforms.py should produce a single <kbd> element containing \'-\' when the input text is exactly \'-\', not nested <kbd'
+[done] sympy__sympy-12481 reqs 6 calls 10 $1.01
+[done] sphinx-doc__sphinx-8621 reqs 6 calls 10 $1.02
+[done] sympy__sympy-13551 reqs 5 calls 10 $1.04
+[done] sympy__sympy-14976 reqs 4 calls 10 $1.05
+[done] sympy__sympy-19040 reqs 6 calls 10 $1.08
+[done] sympy__sympy-18698 reqs 5 calls 10 $1.09
+[done] sympy__sympy-17318 reqs 6 calls 8 $1.10
+spend {'prompt': 2502560, 'completion': 78472, 'usd': 1.0952}

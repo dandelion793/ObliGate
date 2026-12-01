@@ -1,0 +1,48 @@
+
+======================================================================
+INSTANCE: e4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+  GT files (0): []
+  Fail-to-pass tests: 3
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=2430, filtered=773):
+  100%  openlibrary/core/lending.py::ACS4Item.__init__
+  100%  openlibrary/core/lending.py::ACS4Item._format2resource_type
+  100%  openlibrary/core/lending.py::ACS4Item.get_data
+  100%  openlibrary/core/lending.py::ACS4Item.get_loan
+  100%  openlibrary/core/lending.py::ACS4Item.has_loan
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2] variant 0: no valid patches produced
+  [L2] variant 1: no valid patches produced
+  Generated: 0 proposals
+
+[L2-RECOVERY] No proposals patched root_files {'openlibrary/core/models.py', 'openlibrary/plugins/upstream/account.py', 'openlibrary/utils/lcc.py', 'openlibrary/core/helpers.py', 'openlibrary/plugins/upstream/models.py'} — retrying with constraint-free contract...
+
+[LAYER 3] Verifying proposals against spec...
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+
+[DEBUG] All proposals failed to apply — skipping debug loop.
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 0 initial + 0 debug (0 debug rounds)
+  No proposals generated
+  Elapsed: 477.5s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+======================================================================
+

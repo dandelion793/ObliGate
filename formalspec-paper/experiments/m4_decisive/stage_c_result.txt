@@ -1,0 +1,54 @@
+fold parameters: [{"alpha": 0.5, "beta": 0.25, "chk": [0.226, 0.444], "pres": [0.143, 0.292]}, {"alpha": 0.5, "beta": 0.5, "chk": [0.204, 0.44], "pres": [0.194, 0.307]}, {"alpha": 0.5, "beta": 0.5, "chk": [0.244, 0.48], "pres": [0.153, 0.311]}, {"alpha": 0.25, "beta": 0.5, "chk": [0.199, 0.464], "pres": [0.135, 0.331]}, {"alpha": 0.5, "beta": 0.5, "chk": [0.22, 0.486], "pres": [0.139, 0.281]}]
+prior_J_only      0.372  [0.292, 0.458]
+F(A4,J)           0.401  [0.317, 0.486]
+voi@0             0.369  [0.283, 0.460]
+split@0           0.369  [0.283, 0.460]
+random@0          0.369  [0.283, 0.460]
+voi@1             0.447  [0.354, 0.544]
+split@1           0.432  [0.352, 0.515]
+random@1          0.435  [0.352, 0.520]
+voi@2             0.484  [0.385, 0.587]
+split@2           0.457  [0.375, 0.543]
+random@2          0.466  [0.380, 0.554]
+voi@3             0.506  [0.401, 0.615]
+split@3           0.460  [0.372, 0.553]
+random@3          0.478  [0.387, 0.572]
+voi@5             0.514  [0.411, 0.622]
+split@5           0.490  [0.394, 0.593]
+random@5          0.496  [0.400, 0.596]
+voi@8             0.511  [0.406, 0.621]
+split@8           0.501  [0.399, 0.607]
+random@8          0.505  [0.402, 0.612]
+voi@99            0.511  [0.405, 0.620]
+split@99          0.511  [0.405, 0.620]
+random@99         0.511  [0.405, 0.620]
+voi_used          4.546  [3.251, 5.909]
+n_diff            4.581  [3.276, 5.971]
+tier_full         0.503  [0.399, 0.609]
+
+AUBC (budgets 1,2,3,5):
+  voi      0.488
+  split    0.460
+  random   0.469
+
+Gate C:
+  1. VoI - Random AUBC      +0.019 [-0.003, +0.042]  FAIL
+  2. VoI@5 - F(A4,J)        +0.113 [+0.036, +0.191]  PASS
+  (secondary) VoI - Split AUBC +0.028 [+0.001, +0.057]
+  (secondary) Tier - VoI full  -0.007 [-0.049, +0.035]
+
+risk-coverage (VoI, stop at P(top) >= tau):
+  tau 0.6: coverage 0.44  accuracy 0.602  mean queries 1.8
+  tau 0.7: coverage 0.30  accuracy 0.702  mean queries 2.5
+  tau 0.8: coverage 0.20  accuracy 0.744  mean queries 3.0
+  tau 0.9: coverage 0.13  accuracy 0.784  mean queries 3.4
+
+ECE of final posterior: 0.077
+  bin 0.2: n=361 conf 0.27 acc 0.29
+  bin 0.3: n=630 conf 0.36 acc 0.32
+  bin 0.4: n=892 conf 0.45 acc 0.39
+  bin 0.5: n=636 conf 0.55 acc 0.58
+  bin 0.6: n=440 conf 0.64 acc 0.60
+  bin 0.7: n=379 conf 0.76 acc 0.66
+  bin 0.8: n=250 conf 0.86 acc 0.66
+  bin 0.9: n=492 conf 0.97 acc 0.78

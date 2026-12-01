@@ -1,0 +1,566 @@
+  [docker-runner] repo=ansible/ansible  tests=7  xvfb=False
+  [docker-runner] running before_repo_set_cmd...
+  [docker-runner] running test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable
+    outcome=failed  cov_files=80
+  [docker-runner] running test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_coerce_to_null
+    outcome=failed  cov_files=80
+  [docker-runner] running test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_emit_serialized_yaml
+    outcome=failed  cov_files=80
+  [docker-runner] running test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_raise_ansibleundefinedvariable
+    outcome=failed  cov_files=80
+  [docker-runner] running test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_propagates_jinja2_undefinederror
+    outcome=failed  cov_files=80
+  [docker-runner] running test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_to_nice_yaml_filter_propagates_undefinederror_for_undefined_values
+    outcome=failed  cov_files=80
+  [docker-runner] running test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_to_yaml_filter_propagates_undefinederror_for_undefined_values
+    outcome=failed  cov_files=80
+  [docker-runner] summary written  cov_files=80
+  [docker-runner] building import index...
+  [docker-runner] import index: 1280 files
+{
+  "full_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8/trace_graph.full.json",
+  "hierarchical_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8/trace_graph.hierarchical.json",
+  "node_count": 808,
+  "edge_count": 6328,
+  "hierarchical_node_count": 915,
+  "hierarchical_edge_count": 994
+}
+{
+  "output": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8/file_ranking_stage1.json",
+  "total_covered_files": 85,
+  "top_k": 20,
+  "has_passing_coverage": false,
+  "top_files": [
+    {
+      "rank": 1,
+      "file": "lib/ansible/parsing/yaml/dumper.py",
+      "composite_score": 0.255,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 1.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.7,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 2,
+      "file": "lib/ansible/parsing/utils/yaml.py",
+      "composite_score": 0.2298,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.8519,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 3,
+      "file": "lib/ansible/plugins/filter/core.py",
+      "composite_score": 0.227,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3353,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 1.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.45,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 4,
+      "file": "lib/ansible/plugins/inventory/yaml.py",
+      "composite_score": 0.2209,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.6375,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.75,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.75,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 5,
+      "file": "lib/ansible/template/template.py",
+      "composite_score": 0.2172,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.7779,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 6,
+      "file": "lib/ansible/config/data.py",
+      "composite_score": 0.2159,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.7702,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 7,
+      "file": "lib/ansible/utils/path.py",
+      "composite_score": 0.2151,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.7654,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 8,
+      "file": "lib/ansible/vars/fact_cache.py",
+      "composite_score": 0.2125,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.75,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 9,
+      "file": "lib/ansible/config/manager.py",
+      "composite_score": 0.1465,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.362,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 10,
+      "file": "lib/ansible/parsing/yaml/loader.py",
+      "composite_score": 0.1383,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3135,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.7,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 11,
+      "file": "lib/ansible/inventory/group.py",
+      "composite_score": 0.1363,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3017,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 12,
+      "file": "lib/ansible/parsing/ajson.py",
+      "composite_score": 0.1359,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2997,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.45,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 13,
+      "file": "lib/ansible/utils/collection_loader/_collection_finder.py",
+      "composite_score": 0.1347,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2922,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 14,
+      "file": "lib/ansible/parsing/splitter.py",
+      "composite_score": 0.1328,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2812,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.45,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 15,
+      "file": "lib/ansible/errors/yaml_strings.py",
+      "composite_score": 0.1327,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.7806,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.25,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 16,
+      "file": "lib/ansible/parsing/dataloader.py",
+      "composite_score": 0.1325,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3825,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.45,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.45,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 17,
+      "file": "lib/ansible/parsing/mod_args.py",
+      "composite_score": 0.1325,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3825,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.45,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.45,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 18,
+      "file": "lib/ansible/plugins/filter/encryption.py",
+      "composite_score": 0.1325,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3825,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.45,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.45,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 19,
+      "file": "lib/ansible/plugins/filter/mathstuff.py",
+      "composite_score": 0.1325,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3825,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.45,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.45,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 20,
+      "file": "lib/ansible/plugins/filter/urls.py",
+      "composite_score": 0.1325,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3825,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.45,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.45,
+        "structural_penalty": 1.0
+      }
+    }
+  ]
+}
+[localize] Extracting formal spec via LLM...
+  change_type:        R2
+  summary:            Dumping AnsibleUndefined raises a YAML representation error instead of propagating Jinja2's Undefine
+  affected_functions: ['represent_undefined']
+  new_parameters:     []
+  semantic_keywords:  ['AnsibleUndefined', 'UndefinedError', 'to_yaml', 'to_nice_yaml', 'jinja2.exceptions']
+
+[Layer 1] Computing traceback scores...
+  [P2] fused call_depth_from_test for 1 files
+  [P0.2] loaded Stage1 signals for 85 files
+  [P1.1] SpecMatch re-scoring with 6 semantic tokens
+  [P1.1]  0.375  lib/ansible/plugins/inventory/yaml.py
+  [P1.1]  0.300  lib/ansible/parsing/yaml/dumper.py
+  [P1.1]  0.300  lib/ansible/parsing/utils/yaml.py
+  [P1.1]  0.300  lib/ansible/plugins/filter/core.py
+  [P1.1]  0.300  lib/ansible/template/template.py
+  0.450  lib/ansible/plugins/filter/core.py
+
+[Layer 2] Content search in repo source (graph files)...
+  0.650  lib/ansible/template/__init__.py
+  0.500  lib/ansible/vars/manager.py
+  0.500  lib/ansible/plugins/filter/core.py
+  0.450  lib/ansible/template/vars.py
+  0.350  lib/ansible/utils/collection_loader/_collection_finder.py
+
+[Layer 2b] Repo-wide path-keyword search...
+  0.269  lib/ansible/cli/inventory.py
+  0.163  lib/ansible/cli/config.py
+  0.163  lib/ansible/cli/doc.py
+  0.106  docs/docsite/sphinx_conf/ansible_conf.py
+  0.106  hacking/build-ansible.py
+
+[Layer 2c] Symbol-based file search (git grep)...
+  (no new files found via symbol search)
+  [weights] change_type=R2  tb=0.28 content=0.42 path=0.10 sym=0.20 caller=0.00
+
+[Layer 3] Import-graph expansion...
+  +0.550  lib/ansible/module_utils/common/collections.py
+  +0.550  lib/ansible/parsing/yaml/dumper.py
+  +0.550  lib/ansible/module_utils/_text.py
+  +0.550  lib/ansible/module_utils/common/_collections_compat.py
+  +0.550  lib/ansible/parsing/ajson.py
+
+=================================================================
+TOP 20 FILES
+=================================================================
+   1. [0.330]  lib/ansible/plugins/filter/core.py
+       tb=0.450  content=0.500  expand=0.000  penalty=1.00
+   2. [0.319]  lib/ansible/template/vars.py
+       tb=0.000  content=0.450  expand=0.550  penalty=1.00
+   3. [0.291]  lib/ansible/template/__init__.py
+       tb=0.000  content=0.650  expand=0.550  penalty=0.65
+   4. [0.287]  lib/ansible/vars/manager.py
+       tb=0.000  content=0.500  expand=0.302  penalty=1.00
+   5. [0.284]  lib/ansible/utils/collection_loader/_collection_finder.py
+       tb=0.000  content=0.350  expand=0.550  penalty=1.00
+   6. [0.267]  lib/ansible/parsing/yaml/dumper.py
+       tb=0.000  content=0.300  expand=0.550  penalty=1.00
+   7. [0.233]  lib/ansible/utils/listify.py
+       tb=0.000  content=0.200  expand=0.550  penalty=1.00
+   8. [0.233]  lib/ansible/utils/unsafe_proxy.py
+       tb=0.000  content=0.200  expand=0.550  penalty=1.00
+   9. [0.233]  lib/ansible/utils/encrypt.py
+       tb=0.000  content=0.200  expand=0.550  penalty=1.00
+  10. [0.218]  lib/ansible/vars/hostvars.py
+       tb=0.000  content=0.300  expand=0.302  penalty=1.00
+  11. [0.212]  lib/ansible/errors/__init__.py
+       tb=0.000  content=0.300  expand=0.550  penalty=0.65
+  12. [0.181]  lib/ansible/vars/clean.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+  13. [0.181]  lib/ansible/vars/fact_cache.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+  14. [0.181]  lib/ansible/template/safe_eval.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+  15. [0.181]  lib/ansible/inventory/host.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+  16. [0.181]  lib/ansible/plugins/loader.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+  17. [0.181]  lib/ansible/utils/display.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+  18. [0.181]  lib/ansible/vars/plugins.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+  19. [0.181]  lib/ansible/utils/unicode.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+  20. [0.181]  lib/ansible/utils/vars.py
+       tb=0.000  content=0.050  expand=0.550  penalty=1.00
+
+======================================================================
+INSTANCE: 33abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8
+  GT files (0): []
+  Fail-to-pass tests: 7
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=721, filtered=347):
+  100%  lib/ansible/errors/__init__.py::AnsibleAction.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionFail.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionSkip.__init__
+  100%  lib/ansible/utils/collection_loader/_collection_finder.py::AnsibleCollectionRef.__init__
+  100%  lib/ansible/utils/collection_loader/_collection_finder.py::AnsibleCollectionRef.__repr__
+
+[LAYER 1] Building patch contract from requirements + interface...
+  Change type: R2
+  Intent: When AnsibleDumper encounters an AnsibleUndefined value, it raises Jinja2's Unde
+  Root files: ['lib/ansible/plugins/filter/core.py', 'lib/ansible/utils/unsafe_proxy.py', 'lib/ansible/utils/unicode.py']
+  Target edits (5):
+    • lib/ansible/plugins/filter/core.py::to_nice_yaml  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify to_nice_yaml — executed in 100% of fai
+    • lib/ansible/plugins/filter/core.py::to_yaml  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify to_yaml — executed in 100% of failing 
+    • lib/ansible/utils/unsafe_proxy.py::to_unsafe_bytes  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify to_unsafe_bytes — executed in 100% of 
+    • lib/ansible/utils/unsafe_proxy.py::to_unsafe_text  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify to_unsafe_text — executed in 100% of f
+    • lib/ansible/utils/unicode.py::unicode_wrap  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify unicode_wrap — executed in 100% of fai
+  Parameters (0): []
+  Consistency rules (4):
+    • The `represent_undefined` function must not return any YAML node (e.g., no `self.represent
+    • It must not catch or wrap `jinja2.exceptions.UndefinedError`; it must raise it directly.
+    • It must not reference or instantiate `AnsibleUndefinedVariable` — only `jinja2.exceptions.
+    • The function must be registered on `AnsibleDumper` via `add_representer(AnsibleUndefined, 
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 4 candidate verifiers — validating...
+  [SPEC-VERIFIER] ✓ verify_1 discriminates
+  [SPEC-VERIFIER] ✓ verify_2 discriminates
+  [SPEC-VERIFIER] ✓ verify_3 discriminates
+  [SPEC-VERIFIER] ✓ verify_4 discriminates
+  4/4 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2-plan/joint] to_nice_yaml: type=add_guard anchor='transformed = yaml.dump('
+  [L2-plan/joint] to_yaml: type=add_guard anchor='transformed = yaml.dump('
+  [L2-plan/joint] to_unsafe_bytes: type=add_guard anchor='return wrap_var(to_bytes(*arg
+  [L2-plan/joint] to_unsafe_text: type=add_guard anchor='return wrap_var(to_text(*args
+  [L2-plan] unicode_wrap: type=modify_logic anchor="return to_text(func(*args, **
+  [L2-caller] to_unsafe_text: found caller context
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/plugins/filter/core.py', 'lib/ansible/utils/unsafe_proxy.py', 'lib/ansible/utils/unicode.py'] failed=[]
+  Proposal 1: files_patched=['lib/ansible/plugins/filter/core.py', 'lib/ansible/utils/unsafe_proxy.py', 'lib/ansible/utils/unicode.py'] failed=[]
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (12/12 checks)  struct=1.00(6) issues=[none]
+  Proposal 1: score=1.000 (12/12 checks)  struct=1.00(6) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=28/33  sv=0/4
+    [fail] test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable
+      ============================= test session starts ==============================
+      platform linux -- Python 3.8.20, pytest-6.2.5, py-1.10.0, pluggy-1.0.0
+      rootdir: /app
+      plugins: rerunfailures-10.1, forked-1.3.0, xdist-2.3.0
+      collected 1 item
+      
+      test/units/plugins/filter/test_core.py .                                 [100%]
+      
+      ============================== 1 passed in 0.18s ===============================
+      PASS:test/units/plugins/filter/test_core.py::test_to_uuid_invalid_namespace
+  Proposal 1: apply=OK  FTP=28/33  sv=0/4
+    [fail] test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable
+      ============================= test session starts ==============================
+      platform linux -- Python 3.8.20, pytest-6.2.5, py-1.10.0, pluggy-1.0.0
+      rootdir: /app
+      plugins: rerunfailures-10.1, forked-1.3.0, xdist-2.3.0
+      collected 1 item
+      
+      test/units/plugins/filter/test_core.py .                                 [100%]
+      
+      ============================== 1 passed in 0.17s ===============================
+      PASS:test/units/plugins/filter/test_core.py::test_to_uuid_invalid_namespace
+
+[DEBUG ROUND 1/2] Best so far: FTP=28/33. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::
+    [debug] to_yaml: forced retry succeeded
+    [debug] to_unsafe_bytes: forced retry succeeded
+    [debug] variant 0: files_patched=5 failed=0
+    [debug] to_yaml: forced retry succeeded
+    [debug] to_unsafe_bytes: forced retry succeeded
+    [debug] variant 1: files_patched=5 failed=0
+  Debug variant debug_0: apply=OK  FTP=27/33  spec=0.917
+  Debug variant debug_1: apply=OK  FTP=27/33  spec=0.917
+  After debug round 1: best FTP=28/33
+
+[DEBUG ROUND 2/2] Best so far: FTP=28/33. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::
+    [debug] to_yaml: forced retry succeeded
+    [debug] to_unsafe_bytes: forced retry succeeded
+    [debug] variant 0: files_patched=5 failed=0
+    [debug] to_yaml: forced retry succeeded
+    [debug] to_unsafe_bytes: forced retry succeeded
+    [debug] variant 1: files_patched=5 failed=0
+  Debug variant debug_0: apply=OK  FTP=26/33  spec=0.917
+  Debug variant debug_1: apply=OK  FTP=27/33  spec=0.917
+  After debug round 2: best FTP=28/33
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: R2 change, 5 target edits, 0 params, 4 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v0): FTP=28/33 spec=1.000 struct=1.000 min=0.500 combined=0.750
+  Resolved: NO ✗
+  Elapsed: 313.3s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/full/instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8
+======================================================================
+

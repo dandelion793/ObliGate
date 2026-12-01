@@ -1,0 +1,239 @@
+E     QVersionNumber(a0: QVersionNumber): argument 1 has unexpected type 'int'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestQtWebEngineLocaleWorkaround.test_get_lang_override_returns_none_on_non_linux_systems _
+tests/unit/browser/webengine/test_obligate_m4.py:46: in mock_version_check
+    chromium=utils.VersionNumber(87, 0, 4280, 144),
+qutebrowser/utils/utils.py:105: in __init__
+    super().__init__(*args, **kwargs)
+E   TypeError: arguments did not match any overloaded call:
+E     QVersionNumber(): too many arguments
+E     QVersionNumber(seg: Iterable[int]): argument 1 has unexpected type 'int'
+E     QVersionNumber(maj: int): too many arguments
+E     QVersionNumber(maj: int, min: int): too many arguments
+E     QVersionNumber(maj: int, min: int, mic: int): too many arguments
+E     QVersionNumber(a0: QVersionNumber): argument 1 has unexpected type 'int'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestQtWebEngineLocaleWorkaround.test_get_lang_override_returns_none_for_non_5153_versions _
+tests/unit/browser/webengine/test_obligate_m4.py:77: in mock_locale_pak_path
+    with mock.patch('qutebrowser.config.qtargs._get_locale_pak_path') as mock_func:
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'qutebrowser.config.qtargs' from '/app/qutebrowser/config/qtargs.py'> does not have the attribute '_get_locale_pak_path'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestQtWebEngineLocaleWorkaround.test_qtwebengine_args_includes_lang_flag_when_override_provided _
+tests/unit/browser/webengine/test_obligate_m4.py:46: in mock_version_check
+    chromium=utils.VersionNumber(87, 0, 4280, 144),
+qutebrowser/utils/utils.py:105: in __init__
+    super().__init__(*args, **kwargs)
+E   TypeError: arguments did not match any overloaded call:
+E     QVersionNumber(): too many arguments
+E     QVersionNumber(seg: Iterable[int]): argument 1 has unexpected type 'int'
+E     QVersionNumber(maj: int): too many arguments
+E     QVersionNumber(maj: int, min: int): too many arguments
+E     QVersionNumber(maj: int, min: int, mic: int): too many arguments
+E     QVersionNumber(a0: QVersionNumber): argument 1 has unexpected type 'int'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+_ TestQtWebEngineLocaleWorkaround.test_get_locale_pak_path_returns_correct_path _
+tests/unit/browser/webengine/test_obligate_m4.py:249: in test_get_locale_pak_path_returns_correct_path
+    from qutebrowser.config.qtargs import _get_locale_pak_path
+E   ImportError: cannot import name '_get_locale_pak_path' from 'qutebrowser.config.qtargs' (/app/qutebrowser/config/qtargs.py)
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestQtWebEngineLocaleWorkaround.test_get_lang_override_handles_en_variants_correctly _
+tests/unit/browser/webengine/test_obligate_m4.py:46: in mock_version_check
+    chromium=utils.VersionNumber(87, 0, 4280, 144),
+qutebrowser/utils/utils.py:105: in __init__
+    super().__init__(*args, **kwargs)
+E   TypeError: arguments did not match any overloaded call:
+E     QVersionNumber(): too many arguments
+E     QVersionNumber(seg: Iterable[int]): argument 1 has unexpected type 'int'
+E     QVersionNumber(maj: int): too many arguments
+E     QVersionNumber(maj: int, min: int): too many arguments
+E     QVersionNumber(maj: int, min: int, mic: int): too many arguments
+E     QVersionNumber(a0: QVersionNumber): argument 1 has unexpected type 'int'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestQtWebEngineLocaleWorkaround.test_get_lang_override_handles_es_variants_correctly _
+tests/unit/browser/webengine/test_obligate_m4.py:46: in mock_version_check
+    chromium=utils.VersionNumber(87, 0, 4280, 144),
+qutebrowser/utils/utils.py:105: in __init__
+    super().__init__(*args, **kwargs)
+E   TypeError: arguments did not match any overloaded call:
+E     QVersionNumber(): too many arguments
+E     QVersionNumber(seg: Iterable[int]): argument 1 has unexpected type 'int'
+E     QVersionNumber(maj: int): too many arguments
+E     QVersionNumber(maj: int, min: int): too many arguments
+E     QVersionNumber(maj: int, min: int, mic: int): too many arguments
+E     QVersionNumber(a0: QVersionNumber): argument 1 has unexpected type 'int'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestQtWebEngineLocaleWorkaround.test_get_lang_override_handles_zh_variants_correctly _
+tests/unit/browser/webengine/test_obligate_m4.py:46: in mock_version_check
+    chromium=utils.VersionNumber(87, 0, 4280, 144),
+qutebrowser/utils/utils.py:105: in __init__
+    super().__init__(*args, **kwargs)
+E   TypeError: arguments did not match any overloaded call:
+E     QVersionNumber(): too many arguments
+E     QVersionNumber(seg: Iterable[int]): argument 1 has unexpected type 'int'
+E     QVersionNumber(maj: int): too many arguments
+E     QVersionNumber(maj: int, min: int): too many arguments
+E     QVersionNumber(maj: int, min: int, mic: int): too many arguments
+E     QVersionNumber(a0: QVersionNumber): argument 1 has unexpected type 'int'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+
+tests/unit/browser/webengine/test_obligate_m4.py R                       [100%]R [100%]R [100%]E
+
+_ ERROR at setup of TestQtWebEngineLocaleWorkaround.test_get_lang_override_returns_none_when_pak_file_exists _
+tests/unit/browser/webengine/test_obligate_m4.py:46: in mock_version_check
+    chromium=utils.VersionNumber(87, 0, 4280, 144),
+qutebrowser/utils/utils.py:105: in __init__
+    super().__init__(*args, **kwargs)
+E   TypeError: arguments did not match any overloaded call:
+E     QVersionNumber(): too many arguments
+E     QVersionNumber(seg: Iterable[int]): argument 1 has unexpected type 'int'
+E     QVersionNumber(maj: int): too many arguments
+E     QVersionNumber(maj: int, min: int): too many arguments
+E     QVersionNumber(maj: int, min: int, mic: int): too many arguments
+E     QVersionNumber(a0: QVersionNumber): argument 1 has unexpected type 'int'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:318 Config option changed: backend = webengine
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_returns_none_when_disabled
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_returns_override_when_enabled_and_pak_missing
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_returns_override_for_zh_HK
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_returns_override_for_pt_PT
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_falls_back_to_en_US_when_no_pak_files_exist
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_returns_none_on_non_linux_systems
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_returns_none_for_non_5153_versions
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_qtwebengine_args_includes_lang_flag_when_override_provided
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_handles_en_variants_correctly
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_handles_es_variants_correctly
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_handles_zh_variants_correctly
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_lang_override_returns_none_when_pak_file_exists
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_config_setting_defaults_to_false
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_config_setting_only_available_for_webengine_backend
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::TestQtWebEngineLocaleWorkaround::test_get_locale_pak_path_returns_correct_path
+==================== 3 failed, 12 errors, 45 rerun in 3.28s ====================
+Unable to find image 'jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac780366' locally
+qutebrowser.qutebrowser-qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac780366: Pulling from jefzda/sweap-images
+dad67da3f26b: Already exists
+799440a7bae7: Already exists
+9596beeb5a6d: Already exists
+15658014cd85: Already exists
+dcccccc71058: Already exists
+4f4fb700ef54: Already exists
+de6dc7e3d0d8: Already exists
+8b4fdfb67480: Already exists
+276c7eca0cf7: Already exists
+bf2e9ff2c151: Pulling fs layer
+8e7e5a932d43: Pulling fs layer
+df2e7f304245: Pulling fs layer
+aac7be326b8d: Pulling fs layer
+e0608628d20d: Pulling fs layer
+6313ceab26e2: Pulling fs layer
+aac7be326b8d: Waiting
+e0608628d20d: Waiting
+6313ceab26e2: Waiting
+8e7e5a932d43: Verifying Checksum
+8e7e5a932d43: Download complete
+bf2e9ff2c151: Download complete
+df2e7f304245: Verifying Checksum
+df2e7f304245: Download complete
+aac7be326b8d: Verifying Checksum
+aac7be326b8d: Download complete
+e0608628d20d: Verifying Checksum
+e0608628d20d: Download complete
+bf2e9ff2c151: Pull complete
+8e7e5a932d43: Pull complete
+6313ceab26e2: Verifying Checksum
+6313ceab26e2: Download complete
+df2e7f304245: Pull complete
+aac7be326b8d: Pull complete
+e0608628d20d: Pull complete
+6313ceab26e2: Pull complete
+Digest: sha256:2690a4d4f3ef7924f1c4c66cf09c231d3e70a44e7b7177b6fcf672be0efa2e1e
+Status: Downloaded newer image for jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac780366

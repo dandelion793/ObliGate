@@ -1,0 +1,50 @@
+diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -195,20 +195,33 @@
+     :arg content: The data read from the file
+     :returns: password and salt
+     '''
+-    password = content
++    if not content:
++        return '', None, None
++    # Extract password as everything before first 'salt=' or 'ident='
++    salt_idx = content.find('salt=')
++    ident_idx = content.find('ident=')
++    # Determine password boundary: earliest of salt= or ident=, or full string if neither
++    pw_end = len(content)
++    if salt_idx != -1 and ident_idx != -1:
++        pw_end = min(salt_idx, ident_idx)
++    elif salt_idx != -1:
++        pw_end = salt_idx
++    elif ident_idx != -1:
++        pw_end = ident_idx
++    password = content[:pw_end].strip()
++    # Extract salt: after 'salt=' up to next 'ident=' or end
+     salt = None
+-
+-    salt_slug = u' salt='
+-    try:
+-        sep = content.rindex(salt_slug)
+-    except ValueError:
+-        # No salt
+-        pass
+-    else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++    if salt_idx != -1:
++        start_salt = salt_idx + 5
++        end_salt = len(content)
++        if ident_idx != -1 and ident_idx > salt_idx:
++            end_salt = ident_idx
++        salt = content[start_salt:end_salt].strip()
++    # Extract ident: after 'ident=' to end
++    ident = None
++    if ident_idx != -1:
++        ident = content[ident_idx + 6:].strip()
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

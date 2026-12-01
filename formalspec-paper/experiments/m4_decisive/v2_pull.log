@@ -1,0 +1,83 @@
+[task] instance_ansible__ansible-bf98f031f3f5af31a2d78dc2f0a58fe92ebae0bb-v1055803c3a812189a1133297f7f5468579283f86
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $0.13
+[task] instance_ansible__ansible-cd473dfb2fdbc97acf3293c134b21cbbcfa89ec3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $0.21
+[task] instance_ansible__ansible-d6d2251929c84c3aa883bad7db0f19cc9ff0339e-v30a923fb5c164d6cd18280c02422f75e611e8fb2
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $0.33
+[task] instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $0.43
+[task] instance_internetarchive__openlibrary-4b7ea2977be2747496ba792a678940baa985f7ea-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $0.50
+[task] instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb
+       done [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}] spend $0.64
+[task] instance_internetarchive__openlibrary-5c6c22f3d2edf2f1b10f5dc335e32cb6a5f40341-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $0.75
+[task] instance_internetarchive__openlibrary-5de7de19211e71b29b2f2ba3b1dff2fe065d660f-v08d8e8889ec945ab821fb156c04c7d2e2810debb
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $0.85
+[task] instance_internetarchive__openlibrary-5fb312632097be7e9ac6ab657964af115224d15d-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 18}] spend $0.94
+[task] instance_internetarchive__openlibrary-6afdb09df692223c3a31df65cfa92f15e5614c01-v08d8e8889ec945ab821fb156c04c7d2e2810debb
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.02
+[task] instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.16
+[task] instance_internetarchive__openlibrary-77c16d530b4d5c0f33d68bead2c6b329aee9b996-ve8c8d62a2b60610a3c4631f5f23ed866bada9818
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 23}] spend $1.28
+[task] instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.38
+[task] instance_internetarchive__openlibrary-7f6b722a10f822171501d027cad60afe53337732-ve8c8d62a2b60610a3c4631f5f23ed866bada9818
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.45
+[task] instance_internetarchive__openlibrary-7f7e53aa4cf74a4f8549a5bcd4810c527e2f6d7e-v13642507b4fc1f8d234172bf8129942da2c2ca26
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.53
+[task] instance_internetarchive__openlibrary-91efee627df01e32007abf2d6ebf73f9d9053076-vbee42ad1b72fb23c6a1c874868a720b370983ed2
+       done [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 16}] spend $1.60
+[task] instance_internetarchive__openlibrary-92db3454aeaa02f89b4cdbc3103f7e95c9759f92-v2c55207218fb8a0138425cbf7d9675272e240b90
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.68
+[task] instance_internetarchive__openlibrary-9bdfd29fac883e77dcbc4208cab28c06fd963ab2-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.78
+[task] instance_internetarchive__openlibrary-acdddc590d0b3688f8f6386f43709049622a6e19-vfa6ff903cb27f336e17654595dd900fa943dcd91
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.86
+[task] instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818
+  [LLM] attempt 1/3 failed: APITimeoutError: Request timed out.; retry in 8s
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $1.99
+[task] instance_internetarchive__openlibrary-c8996ecc40803b9155935fd7ff3b8e7be6c1437c-ve8fc82d8aae8463b752a211156c5b7b59f349237
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.10
+[task] instance_qutebrowser__qutebrowser-0b621cb0ce2b54d3f93d8d41d8ff4257888a87e5-v2ef375ac784985212b1805e1d0431dc8f1b3c171
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.19
+[task] instance_qutebrowser__qutebrowser-0d2afd58f3d0e34af21cee7d8a3fc9d855594e9f-vnan
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.30
+[task] instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.42
+[task] instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.53
+[task] instance_qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f184
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.63
+[task] instance_qutebrowser__qutebrowser-2e961080a85d660148937ee8f0f6b3445a8f2c01-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.75
+[task] instance_qutebrowser__qutebrowser-35168ade46184d7e5b91dfa04ca42fe2abd82717-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.83
+[task] instance_qutebrowser__qutebrowser-36ade4bba504eb96f05d32ceab9972df7eb17bcc-v2ef375ac784985212b1805e1d0431dc8f1b3c171
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $2.94
+[task] instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.04
+[task] instance_qutebrowser__qutebrowser-5cef49ff3074f9eab1da6937a141a39a20828502-v02ad04386d5238fe2d1a1be450df257370de4b6a
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.16
+[task] instance_qutebrowser__qutebrowser-70248f256f93ed9b1984494d0a1a919ddd774892-v2ef375ac784985212b1805e1d0431dc8f1b3c171
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.23
+[task] instance_qutebrowser__qutebrowser-7b603dd6bf195e3e723ce08ff64a82b406e3f6b6-v9f8e9d96c85c85a605e382f1510bd08563afc566
+       done [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}] spend $3.32
+[task] instance_qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.39
+[task] instance_qutebrowser__qutebrowser-9ed748effa8f3bcd804612d9291da017b514e12f-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.52
+[task] instance_qutebrowser__qutebrowser-c0be28ebee3e1837aaf3f30ec534ccd6d038f129-v9f8e9d96c85c85a605e382f1510bd08563afc566
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.61
+[task] instance_qutebrowser__qutebrowser-cc360cd4a34a126274c7b51f3b63afbaf3e05a02-v5fc38aaf22415ab0b70567368332beee7955b367
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.69
+[task] instance_qutebrowser__qutebrowser-deeb15d6f009b3ca0c3bd503a7cef07462bd16b4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.82
+[task] instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $3.92
+[task] instance_qutebrowser__qutebrowser-ec2dcfce9eee9f808efc17a1b99e227fc4421dea-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $4.00
+[task] instance_qutebrowser__qutebrowser-f8e7fea0becae25ae20606f1422068137189fe9e
+       done [{'attempt': 1, 'status': 'OK', 'n_obs': 20}] spend $4.08

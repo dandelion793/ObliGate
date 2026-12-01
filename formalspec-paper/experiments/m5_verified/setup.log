@@ -1,0 +1,72 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-10323 ['sphinx/directives/code.py', 'sphinx/ext/literalinclude.py', 'sphinx/util/compat.py', 'sphinx/util/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-10673 ['sphinx/search/__init__.py', 'sphinx/environment/__init__.py', 'sphinx/builder/__init__.py', 'sphinx/directives/toctree.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-7440 ['sphinx/directives/other.py', 'sphinx/domains/std.py', 'sphinx/environment/__init__.py', 'sphinx/util/nodes.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-8548 ['sphinx/ext/autodoc/__init__.py', 'sphinx/ext/autodoc/extract.py', 'sphinx/ext/autodoc/directive.py', 'sphinx/ext/autodoc/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-8595 ['sphinx/ext/autodoc/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-8638 ['sphinx/ext/autodoc/__init__.py', 'sphinx/domains/python.py', 'sphinx/roles.py', 'sphinx/util/docstrings.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9258 ['sphinx/ext/napoleon/__init__.py', 'sphinx/domains/python.py', 'sphinx/util/docstrings.py', 'sphinx/util/typing.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9461 ['tests/roots/test-ext-autodoc/autodoc_dummy_module.py', 'tests/test_ext_autodoc_autoproperty.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9591 ['sphinx/ext/autodoc/__init__.py', 'sphinx/domains/python.py', 'sphinx/util/docstrings.py', 'sphinx/pycode/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9602 ['sphinx/ext/autodoc/__init__.py', 'sphinx/domains/python.py', 'sphinx/util/nodes.py', 'sphinx/ext/autodoc/mock.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9711 ['sphinx/application.py', 'sphinx/extensions/__init__.py', 'sphinx/util/version.py']
+[ctx] sympy__sympy-13031 ['sympy/matrices/common.py', 'sympy/matrices/dense.py', 'sympy/matrices/sparse.py', 'sympy/matrices/matrices.py']
+[ctx] sympy__sympy-13974 ['sympy/physics/quantum/tensorproduct.py', 'sympy/physics/quantum/paulialgebra.py']
+[ctx] sympy__sympy-14248 ['sympy/matrices/expressions/matexpr.py', 'sympy/printing/str.py', 'sympy/printing/pretty/pretty.py', 'sympy/printing/latex.py']
+[ctx] sympy__sympy-15017 ['sympy/tensor/array/ndim_array.py', 'sympy/tensor/array/dense_ndim_array.py', 'sympy/tensor/array/mutable_ndim_array.py', 'sympy/tensor/array/sparse_ndim_array.py']
+[ctx] sympy__sympy-15599 ['sympy/core/mod.py', 'sympy/core/expr.py', 'sympy/core/numbers.py', 'sympy/core/sympify.py']
+[ctx] sympy__sympy-15976 ['sympy/printing/mathml.py', 'sympy/utilities/mathml/__init__.py']
+[ctx] sympy__sympy-16792 ['sympy/utilities/codegen.py', 'sympy/utilities/autowrap.py', 'sympy/codegen/array_utils.py', 'sympy/matrices/expressions/matexpr.py']
+[ctx] sympy__sympy-17630 ['sympy/matrices/expressions/blockmatrix.py', 'sympy/core/numbers.py', 'sympy/matrices/expressions/matexpr.py', 'sympy/assumptions/handlers/matrices.py']
+[ctx] sympy__sympy-18211 ['sympy/sets/conditionset.py', 'sympy/solvers/solveset.py']
+[ctx] sympy__sympy-18763 ['sympy/printing/latex.py']
+[ctx] sympy__sympy-19495 ['sympy/sets/conditionset.py', 'sympy/sets/sets.py', 'sympy/sets/imageset.py', 'sympy/core/basic.py']
+[ctx] sympy__sympy-20916 ['sympy/printing/pretty/pretty.py', 'sympy/printing/pretty/stringpict.py', 'sympy/printing/pretty/tests/test_pretty.py', 'sympy/printing/pretty/tests/test_pretty_unicode.py']
+[ctx] sympy__sympy-21379 ['sympy/core/basic.py', 'sympy/functions/elementary/hyperbolic.py', 'sympy/functions/elementary/exponential.py', 'sympy/poly/polyerrors.py']
+[ctx] sympy__sympy-21612 ['sympy/parsing/latex/_parse_latex_antlr.py']
+[ctx] sympy__sympy-22456 ['sympy/core/basic.py', 'sympy/codegen/ast.py']
+[ctx] sympy__sympy-23950 ['sympy/sets/contains.py', 'sympy/functions/elementary/piecewise.py', 'sympy/sets/sets.py']

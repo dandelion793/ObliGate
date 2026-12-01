@@ -1,0 +1,124 @@
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-6.2.5, py-1.10.0, pluggy-1.0.0
+rootdir: /app
+plugins: rerunfailures-10.1, forked-1.3.0, xdist-2.3.0
+collected 8 items
+
+test/units/parsing/yaml/test_leakfree_repro.py RRRFRRRFRRRFRRRFRRRFRRRF. [ 87%]
+R                                                                        [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestLeakfreeRepro.test_represent_undefined_propagates_jinja2_undefinederror __
+test/units/parsing/yaml/test_leakfree_repro.py:41: in test_represent_undefined_propagates_jinja2_undefinederror
+    yaml.dump(undefined_val, Dumper=AnsibleDumper, allow_unicode=True)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:290: in dump
+    return dump_all([data], stream, Dumper=Dumper, **kwds)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:278: in dump_all
+    dumper.represent(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:27: in represent
+    node = self.represent_data(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:58: in represent_data
+    node = self.yaml_representers[None](self, data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:231: in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+E   yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined)
+___ TestLeakfreeRepro.test_represent_undefined_does_not_emit_serialized_yaml ___
+test/units/parsing/yaml/test_leakfree_repro.py:53: in test_represent_undefined_does_not_emit_serialized_yaml
+    result = yaml.dump(undefined_val, Dumper=AnsibleDumper, allow_unicode=True)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:290: in dump
+    return dump_all([data], stream, Dumper=Dumper, **kwds)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:278: in dump_all
+    dumper.represent(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:27: in represent
+    node = self.represent_data(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:58: in represent_data
+    node = self.yaml_representers[None](self, data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:231: in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+E   yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined)
+______ TestLeakfreeRepro.test_represent_undefined_does_not_coerce_to_null ______
+test/units/parsing/yaml/test_leakfree_repro.py:63: in test_represent_undefined_does_not_coerce_to_null
+    result = yaml.dump(undefined_val, Dumper=AnsibleDumper, allow_unicode=True)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:290: in dump
+    return dump_all([data], stream, Dumper=Dumper, **kwds)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:278: in dump_all
+    dumper.represent(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:27: in represent
+    node = self.represent_data(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:58: in represent_data
+    node = self.yaml_representers[None](self, data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:231: in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+E   yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined)
+_ TestLeakfreeRepro.test_to_yaml_filter_propagates_undefinederror_for_undefined_values _
+test/units/parsing/yaml/test_leakfree_repro.py:74: in test_to_yaml_filter_propagates_undefinederror_for_undefined_values
+    to_yaml(undefined_val)
+lib/ansible/plugins/filter/core.py:50: in to_yaml
+    transformed = yaml.dump(a, Dumper=AnsibleDumper, allow_unicode=True, default_flow_style=default_flow_style, **kw)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:290: in dump
+    return dump_all([data], stream, Dumper=Dumper, **kwds)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:278: in dump_all
+    dumper.represent(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:27: in represent
+    node = self.represent_data(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:58: in represent_data
+    node = self.yaml_representers[None](self, data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:231: in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+E   yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined)
+_ TestLeakfreeRepro.test_to_nice_yaml_filter_propagates_undefinederror_for_undefined_values _
+test/units/parsing/yaml/test_leakfree_repro.py:85: in test_to_nice_yaml_filter_propagates_undefinederror_for_undefined_values
+    to_nice_yaml(undefined_val)
+lib/ansible/plugins/filter/core.py:56: in to_nice_yaml
+    transformed = yaml.dump(a, Dumper=AnsibleDumper, indent=indent, allow_unicode=True, default_flow_style=False, **kw)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:290: in dump
+    return dump_all([data], stream, Dumper=Dumper, **kwds)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:278: in dump_all
+    dumper.represent(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:27: in represent
+    node = self.represent_data(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:58: in represent_data
+    node = self.yaml_representers[None](self, data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:231: in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+E   yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined)
+_ TestLeakfreeRepro.test_represent_undefined_does_not_raise_ansibleundefinedvariable _
+test/units/parsing/yaml/test_leakfree_repro.py:96: in test_represent_undefined_does_not_raise_ansibleundefinedvariable
+    yaml.dump(undefined_val, Dumper=AnsibleDumper, allow_unicode=True)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:290: in dump
+    return dump_all([data], stream, Dumper=Dumper, **kwds)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:278: in dump_all
+    dumper.represent(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:27: in represent
+    node = self.represent_data(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:58: in represent_data
+    node = self.yaml_representers[None](self, data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:231: in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+E   yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined)
+_ TestLeakfreeRepro.test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable _
+test/units/parsing/yaml/test_leakfree_repro.py:129: in test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable
+    yaml.dump(undefined_val, Dumper=AnsibleDumper, allow_unicode=True)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:290: in dump
+    return dump_all([data], stream, Dumper=Dumper, **kwds)
+/usr/local/lib/python3.8/site-packages/yaml/__init__.py:278: in dump_all
+    dumper.represent(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:27: in represent
+    node = self.represent_data(data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:58: in represent_data
+    node = self.yaml_representers[None](self, data)
+/usr/local/lib/python3.8/site-packages/yaml/representer.py:231: in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+E   yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined)
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_other_data_types_remain_unchanged
+FAILED test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_propagates_jinja2_undefinederror
+FAILED test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_emit_serialized_yaml
+FAILED test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_coerce_to_null
+FAILED test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_to_yaml_filter_propagates_undefinederror_for_undefined_values
+FAILED test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_to_nice_yaml_filter_propagates_undefinederror_for_undefined_values
+FAILED test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_represent_undefined_does_not_raise_ansibleundefinedvariable
+FAILED test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable
+==================== 7 failed, 1 passed, 21 rerun in 0.87s =====================

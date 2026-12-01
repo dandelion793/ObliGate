@@ -1,0 +1,18 @@
+{"instance_id": "astropy__astropy-14182", "probe": "probe_01_class_defaults", "tag": "O04, O05", "samples": [], "checker_ok": ["RET {\"SimpleRSTData_start_line\": 3, \"SimpleRSTHeader_position_line\": 0}"]}
+{"instance_id": "astropy__astropy-14182", "probe": "probe_07_rst_data_start_line_two_rows", "tag": "O03", "samples": [], "checker_ok": ["RET {\"data_start_line\": 3}"]}
+{"instance_id": "astropy__astropy-14182", "probe": "probe_15_rst_three_header_rows", "tag": "O01, O02, O0", "samples": [], "checker_ok": ["RET {\"data_start_line\": 5, \"header_header_rows\": [\"name\", \"unit\", \"dtype\"], \"header_position_line\": 0}"]}
+{"instance_id": "astropy__astropy-14539", "probe": "probe_18_qd_vla_rtol", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-10097", "probe": "probe_05_encoded_userinfo", "tag": "O03", "samples": [], "checker_ok": ["RET \"accepted\""]}
+{"instance_id": "django__django-10097", "probe": "probe_09_invalid_url_query_at", "tag": "O05", "samples": [], "checker_ok": ["EXC ValidationError: ['Enter a valid URL.']"]}
+{"instance_id": "django__django-10973", "probe": "probe_03_no_pgpassword_without_password", "tag": "O03", "samples": [], "checker_ok": ["RET {\"env_passed\": true, \"pgpassword_in_env\": false}"]}
+{"instance_id": "django__django-10973", "probe": "probe_03b_empty_password_no_pgpassword", "tag": "O03", "samples": [], "checker_ok": ["RET {\"env_passed\": true, \"pgpassword_in_env\": false}"]}
+{"instance_id": "django__django-11141", "probe": "probe_04_namespace_pkg_behavior", "tag": "O01", "samples": [], "checker_ok": ["RET {\"migrated_apps\": [\"nsapp\"], \"unmigrated_apps\": []}"]}
+{"instance_id": "django__django-11141", "probe": "probe_09_file_none_with_path", "tag": "O01", "samples": [], "checker_ok": ["RET {\"migrated_apps\": [\"edgeapp\"], \"unmigrated_apps\": []}"]}
+{"instance_id": "django__django-11141", "probe": "probe_17_namespace_pkg_build_graph", "tag": "O05", "samples": [], "checker_ok": ["RET {\"migrated_apps\": [\"nsapp\"], \"unmigrated_apps\": []}"]}
+{"instance_id": "django__django-11149", "probe": "probe_04_change_perm_auto_change_perm", "tag": "O02", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-11149", "probe": "probe_06_delete_perm_auto_change_perm", "tag": "O03", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-11149", "probe": "probe_14_can_delete_formset_auto_change_perm", "tag": "O06", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-11790", "probe": "probe_05_auth_form_username_widget_maxlength", "tag": "O02", "samples": [], "checker_ok": ["RET \"150\"", "RET 150"]}
+{"instance_id": "django__django-11885", "probe": "probe_11_collect_appends_fast_deletes", "tag": "O07", "samples": [], "checker_ok": ["RET {\"entry_fast_deletes_count\": 2, \"fast_deletes_count\": 3}"]}
+{"instance_id": "django__django-11964", "probe": "probe_01_charfield_to_python_textchoices", "tag": "O01", "samples": [], "checker_ok": ["RET {\"eq_value\": true, \"is_enum\": false, \"is_str\": true, \"str_result\": \"first\", \"type\": \"str\"}"]}
+{"instance_id": "django__django-11964", "probe": "probe_04_charfield_to_python_empty_enum", "tag": "O01", "samples": [], "checker_ok": ["RET {\"bool_val\": false, \"eq_empty\": true, \"is_enum\": false, \"is_str\": true, \"str_result\": \"\", \"type\": \"str\"}"]}

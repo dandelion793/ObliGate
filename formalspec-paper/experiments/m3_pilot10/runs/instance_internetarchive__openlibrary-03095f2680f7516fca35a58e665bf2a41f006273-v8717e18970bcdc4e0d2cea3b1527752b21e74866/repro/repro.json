@@ -1,0 +1,56 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/utils/tests/test_leakfree_repro.py",
+  "context": {
+    "source_files": [
+      "scripts/new-solr-updater.py",
+      "openlibrary/utils/solr.py",
+      "openlibrary/solr/update_work.py",
+      "openlibrary/olbase/events.py"
+    ],
+    "style_test_file": "openlibrary/utils/tests/test_solr.py"
+  },
+  "symbol_locations": [
+    "Solr: openlibrary/utils/solr.py:42",
+    "Solr: scripts/new-solr-updater.py:207",
+    "dict: openlibrary/core/lists/model.py:426",
+    "dict: openlibrary/core/waitinglist.py:87",
+    "find_keys: openlibrary/olbase/events.py:63",
+    "parse_log: scripts/new-solr-updater.py:109"
+  ],
+  "fail_on_base": [
+    "openlibrary/utils/tests/test_leakfree_repro.py::openlibrary.utils.tests.test_leakfree_repro"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-03095f2680f7516fca35a58e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866/repro/repro.patch",
+  "regression_source_files": [
+    "openlibrary/core/lists/model.py",
+    "openlibrary/core/waitinglist.py",
+    "openlibrary/olbase/events.py",
+    "openlibrary/utils/solr.py",
+    "scripts/new-solr-updater.py"
+  ],
+  "regression_changed_symbols": [
+    "Solr",
+    "dict",
+    "find_keys",
+    "parse_log"
+  ],
+  "regression_tests": [
+    "openlibrary/tests/accounts/test_models.py::TestInternetArchiveAccount::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::TestInternetArchiveAccount::test_xauth_http_error_without_json",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/core/test_lists_model.py::test_seed_with_nonstring",
+    "openlibrary/tests/core/test_lists_model.py::test_seed_with_string",
+    "openlibrary/tests/core/test_waitinglist.py::TestWaitingLoan::test_new",
+    "openlibrary/tests/core/test_waitinglist.py::TestWaitingLoan::test_prune_expired"
+  ],
+  "tokens": {
+    "prompt_tokens": 10304,
+    "completion_tokens": 3324,
+    "total_tokens": 13628
+  }
+}

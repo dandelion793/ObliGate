@@ -1,0 +1,74 @@
+diff --git a/lib/ansible/module_utils/common/text/converters.py b/lib/ansible/module_utils/common/text/converters.py
+--- a/lib/ansible/module_utils/common/text/converters.py
++++ b/lib/ansible/module_utils/common/text/converters.py
+@@ -287,7 +287,7 @@
+     if isinstance(d, text_type):
+         return to_bytes(d, encoding=encoding, errors=errors)
+     elif isinstance(d, dict):
+-        return dict(container_to_bytes(o, encoding, errors) for o in iteritems(d))
++        return {container_to_bytes(k, encoding, errors): container_to_bytes(v, encoding, errors) for k, v in iteritems(d)}
+     elif isinstance(d, list):
+         return [container_to_bytes(o, encoding, errors) for o in d]
+     elif isinstance(d, tuple):
+@@ -307,7 +307,7 @@
+         # Warning, can traceback
+         return to_text(d, encoding=encoding, errors=errors)
+     elif isinstance(d, dict):
+-        return dict(container_to_text(o, encoding, errors) for o in iteritems(d))
++        return {container_to_text(k, encoding, errors): container_to_text(v, encoding, errors) for k, v in iteritems(d)}
+     elif isinstance(d, list):
+         return [container_to_text(o, encoding, errors) for o in d]
+     elif isinstance(d, tuple):
+
+diff --git a/lib/ansible/errors/__init__.py b/lib/ansible/errors/__init__.py
+--- a/lib/ansible/errors/__init__.py
++++ b/lib/ansible/errors/__init__.py
+@@ -101,26 +101,29 @@
+         target_line = ''
+         prev_line = ''
+ 
+-        with open(file_name, 'r') as f:
+-            lines = f.readlines()
+-
+-            # In case of a YAML loading error, PyYAML will report the very last line
+-            # as the location of the error. Avoid an index error here in order to
+-            # return a helpful message.
+-            file_length = len(lines)
+-            if line_number >= file_length:
+-                line_number = file_length - 1
+-
+-            # If target_line contains only whitespace, move backwards until
+-            # actual code is found. If there are several empty lines after target_line,
+-            # the error lines would just be blank, which is not very helpful.
+-            target_line = lines[line_number]
+-            while not target_line.strip():
+-                line_number -= 1
++        try:
++            with open(file_name, 'r') as f:
++                lines = f.readlines()
++
++                # In case of a YAML loading error, PyYAML will report the very last line
++                # as the location of the error. Avoid an index error here in order to
++                # return a helpful message.
++                file_length = len(lines)
++                if line_number >= file_length:
++                    line_number = file_length - 1
++
++                # If target_line contains only whitespace, move backwards until
++                # actual code is found. If there are several empty lines after target_line,
++                # the error lines would just be blank, which is not very helpful.
+                 target_line = lines[line_number]
+-
+-            if line_number > 0:
+-                prev_line = lines[line_number - 1]
++                while not target_line.strip():
++                    line_number -= 1
++                    target_line = lines[line_number]
++
++                if line_number > 0:
++                    prev_line = lines[line_number - 1]
++        except (IOError, OSError):
++            pass
+ 
+         return (target_line, prev_line)
+ 

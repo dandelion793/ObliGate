@@ -1,0 +1,133 @@
+{
+  "attempt": 2,
+  "test_path": "tests/end2end/features/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/webengine/webenginesettings.py",
+      "qutebrowser/app.py",
+      "qutebrowser/config/configdata.py",
+      "qutebrowser/utils/standarddir.py"
+    ],
+    "style_test_file": "tests/end2end/features/conftest.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "QtWebEngine argument building must simultaneously accept enabled and disabled feature flags, recognizing both '--enable-features' and '--disable-features' and allowing comma-separated lists."
+    },
+    {
+      "id": "O02",
+      "text": "The final arguments must include exactly one '--enable-features=' entry when there are features to enable, combining user-provided values with configuration-injected ones (e.g., OverlayScrollbar in overlay mode) into a single comma-separated string."
+    },
+    {
+      "id": "O03",
+      "text": "Any '--disable-features=' flag provided via command line or configuration must be propagated unmodified to the resulting argument array and kept as a separate flag from '--enable-features='."
+    },
+    {
+      "id": "O04",
+      "text": "Detection and merging of flags must behave equivalently whether the source is command line or configuration, producing the same semantic outcome."
+    },
+    {
+      "id": "O05",
+      "text": "The module must expose prefix constants for both feature flags, exactly with the literals '--enable-features=' and '--disable-features=' for internal use and verification."
+    }
+  ],
+  "test_obligations": {
+    "tests/end2end/features/test_obligate_m4.py::test_disable_features_command_line": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_enable_and_disable_features_together": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_single_enable_features_entry": "O02",
+    "tests/end2end/features/test_obligate_m4.py::test_disable_features_propagated_unmodified": "O03",
+    "tests/end2end/features/test_obligate_m4.py::test_equivalent_behavior_command_line_vs_config": "O04",
+    "tests/end2end/features/test_obligate_m4.py::test_feature_flag_prefix_constants": "O05",
+    "tests/end2end/features/test_obligate_m4.py::test_comma_separated_lists_handling": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [
+    "tests/end2end/features/test_obligate_m4.py::test_comma_separated_lists_handling",
+    "tests/end2end/features/test_obligate_m4.py::test_disable_features_command_line",
+    "tests/end2end/features/test_obligate_m4.py::test_disable_features_propagated_unmodified",
+    "tests/end2end/features/test_obligate_m4.py::test_enable_and_disable_features_together",
+    "tests/end2end/features/test_obligate_m4.py::test_equivalent_behavior_command_line_vs_config",
+    "tests/end2end/features/test_obligate_m4.py::test_feature_flag_prefix_constants",
+    "tests/end2end/features/test_obligate_m4.py::test_single_enable_features_entry"
+  ],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-36ade4bba504eb96f05d32ceab9972df7eb17bcc-v2ef375ac784985212b1805e1d0431dc8f1b3c171/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/app.py",
+    "qutebrowser/browser/webengine/webenginesettings.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[False-True-expected1]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[True-False-expected2]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[True-True-expected0]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[\\n        backend:\\n          QtWebKit: true\\n          QtWebEngine: true\\n          foo: bar\\n        ]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[\\n        backend:\\n          QtWebKit: true\\n        ]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[backend: 42]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[QtWebEngine-expected1]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[QtWebKit-expected0]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[null-expected2]",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_complex",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_dict",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_invalid_node",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_list",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_simple",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_args",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_dict",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_type",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_delete",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_delete_invalid_value",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_invalid_keys",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_rename",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_rename_unknown_target",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo-foo.bar-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo.bar.baz-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo.baz-False]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_valid",
+    "tests/unit/config/test_configdata.py::test_data",
+    "tests/unit/config/test_configdata.py::test_init",
+    "tests/unit/config/test_configdata.py::test_init_benchmark"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[False-True-expected1]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[True-False-expected2]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_dict[True-True-expected0]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[\\n        backend:\\n          QtWebKit: true\\n          QtWebEngine: true\\n          foo: bar\\n        ]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[\\n        backend:\\n          QtWebKit: true\\n        ]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_invalid_backend[backend: 42]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[QtWebEngine-expected1]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[QtWebKit-expected0]",
+    "tests/unit/config/test_configdata.py::TestParseYamlBackend::test_simple[null-expected2]",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_complex",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_dict",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_invalid_node",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_list",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_simple",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_args",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_dict",
+    "tests/unit/config/test_configdata.py::TestParseYamlType::test_unknown_type",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_delete",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_delete_invalid_value",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_invalid_keys",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_rename",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_rename_unknown_target",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo-foo.bar-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo.bar.baz-True]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_shadowing[foo.bar-foo.baz-False]",
+    "tests/unit/config/test_configdata.py::TestReadYaml::test_valid",
+    "tests/unit/config/test_configdata.py::test_data",
+    "tests/unit/config/test_configdata.py::test_init",
+    "tests/unit/config/test_configdata.py::test_init_benchmark"
+  ],
+  "tokens": {
+    "prompt_tokens": 26506,
+    "completion_tokens": 4445,
+    "total_tokens": 30951
+  }
+}

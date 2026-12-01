@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.2.1, pluggy-1.6.0
+rootdir: /app, configfile: pyproject.toml
+plugins: rerunfailures-15.1, anyio-3.7.1, asyncio-0.20.3
+asyncio: mode=Mode.STRICT
+collected 8 items
+
+openlibrary/catalog/marc/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFR [ 75%]
+RRFRRRFR                                                                 [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+____________________ test_obligate_m4_100_with_880_linkage _____________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:42: in test_obligate_m4_100_with_880_linkage
+    marc_bytes = make_marc_record([
+openlibrary/catalog/marc/tests/test_obligate_m4.py:29: in make_marc_record
+    directory += f'{tag:03d}{length:04d}{len(data):05d}'.encode('ascii')
+E   ValueError: Unknown format code 'd' for object of type 'str'
+____________________ test_obligate_m4_700_with_880_linkage _____________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:74: in test_obligate_m4_700_with_880_linkage
+    marc_bytes = make_marc_record([
+openlibrary/catalog/marc/tests/test_obligate_m4.py:29: in make_marc_record
+    directory += f'{tag:03d}{length:04d}{len(data):05d}'.encode('ascii')
+E   ValueError: Unknown format code 'd' for object of type 'str'
+____________________ test_obligate_m4_720_with_880_linkage _____________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:106: in test_obligate_m4_720_with_880_linkage
+    marc_bytes = make_marc_record([
+openlibrary/catalog/marc/tests/test_obligate_m4.py:29: in make_marc_record
+    directory += f'{tag:03d}{length:04d}{len(data):05d}'.encode('ascii')
+E   ValueError: Unknown format code 'd' for object of type 'str'
+____________________ test_obligate_m4_multiple_880_linkages ____________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:137: in test_obligate_m4_multiple_880_linkages
+    marc_bytes = make_marc_record([
+openlibrary/catalog/marc/tests/test_obligate_m4.py:29: in make_marc_record
+    directory += f'{tag:03d}{length:04d}{len(data):05d}'.encode('ascii')
+E   ValueError: Unknown format code 'd' for object of type 'str'
+__________________ test_obligate_m4_name_normalization_in_880 __________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:163: in test_obligate_m4_name_normalization_in_880
+    marc_bytes = make_marc_record([
+openlibrary/catalog/marc/tests/test_obligate_m4.py:29: in make_marc_record
+    directory += f'{tag:03d}{length:04d}{len(data):05d}'.encode('ascii')
+E   ValueError: Unknown format code 'd' for object of type 'str'
+_________________ test_obligate_m4_birth_death_parsing_in_880 __________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:189: in test_obligate_m4_birth_death_parsing_in_880
+    marc_bytes = make_marc_record([
+openlibrary/catalog/marc/tests/test_obligate_m4.py:29: in make_marc_record
+    directory += f'{tag:03d}{length:04d}{len(data):05d}'.encode('ascii')
+E   ValueError: Unknown format code 'd' for object of type 'str'
+________________ test_obligate_m4_no_duplicate_alternate_names _________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:215: in test_obligate_m4_no_duplicate_alternate_names
+    marc_bytes = make_marc_record([
+openlibrary/catalog/marc/tests/test_obligate_m4.py:29: in make_marc_record
+    directory += f'{tag:03d}{length:04d}{len(data):05d}'.encode('ascii')
+E   ValueError: Unknown format code 'd' for object of type 'str'
+___________________ test_obligate_m4_110_and_111_unaffected ____________________
+openlibrary/catalog/marc/tests/test_obligate_m4.py:237: in test_obligate_m4_110_and_111_unaffected
+    marc_bytes = make_marc_record([
+openlibrary/catalog/marc/tests/test_obligate_m4.py:29: in make_marc_record
+    directory += f'{tag:03d}{length:04d}{len(data):05d}'.encode('ascii')
+E   ValueError: Unknown format code 'd' for object of type 'str'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::test_obligate_m4_100_with_880_linkage
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::test_obligate_m4_700_with_880_linkage
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::test_obligate_m4_720_with_880_linkage
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::test_obligate_m4_multiple_880_linkages
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::test_obligate_m4_name_normalization_in_880
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::test_obligate_m4_birth_death_parsing_in_880
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::test_obligate_m4_no_duplicate_alternate_names
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::test_obligate_m4_110_and_111_unaffected
+==================== 8 failed, 1 warning, 24 rerun in 0.19s ====================
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b' locally
+internetarchive.openlibrary-internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b: Pulling from jefzda/sweap-images
+dad67da3f26b: Already exists
+799440a7bae7: Already exists
+9596beeb5a6d: Already exists
+15658014cd85: Already exists
+18bc22b72f9d: Already exists
+4f4fb700ef54: Already exists
+da838fd1c4fd: Already exists
+3c12d2d5edff: Already exists
+c1ef95356f19: Already exists
+4247522c4789: Already exists
+13e3fe2047c8: Already exists
+214f6f3fbde5: Already exists
+7268cfd49ed4: Pulling fs layer
+bd445c1ba20b: Pulling fs layer
+5c95d2e2465a: Pulling fs layer
+ebcf79292441: Pulling fs layer
+756cf1774f65: Pulling fs layer
+e8decabe76b8: Pulling fs layer
+ebcf79292441: Waiting
+756cf1774f65: Waiting
+e8decabe76b8: Waiting
+7268cfd49ed4: Download complete
+bd445c1ba20b: Verifying Checksum
+bd445c1ba20b: Download complete
+5c95d2e2465a: Verifying Checksum
+5c95d2e2465a: Download complete
+756cf1774f65: Verifying Checksum
+756cf1774f65: Download complete
+ebcf79292441: Verifying Checksum
+ebcf79292441: Download complete
+e8decabe76b8: Verifying Checksum
+e8decabe76b8: Download complete
+7268cfd49ed4: Pull complete
+bd445c1ba20b: Pull complete
+5c95d2e2465a: Pull complete
+ebcf79292441: Pull complete
+756cf1774f65: Pull complete
+e8decabe76b8: Pull complete
+Digest: sha256:2ae81ffe463f217c8b3282a4a25f364fcc7e2b6766e1d70d38020dd189ec4637
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b

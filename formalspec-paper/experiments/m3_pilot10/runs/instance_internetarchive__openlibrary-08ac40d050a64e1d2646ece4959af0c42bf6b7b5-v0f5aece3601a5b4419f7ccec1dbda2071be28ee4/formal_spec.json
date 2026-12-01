@@ -1,0 +1,21 @@
+{
+  "change_type": "R2",
+  "summary": "MARC catalog import fails to normalize author roles from $4 and $e subfields, causing loss of role information in work entries.",
+  "affected_functions": [
+    "read_author_person",
+    "new_work"
+  ],
+  "affected_classes": [],
+  "new_parameters": [],
+  "semantic_keywords": [
+    "MARC 21",
+    "relator code",
+    "$4",
+    "$e",
+    "ROLES",
+    "Editor",
+    "Compiler",
+    "Translator",
+    "Author"
+  ]
+}

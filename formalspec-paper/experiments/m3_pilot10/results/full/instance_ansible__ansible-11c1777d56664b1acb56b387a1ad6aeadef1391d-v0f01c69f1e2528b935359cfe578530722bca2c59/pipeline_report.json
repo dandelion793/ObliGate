@@ -1,0 +1,100 @@
+{
+  "instance_id": "instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59",
+  "elapsed_s": 255.1,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/module_utils/facts/network/aix.py",
+      "lib/ansible/module_utils/facts/network/sunos.py",
+      "lib/ansible/module_utils/facts/network/netbsd.py",
+      "lib/ansible/module_utils/facts/network/linux.py",
+      "lib/ansible/module_utils/facts/network/openbsd.py",
+      "lib/ansible/module_utils/facts/network/generic_bsd.py",
+      "lib/ansible/module_utils/facts/default_collectors.py",
+      "lib/ansible/module_utils/facts/network/darwin.py",
+      "lib/ansible/module_utils/facts/network/freebsd.py",
+      "lib/ansible/module_utils/facts/network/dragonfly.py",
+      "lib/ansible/plugins/inventory/script.py",
+      "lib/ansible/module_utils/distro/_distro.py",
+      "lib/ansible/module_utils/facts/hardware/linux.py",
+      "lib/ansible/module_utils/facts/compat.py",
+      "lib/ansible/module_utils/facts/network/hurd.py",
+      "lib/ansible/module_utils/facts/system/pkg_mgr.py",
+      "lib/ansible/module_utils/facts/system/local.py",
+      "lib/ansible/module_utils/common/process.py",
+      "lib/ansible/module_utils/facts/network/iscsi.py",
+      "lib/ansible/module_utils/basic.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R3",
+    "semantic_intent": "Add get_locally_reachable_ips method to LinuxNetwork to parse and return IPv4 and IPv6 'local' route table entries from 'ip route show table local' output.",
+    "parameters": [
+      {
+        "name": "ip_path",
+        "type": "str",
+        "default": null,
+        "valid_values": null,
+        "description": "Path to the 'ip' binary used to query local routing tables."
+      }
+    ],
+    "n_target_edits": 6,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 4,
+    "debug_rounds": 1,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/module_utils/distro/_distro.py",
+        "lib/ansible/module_utils/facts/hardware/linux.py",
+        "lib/ansible/module_utils/facts/compat.py",
+        "lib/ansible/module_utils/basic.py"
+      ],
+      "1": [
+        "lib/ansible/module_utils/distro/_distro.py",
+        "lib/ansible/module_utils/facts/hardware/linux.py",
+        "lib/ansible/module_utils/facts/compat.py",
+        "lib/ansible/module_utils/basic.py"
+      ],
+      "debug_0": 6,
+      "debug_1": 6
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 2,
+    "patch": "--- a/lib/ansible/module_utils/distro/_distro.py\n+++ b/lib/ansible/module_utils/distro/_distro.py\n@@ -1397,19 +1397,42 @@\n _distro = LinuxDistribution()\n \n \n-def main():\n-    # type: () -> None\n-    logger = logging.getLogger(__name__)\n-    logger.setLevel(logging.DEBUG)\n-    logger.addHandler(logging.StreamHandler(sys.stdout))\n-\n-    dist = _distro\n-\n-    logger.info(\"Name: %s\", dist.name(pretty=True))\n-    distribution_version = dist.version(pretty=True)\n-    logger.info(\"Version: %s\", distribution_version)\n-    distribution_codename = dist.codename()\n-    logger.info(\"Codename: %s\", distribution_codename)\n+def get_locally_reachable_ips(self, ip_path):\n+    # type: (str) -> dict\n+    \"\"\"\n+    Get locally reachable IPs by querying the 'ip' command for local routes.\n+\n+    Returns a dictionary with 'ipv4' and 'ipv6' keys, each containing a list\n+    of locally reachable addresses and prefixes, preserving order from command output.\n+    Only lines starting with 'local' are included, using the second token as the address/prefix.\n+    \"\"\"\n+    ipv4_result = []\n+    ipv6_result = []\n+\n+    # Call ip command for IPv4 local routes\n+    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']\n+    rc, out, err = self.module.run_command(ipv4_cmd)\n+    if rc == 0:\n+        for line in out.splitlines():\n+            if line.strip() and line.strip().startswith('local '):\n+                parts = line.strip().split()\n+                if len(parts) > 1:\n+                    ipv4_result.append(parts[1])\n+\n+    # Call ip command for IPv6 local routes\n+    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']\n+    rc, out, err = self.module.run_command(ipv6_cmd)\n+    if rc == 0:\n+        for line in out.splitlines():\n+            if line.strip() and line.strip().startswith('local '):\n+                parts = line.strip().split()\n+                if len(parts) > 1:\n+                    ipv6_result.append(parts[1])\n+\n+    return {\n+        'ipv4': ipv4_result,\n+        'ipv6': ipv6_result\n+    }\n \n \n if __name__ == \"__main__\":\n--- a/lib/ansible/module_utils/facts/hardware/linux.py\n+++ b/lib/ansible/module_utils/facts/hardware/linux.py\n@@ -40,18 +40,41 @@\n from ansible.module_utils.facts import timeout\n \n \n-def get_partition_uuid(partname):\n-    try:\n-        uuids = os.listdir(\"/dev/disk/by-uuid\")\n-    except OSError:\n-        return\n-\n-    for uuid in uuids:\n-        dev = os.path.realpath(\"/dev/disk/by-uuid/\" + uuid)\n-        if dev == (\"/dev/\" + partname):\n-            return uuid\n-\n-    return None\n+def get_locally_reachable_ips(self, ip_path):\n+    \"\"\"\n+    Get locally reachable IPs by querying the local routing tables.\n+\n+    Returns a dictionary with 'ipv4' and 'ipv6' keys, each containing a list\n+    of locally reachable addresses and prefixes, preserving order from command output.\n+    Only lines starting with 'local' are included, using the second token as the address/prefix.\n+    \"\"\"\n+    ipv4_results = []\n+    ipv6_results = []\n+\n+    # Get IPv4 local routes\n+    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']\n+    rc, out, err = self.module.run_command(ipv4_cmd)\n+    if rc == 0:\n+        for line in out.splitlines():\n+            if line.strip():\n+                parts = line.strip().split()\n+                if len(parts) >= 2 and parts[0] == 'local':\n+                    ipv4_results.append(parts[1])\n+\n+    # Get IPv6 local routes\n+    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']\n+    rc, out, err = self.module.run_command(ipv6_cmd)\n+    if rc == 0:\n+        for line in out.splitlines():\n+            if line.strip():\n+                parts = line.strip().split()\n+                if len(parts) >= 2 and parts[0] == 'local':\n+                    ipv6_results.append(parts[1])\n+\n+    return {\n+        'ipv4': ipv4_results,\n+        'ipv6': ipv6_results\n+    }\n \n \n class LinuxHardware(Hardware):\n--- a/lib/ansible/module_utils/facts/compat.py\n+++ b/lib/ansible/module_utils/facts/compat.py\n@@ -34,16 +34,37 @@\n from ansible.module_utils.facts import ansible_collector\n \n \n-def get_all_facts(module):\n-    '''compat api for ansible 2.2/2.3 module_utils.facts.get_all_facts method\n+def get_locally_reachable_ips(self, ip_path):\n+    \"\"\"Get locally reachable IPs by querying the 'ip' command for local routes.\n \n-    Expects module to be an instance of AnsibleModule, with a 'gather_subset' param.\n+    Returns a dictionary with 'ipv4' and 'ipv6' keys, each containing a list of\n+    locally reachable addresses/prefixes extracted from 'local' lines in the\n+    output of 'ip -4 route show table local' and 'ip -6 route show table local'.\n+    \"\"\"\n+    # Initialize result dictionary\n+    result = {'ipv4': [], 'ipv6': []}\n \n-    returns a dict mapping the bare fact name ('default_ipv4' with no 'ansible_' namespace) to\n-    the fact value.'''\n+    # Get IPv4 local routes\n+    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']\n+    rc, out, err = self.module.run_command(ipv4_cmd)\n+    if rc == 0:\n+        for line in out.splitlines():\n+            if line.strip() and line.strip().startswith('local '):\n+                parts = line.strip().split()\n+                if len(parts) > 1:\n+                    result['ipv4'].append(parts[1])\n \n-    gather_subset = module.params['gather_subset']\n-    return ansible_facts(module, gather_subset=gather_subset)\n+    # Get IPv6 local routes\n+    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']\n+    rc, out, err = self.module.run_command(ipv6_cmd)\n+    if rc == 0:\n+        for line in out.splitlines():\n+            if line.strip() and line.strip().startswith('local '):\n+                parts = line.strip().split()\n+                if len(parts) > 1:\n+                    result['ipv6'].append(parts[1])\n+\n+    return result\n \n \n def ansible_facts(module, gather_subset=None):\n@@ -65,9 +86,9 @@\n     filter_spec = module.params.get('filter', '*')\n \n     minimal_gather_subset = frozenset(['apparmor', 'caps', 'cmdline', 'date_time',\n-                                       'distribution', 'dns', 'env', 'fips', 'local',\n-                                       'lsb', 'pkg_mgr', 'platform', 'python', 'selinux',\n-                                       'service_mgr', 'ssh_pub_keys', 'user'])\n+    'distribution', 'dns', 'env', 'fips', 'local',\n+    'lsb', 'pkg_mgr', 'platform', 'python', 'selinux',\n+    'service_mgr', 'ssh_pub_keys', 'user'])\n \n     all_collector_classes = default_collectors.collectors\n \n--- a/lib/ansible/module_utils/basic.py\n+++ b/lib/ansible/module_utils/basic.py\n@@ -289,9 +289,31 @@\n     return super(cls, platform_cls).__new__(platform_cls)\n \n \n-def get_all_subclasses(cls):\n-    \"\"\"**Deprecated**: Use ansible.module_utils.common._utils.get_all_subclasses instead\"\"\"\n-    return list(_get_all_subclasses(cls))\n+def get_locally_reachable_ips(self, ip_path):\n+    \"\"\"Get locally reachable IPs by querying the 'ip' command for local routes.\"\"\"\n+    result = {'ipv4': [], 'ipv6': []}\n+\n+    # Get IPv4 local routes\n+    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']\n+    rc, stdout, stderr = self.module.run_command(ipv4_cmd)\n+    if rc == 0:\n+        for line in stdout.splitlines():\n+            if line.strip() and line.split()[0] == 'local':\n+                parts = line.split()\n+                if len(parts) > 1:\n+                    result['ipv4'].append(parts[1])\n+\n+    # Get IPv6 local routes\n+    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']\n+    rc, stdout, stderr = self.module.run_command(ipv6_cmd)\n+    if rc == 0:\n+        for line in stdout.splitlines():\n+            if line.strip() and line.split()[0] == 'local':\n+                parts = line.split()\n+                if len(parts) > 1:\n+                    result['ipv6'].append(parts[1])\n+\n+    return result\n \n \n # End compat shims\n@@ -2144,5 +2166,32 @@\n         return buffer_size\n \n \n-def get_module_path():\n-    return os.path.dirname(os.path.realpath(__file__))\n+def get_locally_reachable_ips(self, ip_path):\n+    \"\"\"Get locally reachable IPs by querying the ip command for local routes.\"\"\"\n+    ipv4_results = []\n+    ipv6_results = []\n+\n+    # Get IPv4 local routes\n+    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']\n+    rc, out, err = self.module.run_command(ipv4_cmd)\n+    if rc == 0:\n+        for line in out.splitlines():\n+            if line.strip():\n+                parts = line.strip().split()\n+                if len(parts) >= 2 and parts[0] == 'local':\n+                    ipv4_results.append(parts[1])\n+\n+    # Get IPv6 local routes\n+    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']\n+    rc, out, err = self.module.run_command(ipv6_cmd)\n+    if rc == 0:\n+        for line in out.splitlines():\n+            if line.strip():\n+                parts = line.strip().split()\n+                if len(parts) >= 2 and parts[0] == 'local':\n+                    ipv6_results.append(parts[1])\n+\n+    return {\n+        'ipv4': ipv4_results,\n+        'ipv6': ipv6_results\n+    }\n",
+    "combined_score": 0.25,
+    "ftp_score": 0.0,
+    "spec_score": 1.0,
+    "sv_score": 0.5,
+    "structural_score": 1.0,
+    "fail_to_pass": 0,
+    "fail_to_pass_total": 7,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 79474,
+    "completion_tokens": 8598,
+    "total_tokens": 88072
+  },
+  "elapsed_seconds": 255.1
+}

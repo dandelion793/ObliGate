@@ -1,0 +1,55 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/module_utils/common/process/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/module_utils/facts/hardware/linux.py",
+      "lib/ansible/module_utils/common/process.py",
+      "lib/ansible/module_utils/facts/hardware/base.py",
+      "lib/ansible/module_utils/basic.py"
+    ],
+    "style_test_file": "test/units/module_utils/common/process/test_get_bin_path.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The new fact ansible_processor_nproc must be implemented in the Linux hardware facts collection, specifically in the method LinuxHardware.get_cpu_facts() located in lib/ansible/module_utils/facts/hardware/linux.py.\\n\\n- The fact must be initialized from the existing processor count value (processor_occurence) derived from /proc/cpuinfo.\\n\\n- If os.sched_getaffinity(0) is available in the runtime environment, the fact must report the length of the returned CPU affinity mask.\\n\\n- If os.sched_getaffinity is not available, the implementation must use ansible.module_utils.common.process.get_bin_path to locate the nproc binary, execute it with self.module.run_command(cmd), and assign the integer output to the fact when the return code is zero.\\n\\n- If neither method succeeds, the fact must retain the initial value obtained from processor_occurence.\\n\\n- The key processor_nproc must be included in the returned facts dictionary and exposed through the setup module under the public name ansible_processor_nproc, consistent with the naming convention of other processor facts.\\n\\n- The implementation must not modify or change the behavior of existing processor facts such as ansible_processor_vcpus, ansible_processor_count, ansible_processor_cores, or ansible_processor_threads_per_core.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_returns_processor_nproc_key": "O01",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_initializes_from_processor_occurence": "O01",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_uses_sched_getaffinity_when_available": "O01",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_falls_back_to_nproc_binary": "O01",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_retains_initial_value_when_nproc_fails": "O01",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_does_not_modify_existing_processor_facts": "O01",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_exposed_as_ansible_processor_nproc": "O01"
+  },
+  "fail_on_base": [
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_does_not_modify_existing_processor_facts",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_exposed_as_ansible_processor_nproc",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_falls_back_to_nproc_binary",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_initializes_from_processor_occurence",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_retains_initial_value_when_nproc_fails",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_processor_nproc_uses_sched_getaffinity_when_available",
+    "test/units/module_utils/common/process/test_obligate_nogr_m4.py::test_get_cpu_facts_returns_processor_nproc_key"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-34db57a47f875d11c4068567b9ec7ace174ec4cf-v1055803c3a812189a1133297f7f5468579283f86/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/common/process.py",
+    "lib/ansible/module_utils/facts/hardware/linux.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 11074,
+    "completion_tokens": 3063,
+    "total_tokens": 14137
+  }
+}

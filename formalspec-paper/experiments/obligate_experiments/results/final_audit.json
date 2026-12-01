@@ -1,0 +1,65 @@
+{
+ "hypotheses": {
+  "H1": {
+   "per_collection": {
+    "Pro": true,
+    "Verified dev": true,
+    "Verified fresh": true
+   },
+   "replicates": true
+  },
+  "H2": {
+   "leader_per_collection": {
+    "Pro": true,
+    "Verified dev": true,
+    "Verified fresh": true
+   },
+   "leader_part": true,
+   "redundancy_verified": {
+    "Verified dev": false,
+    "Verified fresh": true
+   },
+   "redundancy_part": false,
+   "replicates": false,
+   "verdict": "partial"
+  },
+  "H3": {
+   "per_collection": {
+    "Pro": true,
+    "Verified dev": true,
+    "Verified fresh": true
+   },
+   "replicates": true
+  },
+  "H4": {
+   "per_collection": {
+    "Pro": true,
+    "Verified dev": false,
+    "Verified fresh": false
+   },
+   "replicates": false
+  }
+ },
+ "native_equality": {
+  "Pro": {
+   "tasks": 80,
+   "max_abs_task_diff": 0.0,
+   "tasks_differing": 0
+  },
+  "Verified dev": {
+   "tasks": 92,
+   "max_abs_task_diff": 0.0,
+   "tasks_differing": 0
+  },
+  "Verified fresh": {
+   "tasks": 52,
+   "max_abs_task_diff": 0.0,
+   "tasks_differing": 0
+  }
+ },
+ "provenance": {
+  "used": 318,
+  "missing": [],
+  "untracked": []
+ }
+}

@@ -1,0 +1,93 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-03095f2680f7516fca35a58e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+  "elapsed_s": 163.8,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/mocks/mock_infobase.py",
+      "openlibrary/olbase/events.py",
+      "openlibrary/utils/__init__.py",
+      "openlibrary/plugins/ol_infobase.py",
+      "openlibrary/i18n/validators.py",
+      "scripts/solr_updater/solr_updater.py",
+      "openlibrary/core/cache.py",
+      "openlibrary/core/ia.py",
+      "openlibrary/core/helpers.py",
+      "openlibrary/core/schema.py",
+      "openlibrary/utils/compress.py",
+      "openlibrary/utils/olmemcache.py",
+      "openlibrary/utils/dateutil.py",
+      "openlibrary/catalog/marc/fast_parse.py",
+      "openlibrary/utils/olcompress.py",
+      "openlibrary/catalog/amazon/other_editions.py",
+      "openlibrary/catalog/amazon/parse.py",
+      "openlibrary/i18n/__init__.py",
+      "openlibrary/catalog/importer/db_read.py",
+      "openlibrary/catalog/marc/build_record.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Ensure Solr reindexing correctly includes both the current document's top-level 'key' and all previously referenced 'key' values (e.g., source works) when editions are moved, by fixing recursive key discovery and set-difference logic in parse_log and find_keys.",
+    "parameters": [],
+    "n_target_edits": 4,
+    "n_rules": 3,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "openlibrary/olbase/events.py",
+        "openlibrary/mocks/mock_infobase.py"
+      ],
+      "1": [
+        "openlibrary/olbase/events.py",
+        "openlibrary/mocks/mock_infobase.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "best_spec_score": 0.8
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/openlibrary/olbase/events.py b/openlibrary/olbase/events.py\n--- a/openlibrary/olbase/events.py\n+++ b/openlibrary/olbase/events.py\n@@ -62,16 +62,18 @@\n \n     def find_keys(self, changeset):\n         \"\"\"Returns keys for the effected entries by this change.\"\"\"\n-        methods = [\n-            self.find_data,\n-            self.find_lists,\n-            self.find_edition_counts,\n-        ]\n-\n-        keys = set()\n-        for m in methods:\n-            keys.update(m(changeset))\n-        return list(keys)\n+        def _find_keys_helper(d):\n+            if isinstance(d, dict):\n+                if 'key' in d and isinstance(d['key'], str):\n+                    yield d['key']\n+                for v in d.values():\n+                    if isinstance(v, (dict, list)):\n+                        yield from _find_keys_helper(v)\n+            elif isinstance(d, list):\n+                for item in d:\n+                    if isinstance(item, (dict, list)):\n+                        yield from _find_keys_helper(item)\n+        return list(_find_keys_helper(changeset))\n \n     def find_data(self, changeset):\n         \"\"\"Returns the data entries effected by this change.\n\ndiff --git a/openlibrary/mocks/mock_infobase.py b/openlibrary/mocks/mock_infobase.py\n--- a/openlibrary/mocks/mock_infobase.py\n+++ b/openlibrary/mocks/mock_infobase.py\n@@ -353,7 +353,16 @@\n             yield doc\n \n     def keys(self, **kw):\n-        return [doc['_key'] for doc in self._query(**kw)]\n+        def find_keys(obj):\n+            if isinstance(obj, dict):\n+                for k, v in obj.items():\n+                    if k == 'key' and isinstance(v, str):\n+                        yield v\n+                    yield from find_keys(v)\n+            elif isinstance(obj, list):\n+                for item in obj:\n+                    yield from find_keys(item)\n+        return [key for doc in self._query(**kw) for key in find_keys(doc)]\n \n     def values(self, **kw):\n         return [doc for doc in self._query(**kw)]\n",
+    "combined_score": 0.744,
+    "ftp_score": 0.875,
+    "spec_score": 0.8,
+    "sv_score": 0.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 7,
+    "fail_to_pass_total": 8,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Target function 'RequestCache.d' not modified",
+      "Target function 'cached_property.g' not modified"
+    ],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 40866,
+    "completion_tokens": 4343,
+    "total_tokens": 45209
+  },
+  "elapsed_seconds": 163.8
+}

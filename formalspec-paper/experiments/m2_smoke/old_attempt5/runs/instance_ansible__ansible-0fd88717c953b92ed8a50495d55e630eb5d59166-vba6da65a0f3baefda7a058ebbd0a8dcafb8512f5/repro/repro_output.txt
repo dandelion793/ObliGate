@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-7.2.2, pluggy-1.0.0
+rootdir: /app
+plugins: forked-1.6.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+collected 7 items
+
+test/units/module_utils/basic/test_leakfree_repro.py RRRFRRRFRRRFRRRFRRR [ 71%]
+FRRRFR                                                                   [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ test_parse_content_should_yield_three_values_in_order_password_salt_and_ident _
+test/units/module_utils/basic/test_leakfree_repro.py:14: in test_parse_content_should_yield_three_values_in_order_password_salt_and_ident
+    assert len(result) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(('12345678', '87654321 ident=2a'))
+_______ test_parse_content_should_use_literal_slug_salt_equals_as_marker _______
+test/units/module_utils/basic/test_leakfree_repro.py:25: in test_parse_content_should_use_literal_slug_salt_equals_as_marker
+    assert len(result) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(('mypassword', 'mysalt ident=myident'))
+______ test_parse_content_should_use_literal_slug_ident_equals_as_marker _______
+test/units/module_utils/basic/test_leakfree_repro.py:36: in test_parse_content_should_use_literal_slug_ident_equals_as_marker
+    assert len(result) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(('pass', 'saltval ident=identval'))
+___ test_parse_content_should_return_none_for_salt_when_salt_marker_omitted ____
+test/units/module_utils/basic/test_leakfree_repro.py:46: in test_parse_content_should_return_none_for_salt_when_salt_marker_omitted
+    assert len(result) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(('justapassword', None))
+__ test_parse_content_should_return_none_for_ident_when_ident_marker_omitted ___
+test/units/module_utils/basic/test_leakfree_repro.py:56: in test_parse_content_should_return_none_for_ident_when_ident_marker_omitted
+    assert len(result) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(('password', 'mysalt'))
+_ test_parse_content_should_report_empty_password_with_no_salt_and_no_ident_given_empty_content _
+test/units/module_utils/basic/test_leakfree_repro.py:66: in test_parse_content_should_report_empty_password_with_no_salt_and_no_ident_given_empty_content
+    assert len(result) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(('', None))
+_ test_parse_content_should_report_correct_values_given_content_with_salt_and_ident _
+test/units/module_utils/basic/test_leakfree_repro.py:76: in test_parse_content_should_report_correct_values_given_content_with_salt_and_ident
+    assert len(result) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = len(('12345678', '87654321 ident=2a'))
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_yield_three_values_in_order_password_salt_and_ident
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_use_literal_slug_salt_equals_as_marker
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_use_literal_slug_ident_equals_as_marker
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_return_none_for_salt_when_salt_marker_omitted
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_return_none_for_ident_when_ident_marker_omitted
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_report_empty_password_with_no_salt_and_no_ident_given_empty_content
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_report_correct_values_given_content_with_salt_and_ident
+========================= 7 failed, 21 rerun in 0.14s ==========================

@@ -1,0 +1,259 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/modules/network/nxos/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/network/nxos/nxos_interfaces.py",
+      "lib/ansible/module_utils/network/nxos/config/interfaces/interfaces.py",
+      "lib/ansible/module_utils/network/nxos/facts/interfaces/interfaces.py",
+      "lib/ansible/module_utils/network/nxos/nxos.py"
+    ],
+    "style_test_file": "test/units/modules/network/nxos/test_nxos_l3_interfaces.py"
+  },
+  "symbol_locations": [
+    "Interfaces: lib/ansible/module_utils/network/eos/config/interfaces/interfaces.py:22",
+    "Interfaces: lib/ansible/module_utils/network/eos/facts/legacy/base.py:108",
+    "Interfaces: lib/ansible/module_utils/network/exos/facts/legacy/base.py:129",
+    "InterfacesFacts: lib/ansible/module_utils/network/eos/facts/interfaces/interfaces.py:22",
+    "InterfacesFacts: lib/ansible/module_utils/network/ios/facts/interfaces/interfaces.py:24",
+    "InterfacesFacts: lib/ansible/module_utils/network/iosxr/facts/interfaces/interfaces.py:23",
+    "action: lib/ansible/module_utils/ovirt.py:723",
+    "action: lib/ansible/modules/network/f5/bigip_appsvcs_extension.py:243",
+    "action: lib/ansible/modules/network/netscaler/netscaler_nitro_request.py:802",
+    "commands: lib/ansible/module_utils/network/common/parsing.py:78",
+    "commands: lib/ansible/modules/network/f5/bigip_command.py:585",
+    "commands: lib/ansible/modules/network/f5/bigip_command.py:618",
+    "config: lib/ansible/galaxy/token.py:110",
+    "config: lib/ansible/module_utils/network/common/network.py:155",
+    "config: lib/ansible/module_utils/univention_umc.py:127",
+    "default_interfaces: lib/ansible/modules/network/cloudengine/ce_interface.py:607",
+    "description: lib/ansible/modules/network/f5/bigip_apm_acl.py:477",
+    "description: lib/ansible/modules/network/f5/bigip_apm_acl.py:696",
+    "description: lib/ansible/modules/network/f5/bigip_apm_network_access.py:446",
+    "edit_config: lib/ansible/module_utils/network/eos/eos.py:514",
+    "edit_config: lib/ansible/module_utils/network/eos/providers/module.py:55",
+    "edit_config: lib/ansible/module_utils/network/eos/providers/providers.py:72",
+    "enabled: lib/ansible/modules/net_tools/haproxy.py:366",
+    "enabled: lib/ansible/modules/network/f5/_bigip_gtm_facts.py:329",
+    "enabled: lib/ansible/modules/network/f5/bigip_device_ha_group.py:329",
+    "mode: lib/ansible/modules/network/f5/bigip_device_info.py:12637",
+    "name: hacking/build_library/build_ansible/commands.py:22",
+    "name: lib/ansible/module_utils/distro/_distro.py:259",
+    "name: lib/ansible/module_utils/distro/_distro.py:764",
+    "shutdown: lib/ansible/cli/scripts/ansible_connection_cli_stub.py:190",
+    "shutdown: lib/ansible/modules/cloud/misc/virt.py:222",
+    "shutdown: lib/ansible/modules/cloud/misc/virt.py:377"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `enabled` attribute in the module argument specification must not define a static default value. Its behavior must be resolved dynamically by evaluating system and interface defaults."
+    },
+    {
+      "id": "O02",
+      "text": "Facts gathering must query both `show running-config all | incl 'system default switchport'` and `show running-config | section ^interface` so that system default switchport mode and shutdown states are available, alongside individual interface configurations."
+    },
+    {
+      "id": "O03",
+      "text": "Facts must provide a `sysdefs` structure containing at least:"
+    },
+    {
+      "id": "O04",
+      "text": "`mode`: the current system default interface mode (`layer2` or `layer3`),"
+    },
+    {
+      "id": "O05",
+      "text": "`L2_enabled`: boolean representing default enabled state for L2 interfaces under current USD configuration,"
+    },
+    {
+      "id": "O06",
+      "text": "`L3_enabled`: boolean representing default enabled state for L3 interfaces, accounting for platform family (True for N3K/N6K, False for N7K/N9K)."
+    },
+    {
+      "id": "O07",
+      "text": "Facts must also include a mapping of interface names to their default enabled states (`enabled_def`). This mapping must apply to loopbacks, port-channels, Ethernet interfaces, and any existing-but-default interfaces."
+    },
+    {
+      "id": "O08",
+      "text": "A list of `default_interfaces` must be included in facts to track interfaces that exist in default state but have no explicit configuration. These must be included in later config evaluation so that desired playbook entries referring to them do not produce spurious changes."
+    },
+    {
+      "id": "O09",
+      "text": "The system and per-interface defaults must be available for use during state evaluation and command generation."
+    },
+    {
+      "id": "O10",
+      "text": "The configuration logic must incorporate `default_interfaces` into the comparison set so that playbook entries referring to them can be applied consistently."
+    },
+    {
+      "id": "O11",
+      "text": "In the `replaced` state, if the desired configuration does not explicitly specify a mode and the current mode differs from system defaults, the default system mode (`layer2` or `layer3`) must be applied."
+    },
+    {
+      "id": "O12",
+      "text": "In the `overridden` state, attributes for all interfaces not present in the playbook must be reset to system defaults (including interfaces in default-only state), and new interfaces listed in the playbook but absent from current configuration must be created."
+    },
+    {
+      "id": "O13",
+      "text": "The default administrative state (`enabled`) must be determined based on interface name, mode (current or desired), and system defaults. This determination must drive whether `shutdown` or `no shutdown` is issued when attributes are reset or added."
+    },
+    {
+      "id": "O14",
+      "text": "When resetting attributes, mode-related commands (`switchport` or `no switchport`) must precede other changes. `shutdown` or `no shutdown` must only be issued when the current enabled state differs from the computed default."
+    },
+    {
+      "id": "O15",
+      "text": "When applying new attributes, each block must begin with `interface <name>`, mode changes must precede other attributes, and `shutdown` or `no shutdown` must only be issued when the desired state differs from the existing or default state."
+    },
+    {
+      "id": "O16",
+      "text": "The configuration logic must compare desired and current interface states to generate only the necessary commands."
+    },
+    {
+      "id": "O17",
+      "text": "Repeated execution of playbooks must not result in repeated or toggling commands. Idempotence must hold across all state values (`merged`, `deleted`, `replaced`, `overridden`)."
+    }
+  ],
+  "test_obligations": {
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o01_enabled_no_static_default": "O01",
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o02_facts_gather_both_commands": "O02",
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o03_to_o06_sysdefs_structure": "O03",
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o07_enabled_def_mapping": "O07",
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o08_default_interfaces_list": "O08",
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o09_to_o10_defaults_available_and_incorporated": "O09",
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o11_replaced_applies_default_mode": "O11",
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o13_to_o15_default_enabled_determination": "O13",
+    "test/units/modules/network/nxos/test_obligate_m4.py::test_o16_to_o17_idempotent_comparison": "O16"
+  },
+  "fail_on_base": [
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o01_enabled_no_static_default",
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o02_facts_gather_both_commands",
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o03_to_o06_sysdefs_structure",
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o07_enabled_def_mapping",
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o08_default_interfaces_list",
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o09_to_o10_defaults_available_and_incorporated",
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o11_replaced_applies_default_mode",
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o13_to_o15_default_enabled_determination",
+    "test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o16_to_o17_idempotent_comparison"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 9,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a/A4/repro.patch",
+  "regression_source_files": [
+    "hacking/build_library/build_ansible/commands.py",
+    "lib/ansible/cli/scripts/ansible_connection_cli_stub.py",
+    "lib/ansible/galaxy/token.py",
+    "lib/ansible/module_utils/distro/_distro.py",
+    "lib/ansible/module_utils/network/common/network.py",
+    "lib/ansible/module_utils/network/common/parsing.py",
+    "lib/ansible/module_utils/network/eos/config/interfaces/interfaces.py",
+    "lib/ansible/module_utils/network/eos/eos.py",
+    "lib/ansible/module_utils/network/eos/facts/interfaces/interfaces.py",
+    "lib/ansible/module_utils/network/eos/facts/legacy/base.py",
+    "lib/ansible/module_utils/network/eos/providers/module.py",
+    "lib/ansible/module_utils/network/eos/providers/providers.py",
+    "lib/ansible/module_utils/network/exos/facts/legacy/base.py",
+    "lib/ansible/module_utils/network/ios/facts/interfaces/interfaces.py",
+    "lib/ansible/module_utils/network/iosxr/facts/interfaces/interfaces.py",
+    "lib/ansible/module_utils/network/nxos/config/interfaces/interfaces.py",
+    "lib/ansible/module_utils/ovirt.py",
+    "lib/ansible/module_utils/univention_umc.py",
+    "lib/ansible/modules/cloud/misc/virt.py",
+    "lib/ansible/modules/net_tools/haproxy.py",
+    "lib/ansible/modules/network/cloudengine/ce_interface.py",
+    "lib/ansible/modules/network/f5/_bigip_gtm_facts.py",
+    "lib/ansible/modules/network/f5/bigip_apm_acl.py",
+    "lib/ansible/modules/network/f5/bigip_apm_network_access.py",
+    "lib/ansible/modules/network/f5/bigip_appsvcs_extension.py",
+    "lib/ansible/modules/network/f5/bigip_command.py",
+    "lib/ansible/modules/network/f5/bigip_device_ha_group.py",
+    "lib/ansible/modules/network/f5/bigip_device_info.py",
+    "lib/ansible/modules/network/netscaler/netscaler_nitro_request.py",
+    "lib/ansible/modules/network/nxos/nxos_interfaces.py"
+  ],
+  "regression_changed_symbols": [
+    "Interfaces",
+    "InterfacesFacts",
+    "action",
+    "commands",
+    "config",
+    "default_interfaces",
+    "description",
+    "edit_config",
+    "enabled",
+    "mode",
+    "name",
+    "shutdown"
+  ],
+  "regression_tests": [
+    "test/units/galaxy/test_api.py::test_api_basic_auth_no_password",
+    "test/units/galaxy/test_api.py::test_api_basic_auth_password",
+    "test/units/galaxy/test_api.py::test_api_dont_override_auth_header",
+    "test/units/galaxy/test_api.py::test_api_no_auth",
+    "test/units/galaxy/test_api.py::test_api_no_auth_but_required",
+    "test/units/galaxy/test_api.py::test_api_token_auth",
+    "test/units/galaxy/test_api.py::test_api_token_auth_with_token_type",
+    "test/units/galaxy/test_api.py::test_api_token_auth_with_v2_url",
+    "test/units/galaxy/test_api.py::test_api_token_auth_with_v3_url",
+    "test/units/galaxy/test_api.py::test_get_available_api_versions",
+    "test/units/galaxy/test_api.py::test_get_collection_version_metadata_no_version[v2-None-v2.1.13-None]",
+    "test/units/galaxy/test_api.py::test_get_collection_version_metadata_no_version[v3-Bearer-v1.0.0-token_ins1]",
+    "test/units/galaxy/test_api.py::test_get_collection_versions[v2-None-None-response0]",
+    "test/units/galaxy/test_api.py::test_get_collection_versions[v3-Bearer-token_ins1-response1]",
+    "test/units/galaxy/test_api.py::test_get_collection_versions_pagination[v2-None-None-responses0]",
+    "test/units/galaxy/test_api.py::test_get_collection_versions_pagination[v3-Bearer-token_ins1-responses1]",
+    "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses0]",
+    "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses1]",
+    "test/units/galaxy/test_api.py::test_initialise_automation_hub",
+    "test/units/galaxy/test_api.py::test_initialise_galaxy",
+    "test/units/galaxy/test_api.py::test_initialise_galaxy_with_auth",
+    "test/units/galaxy/test_api.py::test_initialise_unknown",
+    "test/units/galaxy/test_api.py::test_publish_collection[v2-collections]",
+    "test/units/galaxy/test_api.py::test_publish_collection[v3-artifacts/collections]",
+    "test/units/galaxy/test_api.py::test_publish_collection_missing_file",
+    "test/units/galaxy/test_api.py::test_publish_collection_not_a_tarball",
+    "test/units/galaxy/test_api.py::test_publish_collection_unsupported_version",
+    "test/units/galaxy/test_api.py::test_publish_failure[v2-collections-response0-Error when publishing collection to test (%s) (HTTP Code: 500, Message: msg Code: Unknown)]",
+    "test/units/galaxy/test_api.py::test_publish_failure[v2-collections-response1-Error when publishing collection to test (%s) (HTTP Code: 500, Message: Galaxy error mess\\xe4ge Code: GWE002)]",
+    "test/units/galaxy/test_api.py::test_publish_failure[v3-artifact/collections-response2-Error when publishing collection to test (%s) (HTTP Code: 500, Message: msg Code: Unknown)]"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/galaxy/test_api.py::test_api_basic_auth_no_password",
+    "test/units/galaxy/test_api.py::test_api_basic_auth_password",
+    "test/units/galaxy/test_api.py::test_api_dont_override_auth_header",
+    "test/units/galaxy/test_api.py::test_api_no_auth",
+    "test/units/galaxy/test_api.py::test_api_no_auth_but_required",
+    "test/units/galaxy/test_api.py::test_api_token_auth",
+    "test/units/galaxy/test_api.py::test_api_token_auth_with_token_type",
+    "test/units/galaxy/test_api.py::test_api_token_auth_with_v2_url",
+    "test/units/galaxy/test_api.py::test_api_token_auth_with_v3_url",
+    "test/units/galaxy/test_api.py::test_get_available_api_versions",
+    "test/units/galaxy/test_api.py::test_get_collection_version_metadata_no_version[v2-None-v2.1.13-None]",
+    "test/units/galaxy/test_api.py::test_get_collection_version_metadata_no_version[v3-Bearer-v1.0.0-token_ins1]",
+    "test/units/galaxy/test_api.py::test_get_collection_versions[v2-None-None-response0]",
+    "test/units/galaxy/test_api.py::test_get_collection_versions[v3-Bearer-token_ins1-response1]",
+    "test/units/galaxy/test_api.py::test_get_collection_versions_pagination[v2-None-None-responses0]",
+    "test/units/galaxy/test_api.py::test_get_collection_versions_pagination[v3-Bearer-token_ins1-responses1]",
+    "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses0]",
+    "test/units/galaxy/test_api.py::test_get_role_versions_pagination[responses1]",
+    "test/units/galaxy/test_api.py::test_initialise_automation_hub",
+    "test/units/galaxy/test_api.py::test_initialise_galaxy",
+    "test/units/galaxy/test_api.py::test_initialise_galaxy_with_auth",
+    "test/units/galaxy/test_api.py::test_initialise_unknown",
+    "test/units/galaxy/test_api.py::test_publish_collection[v2-collections]",
+    "test/units/galaxy/test_api.py::test_publish_collection[v3-artifacts/collections]",
+    "test/units/galaxy/test_api.py::test_publish_collection_missing_file",
+    "test/units/galaxy/test_api.py::test_publish_collection_not_a_tarball",
+    "test/units/galaxy/test_api.py::test_publish_collection_unsupported_version",
+    "test/units/galaxy/test_api.py::test_publish_failure[v2-collections-response0-Error when publishing collection to test (%s) (HTTP Code: 500, Message: msg Code: Unknown)]",
+    "test/units/galaxy/test_api.py::test_publish_failure[v2-collections-response1-Error when publishing collection to test (%s) (HTTP Code: 500, Message: Galaxy error mess\\xe4ge Code: GWE002)]",
+    "test/units/galaxy/test_api.py::test_publish_failure[v3-artifact/collections-response2-Error when publishing collection to test (%s) (HTTP Code: 500, Message: msg Code: Unknown)]"
+  ],
+  "tokens": {
+    "prompt_tokens": 14947,
+    "completion_tokens": 3301,
+    "total_tokens": 18248
+  }
+}

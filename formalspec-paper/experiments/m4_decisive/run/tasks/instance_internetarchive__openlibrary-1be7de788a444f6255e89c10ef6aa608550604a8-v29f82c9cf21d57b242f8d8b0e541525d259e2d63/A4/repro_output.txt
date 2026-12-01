@@ -1,0 +1,116 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-7.4.0, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, xdist-3.8.0, asyncio-0.21.1
+asyncio: mode=Mode.STRICT
+collected 7 items
+
+openlibrary/catalog/merge/tests/test_obligate_m4.py RRRF...RRRF.R        [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_______ TestObligateM4.test_O01_editions_match_accepts_raw_import_record _______
+openlibrary/catalog/merge/tests/test_obligate_m4.py:30: in test_O01_editions_match_accepts_raw_import_record
+    result = editions_match(raw_rec, existing_rec, threshold=875)
+openlibrary/catalog/merge/merge_marc.py:325: in editions_match
+    level1 = level1_merge(e1, e2)
+openlibrary/catalog/merge/merge_marc.py:115: in level1_merge
+    if e1['short_title'] == e2['short_title']:
+E   KeyError: 'short_title'
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/merge/tests/test_obligate_m4.py:35: in test_O01_editions_match_accepts_raw_import_record
+    pytest.fail(f"editions_match failed on raw record: {e}")
+E   Failed: editions_match failed on raw record: 'short_title'
+_ TestObligateM4.test_O04_threshold_match_returns_consistent_boolean_for_thresholds _
+openlibrary/catalog/merge/tests/test_obligate_m4.py:122: in test_O04_threshold_match_returns_consistent_boolean_for_thresholds
+    result_875 = editions_match(rec1, rec2, threshold=875)
+openlibrary/catalog/merge/merge_marc.py:325: in editions_match
+    level1 = level1_merge(e1, e2)
+openlibrary/catalog/merge/merge_marc.py:115: in level1_merge
+    if e1['short_title'] == e2['short_title']:
+E   KeyError: 'short_title'
+________ TestObligateM4.test_O06_title_matching_succeeds_without_isbns _________
+openlibrary/catalog/merge/tests/test_obligate_m4.py:178: in test_O06_title_matching_succeeds_without_isbns
+    result = editions_match(rec1, rec2, threshold=875)
+openlibrary/catalog/merge/merge_marc.py:325: in editions_match
+    level1 = level1_merge(e1, e2)
+openlibrary/catalog/merge/merge_marc.py:115: in level1_merge
+    if e1['short_title'] == e2['short_title']:
+E   KeyError: 'short_title'
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/merge/tests/test_obligate_m4.py:182: in test_O06_title_matching_succeeds_without_isbns
+    pytest.fail(f"Title matching failed without ISBNs: {e}")
+E   Failed: Title matching failed without ISBNs: 'short_title'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.12/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+../usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160
+  /usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import working_set
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O02_add_db_name_handles_none_authors_gracefully
+PASSED openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O03_expand_record_generates_derived_fields
+PASSED openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O03_expand_record_excludes_invalid_publish_country
+PASSED openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O05_author_comparison_detects_exact_matches_with_db_name
+FAILED openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O01_editions_match_accepts_raw_import_record
+FAILED openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O04_threshold_match_returns_consistent_boolean_for_thresholds
+FAILED openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O06_title_matching_succeeds_without_isbns
+=============== 3 failed, 4 passed, 4 warnings, 9 rerun in 0.76s ===============
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-1be7de788a444f6255e89c10ef6aa608550604a8-v29f82c9cf21d57b242f8d8b0e5415' locally
+internetarchive.openlibrary-internetarchive__openlibrary-1be7de788a444f6255e89c10ef6aa608550604a8-v29f82c9cf21d57b242f8d8b0e5415: Pulling from jefzda/sweap-images
+8a1e25ce7c4f: Already exists
+1103112ebfc4: Already exists
+e71929d49167: Already exists
+c529235f83c8: Already exists
+a47354887c31: Already exists
+df969da2534f: Already exists
+4f4fb700ef54: Already exists
+3cf78782206d: Already exists
+54b2eeb62767: Already exists
+58da0a5332b4: Already exists
+8facf9cbcd85: Already exists
+4a564619dd09: Already exists
+5bfcba516e4a: Pulling fs layer
+df4fc699141c: Pulling fs layer
+4914211a1d16: Pulling fs layer
+019b7c4fe802: Pulling fs layer
+51141e1a9809: Pulling fs layer
+0e63ba231cac: Pulling fs layer
+019b7c4fe802: Waiting
+51141e1a9809: Waiting
+0e63ba231cac: Waiting
+df4fc699141c: Verifying Checksum
+df4fc699141c: Download complete
+5bfcba516e4a: Verifying Checksum
+5bfcba516e4a: Download complete
+4914211a1d16: Verifying Checksum
+4914211a1d16: Download complete
+019b7c4fe802: Download complete
+51141e1a9809: Verifying Checksum
+51141e1a9809: Download complete
+0e63ba231cac: Verifying Checksum
+0e63ba231cac: Download complete
+5bfcba516e4a: Pull complete
+df4fc699141c: Pull complete
+4914211a1d16: Pull complete
+019b7c4fe802: Pull complete
+51141e1a9809: Pull complete
+0e63ba231cac: Pull complete
+Digest: sha256:8825326b1d65342a832cd8f517aeb83f9edacbc49346f2d887293a013056f30f
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-1be7de788a444f6255e89c10ef6aa608550604a8-v29f82c9cf21d57b242f8d8b0e5415

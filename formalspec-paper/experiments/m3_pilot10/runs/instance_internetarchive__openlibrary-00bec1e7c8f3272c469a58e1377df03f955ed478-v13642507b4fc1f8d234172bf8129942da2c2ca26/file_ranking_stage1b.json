@@ -1,0 +1,256 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "top_files": [
+    {
+      "file": "openlibrary/plugins/worksearch/code.py",
+      "score": 0.2596,
+      "tb_score": 0.0,
+      "content_score": 0.2775,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/catalog/add_book/__init__.py",
+      "score": 0.2559,
+      "tb_score": 0.0,
+      "content_score": 0.495,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/core/models.py",
+      "score": 0.2492,
+      "tb_score": 0.0,
+      "content_score": 0.2475,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/importapi/import_validator.py",
+      "score": 0.2314,
+      "tb_score": 0.45,
+      "content_score": 0.215,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/isbn.py",
+      "score": 0.2277,
+      "tb_score": 0.0,
+      "content_score": 0.185,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/utils.py",
+      "score": 0.2219,
+      "tb_score": 0.0,
+      "content_score": 0.3075,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.7
+    },
+    {
+      "file": "openlibrary/core/vendors.py",
+      "score": 0.2213,
+      "tb_score": 0.0,
+      "content_score": 0.31,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/catalog/add_book/match.py",
+      "score": 0.2109,
+      "tb_score": 0.0,
+      "content_score": 0.28,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/lccn.py",
+      "score": 0.2029,
+      "tb_score": 0.0,
+      "content_score": 0.0925,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3389,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/olcompress.py",
+      "score": 0.1791,
+      "tb_score": 0.0,
+      "content_score": 0.1875,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/schemes/works.py",
+      "score": 0.1782,
+      "tb_score": 0.0,
+      "content_score": 0.185,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/ia.py",
+      "score": 0.1711,
+      "tb_score": 0.0,
+      "content_score": 0.34,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/schemes/editions.py",
+      "score": 0.1679,
+      "tb_score": 0.0,
+      "content_score": 0.155,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/lending.py",
+      "score": 0.167,
+      "tb_score": 0.0,
+      "content_score": 0.1525,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/catalog/utils/__init__.py",
+      "score": 0.165,
+      "tb_score": 0.0,
+      "content_score": 0.31,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/search.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/models.py",
+      "score": 0.1608,
+      "tb_score": 0.0,
+      "content_score": 0.31,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/bookshelves.py",
+      "score": 0.1567,
+      "tb_score": 0.0,
+      "content_score": 0.1225,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/__init__.py",
+      "score": 0.1518,
+      "tb_score": 0.0,
+      "content_score": 0.03,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/solr/updater/work.py",
+      "score": 0.1476,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.9,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    }
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "Import API rejects differentiable records with valid strong identifiers when other metadata is missing; validation must accept records that are either complete or differentiable.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R2",
+    "summary": "Import API rejects differentiable records with valid strong identifiers when other metadata is missing; validation must accept records that are either complete or differentiable.",
+    "affected_functions": [
+      "import_validator.validate"
+    ],
+    "affected_classes": [
+      "import_validator.CompleteBookPlus",
+      "import_validator.StrongIdentifierBookPlus"
+    ],
+    "new_parameters": [],
+    "semantic_keywords": [
+      "complete",
+      "differentiable",
+      "strong_identifier",
+      "isbn_10",
+      "isbn_13",
+      "lccn",
+      "source_records",
+      "title"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 2899,
+    "edge_count": 2919
+  }
+}

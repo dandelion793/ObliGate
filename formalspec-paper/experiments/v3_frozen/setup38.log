@@ -1,0 +1,53 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[ctx] astropy__astropy-13236 ['astropy/table/column.py', 'astropy/table/ndarray_mixin.py', 'astropy/table/tests/test_column.py', 'astropy/table/tests/test_array.py']
+[ctx] astropy__astropy-14096 ['astropy/coordinates/sky_coordinate.py']
+[ctx] django__django-11532 ['django/core/mail/message.py', 'django/core/mail/utils.py']
+[ctx] django__django-11734 ['django/db/models/expressions.py', 'django/db/models/sql/query.py', 'django/db/models/fields/related_lookups.py', 'django/db/models/sql/compiler.py']
+[ctx] django__django-11848 ['django/utils/http.py']
+[ctx] django__django-12308 ['django/contrib/admin/utils.py', 'django/db/models/fields/json.py', 'django/contrib/admin/options.py', 'django/contrib/admin/templates/admin/includes/fieldset.html']
+[ctx] django__django-13195 ['django/http/response.py', 'django/contrib/messages/storage/cookie.py', 'django/conf/global_settings.py', 'django/settings/__init__.py']
+[ctx] django__django-13406 ['django/db/models/query.py', 'django/db/models/sql/query.py', 'django/db/models/sql/compiler.py', 'django/db/models/query_utils.py']
+[ctx] django__django-13794 ['django/template/defaultfilters.py', 'django.utils.functional.py', 'django.utils.translation.py', 'django/template/base.py']
+[ctx] django__django-14122 ['django/db/models/sql/compiler.py', 'django/db/models/sql/query.py', 'django/db/models/options.py', 'django/db/models/sql/aggregates.py']
+[ctx] django__django-14376 ['django/db/backends/mysql/base.py', 'django/contrib/gis/db/backends/mysql/base.py']
+[ctx] django__django-14434 ['django/db/models/sql/compiler.py', 'django/db/models/sql/query.py', 'django/db/models/sql/expressions.py', 'django/db/models/sql/datastructures.py']
+[ctx] django__django-14631 ['django/forms/boundfield.py', 'django/forms/forms.py', 'django/forms/boundfield.py', 'django/forms/base.py']
+[ctx] django__django-14771 ['django/utils/autoreload.py', 'django/core/management/commands/runserver.py', 'django/core/management/__init__.py', 'django/core/management/base.py']
+[ctx] django__django-15128 ['django/db/models/sql/query.py', 'django/db/models/query.py', 'django/db/models/fields/related.py', 'django/db/models/fields/related_descriptors.py']
+[ctx] django__django-15741 ['django/utils/formats.py', 'django/template/defaultfilters.py', 'django/utils/translation/__init__.py', 'django/utils/lazy.py']
+[ctx] django__django-15957 ['tests/prefetch_related/test_prefetch_related_objects.py', 'tests/prefetch_related/models.py', 'tests/prefetch_related/tests.py']
+[ctx] django__django-16256 ['django/db/models/fields/related_descriptors.py', 'tests/get_or_create/models.py', 'tests/get_or_create/tests.py', 'tests/async/test_async_queryset.py']
+[ctx] django__django-16877 ['django/template/defaultfilters.py', 'django/template/base.py', 'django/template/engine.py', 'django/utils/html.py']
+[ctx] django__django-17084 ['django/db/backends/postgresql/operations.py', 'django/db/models/aggregates.py', 'django/db/models/functions/window.py', 'django/db/models/sql/compiler.py']
+[ctx] matplotlib__matplotlib-24177 ['lib/matplotlib/axes/_axes.py']
+[ctx] mwaskom__seaborn-3069 ['seaborn/_core/scales.py', 'seaborn/_core/plot.py']
+[ctx] psf__requests-2931 ['requests/api.py', 'requests/sessions.py', 'requests/models.py', 'requests/utils.py']
+[ctx] pydata__xarray-2905 ['xarray/core/dataarray.py', 'xarray/core/variable.py', 'xarray/core/dataset.py', 'xarray/tests/test_dataarray.py']
+[ctx] pylint-dev__pylint-6386 ['pylint/config/arguments_manager.py', 'pylint/config/option.py', 'pylint/config/option_parser.py', 'pylint/config/option_groups.py']
+[ctx] pylint-dev__pylint-6528 ['pylint/lint/pylinter.py', 'pylint/config/arguments_manager.py', 'pylint/utils/file_utils.py', 'pylint/config/config_file_parser.py']
+[ctx] pylint-dev__pylint-7277 ['pylint/__init__.py', 'pylint/__main__.py']
+[ctx] pytest-dev__pytest-5787 ['pytest', 'pytest_xdist', 'pytest._code', 'pytest._io']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-7889 ['sphinx/ext/autodoc/mock.py', 'tests/roots/test-ext-autodoc/target/need_mocks.py', 'tests/roots/test-ext-autodoc/target/typevar.py', 'tests/test_ext_autodoc_mock.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-8056 ['sphinx/ext/napoleon/__init__.py', 'sphinx/ext/napoleon/docstring.py', 'sphinx/ext/napoleon/google.py', 'sphinx/ext/napoleon/numpy.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+[ctx] sphinx-doc__sphinx-8265 ['sphinx/ext/autodoc/__init__.py', 'sphinx/domains/python.py', 'sphinx/util/inspect.py', 'sphinx/pycode/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-8621 ['sphinx/roles.py', 'sphinx/writers/html.py', 'sphinx/writers/html5.py', 'sphinx/domains/std.py']
+[ctx] sympy__sympy-12481 ['sympy/combinatorics/permutations.py']
+[ctx] sympy__sympy-13551 ['sympy/concrete/products.py', 'sympy/functions/special/qgamma.py', 'sympy/simplify/simplify.py', 'sympy/core/expr.py']
+[ctx] sympy__sympy-14976 ['sympy/utilities/lambdify.py', 'sympy/solvers/solvers.py', 'sympy/functions/combinatorial/factorials.py', 'sympy/core/numbers.py']
+[ctx] sympy__sympy-17318 ['sympy/simplify/sqrtdenest.py', 'sympy/simplify/radsimp.py']
+[ctx] sympy__sympy-18698 ['sympy/polys/polytools.py', 'sympy/polys/factortools.py', 'sympy/polys/sqf.py', 'sympy/polys/polyclasses.py']
+[ctx] sympy__sympy-19040 ['sympy/polys/factortools.py', 'sympy/polys/polytools.py', 'sympy/polys/numberfields.py', 'sympy/simplify/factor.py']

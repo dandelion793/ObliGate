@@ -1,0 +1,24 @@
+
+== DV (tasks 92; learned gate trained on DP: w=[-5.77, 1.43, -0.08, 1.24, -0.08, 0.08, 0.59])
+   explicit-spec tasks 57, E separates on 41
+   Random          0.549   vs F(E,J) -0.063 [-0.153, +0.030]
+   J               0.569   vs F(E,J) -0.043 [-0.089, -0.000]
+   E               0.589   vs F(E,J) -0.024 [-0.100, +0.053]
+   F(E,J)          0.612   vs F(E,J) +0.000 [+0.000, +0.000]
+   Lex(E,J)        0.606   vs F(E,J) -0.006 [-0.044, +0.026]
+   G1 explicit     0.615   vs F(E,J) +0.003 [+0.000, +0.008]
+   G2 J-confident  0.612   vs F(E,J) +0.000 [+0.000, +0.000]
+   G3 E-strong     0.606   vs F(E,J) -0.006 [-0.044, +0.026]
+   Learned (LODO)  0.584   vs F(E,J) -0.028 [-0.071, +0.008]
+
+== DP (tasks 80; learned gate trained on DV: w=[-1.12, 1.33, -0.06, 0.73, -0.99, 0.59, 1.63])
+   explicit-spec tasks 80, E separates on 65
+   Random          0.250   vs F(E,J) -0.142 [-0.205, -0.081]
+   J               0.350   vs F(E,J) -0.043 [-0.105, +0.018]
+   E               0.341   vs F(E,J) -0.052 [-0.097, -0.009]
+   F(E,J)          0.392   vs F(E,J) +0.000 [+0.000, +0.000]
+   Lex(E,J)        0.378   vs F(E,J) -0.014 [-0.045, +0.016]
+   G1 explicit     0.392   vs F(E,J) +0.000 [+0.000, +0.000]
+   G2 J-confident  0.392   vs F(E,J) +0.000 [+0.000, +0.000]
+   G3 E-strong     0.378   vs F(E,J) -0.014 [-0.045, +0.017]
+   Learned (LODO)  0.400   vs F(E,J) +0.007 [-0.030, +0.043]

@@ -1,0 +1,243 @@
+--- a/lib/ansible/module_utils/distro/_distro.py
++++ b/lib/ansible/module_utils/distro/_distro.py
+@@ -1397,19 +1397,42 @@
+ _distro = LinuxDistribution()
+ 
+ 
+-def main():
+-    # type: () -> None
+-    logger = logging.getLogger(__name__)
+-    logger.setLevel(logging.DEBUG)
+-    logger.addHandler(logging.StreamHandler(sys.stdout))
+-
+-    dist = _distro
+-
+-    logger.info("Name: %s", dist.name(pretty=True))
+-    distribution_version = dist.version(pretty=True)
+-    logger.info("Version: %s", distribution_version)
+-    distribution_codename = dist.codename()
+-    logger.info("Codename: %s", distribution_codename)
++def get_locally_reachable_ips(self, ip_path):
++    # type: (str) -> dict
++    """
++    Get locally reachable IPs by querying the 'ip' command for local routes.
++
++    Returns a dictionary with 'ipv4' and 'ipv6' keys, each containing a list
++    of locally reachable addresses and prefixes extracted from the 'ip' command output.
++    Only lines starting with 'local' are included, using the second token as the address/prefix.
++    """
++    ipv4_results = []
++    ipv6_results = []
++
++    # Get IPv4 local routes
++    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']
++    rc, out, err = self.module.run_command(ipv4_cmd)
++    if rc == 0:
++        for line in out.splitlines():
++            if line.strip() and line.strip().startswith('local '):
++                parts = line.strip().split()
++                if len(parts) > 1:
++                    ipv4_results.append(parts[1])
++
++    # Get IPv6 local routes
++    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']
++    rc, out, err = self.module.run_command(ipv6_cmd)
++    if rc == 0:
++        for line in out.splitlines():
++            if line.strip() and line.strip().startswith('local '):
++                parts = line.strip().split()
++                if len(parts) > 1:
++                    ipv6_results.append(parts[1])
++
++    return {
++        'ipv4': ipv4_results,
++        'ipv6': ipv6_results
++    }
+ 
+ 
+ if __name__ == "__main__":
+--- a/lib/ansible/module_utils/facts/hardware/linux.py
++++ b/lib/ansible/module_utils/facts/hardware/linux.py
+@@ -40,18 +40,41 @@
+ from ansible.module_utils.facts import timeout
+ 
+ 
+-def get_partition_uuid(partname):
+-    try:
+-        uuids = os.listdir("/dev/disk/by-uuid")
+-    except OSError:
+-        return
+-
+-    for uuid in uuids:
+-        dev = os.path.realpath("/dev/disk/by-uuid/" + uuid)
+-        if dev == ("/dev/" + partname):
+-            return uuid
+-
+-    return None
++def get_locally_reachable_ips(self, ip_path):
++    """
++    Get locally reachable IPs by querying the kernel's local routing tables.
++
++    Returns a dictionary with 'ipv4' and 'ipv6' keys, each containing a list
++    of locally reachable addresses and prefixes, in the order they appear in
++    the command output.
++    """
++    ipv4_results = []
++    ipv6_results = []
++
++    # Get IPv4 local routes
++    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']
++    rc, out, err = self.module.run_command(ipv4_cmd)
++    if rc == 0:
++        for line in out.splitlines():
++            if line.strip():
++                parts = line.strip().split()
++                if len(parts) >= 2 and parts[0] == 'local':
++                    ipv4_results.append(parts[1])
++
++    # Get IPv6 local routes
++    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']
++    rc, out, err = self.module.run_command(ipv6_cmd)
++    if rc == 0:
++        for line in out.splitlines():
++            if line.strip():
++                parts = line.strip().split()
++                if len(parts) >= 2 and parts[0] == 'local':
++                    ipv6_results.append(parts[1])
++
++    return {
++        'ipv4': ipv4_results,
++        'ipv6': ipv6_results
++    }
+ 
+ 
+ class LinuxHardware(Hardware):
+--- a/lib/ansible/module_utils/facts/compat.py
++++ b/lib/ansible/module_utils/facts/compat.py
+@@ -34,16 +34,37 @@
+ from ansible.module_utils.facts import ansible_collector
+ 
+ 
+-def get_all_facts(module):
+-    '''compat api for ansible 2.2/2.3 module_utils.facts.get_all_facts method
++def get_locally_reachable_ips(self, ip_path):
++    """Get locally reachable IPs by querying the 'ip' command for local routes.
+ 
+-    Expects module to be an instance of AnsibleModule, with a 'gather_subset' param.
++    Returns a dictionary with 'ipv4' and 'ipv6' keys, each containing a list of
++    locally reachable addresses/prefixes extracted from 'local' lines in the
++    output of 'ip -4 route show table local' and 'ip -6 route show table local'.
++    """
++    # Initialize result dictionary
++    result = {'ipv4': [], 'ipv6': []}
+ 
+-    returns a dict mapping the bare fact name ('default_ipv4' with no 'ansible_' namespace) to
+-    the fact value.'''
++    # Get IPv4 local routes
++    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']
++    rc, out, err = self.module.run_command(ipv4_cmd)
++    if rc == 0:
++        for line in out.splitlines():
++            if line.strip() and line.strip().startswith('local '):
++                parts = line.strip().split()
++                if len(parts) > 1:
++                    result['ipv4'].append(parts[1])
+ 
+-    gather_subset = module.params['gather_subset']
+-    return ansible_facts(module, gather_subset=gather_subset)
++    # Get IPv6 local routes
++    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']
++    rc, out, err = self.module.run_command(ipv6_cmd)
++    if rc == 0:
++        for line in out.splitlines():
++            if line.strip() and line.strip().startswith('local '):
++                parts = line.strip().split()
++                if len(parts) > 1:
++                    result['ipv6'].append(parts[1])
++
++    return result
+ 
+ 
+ def ansible_facts(module, gather_subset=None):
+@@ -65,9 +86,9 @@
+     filter_spec = module.params.get('filter', '*')
+ 
+     minimal_gather_subset = frozenset(['apparmor', 'caps', 'cmdline', 'date_time',
+-                                       'distribution', 'dns', 'env', 'fips', 'local',
+-                                       'lsb', 'pkg_mgr', 'platform', 'python', 'selinux',
+-                                       'service_mgr', 'ssh_pub_keys', 'user'])
++    'distribution', 'dns', 'env', 'fips', 'local',
++    'lsb', 'pkg_mgr', 'platform', 'python', 'selinux',
++    'service_mgr', 'ssh_pub_keys', 'user'])
+ 
+     all_collector_classes = default_collectors.collectors
+ 
+--- a/lib/ansible/module_utils/basic.py
++++ b/lib/ansible/module_utils/basic.py
+@@ -289,9 +289,31 @@
+     return super(cls, platform_cls).__new__(platform_cls)
+ 
+ 
+-def get_all_subclasses(cls):
+-    """**Deprecated**: Use ansible.module_utils.common._utils.get_all_subclasses instead"""
+-    return list(_get_all_subclasses(cls))
++def get_locally_reachable_ips(self, ip_path):
++    """Get locally reachable IPs by querying the ip command for local routes."""
++    result = {'ipv4': [], 'ipv6': []}
++
++    # Get IPv4 local routes
++    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']
++    rc, stdout, stderr = self.module.run_command(ipv4_cmd)
++    if rc == 0:
++        for line in stdout.splitlines():
++            if line.strip():
++                parts = line.strip().split()
++                if len(parts) >= 2 and parts[0] == 'local':
++                    result['ipv4'].append(parts[1])
++
++    # Get IPv6 local routes
++    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']
++    rc, stdout, stderr = self.module.run_command(ipv6_cmd)
++    if rc == 0:
++        for line in stdout.splitlines():
++            if line.strip():
++                parts = line.strip().split()
++                if len(parts) >= 2 and parts[0] == 'local':
++                    result['ipv6'].append(parts[1])
++
++    return result
+ 
+ 
+ # End compat shims
+@@ -2144,5 +2166,29 @@
+         return buffer_size
+ 
+ 
+-def get_module_path():
+-    return os.path.dirname(os.path.realpath(__file__))
++def get_locally_reachable_ips(self, ip_path):
++    """Get locally reachable IPs by querying the ip command for local routes."""
++    # Initialize result dictionary
++    result = {'ipv4': [], 'ipv6': []}
++
++    # Run IPv4 command
++    ipv4_cmd = [ip_path, '-4', 'route', 'show', 'table', 'local']
++    rc, out, err = self.module.run_command(ipv4_cmd)
++    if rc == 0:
++        for line in out.splitlines():
++            if line.strip():
++                parts = line.strip().split()
++                if len(parts) >= 2 and parts[0] == 'local':
++                    result['ipv4'].append(parts[1])
++
++    # Run IPv6 command
++    ipv6_cmd = [ip_path, '-6', 'route', 'show', 'table', 'local']
++    rc, out, err = self.module.run_command(ipv6_cmd)
++    if rc == 0:
++        for line in out.splitlines():
++            if line.strip():
++                parts = line.strip().split()
++                if len(parts) >= 2 and parts[0] == 'local':
++                    result['ipv6'].append(parts[1])
++
++    return result

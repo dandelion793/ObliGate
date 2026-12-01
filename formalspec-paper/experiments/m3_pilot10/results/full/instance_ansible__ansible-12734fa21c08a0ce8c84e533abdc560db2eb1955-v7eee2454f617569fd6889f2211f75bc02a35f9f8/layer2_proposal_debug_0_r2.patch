@@ -1,0 +1,93 @@
+--- a/lib/ansible/plugins/filter/core.py
++++ b/lib/ansible/plugins/filter/core.py
+@@ -47,12 +47,35 @@
+ def to_yaml(a, *args, **kw):
+     '''Make verbose, human readable yaml'''
+     default_flow_style = kw.pop('default_flow_style', None)
+-    transformed = yaml.dump(a, Dumper=AnsibleDumper, allow_unicode=True, default_flow_style=default_flow_style, **kw)
+-    return to_text(transformed)
++    try:
++        transformed = yaml.dump(a, Dumper=AnsibleDumper, allow_unicode=True, default_flow_style=default_flow_style, **kw)
++        return to_text(transformed)
++    except UndefinedError:
++        raise
++    except Exception as e:
++        # If AnsibleUndefined is encountered and converted to AnsibleUndefinedVariable,
++        # or if any other error occurs that masks the original UndefinedError,
++        # we need to check if it's an AnsibleUndefined instance and re-raise UndefinedError
++        if hasattr(a, '__class__') and a.__class__.__name__ == 'AnsibleUndefined':
++            # Extract the name from AnsibleUndefined if possible
++            name = getattr(a, 'name', 'undefined')
++            raise UndefinedError(f"'{name}' is undefined") from e
++        raise
+ 
+ 
+ def to_nice_yaml(a, indent=4, *args, **kw):
+     '''Make verbose, human readable yaml'''
++    # Check if the value is AnsibleUndefined and raise UndefinedError directly
++    # to avoid any YAML serialization attempts that might convert it to null
++    # or trigger AnsibleUndefinedVariable
++    from jinja2.exceptions import UndefinedError
++    from ansible.parsing.yaml.objects import AnsibleUndefined
++
++    if isinstance(a, AnsibleUndefined):
++        # Raise the original UndefinedError with the same message
++        # to preserve the jinja2 exception type and avoid AnsibleUndefinedVariable
++        raise UndefinedError(str(a))
++
+     transformed = yaml.dump(a, Dumper=AnsibleDumper, indent=indent, allow_unicode=True, default_flow_style=False, **kw)
+     return to_text(transformed)
+ 
+--- a/lib/ansible/utils/unsafe_proxy.py
++++ b/lib/ansible/utils/unsafe_proxy.py
+@@ -139,8 +139,24 @@
+ 
+ 
+ def to_unsafe_bytes(*args, **kwargs):
+-    return wrap_var(to_bytes(*args, **kwargs))
++    # Convert to bytes first, then wrap as unsafe
++    # This ensures AnsibleUndefined values are not converted to AnsibleUndefinedVariable
++    # but instead propagate the original UndefinedError when accessed
++    try:
++        result = to_bytes(*args, **kwargs)
++        return wrap_var(result)
++    except Exception as e:
++        # Re-raise Jinja2 UndefinedError directly without conversion
++        if hasattr(e, '__class__') and 'UndefinedError' in str(e.__class__):
++            raise e
++        # For AnsibleUndefined specifically, trigger its __str__ or __repr__ which raises UndefinedError
++        if hasattr(args[0], '__class__') and args[0].__class__.__name__ == 'AnsibleUndefined':
++            # Force the undefined behavior by accessing the value
++            str(args[0])
++        raise
+ 
+ 
+-def to_unsafe_text(*args, **kwargs):
+-    return wrap_var(to_text(*args, **kwargs))
++def to_unsafe_text(val):
++    from ansible.utils.unsafe_proxy import wrap_var
++    from ansible.module_utils._text import to_text
++    return wrap_var(to_text(val))
+--- a/lib/ansible/utils/unicode.py
++++ b/lib/ansible/utils/unicode.py
+@@ -30,4 +30,19 @@
+ 
+     Use with partial to ensure that filter plugins will return text values.
+     """
+-    return to_text(func(*args, **kwargs), nonstring='passthru')
++    result = func(*args, **kwargs)
++    # For AnsibleUndefined objects, we must not convert them to any string representation
++    # and must allow the original UndefinedError to propagate
++    from ansible.parsing.yaml.dumper import AnsibleDumper
++    from jinja2.exceptions import UndefinedError
++    # Check if result is an AnsibleUndefined instance
++    try:
++        from ansible.parsing.yaml.objects import AnsibleUndefined
++        if isinstance(result, AnsibleUndefined):
++            # Raise the original UndefinedError that would be raised by the undefined object
++            # This ensures proper error propagation without conversion to AnsibleUndefinedVariable
++            raise UndefinedError(str(result))
++    except ImportError:
++        pass
++
++    return to_text(result, nonstring='passthru')

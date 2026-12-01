@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.2.2, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-14.0
+collected 13 items
+
+test/units/module_utils/common/text/formatters/test_obligate_m4.py RRRFR [ 15%]
+RRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFR                             [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+___________ test_human_to_bytes_invalid_inputs[10 BBQ sticks please] ___________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:31: in test_human_to_bytes_invalid_inputs
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_human_to_bytes_invalid_inputs[1 EBOOK please] ______________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:31: in test_human_to_bytes_invalid_inputs
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_human_to_bytes_invalid_inputs[3 prettybytes] _______________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:31: in test_human_to_bytes_invalid_inputs
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_human_to_bytes_invalid_inputs[12,000 MB] _________________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:31: in test_human_to_bytes_invalid_inputs
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_human_to_bytes_invalid_inputs[1\u200b000 MB] _______________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:31: in test_human_to_bytes_invalid_inputs
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_human_to_bytes_invalid_inputs[8\U00016b59B] _______________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:31: in test_human_to_bytes_invalid_inputs
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_human_to_bytes_invalid_inputs[\u1b54 MB] _________________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:31: in test_human_to_bytes_invalid_inputs
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________________ test_human_to_bytes_trailing_text _______________________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:42: in test_human_to_bytes_trailing_text
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________________ test_human_to_bytes_non_ascii_digits _____________________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:52: in test_human_to_bytes_non_ascii_digits
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_human_to_bytes_zero_width_space_in_number ________________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:61: in test_human_to_bytes_zero_width_space_in_number
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_human_to_bytes_invalid_unit_prefix ____________________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:70: in test_human_to_bytes_invalid_unit_prefix
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_human_to_bytes_mixed_case_unit_validation ________________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:79: in test_human_to_bytes_mixed_case_unit_validation
+    assert human_to_bytes("1Kb", isbits=True) == 8192
+E   AssertionError: assert 1024 == 8192
+E    +  where 1024 = human_to_bytes('1Kb', isbits=True)
+_____________________ test_human_to_bytes_comma_in_number ______________________
+test/units/module_utils/common/text/formatters/test_obligate_m4.py:90: in test_human_to_bytes_comma_in_number
+    with pytest.raises(ValueError) as exc_info:
+E   Failed: DID NOT RAISE <class 'ValueError'>
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[10 BBQ sticks please]
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[1 EBOOK please]
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[3 prettybytes]
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[12,000 MB]
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[1\u200b000 MB]
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[8\U00016b59B]
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[\u1b54 MB]
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_trailing_text
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_non_ascii_digits
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_zero_width_space_in_number
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_unit_prefix
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_mixed_case_unit_validation
+FAILED test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_comma_in_number
+========================= 13 failed, 39 rerun in 0.16s =========================

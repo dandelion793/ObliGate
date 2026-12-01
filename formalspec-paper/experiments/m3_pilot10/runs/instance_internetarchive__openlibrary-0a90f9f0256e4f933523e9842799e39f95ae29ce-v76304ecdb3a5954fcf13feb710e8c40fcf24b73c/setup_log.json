@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard 5c6c22f3d2edf2f1b10f5dc335e32cb6a5f40341",
+    "returncode": 0,
+    "stdout": "HEAD is now at 5c6c22f3d Make IA metdata imports use lists for publishers and ISBNs.\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q 5c6c22f3d2edf2f1b10f5dc335e32cb6a5f40341",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:95: trailing whitespace.\n    \n/output/repro.patch:100: trailing whitespace.\n    \n/output/repro.patch:104: trailing whitespace.\n    \n/output/repro.patch:122: trailing whitespace.\n    \nwarning: 4 lines add whitespace errors.\n"
+  }
+]

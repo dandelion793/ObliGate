@@ -1,0 +1,169 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/module_utils/facts/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/module_utils/facts/system/pkg_mgr.py",
+      "lib/ansible/module_utils/facts/ansible_collector.py",
+      "lib/ansible/module_utils/facts/collector.py",
+      "lib/ansible/module_utils/facts/default_collectors.py"
+    ],
+    "style_test_file": "test/units/module_utils/facts/test_collectors.py"
+  },
+  "symbol_locations": [
+    "PkgMgrFactCollector: lib/ansible/module_utils/facts/system/pkg_mgr.py:60",
+    "collect: lib/ansible/module_utils/facts/ansible_collector.py:78",
+    "collect: lib/ansible/module_utils/facts/ansible_collector.py:116",
+    "collect: lib/ansible/module_utils/facts/collector.py:108"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `collect` method of `PkgMgrFactCollector` must always return a dictionary that includes the key 'pkg_mgr'; when no valid manager can be inferred, the value must be 'unknown'."
+    },
+    {
+      "id": "O02",
+      "text": "On Fedora systems (where 'ansible_distribution' equals 'Fedora') in which `/usr/bin/dnf` exists, the result of `os.path.realpath('/usr/bin/dnf')` determines the version: if it points to `/usr/bin/dnf5`, the 'pkg_mgr' value must be 'dnf5'; otherwise it must be 'dnf'."
+    },
+    {
+      "id": "O03",
+      "text": "If `/usr/bin/dnf` does not exist but `/usr/bin/microdnf` does, the same resolution criterion applies: if it resolves to `/usr/bin/dnf5`, the method must return 'dnf5'; in any other case, it must return 'dnf'."
+    },
+    {
+      "id": "O04",
+      "text": "When both `dnf-3` (dnf 4) and `dnf5` coexist, the selection is always determined by the real target of `/usr/bin/dnf`; the simultaneous presence of other binaries (`/usr/bin/dnf-3`, `/usr/bin/dnf5`, `/usr/bin/microdnf`) must not override that priority."
+    },
+    {
+      "id": "O05",
+      "text": "If neither `/usr/bin/dnf` nor `/usr/bin/microdnf` are present, and only secondary binaries (`/usr/bin/dnf-3`, `/usr/bin/dnf5`) exist, `PkgMgrFactCollector` must leave 'pkg_mgr' as 'unknown'."
+    },
+    {
+      "id": "O06",
+      "text": "`collected_facts` must include keys 'ansible_distribution' and 'ansible_distribution_major_version'."
+    },
+    {
+      "id": "O07",
+      "text": "`os.path.exists()` must be used to check if `/usr/bin/dnf` and `/usr/bin/microdnf` exist."
+    },
+    {
+      "id": "O08",
+      "text": "`os.path.realpath()` must be used on `/usr/bin/dnf` and `/usr/bin/microdnf` to determine if they point to `/usr/bin/dnf5`."
+    },
+    {
+      "id": "O09",
+      "text": "Only `/usr/bin/dnf` and `/usr/bin/microdnf` can determine the default 'pkg_mgr'; secondary binaries ('dnf-3', 'dnf5') are ignored unless no default binary exists."
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O01_pkg_mgr_always_included_unknown_when_no_valid_manager": "O01",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O02_dnf_exists_and_points_to_dnf5_on_fedora": "O02",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O02_dnf_exists_and_points_to_dnf4_on_fedora": "O02",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O03_microdnf_exists_and_points_to_dnf5_on_fedora": "O03",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O03_microdnf_exists_and_points_to_other_on_fedora": "O03",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O04_dnf_priority_over_microdnf_on_fedora": "O04",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O05_only_secondary_binaries_exist_on_fedora": "O05",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O06_collected_facts_include_distribution_keys": "O06",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O07_os_path_exists_used_for_dnf_and_microdnf_checks": "O07",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O08_os_path_realpath_used_for_dnf_and_microdnf_resolution": "O08",
+    "test/units/module_utils/facts/test_obligate_m4.py::test_O09_only_dnf_and_microdnf_can_determine_pkg_mgr": "O09"
+  },
+  "fail_on_base": [
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O02_dnf_exists_and_points_to_dnf5_on_fedora",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O03_microdnf_exists_and_points_to_dnf5_on_fedora",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O03_microdnf_exists_and_points_to_other_on_fedora",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O07_os_path_exists_used_for_dnf_and_microdnf_checks",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O08_os_path_realpath_used_for_dnf_and_microdnf_resolution",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O09_only_dnf_and_microdnf_can_determine_pkg_mgr"
+  ],
+  "pass_on_base": [
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O01_pkg_mgr_always_included_unknown_when_no_valid_manager",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O02_dnf_exists_and_points_to_dnf4_on_fedora",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O04_dnf_priority_over_microdnf_on_fedora",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O05_only_secondary_binaries_exist_on_fedora",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O06_collected_facts_include_distribution_keys",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_collect",
+    "test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_collect_with_namespace"
+  ],
+  "wrong_reason": [],
+  "n_tests": 13,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-748f534312f2073a25a87871f5bd05882891b8c4-v0f01c69f1e2528b935359cfe578530722bca2c59/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/facts/ansible_collector.py",
+    "lib/ansible/module_utils/facts/collector.py",
+    "lib/ansible/module_utils/facts/system/pkg_mgr.py"
+  ],
+  "regression_changed_symbols": [
+    "PkgMgrFactCollector",
+    "collect"
+  ],
+  "regression_tests": [
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_no_filter",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_with_filter_no_match",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_with_filter_on_compound_fact",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_with_filter_on_compound_gather_compound",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_with_filter_on_needed_fact",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestExceptionCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestExceptionCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestExceptionCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestFacterCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestFacterCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestFacterCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestMinimalCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestMinimalCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestMinimalCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOhaiCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOhaiCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOhaiCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOnlyExceptionCollector::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOnlyExceptionCollector::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOnlyExceptionCollector::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOpenBSDPkgMgrFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOpenBSDPkgMgrFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOpenBSDPkgMgrFacts::test_is_openbsd_pkg",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOpenBSDPkgMgrFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestPkgMgrFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestPkgMgrFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestPkgMgrFacts::test_not_expected_facts"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_concat_collector",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_concat_collector_with_filter_on_concat",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_no_filter",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_with_filter_no_match",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_with_filter_on_compound_fact",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_with_filter_on_compound_gather_compound",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestCollectorDepsWithFilter::test_with_filter_on_needed_fact",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestExceptionCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestExceptionCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestExceptionCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestFacterCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestFacterCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestFacterCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestInPlace::test",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestInPlace::test1",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestInPlace::test_empty_all_collector_classes",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestMinimalCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestMinimalCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestMinimalCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOhaiCollectedFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOhaiCollectedFacts::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOhaiCollectedFacts::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOnlyExceptionCollector::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOnlyExceptionCollector::test_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOnlyExceptionCollector::test_not_expected_facts",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOpenBSDPkgMgrFacts::test_basics",
+    "test/units/module_utils/facts/test_ansible_collector.py::TestOpenBSDPkgMgrFacts::test_expected_facts"
+  ],
+  "tokens": {
+    "prompt_tokens": 11879,
+    "completion_tokens": 2955,
+    "total_tokens": 14834
+  }
+}

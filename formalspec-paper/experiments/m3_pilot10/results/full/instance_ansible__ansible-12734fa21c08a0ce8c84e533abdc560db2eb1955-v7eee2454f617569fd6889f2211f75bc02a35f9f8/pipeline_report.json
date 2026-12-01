@@ -1,0 +1,92 @@
+{
+  "instance_id": "instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8",
+  "elapsed_s": 313.3,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/plugins/filter/core.py",
+      "lib/ansible/template/vars.py",
+      "lib/ansible/template/__init__.py",
+      "lib/ansible/vars/manager.py",
+      "lib/ansible/utils/collection_loader/_collection_finder.py",
+      "lib/ansible/parsing/yaml/dumper.py",
+      "lib/ansible/utils/listify.py",
+      "lib/ansible/utils/unsafe_proxy.py",
+      "lib/ansible/utils/encrypt.py",
+      "lib/ansible/vars/hostvars.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/vars/clean.py",
+      "lib/ansible/vars/fact_cache.py",
+      "lib/ansible/template/safe_eval.py",
+      "lib/ansible/inventory/host.py",
+      "lib/ansible/plugins/loader.py",
+      "lib/ansible/utils/display.py",
+      "lib/ansible/vars/plugins.py",
+      "lib/ansible/utils/unicode.py",
+      "lib/ansible/utils/vars.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "When AnsibleDumper encounters an AnsibleUndefined value, it raises Jinja2's UndefinedError directly instead of failing with a YAML representer error or emitting null/serialized YAML.",
+    "parameters": [],
+    "n_target_edits": 5,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/plugins/filter/core.py",
+        "lib/ansible/utils/unsafe_proxy.py",
+        "lib/ansible/utils/unicode.py"
+      ],
+      "1": [
+        "lib/ansible/plugins/filter/core.py",
+        "lib/ansible/utils/unsafe_proxy.py",
+        "lib/ansible/utils/unicode.py"
+      ],
+      "debug_0": 5,
+      "debug_1": 5
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      0.917,
+      0.917,
+      0.917,
+      0.917
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/plugins/filter/core.py b/lib/ansible/plugins/filter/core.py\n--- a/lib/ansible/plugins/filter/core.py\n+++ b/lib/ansible/plugins/filter/core.py\n@@ -47,12 +47,16 @@\n def to_yaml(a, *args, **kw):\n     '''Make verbose, human readable yaml'''\n     default_flow_style = kw.pop('default_flow_style', None)\n+    if hasattr(a, '__class__') and a.__class__.__name__ == 'AnsibleUndefined':\n+        raise a._fail_with_undefined_error()\n     transformed = yaml.dump(a, Dumper=AnsibleDumper, allow_unicode=True, default_flow_style=default_flow_style, **kw)\n     return to_text(transformed)\n \n \n def to_nice_yaml(a, indent=4, *args, **kw):\n     '''Make verbose, human readable yaml'''\n+    if hasattr(a, '__class__') and a.__class__.__name__ == 'AnsibleUndefined':\n+        raise a._fail_with_undefined_error()\n     transformed = yaml.dump(a, Dumper=AnsibleDumper, indent=indent, allow_unicode=True, default_flow_style=False, **kw)\n     return to_text(transformed)\n \n\ndiff --git a/lib/ansible/utils/unsafe_proxy.py b/lib/ansible/utils/unsafe_proxy.py\n--- a/lib/ansible/utils/unsafe_proxy.py\n+++ b/lib/ansible/utils/unsafe_proxy.py\n@@ -139,8 +139,12 @@\n \n \n def to_unsafe_bytes(*args, **kwargs):\n+    if isinstance(args[0], AnsibleUndefined):\n+        raise UndefinedError(str(args[0]))\n     return wrap_var(to_bytes(*args, **kwargs))\n \n \n def to_unsafe_text(*args, **kwargs):\n+    if isinstance(args[0], AnsibleUndefined):\n+        raise UndefinedError(str(args[0]))\n     return wrap_var(to_text(*args, **kwargs))\n\ndiff --git a/lib/ansible/utils/unicode.py b/lib/ansible/utils/unicode.py\n--- a/lib/ansible/utils/unicode.py\n+++ b/lib/ansible/utils/unicode.py\n@@ -30,4 +30,22 @@\n \n     Use with partial to ensure that filter plugins will return text values.\n     \"\"\"\n-    return to_text(func(*args, **kwargs), nonstring='passthru')\n+    from jinja2.exceptions import UndefinedError\n+    from ansible.utils.unicode import AnsibleUndefined\n+    try:\n+        result = func(*args, **kwargs)\n+    except UndefinedError:\n+        raise\n+    except Exception as e:\n+        if hasattr(e, '__cause__') and isinstance(e.__cause__, UndefinedError):\n+            raise e.__cause__\n+        # Check if the function itself returned an AnsibleUndefined (not raised)\n+        # Since we can't detect it before calling func, we check result\n+        if isinstance(result, AnsibleUndefined):\n+            # Re-raise the original UndefinedError if available in the object\n+            if hasattr(result, '_undefined_error') and result._undefined_error is not None:\n+                raise result._undefined_error\n+            # Otherwise, raise a generic UndefinedError with the string representation\n+            raise UndefinedError(str(result))\n+        raise\n+    return to_text(result, nonstring='passthru')\n",
+    "combined_score": 0.75,
+    "ftp_score": 0.848,
+    "spec_score": 1.0,
+    "sv_score": 0.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 28,
+    "fail_to_pass_total": 33,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 122054,
+    "completion_tokens": 7434,
+    "total_tokens": 129488
+  },
+  "elapsed_seconds": 313.3
+}

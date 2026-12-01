@@ -1,0 +1,117 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/plugins/upstream/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/upstream/addbook.py",
+      "openlibrary/plugins/upstream/table_of_contents.py",
+      "openlibrary/plugins/importapi/import_edition_builder.py",
+      "openlibrary/solr/updater/edition.py"
+    ],
+    "style_test_file": "openlibrary/plugins/upstream/tests/test_addbook.py"
+  },
+  "symbol_locations": [
+    "TocEntry: openlibrary/plugins/upstream/table_of_contents.py:13",
+    "dict: openlibrary/core/lists/model.py:577",
+    "dict: openlibrary/core/waitinglist.py:86",
+    "from_db: openlibrary/core/lists/model.py:428",
+    "title: openlibrary/core/lists/model.py:537",
+    "title: openlibrary/solr/updater/edition.py:113",
+    "title: openlibrary/solr/updater/work.py:305",
+    "to_db: openlibrary/core/lists/model.py:470",
+    "to_dict: openlibrary/plugins/ol_infobase.py:394",
+    "to_dict: scripts/affiliate_server.py:150"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "`Edition.table_of_contents` must accept `None`, `list[dict]`, `list[str]`, or a mix of these, and the canonical persistence representation must be a list of `dict`s."
+    },
+    {
+      "id": "O02",
+      "text": "In `plugins/upstream/addbook.py`, when the `table_of_contents` field is not present or arrives empty from the form, `Edition.set_toc_text(None)` must be called instead of an empty string."
+    },
+    {
+      "id": "O03",
+      "text": "`TableOfContents.from_markdown(text: str) -> TableOfContents` must process each line, ignoring empty lines or lines that become empty after `strip(\" |\")`; calculate `level` by counting `*` at the beginning; if there is `|`, split into at most three tokens (`label`, `title`, `pagenum`) with padding up to 3 and `strip()` on each token; map empty tokens to `None`."
+    },
+    {
+      "id": "O04",
+      "text": "`TocEntry.to_markdown() -> str` must render with the exact spacing and piping enforced by the tests, including mandatory examples: `level=0, title=\"Chapter 1\", pagenum=\"1\"` \u21d2 `\" | Chapter 1 | 1\"`, `level=2, title=\"Chapter 1\", pagenum=\"1\"` \u21d2 `\"** | Chapter 1 | 1\"`, `level=0, title=\"Just title\"` \u21d2 `\" | Just title | \"`."
+    },
+    {
+      "id": "O05",
+      "text": "`TocEntry.to_dict() -> dict` must exclude keys whose values \u200b\u200bare `None` and preserve keys whose values \u200b\u200bare empty strings (e.g., `{\"title\": \"\"}`) when they exist in the input."
+    },
+    {
+      "id": "O06",
+      "text": "`TableOfContents.from_db(db_table_of_contents) -> TableOfContents` must accept `list[dict]`, `list[str]`, or mixed; convert `str` to entries with `level=0` and `title=<string>`; and filter empty entries based on the semantics of `TocEntry.is_empty()`."
+    },
+    {
+      "id": "O07",
+      "text": "`Edition.get_table_of_contents() -> TableOfContents | None` should return `None` when no TOC exists; `Edition.get_toc_text() -> str` should return `\"\"` when no TOC exists and, if present, the Markdown from `to_markdown()`; `Edition.set_toc_text(text: str | None)` should persist `None` when `text` is `None` or empty, and otherwise save the result of `from_markdown(text).to_db()`."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o01_edition_toc_accepts_various_formats": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o02_addbook_sets_none_for_empty_toc": "O02",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o03_tableofcontents_from_markdown": "O03",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o04_tocentry_to_markdown": "O04",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o05_tocentry_to_dict": "O05",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o06_tableofcontents_from_db": "O06",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o07_edition_toc_methods": "O07"
+  },
+  "fail_on_base": [
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o02_addbook_sets_none_for_empty_toc",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o04_tocentry_to_markdown",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_obligation_o05_tocentry_to_dict"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 3,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-77c16d530b4d5c0f33d68bead2c6b329aee9b996-ve8c8d62a2b60610a3c4631f5f23ed866bada9818/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/core/lists/model.py",
+    "openlibrary/core/waitinglist.py",
+    "openlibrary/plugins/ol_infobase.py",
+    "openlibrary/plugins/upstream/addbook.py",
+    "openlibrary/plugins/upstream/table_of_contents.py",
+    "openlibrary/solr/updater/edition.py",
+    "openlibrary/solr/updater/work.py",
+    "scripts/affiliate_server.py"
+  ],
+  "regression_changed_symbols": [
+    "TocEntry",
+    "dict",
+    "from_db",
+    "title",
+    "to_db",
+    "to_dict"
+  ],
+  "regression_tests": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner"
+  ],
+  "tokens": {
+    "prompt_tokens": 24273,
+    "completion_tokens": 5939,
+    "total_tokens": 30212
+  }
+}

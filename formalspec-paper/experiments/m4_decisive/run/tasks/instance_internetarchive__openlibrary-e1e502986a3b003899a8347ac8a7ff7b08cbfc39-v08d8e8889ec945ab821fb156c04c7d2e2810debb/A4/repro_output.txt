@@ -1,0 +1,60 @@
+/usr/local/lib/python3.11/site-packages/pytest_asyncio/plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-8.3.2, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, asyncio-0.24.0, cov-4.1.0, rerunfailures-15.1
+asyncio: mode=Mode.STRICT, default_loop_scope=None
+collected 9 items
+
+openlibrary/plugins/upstream/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFR [ 55%]
+RRFRRRF..RRRF                                                            [100%]
+
+=================================== FAILURES ===================================
+____________________ TestObligateM4.test_min_level_property ____________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:13: in test_min_level_property
+    assert toc.min_level == 1
+E   AttributeError: 'TableOfContents' object has no attribute 'min_level'
+_________________ TestObligateM4.test_min_level_empty_entries __________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:22: in test_min_level_empty_entries
+    assert hasattr(toc, 'min_level')
+E   AssertionError: assert False
+E    +  where False = hasattr(TableOfContents(entries=[]), 'min_level')
+__________________ TestObligateM4.test_extra_fields_property ___________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:35: in test_extra_fields_property
+    extra = entry.extra_fields
+E   AttributeError: 'TocEntry' object has no attribute 'extra_fields'
+____________________ TestObligateM4.test_extra_fields_empty ____________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:46: in test_extra_fields_empty
+    assert entry.extra_fields == {}
+E   AttributeError: 'TocEntry' object has no attribute 'extra_fields'
+__________ TestObligateM4.test_tocentry_to_markdown_with_extra_fields __________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:61: in test_tocentry_to_markdown_with_extra_fields
+    assert len(segments) == 4
+E   AssertionError: assert 3 == 4
+E    +  where 3 = len(['* 1.1', 'Introduction', '5'])
+_________ TestObligateM4.test_tocentry_from_markdown_with_extra_fields _________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:90: in test_tocentry_from_markdown_with_extra_fields
+    assert parsed.subtitle == "Deep dive"
+E   AssertionError: assert None == 'Deep dive'
+E    +  where None = TocEntry(level=2, label='2.1', title='Advanced Topics', pagenum='15', authors=None, subtitle=None, description=None).subtitle
+____________________ TestObligateM4.test_is_complex_method _____________________
+openlibrary/plugins/upstream/tests/test_obligate_m4.py:162: in test_is_complex_method
+    assert not toc_simple.is_complex()
+E   AttributeError: 'TableOfContents' object has no attribute 'is_complex'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_tableofcontents_from_db_with_extra_metadata
+PASSED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_tableofcontents_to_markdown_with_indentation
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_min_level_property
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_min_level_empty_entries
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_extra_fields_property
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_extra_fields_empty
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_tocentry_to_markdown_with_extra_fields
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_tocentry_from_markdown_with_extra_fields
+FAILED openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_is_complex_method
+==================== 7 failed, 2 passed, 21 rerun in 0.12s =====================

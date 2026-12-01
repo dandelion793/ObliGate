@@ -1,0 +1,200 @@
+platform linux -- Python 3.9.23, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
+benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.0 -- Qt runtime 5.15.0 -- Qt compiled 5.15.0
+rootdir: /app, inifile: pytest.ini
+plugins: benchmark-3.2.3, hypothesis-5.19.0, xvfb-2.0.0, repeat-0.8.0, mock-3.1.1, cov-2.10.0, rerunfailures-9.0, instafail-0.4.2, qt-3.3.0, bdd-3.4.0
+collected 7 items
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+_____ TestObligateM4.test_O01_combined_enable_features_from_cli_and_config _____
+tests/unit/config/test_obligate_m4.py:90: in test_O01_combined_enable_features_from_cli_and_config
+    assert actual_features == expected_features
+E   AssertionError: assert {'OverlayScrollbar'} == {'FeatureA', ...layScrollbar'}
+E     Extra items in the right set:
+E     'FeatureC'
+E     'FeatureA'
+E     'FeatureD'
+E     'FeatureB'
+E     Use -v to get the full diff
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureA,FeatureB']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureA,FeatureB']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureA,FeatureB']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureA,FeatureB']
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__ TestObligateM4.test_O01_combined_enable_features_from_multiple_cli_entries __
+tests/unit/config/test_obligate_m4.py:118: in test_O01_combined_enable_features_from_multiple_cli_entries
+    assert actual_features == expected_features
+E   AssertionError: assert {'OverlayScrollbar'} == {'FeatureX', ...layScrollbar'}
+E     Extra items in the right set:
+E     'FeatureX'
+E     'FeatureZ'
+E     'FeatureY'
+E     Use -v to get the full diff
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+
+tests/unit/config/test_obligate_m4.py sRRRF
+
+___________ TestObligateM4.test_O01_preserves_user_features_verbatim ___________
+tests/unit/config/test_obligate_m4.py:155: in test_O01_preserves_user_features_verbatim
+    assert 'FeatureWith-Dash' in features
+E   AssertionError: assert 'FeatureWith-Dash' in 'OverlayScrollbar'
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureWith-Dash,FeatureWith_Underscore,FeatureWith123']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureWith-Dash,FeatureWith_Underscore,FeatureWith123']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureWith-Dash,FeatureWith_Underscore,FeatureWith123']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureWith-Dash,FeatureWith_Underscore,FeatureWith123']
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+__________ TestObligateM4.test_O01_backend_not_qtwebengine_unchanged ___________
+tests/unit/config/test_obligate_m4.py:180: in test_O01_backend_not_qtwebengine_unchanged
+    assert len(enable_features_entries) == 2
+E   assert 0 == 2
+E    +  where 0 = len([])
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureA']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureA']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureA']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=FeatureA']
+
+tests/unit/config/test_obligate_m4.py .R                                 [100%]R [100%]R [100%]F
+
+______________ TestObligateM4.test_O01_combined_from_config_only _______________
+tests/unit/config/test_obligate_m4.py:237: in test_O01_combined_from_config_only
+    assert actual_features == expected_features
+E   AssertionError: assert {'OverlayScrollbar'} == {'Feature1', ...layScrollbar'}
+E     Extra items in the right set:
+E     'Feature3'
+E     'Feature1'
+E     'Feature2'
+E     Use -v to get the full diff
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=Feature1', '--enable-features=Feature2,Feature3']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=Feature1', '--enable-features=Feature2,Feature3']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=Feature1', '--enable-features=Feature2,Feature3']
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: qt.args = ['--enable-features=Feature1', '--enable-features=Feature2,Feature3']
+                                                                         [100%]
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+==================================== PASSES ====================================
+_________ TestObligateM4.test_O01_overlay_scrollbar_only_when_required _________
+------------------------------ Captured log setup ------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: colors.webpage.darkmode.enabled = False
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+DEBUG    config:config.py:323 Config option changed: qt.args = []
+DEBUG    config:config.py:323 Config option changed: scrolling.bar = overlay
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_overlay_scrollbar_only_when_required
+SKIPPED [1] /app/tests/unit/config/test_obligate_m4.py:124: This test requires mocking version_check to return False for '5.11'
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_combined_enable_features_from_cli_and_config
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_combined_enable_features_from_multiple_cli_entries
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_preserves_user_features_verbatim
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_backend_not_qtwebengine_unchanged
+FAILED tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_combined_from_config_only
+========= 5 failed, 1 passed, 1 skipped, 1 warning, 15 rerun in 1.99s ==========
+XIO:  fatal IO error 0 (Success) on X server ":0"
+      after 32 requests (32 known processed) with 0 events remaining.

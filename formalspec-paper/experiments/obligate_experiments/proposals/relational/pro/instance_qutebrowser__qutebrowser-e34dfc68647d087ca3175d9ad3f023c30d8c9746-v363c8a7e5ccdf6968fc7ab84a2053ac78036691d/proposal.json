@@ -1,0 +1,47 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "dataset": "pro",
+ "relations": {
+  "probe_mr1_empty_whitespace": {
+   "function": "probe_mr1_empty_whitespace",
+   "type": "input equivalence",
+   "quote": "1. Input `\"   \"` \u2192 should raise a `ValueError` rather than being parsed as a valid search term.",
+   "quote_location": "Steps to Reproduce",
+   "support": "explicit",
+   "precondition": "input string is empty or contains only whitespace",
+   "source_input": "   ",
+   "followup_input": "",
+   "assertion": "both executions raise ValueError",
+   "quote_ok": false
+  },
+  "probe_mr2_search_engine_prefix_base_url": {
+   "function": "probe_mr2_search_engine_prefix_base_url",
+   "type": "behavioral consistency under configuration",
+   "quote": "2. Input `\"test\"` with `url.open_base_url=True` \u2192 should open the base URL for the search engine `test`.",
+   "quote_location": "Steps to Reproduce",
+   "support": "explicit",
+   "precondition": "input matches a known search engine prefix and `url.open_base_url` is True",
+   "source_input": "test",
+   "followup_input": "test ",
+   "assertion": "both executions produce URLs that are valid and equal in scheme/host/path (ignoring query/fragment), and neither raises InvalidUrlError or ValueError",
+   "quote_ok": false
+  },
+  "probe_mr3_fuzzy_url_exception_consistency": {
+   "function": "probe_mr3_fuzzy_url_exception_consistency",
+   "type": "exceptional behavior invariance",
+   "quote": "5. Call `fuzzy_url(\"foo\", do_search=True/False)` with invalid inputs \u2192 should always raise `InvalidUrlError` consistently.",
+   "quote_location": "Steps to Reproduce",
+   "support": "explicit",
+   "precondition": "input is invalid (e.g., contains spaces in forbidden positions, malformed IDN, etc.) and triggers `ensure_valid` failure",
+   "source_input": "foo user@host.tld",
+   "followup_input": "http://sharepoint/sites/it/IT%20Documentation/Forms/AllItems.aspx",
+   "assertion": "both executions raise `InvalidUrlError` (and not `ValueError` or other exception)",
+   "quote_ok": false
+  }
+ },
+ "functions": [
+  "probe_mr1_empty_whitespace",
+  "probe_mr2_search_engine_prefix_base_url",
+  "probe_mr3_fuzzy_url_exception_consistency"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "change_type": "R2",
+  "summary": "ImportAPI incorrectly parses Internet Archive publisher metadata containing multiple locations and publishers separated by semicolons and colons, losing location data and failing to split publishers; the fix must enforce correct parsing semantics including bracket removal, 'Place of publication not identified' filtering, and multi-segment colon/semicolon handling.",
+  "affected_functions": [
+    "utils.get_location_and_publisher",
+    "utils.get_colon_only_loc_pub"
+  ],
+  "affected_classes": [],
+  "new_parameters": [],
+  "semantic_keywords": [
+    "Internet Archive publisher",
+    "publish_places",
+    "publishers",
+    "location",
+    "publisher name",
+    "MARC record",
+    "IA item"
+  ]
+}

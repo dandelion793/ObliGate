@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/forms/fields.py", "django/forms/widgets.py", "django/forms/fields/__init__.py", "django/forms/widgets/__init__.py"], "style_test_file": "tests/forms_tests/field_tests/test_booleanfield.py"}, "symbol_locations": []}

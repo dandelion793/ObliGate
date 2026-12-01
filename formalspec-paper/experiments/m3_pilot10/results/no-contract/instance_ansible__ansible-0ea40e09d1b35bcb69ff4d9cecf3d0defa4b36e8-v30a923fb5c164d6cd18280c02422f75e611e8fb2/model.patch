@@ -1,0 +1,28 @@
+diff --git a/lib/ansible/utils/vars.py b/lib/ansible/utils/vars.py
+--- a/lib/ansible/utils/vars.py
++++ b/lib/ansible/utils/vars.py
+@@ -250,6 +250,9 @@
+     if keyword.iskeyword(ident):
+         return False
+ 
++    if ident in ADDITIONAL_PY2_KEYWORDS:
++        return False
++
+     return True
+ 
+ 
+
+diff --git a/lib/ansible/vars/plugins.py b/lib/ansible/vars/plugins.py
+--- a/lib/ansible/vars/plugins.py
++++ b/lib/ansible/vars/plugins.py
+@@ -91,7 +91,9 @@
+         elif has_stage and plugin.get_option('stage') not in ('all', stage):
+             continue
+ 
+-        data = combine_vars(data, get_plugin_vars(loader, plugin, path, entities))
++        plugin_data = get_plugin_vars(loader, plugin, path, entities)
++        if plugin_data:
++            data = combine_vars(data, plugin_data)
+ 
+     return data
+ 

@@ -1,0 +1,69 @@
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-6.2.5, py-1.10.0, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.4.0, forked-1.3.0, rerunfailures-10.2
+collected 8 items
+
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py R [ 12%]
+RRFRRRFRRRF.RRRFRRRFRRRF.                                                [100%]
+
+=================================== FAILURES ===================================
+______________________ test_iterating_states_enum_exists _______________________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:16: in test_iterating_states_enum_exists
+    from ansible.executor.play_iterator import IteratingStates
+E   ImportError: cannot import name 'IteratingStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:29: in test_iterating_states_enum_exists
+    pytest.fail("IteratingStates enum not found in play_iterator module")
+E   Failed: IteratingStates enum not found in play_iterator module
+________________________ test_failed_states_enum_exists ________________________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:36: in test_failed_states_enum_exists
+    from ansible.executor.play_iterator import FailedStates
+E   ImportError: cannot import name 'FailedStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:52: in test_failed_states_enum_exists
+    pytest.fail("FailedStates enum not found in play_iterator module")
+E   Failed: FailedStates enum not found in play_iterator module
+__________ test_playiterator_legacy_attributes_redirect_with_warnings __________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:69: in test_playiterator_legacy_attributes_redirect_with_warnings
+    assert len(w) >= 2
+E   assert 0 >= 2
+E    +  where 0 = len([])
+____________________ test_strategy_plugins_use_enum_members ____________________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:103: in test_strategy_plugins_use_enum_members
+    from ansible.executor.play_iterator import IteratingStates, FailedStates
+E   ImportError: cannot import name 'IteratingStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:124: in test_strategy_plugins_use_enum_members
+    pytest.fail("Required enums not available for strategy plugin testing")
+E   Failed: Required enums not available for strategy plugin testing
+_______________ test_instance_level_legacy_access_with_warnings ________________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:139: in test_instance_level_legacy_access_with_warnings
+    iterator = PlayIterator(
+lib/ansible/executor/play_iterator.py:176: in __init__
+    setup_task.when = self._play._included_conditional[:]
+E   TypeError: 'Mock' object is not subscriptable
+__________________ test_hoststate_comparison_with_enum_values __________________
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:163: in test_hoststate_comparison_with_enum_values
+    from ansible.executor.play_iterator import IteratingStates, FailedStates
+E   ImportError: cannot import name 'IteratingStates' from 'ansible.executor.play_iterator' (/app/lib/ansible/executor/play_iterator.py)
+
+During handling of the above exception, another exception occurred:
+test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py:181: in test_hoststate_comparison_with_enum_values
+    pytest.fail("Required enums not available for HostState comparison testing")
+E   Failed: Required enums not available for HostState comparison testing
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_hoststate_str_output_uses_enum_names
+PASSED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_playiterator_metaclass_intercepts_legacy_access
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_iterating_states_enum_exists
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_failed_states_enum_exists
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_playiterator_legacy_attributes_redirect_with_warnings
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_strategy_plugins_use_enum_members
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_instance_level_legacy_access_with_warnings
+FAILED test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_hoststate_comparison_with_enum_values
+==================== 6 failed, 2 passed, 18 rerun in 1.29s =====================

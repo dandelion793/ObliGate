@@ -1,0 +1,113 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.4.3, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.21.1
+asyncio: mode=Mode.STRICT
+collected 9 items
+
+openlibrary/i18n/test_obligate_m4.py .RRRFRRRFRRRFRRRFRRRFRRRF..         [100%]
+
+=================================== FAILURES ===================================
+______________________ test_O01_path_argument_conversion _______________________
+openlibrary/i18n/test_obligate_m4.py:20: in test_O01_path_argument_conversion
+    cli = FnToCLI(func_with_path)
+scripts/solr_builder/solr_builder/fn_to_cli.py:58: in __init__
+    arg_opts = self.type_to_argparse(annotations[arg])
+scripts/solr_builder/solr_builder/fn_to_cli.py:111: in type_to_argparse
+    raise ValueError(f'Unsupported type: {typ}')
+E   ValueError: Unsupported type: <class 'pathlib.Path'>
+________________________ test_O02_list_of_simple_types _________________________
+openlibrary/i18n/test_obligate_m4.py:35: in test_O02_list_of_simple_types
+    cli = FnToCLI(func_with_list_int)
+scripts/solr_builder/solr_builder/fn_to_cli.py:58: in __init__
+    arg_opts = self.type_to_argparse(annotations[arg])
+scripts/solr_builder/solr_builder/fn_to_cli.py:111: in type_to_argparse
+    raise ValueError(f'Unsupported type: {typ}')
+E   ValueError: Unsupported type: list[int]
+____________________________ test_O02_list_of_paths ____________________________
+openlibrary/i18n/test_obligate_m4.py:50: in test_O02_list_of_paths
+    cli = FnToCLI(func_with_list_path)
+scripts/solr_builder/solr_builder/fn_to_cli.py:58: in __init__
+    arg_opts = self.type_to_argparse(annotations[arg])
+scripts/solr_builder/solr_builder/fn_to_cli.py:111: in type_to_argparse
+    raise ValueError(f'Unsupported type: {typ}')
+E   ValueError: Unsupported type: list[pathlib.Path]
+___________________ test_O03_optional_list_none_when_omitted ___________________
+openlibrary/i18n/test_obligate_m4.py:66: in test_O03_optional_list_none_when_omitted
+    cli = FnToCLI(func_with_optional_list)
+scripts/solr_builder/solr_builder/fn_to_cli.py:58: in __init__
+    arg_opts = self.type_to_argparse(annotations[arg])
+scripts/solr_builder/solr_builder/fn_to_cli.py:100: in type_to_argparse
+    return FnToCLI.type_to_argparse(
+scripts/solr_builder/solr_builder/fn_to_cli.py:111: in type_to_argparse
+    raise ValueError(f'Unsupported type: {typ}')
+E   ValueError: Unsupported type: list[pathlib.Path]
+___________________ test_O04_parse_args_accepts_sequence_str ___________________
+openlibrary/i18n/test_obligate_m4.py:82: in test_O04_parse_args_accepts_sequence_str
+    args = cli.parse_args(['42'])
+E   TypeError: FnToCLI.parse_args() takes 1 positional argument but 2 were given
+_______________ test_O06_cli_option_names_map_to_parameter_names _______________
+openlibrary/i18n/test_obligate_m4.py:96: in test_O06_cli_option_names_map_to_parameter_names
+    cli = FnToCLI(func_with_files)
+scripts/solr_builder/solr_builder/fn_to_cli.py:58: in __init__
+    arg_opts = self.type_to_argparse(annotations[arg])
+scripts/solr_builder/solr_builder/fn_to_cli.py:111: in type_to_argparse
+    raise ValueError(f'Unsupported type: {typ}')
+E   ValueError: Unsupported type: list[pathlib.Path]
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/i18n/test_obligate_m4.py::test_obligate_m4
+PASSED openlibrary/i18n/test_obligate_m4.py::test_O07_required_list_positional
+PASSED openlibrary/i18n/test_obligate_m4.py::test_O08_optional_list_flagged
+FAILED openlibrary/i18n/test_obligate_m4.py::test_O01_path_argument_conversion
+FAILED openlibrary/i18n/test_obligate_m4.py::test_O02_list_of_simple_types - ...
+FAILED openlibrary/i18n/test_obligate_m4.py::test_O02_list_of_paths - ValueEr...
+FAILED openlibrary/i18n/test_obligate_m4.py::test_O03_optional_list_none_when_omitted
+FAILED openlibrary/i18n/test_obligate_m4.py::test_O04_parse_args_accepts_sequence_str
+FAILED openlibrary/i18n/test_obligate_m4.py::test_O06_cli_option_names_map_to_parameter_names
+==================== 6 failed, 3 passed, 18 rerun in 0.11s =====================
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-6afdb09df692223c3a31df65cfa92f15e5614c01-v08d8e8889ec945ab821fb156c04c7' locally
+internetarchive.openlibrary-internetarchive__openlibrary-6afdb09df692223c3a31df65cfa92f15e5614c01-v08d8e8889ec945ab821fb156c04c7: Pulling from jefzda/sweap-images
+01b5b2efb836: Already exists
+5dda314a937a: Already exists
+09f5525c15a3: Already exists
+99cdff813800: Already exists
+7648ab525d5f: Already exists
+df969da2534f: Already exists
+4f4fb700ef54: Already exists
+17378ed82675: Already exists
+978e7b85f79f: Already exists
+19217822426c: Already exists
+cffbaf9bbb34: Already exists
+098b7439d0fa: Already exists
+1fc52a488d29: Already exists
+a848504b2c18: Pulling fs layer
+55a7494a81ef: Pulling fs layer
+cb2cf1828c80: Pulling fs layer
+6f7544bcc4eb: Pulling fs layer
+9bf91762493e: Pulling fs layer
+9da1ee019df3: Pulling fs layer
+6f7544bcc4eb: Waiting
+9bf91762493e: Waiting
+9da1ee019df3: Waiting
+55a7494a81ef: Verifying Checksum
+55a7494a81ef: Download complete
+a848504b2c18: Verifying Checksum
+a848504b2c18: Pull complete
+cb2cf1828c80: Verifying Checksum
+cb2cf1828c80: Download complete
+55a7494a81ef: Pull complete
+6f7544bcc4eb: Verifying Checksum
+6f7544bcc4eb: Download complete
+cb2cf1828c80: Pull complete
+9bf91762493e: Verifying Checksum
+9bf91762493e: Download complete
+6f7544bcc4eb: Pull complete
+9bf91762493e: Pull complete
+9da1ee019df3: Verifying Checksum
+9da1ee019df3: Download complete
+9da1ee019df3: Pull complete
+Digest: sha256:8ed867357b5b8d28c1f9685f1b4452cb783089e7ed70d2293c229e8f5f0471ea
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-6afdb09df692223c3a31df65cfa92f15e5614c01-v08d8e8889ec945ab821fb156c04c7

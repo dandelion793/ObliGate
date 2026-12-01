@@ -1,0 +1,17 @@
+tasks evaluated 22 / 38; missing ['mwaskom__seaborn-3069', 'pydata__xarray-2905', 'pylint-dev__pylint-6386', 'pylint-dev__pylint-6528', 'pylint-dev__pylint-7277', 'pytest-dev__pytest-5787', 'sphinx-doc__sphinx-7889', 'sphinx-doc__sphinx-8056', 'sphinx-doc__sphinx-8265', 'sphinx-doc__sphinx-8621', 'sympy__sympy-12481', 'sympy__sympy-13551', 'sympy__sympy-14976', 'sympy__sympy-17318', 'sympy__sympy-18698', 'sympy__sympy-19040']
+tasks with probe evidence: generic 7, union 10
+  Random          0.545
+  J               0.367
+  E_generic       0.602
+  F(E_generic,J)  0.458
+  E_union         0.614
+  F(E_union,J)    0.481
+  TestGRAD        0.580
+H1: F(E_union,J) - Random: -0.064 [-0.239, +0.114] -> NOT CONFIRMED
+H2: F(E_union,J) - TestGRAD: -0.098 [-0.284, +0.091] -> NOT CONFIRMED
+H3: F(E_union,J) - F(E_generic,J): +0.023 [+0.000, +0.068] -> CONSISTENT
+  1 of 4 correct (n=6): Random 0.250  F(E_union,J) 0.333  TestGRAD 0.250
+  2 of 4 correct (n=6): Random 0.500  F(E_union,J) 0.139  TestGRAD 0.583
+  3 of 4 correct (n=10): Random 0.750  F(E_union,J) 0.775  TestGRAD 0.775
+probe-generation prompt tokens per task (both sets): mean 22,795
+TestGRAD tokens per task: prompt 182,040, completion 14,888; wall 601 s

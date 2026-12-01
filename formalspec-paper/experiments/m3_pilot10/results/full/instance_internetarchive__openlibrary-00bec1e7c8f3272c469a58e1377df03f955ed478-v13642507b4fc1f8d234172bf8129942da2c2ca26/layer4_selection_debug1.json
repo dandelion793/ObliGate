@@ -1,0 +1,74 @@
+{
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/openlibrary/plugins/importapi/import_validator.py b/openlibrary/plugins/importapi/import_validator.py\n--- a/openlibrary/plugins/importapi/import_validator.py\n+++ b/openlibrary/plugins/importapi/import_validator.py\n@@ -29,8 +29,11 @@\n         \"\"\"\n \n         try:\n-            Book.model_validate(data)\n-        except ValidationError as e:\n-            raise e\n+            CompleteBookPlus.model_validate(data)\n+        except ValidationError as e1:\n+            try:\n+                StrongIdentifierBookPlus.model_validate(data)\n+            except ValidationError:\n+                raise e1\n \n         return True\n",
+    "combined_score": 0.756,
+    "ftp_score": 0.857,
+    "spec_score": 1.0,
+    "sv_score": 0.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 30,
+    "fail_to_pass_total": 35,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "all_ranked": [
+    {
+      "variant": 0,
+      "patch": "diff --git a/openlibrary/plugins/importapi/import_validator.py b/openlibrary/plugins/importapi/import_validator.py\n--- a/openlibrary/plugins/importapi/import_validator.py\n+++ b/openlibrary/plugins/importapi/import_validator.py\n@@ -29,8 +29,11 @@\n         \"\"\"\n \n         try:\n-            Book.model_validate(data)\n-        except ValidationError as e:\n-            raise e\n+            CompleteBookPlus.model_validate(data)\n+        except ValidationError as e1:\n+            try:\n+                StrongIdentifierBookPlus.model_validate(data)\n+            except ValidationError:\n+                raise e1\n \n         return True\n",
+      "combined_score": 0.756,
+      "ftp_score": 0.857,
+      "spec_score": 1.0,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 30,
+      "fail_to_pass_total": 35,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 1,
+      "patch": "diff --git a/openlibrary/plugins/importapi/import_validator.py b/openlibrary/plugins/importapi/import_validator.py\n--- a/openlibrary/plugins/importapi/import_validator.py\n+++ b/openlibrary/plugins/importapi/import_validator.py\n@@ -29,8 +29,11 @@\n         \"\"\"\n \n         try:\n-            Book.model_validate(data)\n-        except ValidationError as e:\n-            raise e\n+            CompleteBookPlus.model_validate(data)\n+        except ValidationError as e1:\n+            try:\n+                StrongIdentifierBookPlus.model_validate(data)\n+            except ValidationError:\n+                raise e1\n \n         return True\n",
+      "combined_score": 0.756,
+      "ftp_score": 0.857,
+      "spec_score": 1.0,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 30,
+      "fail_to_pass_total": 35,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 2,
+      "patch": "--- a/openlibrary/plugins/importapi/import_validator.py\n+++ b/openlibrary/plugins/importapi/import_validator.py\n@@ -22,15 +22,21 @@\n \n \n class import_validator:\n-    def validate(self, data: dict[str, Any]):\n+    def validate(self, data: dict[str, Any]) -> bool:\n         \"\"\"Validate the given import data.\n \n         Return True if the import object is valid.\n         \"\"\"\n \n+        # First attempt the complete record criterion\n         try:\n-            Book.model_validate(data)\n-        except ValidationError as e:\n-            raise e\n-\n-        return True\n+            CompleteBookPlus.model_validate(data)\n+            return True\n+        except ValidationError as complete_error:\n+            # If complete criterion fails, attempt differentiable criterion\n+            try:\n+                StrongIdentifierBookPlus.model_validate(data)\n+                return True\n+            except ValidationError as differentiable_error:\n+                # Raise the first validation error (complete criterion error)\n+                raise complete_error\n",
+      "combined_score": 0.756,
+      "ftp_score": 0.857,
+      "spec_score": 1.0,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 30,
+      "fail_to_pass_total": 35,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 3,
+      "patch": "--- a/openlibrary/plugins/importapi/import_validator.py\n+++ b/openlibrary/plugins/importapi/import_validator.py\n@@ -22,15 +22,21 @@\n \n \n class import_validator:\n-    def validate(self, data: dict[str, Any]):\n+    def validate(self, data: dict[str, Any]) -> bool:\n         \"\"\"Validate the given import data.\n \n         Return True if the import object is valid.\n         \"\"\"\n \n+        # First attempt the complete record criterion\n         try:\n-            Book.model_validate(data)\n-        except ValidationError as e:\n-            raise e\n-\n-        return True\n+            CompleteBookPlus.model_validate(data)\n+            return True\n+        except ValidationError as complete_error:\n+            # If complete fails, attempt the differentiable record criterion\n+            try:\n+                StrongIdentifierBookPlus.model_validate(data)\n+                return True\n+            except ValidationError as differentiable_error:\n+                # Raise the first validation error (complete criterion error)\n+                raise complete_error\n",
+      "combined_score": 0.756,
+      "ftp_score": 0.857,
+      "spec_score": 1.0,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 30,
+      "fail_to_pass_total": 35,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    }
+  ]
+}

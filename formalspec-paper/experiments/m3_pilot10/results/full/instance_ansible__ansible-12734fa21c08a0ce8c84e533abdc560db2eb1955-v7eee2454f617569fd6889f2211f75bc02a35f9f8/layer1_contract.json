@@ -1,0 +1,140 @@
+{
+  "change_type": "R2",
+  "semantic_intent": "When AnsibleDumper encounters an AnsibleUndefined value, it raises Jinja2's UndefinedError directly instead of failing with a YAML representer error or emitting null/serialized YAML.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "AnsibleDumper raises yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined) when attempting to serialize an AnsibleUndefined instance.",
+      "trigger": "Any call to `yaml.dump(..., Dumper=AnsibleDumper)` where the data tree contains an `AnsibleUndefined` object (e.g., via `to_yaml`, `to_nice_yaml`, or direct YAML serialization of templated data).",
+      "expected_behavior": "The `represent_undefined` method must raise `jinja2.exceptions.UndefinedError` (with the original undefined variable\u2019s message and context), preserving Jinja2\u2019s native undefined-variable error semantics \u2014 no YAML output is emitted for that value.",
+      "must_not_break": [
+        "All existing non-undefined data types (str, int, list, dict, VaultEncryptedUnicode, HostVars, etc.) continue to be serialized identically as before.",
+        "No change to behavior of `AnsibleUndefinedVariable` \u2014 it must remain unused in this codepath."
+      ]
+    }
+  ],
+  "root_files": [
+    "lib/ansible/plugins/filter/core.py",
+    "lib/ansible/utils/unsafe_proxy.py",
+    "lib/ansible/utils/unicode.py"
+  ],
+  "target_edits": [
+    {
+      "file": "lib/ansible/plugins/filter/core.py",
+      "function": "to_nice_yaml",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify to_nice_yaml \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "to_nice_yaml",
+          "short_name": "to_nice_yaml",
+          "owner": "",
+          "decl_start": 54,
+          "decl_end": 57,
+          "start": 54,
+          "end": 54
+        },
+        {
+          "function": "to_nice_yaml",
+          "short_name": "to_nice_yaml",
+          "owner": "",
+          "decl_start": 54,
+          "decl_end": 57,
+          "start": 56,
+          "end": 56
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/plugins/filter/core.py",
+      "function": "to_yaml",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify to_yaml \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "to_yaml",
+          "short_name": "to_yaml",
+          "owner": "",
+          "decl_start": 47,
+          "decl_end": 51,
+          "start": 47,
+          "end": 47
+        },
+        {
+          "function": "to_yaml",
+          "short_name": "to_yaml",
+          "owner": "",
+          "decl_start": 47,
+          "decl_end": 51,
+          "start": 49,
+          "end": 50
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/utils/unsafe_proxy.py",
+      "function": "to_unsafe_bytes",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify to_unsafe_bytes \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "to_unsafe_bytes",
+          "short_name": "to_unsafe_bytes",
+          "owner": "",
+          "decl_start": 141,
+          "decl_end": 142,
+          "start": 141,
+          "end": 141
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/utils/unsafe_proxy.py",
+      "function": "to_unsafe_text",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify to_unsafe_text \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "to_unsafe_text",
+          "short_name": "to_unsafe_text",
+          "owner": "",
+          "decl_start": 145,
+          "decl_end": 146,
+          "start": 145,
+          "end": 145
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/utils/unicode.py",
+      "function": "unicode_wrap",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify unicode_wrap \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "unicode_wrap",
+          "short_name": "unicode_wrap",
+          "owner": "",
+          "decl_start": 28,
+          "decl_end": 33,
+          "start": 28,
+          "end": 28
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "consistency_rules": [
+    "The `represent_undefined` function must not return any YAML node (e.g., no `self.represent_scalar`, no `self.represent_none`).",
+    "It must not catch or wrap `jinja2.exceptions.UndefinedError`; it must raise it directly.",
+    "It must not reference or instantiate `AnsibleUndefinedVariable` \u2014 only `jinja2.exceptions.UndefinedError`.",
+    "The function must be registered on `AnsibleDumper` via `add_representer(AnsibleUndefined, represent_undefined)` \u2014 verify registration exists or add it in module-level `__init__` or class definition."
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "Dumping AnsibleUndefined raises a YAML representation error instead of propagating Jinja2's UndefinedError, so the fix must raise UndefinedError directly from represent_undefined.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "## Title: Dumping an undefined value raises a YAML representation error instead of an undefined variable error\n\n### Description\nDumping a value of type `AnsibleUndefined` through `AnsibleDumper` fails with `yaml.representer.RepresenterError: ('cannot represent an object', AnsibleUndefined)`.\nThe condition appears whenever an undefined template variable reaches YAML serialization, for example when a template pipes a variable that was never defined through the `to_yaml` or `to_nice_yaml` filters. ",
+  "requirements": "- When a value of type `AnsibleUndefined` is dumped through `AnsibleDumper`, the dump must propagate the templating engine's own undefined-variable error, `UndefinedError` from `jinja2.exceptions`, rather than being converted into this project's own templating error, `AnsibleUndefinedVariable`, or reported as a YAML representation failure.\n- When a value of type `AnsibleUndefined` is dumped through `AnsibleDumper`, the dump must not emit serialized YAML for that value and must not coerce it to a null value.\n- The handling of the other data types that `AnsibleDumper` already supports must remain unchanged.",
+  "interface_note": "- Path: `lib/ansible/parsing/yaml/dumper.py`\n- Name: `represent_undefined`\n- Type: function\n- Input: `self`, `data: AnsibleUndefined`\n- Output: NA\n- Description: YAML representer registered on `AnsibleDumper` for values of type `AnsibleUndefined`. Dumping such a value propagates the templating engin"
+}

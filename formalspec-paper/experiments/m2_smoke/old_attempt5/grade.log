@@ -1,0 +1,27 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:01 0:00:00
+tasks • patch-replay-agent
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 1s
+Results written to 
+/ARTIFACT/formalspec-paper/experiments/m2_smoke/harbor_jobs/grade-full/r
+esult.json
+Inspect results by running `harbor view 
+/ARTIFACT/formalspec-paper/experiments/m2_smoke/harbor_jobs`
+Share results by running `harbor upload 
+/ARTIFACT/formalspec-paper/experiments/m2_smoke/harbor_jobs/grade-full`
+
+{
+  "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": 0.0
+}

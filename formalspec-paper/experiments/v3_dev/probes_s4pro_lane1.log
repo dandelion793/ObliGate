@@ -1,0 +1,55 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[task] instance_ansible__ansible-be2c376ab87e3e872ca21697508f12c6909cf85a-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 30}]
+[task] instance_ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_ansible__ansible-cd9c4eb5a6b2bfaf4a6709f001ce3d0c92c1eed2-v0f01c69f1e2528b935359cfe578530722bca2c59 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_ansible__ansible-f02a62db509dc7463fab642c9c3458b9bc3476cc-v390e508d27db7a51eece36bb6d9698b63a5b638a diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-4b7ea2977be2747496ba792a678940baa985f7ea-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4 diff
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-5de7de19211e71b29b2f2ba3b1dff2fe065d660f-v08d8e8889ec945ab821fb156c04c7d2e2810debb diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-7f7e53aa4cf74a4f8549a5bcd4810c527e2f6d7e-v13642507b4fc1f8d234172bf8129942da2c2ca26 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-92db3454aeaa02f89b4cdbc3103f7e95c9759f92-v2c55207218fb8a0138425cbf7d9675272e240b90 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-acdddc590d0b3688f8f6386f43709049622a6e19-vfa6ff903cb27f336e17654595dd900fa943dcd91 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_internetarchive__openlibrary-c8996ecc40803b9155935fd7ff3b8e7be6c1437c-ve8fc82d8aae8463b752a211156c5b7b59f349237 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] instance_internetarchive__openlibrary-e8084193a895d8ee81200f49093389a3887479ce-ve8c8d62a2b60610a3c4631f5f23ed866bada9818 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-2e961080a85d660148937ee8f0f6b3445a8f2c01-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-36ade4bba504eb96f05d32ceab9972df7eb17bcc-v2ef375ac784985212b1805e1d0431dc8f1b3c171 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 25}]
+[task] instance_qutebrowser__qutebrowser-6b320dc18662580e1313d2548fdd6231d2a97e6d-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-7f9713b20f623fc40473b7167a082d6db0f0fd40-va0fd88aac89cde702ec1ba84877234da33adce8a diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-99029144b5109bb1b2a53964a7c129e009980cd9-va0fd88aac89cde702ec1ba84877234da33adce8a diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] instance_qutebrowser__qutebrowser-c0be28ebee3e1837aaf3f30ec534ccd6d038f129-v9f8e9d96c85c85a605e382f1510bd08563afc566 diff
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d diff
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-ef5ba1a0360b39f9eff027fbdc57f363597c3c3b-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]

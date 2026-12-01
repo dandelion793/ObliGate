@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard f7234968d241d7171aadb1e873a67510753f3163",
+    "returncode": 0,
+    "stdout": "HEAD is now at f7234968d2 bump devel to 2.17.0.dev0 (#81712)\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q f7234968d241d7171aadb1e873a67510753f3163",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:40: trailing whitespace.\n        \n/output/repro.patch:44: trailing whitespace.\n        \n/output/repro.patch:47: trailing whitespace.\n        \n/output/repro.patch:59: trailing whitespace.\n        \n/output/repro.patch:65: trailing whitespace.\n            \nwarning: squelched 32 whitespace errors\nwarning: 37 lines add whitespace errors.\n"
+  }
+]

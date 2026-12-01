@@ -1,0 +1,107 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/i18n/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "scripts/solr_builder/solr_builder/fn_to_cli.py"
+    ],
+    "style_test_file": "openlibrary/i18n/test_po_files.py"
+  },
+  "symbol_locations": [
+    "FnToCLI: scripts/solr_builder/solr_builder/fn_to_cli.py:12",
+    "parse_args: scripts/solr_builder/solr_builder/fn_to_cli.py:73",
+    "run: openlibrary/core/olmarkdown.py:27",
+    "run: openlibrary/core/olmarkdown.py:46",
+    "run: scripts/delete_import_items.py:49"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `FnToCLI` class should accept functions with parameters annotated with `Path` from `pathlib` and convert corresponding CLI string arguments into `Path` objects."
+    },
+    {
+      "id": "O02",
+      "text": "The `FnToCLI` class should accept functions with parameters annotated as lists of supported simple types (`int`, `str`, `float`, `Path`) and parse multiple CLI values into Python lists of the correct element type."
+    },
+    {
+      "id": "O03",
+      "text": "When a parameter is annotated as an optional list (e.g., `list[Path] | None`), omitting the corresponding CLI argument should result in the function receiving `None`."
+    },
+    {
+      "id": "O04",
+      "text": "The `parse_args` method of `FnToCLI` should accept an optional argument `args` of type `Sequence[str] | None` and should parse these when provided."
+    },
+    {
+      "id": "O05",
+      "text": "The `run` method of `FnToCLI` should return the result of the wrapped function when invoked, including for asynchronous functions executed via an event loop."
+    },
+    {
+      "id": "O06",
+      "text": "CLI option names should map directly to function parameter names by prefixing the parameter name with `--`; for example, a parameter named `files` should be supplied as `--files` on the command line, and its values should populate the `files` parameter."
+    },
+    {
+      "id": "O07",
+      "text": "Required list parameters without default values should be accepted positionally such that providing values like `['1', '2', '3']` populates a parameter annotated as `list[int]` when that parameter is required."
+    },
+    {
+      "id": "O08",
+      "text": "Optional list parameters should be accepted via their derived `--<param>` option, and values following the option should be collected into the target list until another option or the end of the arguments is encountered."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/i18n/test_obligate_m4.py::test_obligate_m4": "O01",
+    "openlibrary/i18n/test_obligate_m4.py::test_O01_path_argument_conversion": "O01",
+    "openlibrary/i18n/test_obligate_m4.py::test_O02_list_of_simple_types": "O02",
+    "openlibrary/i18n/test_obligate_m4.py::test_O02_list_of_paths": "O02",
+    "openlibrary/i18n/test_obligate_m4.py::test_O03_optional_list_none_when_omitted": "O03",
+    "openlibrary/i18n/test_obligate_m4.py::test_O04_parse_args_accepts_sequence_str": "O04",
+    "openlibrary/i18n/test_obligate_m4.py::test_O06_cli_option_names_map_to_parameter_names": "O06",
+    "openlibrary/i18n/test_obligate_m4.py::test_O07_required_list_positional": "O07",
+    "openlibrary/i18n/test_obligate_m4.py::test_O08_optional_list_flagged": "O08"
+  },
+  "fail_on_base": [
+    "openlibrary/i18n/test_obligate_m4.py::test_O01_path_argument_conversion",
+    "openlibrary/i18n/test_obligate_m4.py::test_O02_list_of_paths",
+    "openlibrary/i18n/test_obligate_m4.py::test_O02_list_of_simple_types",
+    "openlibrary/i18n/test_obligate_m4.py::test_O03_optional_list_none_when_omitted",
+    "openlibrary/i18n/test_obligate_m4.py::test_O04_parse_args_accepts_sequence_str",
+    "openlibrary/i18n/test_obligate_m4.py::test_O06_cli_option_names_map_to_parameter_names"
+  ],
+  "pass_on_base": [
+    "openlibrary/i18n/test_obligate_m4.py::test_O07_required_list_positional",
+    "openlibrary/i18n/test_obligate_m4.py::test_O08_optional_list_flagged",
+    "openlibrary/i18n/test_obligate_m4.py::test_obligate_m4"
+  ],
+  "wrong_reason": [],
+  "n_tests": 9,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-6afdb09df692223c3a31df65cfa92f15e5614c01-v08d8e8889ec945ab821fb156c04c7d2e2810debb/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/core/olmarkdown.py",
+    "scripts/delete_import_items.py",
+    "scripts/solr_builder/solr_builder/fn_to_cli.py"
+  ],
+  "regression_changed_symbols": [
+    "FnToCLI",
+    "parse_args",
+    "run"
+  ],
+  "regression_tests": [
+    "openlibrary/tests/core/test_olmarkdown.py::test_olmarkdown",
+    "scripts/solr_builder/tests/test_fn_to_cli.py::TestFnToCLI::test_is_optional",
+    "scripts/solr_builder/tests/test_fn_to_cli.py::TestFnToCLI::test_parse_docs",
+    "scripts/solr_builder/tests/test_fn_to_cli.py::TestFnToCLI::test_type_to_argparse"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/tests/core/test_olmarkdown.py::test_olmarkdown",
+    "scripts/solr_builder/tests/test_fn_to_cli.py::TestFnToCLI::test_full_flow",
+    "scripts/solr_builder/tests/test_fn_to_cli.py::TestFnToCLI::test_is_optional",
+    "scripts/solr_builder/tests/test_fn_to_cli.py::TestFnToCLI::test_parse_docs",
+    "scripts/solr_builder/tests/test_fn_to_cli.py::TestFnToCLI::test_type_to_argparse"
+  ],
+  "tokens": {
+    "prompt_tokens": 3842,
+    "completion_tokens": 1143,
+    "total_tokens": 4985
+  }
+}

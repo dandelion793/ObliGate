@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.1.3, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.5.0, rerunfailures-10.2, cov-4.0.0, forked-1.4.0, mock-3.10.0
+collected 8 items
+
+test/units/plugins/lookup/test_obligate_m4.py .....RRRF..                [100%]
+
+=================================== FAILURES ===================================
+____ TestObligateM4.test_parse_parameters_method_exists_as_instance_method _____
+test/units/plugins/lookup/test_obligate_m4.py:65: in test_parse_parameters_method_exists_as_instance_method
+    self.assertTrue(hasattr(self.password_lookup, '_parse_parameters'))
+E   AssertionError: False is not true
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_chars_parameter_defaults_to_expected_value_when_not_provided
+PASSED test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_chars_parameter_handles_double_comma_literal_comma
+PASSED test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_chars_parameter_supports_comma_separated_string_format
+PASSED test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_invalid_parameters_are_rejected
+PASSED test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_length_falls_back_to_20_when_unspecified
+PASSED test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_seed_parameter_is_respected_over_default_behavior
+PASSED test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_seed_parameter_is_used_for_deterministic_output
+FAILED test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_parse_parameters_method_exists_as_instance_method
+===================== 1 failed, 7 passed, 3 rerun in 0.69s =====================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86' locally
+ansible.ansible-ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+b73a592742ab: Already exists
+710d06b8662f: Already exists
+3a36dc9f4d24: Already exists
+7717e9f8acfd: Already exists
+4f4fb700ef54: Already exists
+934426e12e37: Already exists
+495257a9163f: Already exists
+217b1bef9a2f: Already exists
+ab4fb7f36f5b: Pulling fs layer
+003a0958f178: Pulling fs layer
+e5386f0f2d00: Pulling fs layer
+760e3fdcecec: Pulling fs layer
+ec7f0fcad5e5: Pulling fs layer
+1797bd8ff73f: Pulling fs layer
+760e3fdcecec: Waiting
+ec7f0fcad5e5: Waiting
+1797bd8ff73f: Waiting
+ab4fb7f36f5b: Verifying Checksum
+003a0958f178: Download complete
+e5386f0f2d00: Verifying Checksum
+e5386f0f2d00: Download complete
+760e3fdcecec: Download complete
+ec7f0fcad5e5: Download complete
+1797bd8ff73f: Verifying Checksum
+ab4fb7f36f5b: Pull complete
+003a0958f178: Pull complete
+e5386f0f2d00: Pull complete
+760e3fdcecec: Pull complete
+ec7f0fcad5e5: Pull complete
+1797bd8ff73f: Pull complete
+Digest: sha256:34b875688410b8a59bdae03f9c122683fc13c8f1ff852895704ea59586aaf16e
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86

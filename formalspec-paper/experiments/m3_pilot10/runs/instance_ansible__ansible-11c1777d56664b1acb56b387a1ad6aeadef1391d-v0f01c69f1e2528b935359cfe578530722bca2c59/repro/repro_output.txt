@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.1.3, pluggy-1.0.0
+rootdir: /app
+plugins: anyio-4.10.0, rerunfailures-10.2, mock-3.10.0
+collected 7 items
+
+test/units/module_utils/facts/hardware/test_leakfree_repro.py RRRFRRRFRR [ 42%]
+RFRRRFRRRFRRRFR                                                          [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestLinuxNetworkGetLocallyReachableIps.test_get_locally_reachable_ips_returns_dict_with_ipv4_and_ipv6_keys _
+test/units/module_utils/facts/hardware/test_leakfree_repro.py:40: in test_get_locally_reachable_ips_returns_dict_with_ipv4_and_ipv6_keys
+    assert hasattr(linux_network_instance, 'get_locally_reachable_ips')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.module_utils.facts.network.linux.LinuxNetwork object at 0x7974ae7057d0>, 'get_locally_reachable_ips')
+_ TestLinuxNetworkGetLocallyReachableIps.test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command _
+test/units/module_utils/facts/hardware/test_leakfree_repro.py:58: in test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command
+    linux_network_instance.get_locally_reachable_ips('/sbin/ip')
+E   AttributeError: 'LinuxNetwork' object has no attribute 'get_locally_reachable_ips'
+_ TestLinuxNetworkGetLocallyReachableIps.test_get_locally_reachable_ips_calls_run_command_with_correct_ipv6_command _
+test/units/module_utils/facts/hardware/test_leakfree_repro.py:70: in test_get_locally_reachable_ips_calls_run_command_with_correct_ipv6_command
+    linux_network_instance.get_locally_reachable_ips('/sbin/ip')
+E   AttributeError: 'LinuxNetwork' object has no attribute 'get_locally_reachable_ips'
+_ TestLinuxNetworkGetLocallyReachableIps.test_get_locally_reachable_ips_calls_run_command_with_only_command_list_no_kwargs _
+test/units/module_utils/facts/hardware/test_leakfree_repro.py:83: in test_get_locally_reachable_ips_calls_run_command_with_only_command_list_no_kwargs
+    linux_network_instance.get_locally_reachable_ips('/sbin/ip')
+E   AttributeError: 'LinuxNetwork' object has no attribute 'get_locally_reachable_ips'
+_ TestLinuxNetworkGetLocallyReachableIps.test_get_locally_reachable_ips_includes_only_lines_with_first_token_local _
+test/units/module_utils/facts/hardware/test_leakfree_repro.py:106: in test_get_locally_reachable_ips_includes_only_lines_with_first_token_local
+    result = linux_network_instance.get_locally_reachable_ips('/sbin/ip')
+E   AttributeError: 'LinuxNetwork' object has no attribute 'get_locally_reachable_ips'
+_ TestLinuxNetworkGetLocallyReachableIps.test_get_locally_reachable_ips_excludes_broadcast_and_multicast_lines _
+test/units/module_utils/facts/hardware/test_leakfree_repro.py:124: in test_get_locally_reachable_ips_excludes_broadcast_and_multicast_lines
+    result = linux_network_instance.get_locally_reachable_ips('/sbin/ip')
+E   AttributeError: 'LinuxNetwork' object has no attribute 'get_locally_reachable_ips'
+_ TestLinuxNetworkGetLocallyReachableIps.test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list _
+test/units/module_utils/facts/hardware/test_leakfree_repro.py:154: in test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+    result = linux_network_instance.get_locally_reachable_ips('/sbin/ip')
+E   AttributeError: 'LinuxNetwork' object has no attribute 'get_locally_reachable_ips'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_dict_with_ipv4_and_ipv6_keys
+FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command
+FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_correct_ipv6_command
+FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_only_command_list_no_kwargs
+FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_includes_only_lines_with_first_token_local
+FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_excludes_broadcast_and_multicast_lines
+FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+========================= 7 failed, 21 rerun in 0.29s ==========================

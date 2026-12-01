@@ -1,0 +1,1 @@
+{"context": {"source_files": ["pylint/lint/expand_modules.py", "pylint/lint/pylinter.py"], "style_test_file": "tests/lint/unittest_expand_modules.py"}, "symbol_locations": ["_discover_files: pylint/lint/pylinter.py:585", "_is_ignored_file: pylint/lint/expand_modules.py:49", "expand_modules: pylint/lint/expand_modules.py:63"]}

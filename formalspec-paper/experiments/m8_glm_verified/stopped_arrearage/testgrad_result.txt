@@ -1,0 +1,11 @@
+contested 92, evaluated 0, missing 92
+loss reached 0: 0/0
+Traceback (most recent call last):
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/m4/testgrad_verified_eval.py", line 58, in <module>
+    main()
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/m4/testgrad_verified_eval.py", line 39, in main
+    acc = st.mean(per[t][k] for t in ts)
+  File "/usr/lib/python3.10/statistics.py", line 328, in mean
+    raise StatisticsError('mean requires at least one data point')
+statistics.StatisticsError: mean requires at least one data point
+ALL_DONE

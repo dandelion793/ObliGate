@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.3.4, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-15.0
+collected 1 item
+
+test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py RRRF [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_obligate_nogr_m4 _____________________________
+test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py:180: in test_obligate_nogr_m4
+    test_o01_string_deserial_find_regex()
+test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py:94: in test_o01_string_deserial_find_regex
+    assert len(matches1) > 0, "UTF-16-BE sequence should be matched"
+E   AssertionError: UTF-16-BE sequence should be matched
+E   assert 0 > 0
+E    +  where 0 = len([])
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4
+========================== 1 failed, 3 rerun in 0.13s ==========================

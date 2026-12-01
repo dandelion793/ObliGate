@@ -1,0 +1,252 @@
+{
+  "instance_id": "instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8",
+  "top_files": [
+    {
+      "file": "lib/ansible/plugins/filter/core.py",
+      "score": 0.3295,
+      "tb_score": 0.45,
+      "content_score": 0.5,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/template/vars.py",
+      "score": 0.319,
+      "tb_score": 0.0,
+      "content_score": 0.45,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/template/__init__.py",
+      "score": 0.2906,
+      "tb_score": 0.0,
+      "content_score": 0.65,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/vars/manager.py",
+      "score": 0.2867,
+      "tb_score": 0.0,
+      "content_score": 0.5,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/collection_loader/_collection_finder.py",
+      "score": 0.2845,
+      "tb_score": 0.0,
+      "content_score": 0.35,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/parsing/yaml/dumper.py",
+      "score": 0.2673,
+      "tb_score": 0.0,
+      "content_score": 0.3,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/listify.py",
+      "score": 0.2329,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/unsafe_proxy.py",
+      "score": 0.2329,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/encrypt.py",
+      "score": 0.2329,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/vars/hostvars.py",
+      "score": 0.2178,
+      "tb_score": 0.0,
+      "content_score": 0.3,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/errors/__init__.py",
+      "score": 0.2123,
+      "tb_score": 0.0,
+      "content_score": 0.3,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/vars/clean.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/vars/fact_cache.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/template/safe_eval.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/inventory/host.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/plugins/loader.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/display.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/vars/plugins.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/unicode.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/vars.py",
+      "score": 0.1812,
+      "tb_score": 0.0,
+      "content_score": 0.05,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    }
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "Dumping AnsibleUndefined raises a YAML representation error instead of propagating Jinja2's UndefinedError, so the fix must raise UndefinedError directly from represent_undefined.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R2",
+    "summary": "Dumping AnsibleUndefined raises a YAML representation error instead of propagating Jinja2's UndefinedError, so the fix must raise UndefinedError directly from represent_undefined.",
+    "affected_functions": [
+      "represent_undefined"
+    ],
+    "affected_classes": [
+      "AnsibleDumper"
+    ],
+    "new_parameters": [],
+    "semantic_keywords": [
+      "AnsibleUndefined",
+      "UndefinedError",
+      "to_yaml",
+      "to_nice_yaml",
+      "jinja2.exceptions"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 915,
+    "edge_count": 994
+  }
+}

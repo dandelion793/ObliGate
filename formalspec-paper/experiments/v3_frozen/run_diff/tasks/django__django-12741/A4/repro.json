@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/backends/base/operations.py", "django/db/backends/postgresql/operations.py", "django/db/backends/sqlite3/operations.py", "django/core/management/commands/flush.py"], "style_test_file": "tests/admin_changelist/tests.py"}, "symbol_locations": []}

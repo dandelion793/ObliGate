@@ -1,0 +1,78 @@
+{
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py\n--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -195,20 +195,28 @@\n     :arg content: The data read from the file\n     :returns: password and salt\n     '''\n-    password = content\n-    salt = None\n-\n-    salt_slug = u' salt='\n-    try:\n-        sep = content.rindex(salt_slug)\n-    except ValueError:\n-        # No salt\n-        pass\n+    if not content:\n+        return ('', None, None)\n+    content = to_text(content)\n+    salt_idx = content.find('salt=')\n+    ident_idx = content.find('ident=')\n+    if salt_idx == -1 and ident_idx == -1:\n+        return (content.strip(), None, None)\n+    if salt_idx != -1 and (ident_idx == -1 or salt_idx < ident_idx):\n+        password = content[:salt_idx].strip()\n+        rest = content[salt_idx + 5:]\n+        ident_idx_in_rest = rest.find('ident=')\n+        if ident_idx_in_rest != -1:\n+            salt = rest[:ident_idx_in_rest].strip()\n+            ident = rest[ident_idx_in_rest + 6:].strip()\n+        else:\n+            salt = rest.strip()\n+            ident = None\n     else:\n-        salt = password[sep + len(salt_slug):]\n-        password = content[:sep]\n-\n-    return password, salt\n+        password = content[:ident_idx].strip()\n+        ident = content[ident_idx + 6:].strip()\n+        salt = None\n+    return (password, salt, ident)\n \n \n def _format_content(password, salt, encrypt=None, ident=None):\n",
+    "combined_score": 0.842,
+    "ftp_score": 0.806,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 29,
+    "fail_to_pass_total": 36,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "all_ranked": [
+    {
+      "variant": 0,
+      "patch": "diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py\n--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -195,20 +195,28 @@\n     :arg content: The data read from the file\n     :returns: password and salt\n     '''\n-    password = content\n-    salt = None\n-\n-    salt_slug = u' salt='\n-    try:\n-        sep = content.rindex(salt_slug)\n-    except ValueError:\n-        # No salt\n-        pass\n+    if not content:\n+        return ('', None, None)\n+    content = to_text(content)\n+    salt_idx = content.find('salt=')\n+    ident_idx = content.find('ident=')\n+    if salt_idx == -1 and ident_idx == -1:\n+        return (content.strip(), None, None)\n+    if salt_idx != -1 and (ident_idx == -1 or salt_idx < ident_idx):\n+        password = content[:salt_idx].strip()\n+        rest = content[salt_idx + 5:]\n+        ident_idx_in_rest = rest.find('ident=')\n+        if ident_idx_in_rest != -1:\n+            salt = rest[:ident_idx_in_rest].strip()\n+            ident = rest[ident_idx_in_rest + 6:].strip()\n+        else:\n+            salt = rest.strip()\n+            ident = None\n     else:\n-        salt = password[sep + len(salt_slug):]\n-        password = content[:sep]\n-\n-    return password, salt\n+        password = content[:ident_idx].strip()\n+        ident = content[ident_idx + 6:].strip()\n+        salt = None\n+    return (password, salt, ident)\n \n \n def _format_content(password, salt, encrypt=None, ident=None):\n",
+      "combined_score": 0.842,
+      "ftp_score": 0.806,
+      "spec_score": 1.0,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 29,
+      "fail_to_pass_total": 36,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 1,
+      "patch": "diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py\n--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -195,20 +195,28 @@\n     :arg content: The data read from the file\n     :returns: password and salt\n     '''\n-    password = content\n-    salt = None\n-\n-    salt_slug = u' salt='\n-    try:\n-        sep = content.rindex(salt_slug)\n-    except ValueError:\n-        # No salt\n-        pass\n+    if not content:\n+        return ('', None, None)\n+    content = to_text(content)\n+    salt_idx = content.find('salt=')\n+    ident_idx = content.find('ident=')\n+    if salt_idx == -1 and ident_idx == -1:\n+        return (content, None, None)\n+    if salt_idx != -1 and (ident_idx == -1 or salt_idx < ident_idx):\n+        password = content[:salt_idx].strip()\n+        rest = content[salt_idx + 5:]\n+        ident_idx_in_rest = rest.find('ident=')\n+        if ident_idx_in_rest != -1:\n+            salt = rest[:ident_idx_in_rest].strip()\n+            ident = rest[ident_idx_in_rest + 6:].strip()\n+        else:\n+            salt = rest.strip()\n+            ident = None\n     else:\n-        salt = password[sep + len(salt_slug):]\n-        password = content[:sep]\n-\n-    return password, salt\n+        password = content[:ident_idx].strip()\n+        ident = content[ident_idx + 6:].strip()\n+        salt = None\n+    return (password, salt, ident)\n \n \n def _format_content(password, salt, encrypt=None, ident=None):\n",
+      "combined_score": 0.842,
+      "ftp_score": 0.806,
+      "spec_score": 1.0,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 29,
+      "fail_to_pass_total": 36,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 3,
+      "patch": "--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -197,18 +197,94 @@\n     '''\n     password = content\n     salt = None\n-\n+    ident = None\n+\n+    # Look for ' salt=' marker first\n     salt_slug = u' salt='\n     try:\n-        sep = content.rindex(salt_slug)\n+        salt_index = content.rindex(salt_slug)\n     except ValueError:\n-        # No salt\n+        # No salt marker found\n         pass\n     else:\n-        salt = password[sep + len(salt_slug):]\n-        password = content[:sep]\n-\n-    return password, salt\n+        # Extract salt value (everything after ' salt=')\n+        salt = content[salt_index + len(salt_slug):]\n+        # Password is everything before ' salt='\n+        password = content[:salt_index]\n+\n+    # Look for ' ident=' marker in the original content\n+    ident_slug = u' ident='\n+    try:\n+        ident_index = content.rindex(ident_slug)\n+    except ValueError:\n+        # No ident marker found\n+        pass\n+    else:\n+        # Extract ident value (everything after ' ident=')\n+        ident = content[ident_index + len(ident_slug):]\n+        # If we found ident but no salt, password is everything before ' ident='\n+        # But if we found both salt and ident, we need to handle the ordering\n+        # Since the requirement says 'salt=' comes before 'ident=' in left-to-right order,\n+        # we should parse salt first, then ident from the remaining part after salt\n+        # However, the tests show that ident can be parsed independently from the full string\n+        # So we'll use the full string for ident parsing as well\n+\n+    # Now check if ident appears after salt in the string - if so, we need to extract ident from after salt\n+    # But the tests expect that ident is parsed from the full content string, not just the part after salt\n+    # Let's re-parse ident from the full content, but ensure we handle the case where both markers exist\n+    # The requirement says \"literal slug `salt=` and then the literal slug `ident=`\" in fixed left-to-right order\n+    # So if both exist, ident should come after salt, and we should extract ident from after salt\n+\n+    # Re-parse ident more carefully: if both salt and ident markers exist, ident should be after salt\n+    if salt is not None and ident_slug in content:\n+        # Find ident marker only in the part after salt marker\n+        # But the salt marker position is at salt_index, so look for ident after that\n+        ident_pos = content.find(ident_slug, salt_index)\n+        if ident_pos != -1:\n+            ident = content[ident_pos + len(ident_slug):]\n+            # Also update password to be everything before the first marker (salt or ident)\n+            # Since salt comes first, password should be before salt_index\n+            # which we already have\n+        else:\n+            # ident marker exists but not after salt, so it's invalid or we use the first one\n+            try:\n+                ident_index = content.rindex(ident_slug)\n+                ident = content[ident_index + len(ident_slug):]\n+            except ValueError:\n+                ident = None\n+    elif ident_slug in content:\n+        try:\n+            ident_index = content.rindex(ident_slug)\n+            ident = content[ident_index + len(ident_slug):]\n+        except ValueError:\n+            ident = None\n+\n+    # However, looking at the test cases, the simplest approach is to parse each marker independently\n+    # from the full string, since the tests don't require complex interaction between them\n+    # Let's use a cleaner approach: parse salt and ident separately from the full content\n+\n+    # Reset and parse cleanly\n+    password = content\n+    salt = None\n+    ident = None\n+\n+    # Parse salt first\n+    if u' salt=' in content:\n+        salt_parts = content.split(u' salt=', 1)\n+        password = salt_parts[0]\n+        salt = salt_parts[1]\n+        # If there's also an ident in the salt part, extract it\n+        if u' ident=' in salt:\n+            salt_ident_parts = salt.split(u' ident=', 1)\n+            salt = salt_ident_parts[0]\n+            ident = salt_ident_parts[1]\n+    # If no salt, check for ident directly\n+    elif u' ident=' in content:\n+        ident_parts = content.split(u' ident=', 1)\n+        password = ident_parts[0]\n+        ident = ident_parts[1]\n+\n+    return password, salt, ident\n \n \n def _format_content(password, salt, encrypt=None, ident=None):\n",
+      "combined_score": 0.812,
+      "ftp_score": 0.806,
+      "spec_score": 0.75,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 29,
+      "fail_to_pass_total": 36,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function '_parse_content' not modified"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 2,
+      "patch": "--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -197,18 +197,51 @@\n     '''\n     password = content\n     salt = None\n-\n+    ident = None\n+\n+    # Look for ' salt=' marker first\n     salt_slug = u' salt='\n     try:\n-        sep = content.rindex(salt_slug)\n+        salt_index = content.rindex(salt_slug)\n+        salt = content[salt_index + len(salt_slug):]\n+        password = content[:salt_index]\n+\n+        # Now look for ' ident=' in the remaining password part (after salt extraction)\n+        # But we need to search in the original content after the salt position\n+        # Since ident comes after salt, we search in the part after salt\n+        ident_slug = u' ident='\n+        # Search for ident= in the part after salt\n+        ident_index = content.find(ident_slug, salt_index + len(salt_slug))\n+        if ident_index != -1:\n+            # Extract ident value (everything after ' ident=' until end or space)\n+            ident_start = ident_index + len(ident_slug)\n+            # Find end of ident value (space or end of string)\n+            ident_end = content.find(' ', ident_start)\n+            if ident_end == -1:\n+                ident = content[ident_start:]\n+            else:\n+                ident = content[ident_start:ident_end]\n+            # Also update password to be everything before ' salt='\n+            # which we already have in password variable\n     except ValueError:\n-        # No salt\n+        # No salt found\n         pass\n-    else:\n-        salt = password[sep + len(salt_slug):]\n-        password = content[:sep]\n-\n-    return password, salt\n+\n+    # If no salt was found, check for ident= directly in the content\n+    if salt is None:\n+        ident_slug = u' ident='\n+        ident_index = content.find(ident_slug)\n+        if ident_index != -1:\n+            ident_start = ident_index + len(ident_slug)\n+            ident_end = content.find(' ', ident_start)\n+            if ident_end == -1:\n+                ident = content[ident_start:]\n+            else:\n+                ident = content[ident_start:ident_end]\n+            # Password is everything before ' ident='\n+            password = content[:ident_index]\n+\n+    return password, salt, ident\n \n \n def _format_content(password, salt, encrypt=None, ident=None):\n",
+      "combined_score": 0.738,
+      "ftp_score": 0.694,
+      "spec_score": 0.75,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 25,
+      "fail_to_pass_total": 36,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function '_parse_content' not modified"
+      ],
+      "apply_ok": true
+    }
+  ]
+}

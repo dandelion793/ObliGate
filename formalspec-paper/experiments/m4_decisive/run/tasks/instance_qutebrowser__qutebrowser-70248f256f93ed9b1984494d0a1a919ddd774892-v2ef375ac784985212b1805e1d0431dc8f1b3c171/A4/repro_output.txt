@@ -1,0 +1,131 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-6.1.2, py-1.9.0, pluggy-0.13.1
+benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.2 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+rootdir: /app, configfile: pytest.ini
+plugins: benchmark-3.2.3, forked-1.3.0, xvfb-2.0.0, xdist-2.1.0, bdd-4.0.1, repeat-0.9.1, clarity-0.3.0a0, hypothesis-5.41.5, icdiff-0.5, instafail-0.4.2, rerunfailures-9.1.1, cov-2.10.1, qt-3.3.0, mock-3.3.1
+collected 10 items
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+______________ TestParseDuration.test_O01_O02_basic_unit_parsing _______________
+tests/unit/utils/test_obligate_m4.py:34: in test_O01_O02_basic_unit_parsing
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+___________ TestParseDuration.test_O01_O02_whitespace_between_units ____________
+tests/unit/utils/test_obligate_m4.py:42: in test_O01_O02_whitespace_between_units
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+________ TestParseDuration.test_O03_numeric_only_backward_compatibility ________
+tests/unit/utils/test_obligate_m4.py:50: in test_O03_numeric_only_backward_compatibility
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+__________ TestParseDuration.test_O04_empty_string_raises_value_error __________
+tests/unit/utils/test_obligate_m4.py:57: in test_O04_empty_string_raises_value_error
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+________ TestParseDuration.test_O04_whitespace_only_raises_value_error _________
+tests/unit/utils/test_obligate_m4.py:63: in test_O04_whitespace_only_raises_value_error
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+_________ TestParseDuration.test_O04_negative_input_raises_value_error _________
+tests/unit/utils/test_obligate_m4.py:71: in test_O04_negative_input_raises_value_error
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+______ TestParseDuration.test_O04_no_valid_components_raises_value_error _______
+tests/unit/utils/test_obligate_m4.py:81: in test_O04_no_valid_components_raises_value_error
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+____________ TestParseDuration.test_O01_O02_multiple_units_combined ____________
+tests/unit/utils/test_obligate_m4.py:91: in test_O01_O02_multiple_units_combined
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+___________ TestParseDuration.test_O01_O02_decimal_values_with_units ___________
+tests/unit/utils/test_obligate_m4.py:98: in test_O01_O02_decimal_values_with_units
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py R                                   [100%]R [100%]R [100%]F
+
+__ TestParseDuration.test_O06_numeric_only_consistent_with_previous_behavior ___
+tests/unit/utils/test_obligate_m4.py:105: in test_O06_numeric_only_consistent_with_previous_behavior
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O01_O02_basic_unit_parsing
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O01_O02_whitespace_between_units
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O03_numeric_only_backward_compatibility
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O04_empty_string_raises_value_error
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O04_whitespace_only_raises_value_error
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O04_negative_input_raises_value_error
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O04_no_valid_components_raises_value_error
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O01_O02_multiple_units_combined
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O01_O02_decimal_values_with_units
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_O06_numeric_only_consistent_with_previous_behavior
+========================= 10 failed, 30 rerun in 0.86s =========================
+Unable to find image 'jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-70248f256f93ed9b1984494d0a1a919ddd774892-v2ef375ac784985212b1805e1d0431dc8f1b3c' locally
+qutebrowser.qutebrowser-qutebrowser__qutebrowser-70248f256f93ed9b1984494d0a1a919ddd774892-v2ef375ac784985212b1805e1d0431dc8f1b3c: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+b73a592742ab: Already exists
+710d06b8662f: Already exists
+3a36dc9f4d24: Already exists
+768212657c28: Already exists
+4f4fb700ef54: Already exists
+ecf2734cfadb: Already exists
+175c17c628a9: Already exists
+6a04e5de9374: Already exists
+4a9658dd797e: Pulling fs layer
+2647d82c0ee4: Pulling fs layer
+dcb56ddb295e: Pulling fs layer
+405cece3c0ba: Pulling fs layer
+b4f863ca71ba: Pulling fs layer
+2dad2fa16b6c: Pulling fs layer
+405cece3c0ba: Waiting
+b4f863ca71ba: Waiting
+2dad2fa16b6c: Waiting
+4a9658dd797e: Verifying Checksum
+4a9658dd797e: Download complete
+2647d82c0ee4: Verifying Checksum
+2647d82c0ee4: Download complete
+4a9658dd797e: Pull complete
+405cece3c0ba: Verifying Checksum
+405cece3c0ba: Download complete
+dcb56ddb295e: Verifying Checksum
+dcb56ddb295e: Download complete
+b4f863ca71ba: Verifying Checksum
+b4f863ca71ba: Download complete
+2647d82c0ee4: Pull complete
+dcb56ddb295e: Pull complete
+405cece3c0ba: Pull complete
+b4f863ca71ba: Pull complete
+2dad2fa16b6c: Verifying Checksum
+2dad2fa16b6c: Download complete
+2dad2fa16b6c: Pull complete
+Digest: sha256:41b3a05536ff5fccaf9a3c79bda5a8cd394264e419cc8ea63f8a70213f09e649
+Status: Downloaded newer image for jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-70248f256f93ed9b1984494d0a1a919ddd774892-v2ef375ac784985212b1805e1d0431dc8f1b3c

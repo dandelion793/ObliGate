@@ -1,0 +1,18 @@
+diff --git a/openlibrary/plugins/importapi/import_validator.py b/openlibrary/plugins/importapi/import_validator.py
+--- a/openlibrary/plugins/importapi/import_validator.py
++++ b/openlibrary/plugins/importapi/import_validator.py
+@@ -29,8 +29,11 @@
+         """
+ 
+         try:
+-            Book.model_validate(data)
+-        except ValidationError as e:
+-            raise e
++            CompleteBookPlus.model_validate(data)
++        except ValidationError as e1:
++            try:
++                StrongIdentifierBookPlus.model_validate(data)
++            except ValidationError:
++                raise e1
+ 
+         return True

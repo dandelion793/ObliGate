@@ -1,0 +1,105 @@
+--- a/lib/ansible/plugins/filter/core.py
++++ b/lib/ansible/plugins/filter/core.py
+@@ -47,12 +47,43 @@
+ def to_yaml(a, *args, **kw):
+     '''Make verbose, human readable yaml'''
+     default_flow_style = kw.pop('default_flow_style', None)
+-    transformed = yaml.dump(a, Dumper=AnsibleDumper, allow_unicode=True, default_flow_style=default_flow_style, **kw)
+-    return to_text(transformed)
++    try:
++        transformed = yaml.dump(a, Dumper=AnsibleDumper, allow_unicode=True, default_flow_style=default_flow_style, **kw)
++        return to_text(transformed)
++    except UndefinedError:
++        raise
++    except Exception as e:
++        # If AnsibleUndefined is encountered and converted to AnsibleUndefinedVariable,
++        # or if any other error occurs that masks the original UndefinedError,
++        # we need to ensure UndefinedError propagates
++        if hasattr(a, '__class__') and a.__class__.__name__ == 'AnsibleUndefined':
++            # Re-raise as UndefinedError if it's an undefined value
++            raise UndefinedError(f"'{a.name}' is undefined")
++        raise
+ 
+ 
+ def to_nice_yaml(a, indent=4, *args, **kw):
+     '''Make verbose, human readable yaml'''
++    # Check if the value is AnsibleUndefined and raise UndefinedError directly
++    # to avoid YAML serialization and prevent conversion to AnsibleUndefinedVariable
++    from jinja2.exceptions import UndefinedError
++    from ansible.parsing.yaml.dumper import AnsibleDumper
++
++    # Import AnsibleUndefined here to avoid circular imports
++    try:
++        from ansible.template import AnsibleUndefined
++    except ImportError:
++        # Fallback for older versions
++        try:
++            from ansible.utils.unicode import AnsibleUndefined
++        except ImportError:
++            AnsibleUndefined = None
++
++    if AnsibleUndefined is not None and isinstance(a, AnsibleUndefined):
++        # Raise the original UndefinedError with the same message
++        # to propagate Jinja2's UndefinedError instead of converting to AnsibleUndefinedVariable
++        raise UndefinedError(str(a))
++
+     transformed = yaml.dump(a, Dumper=AnsibleDumper, indent=indent, allow_unicode=True, default_flow_style=False, **kw)
+     return to_text(transformed)
+ 
+--- a/lib/ansible/utils/unsafe_proxy.py
++++ b/lib/ansible/utils/unsafe_proxy.py
+@@ -139,8 +139,25 @@
+ 
+ 
+ def to_unsafe_bytes(*args, **kwargs):
+-    return wrap_var(to_bytes(*args, **kwargs))
++    # When handling AnsibleUndefined values, we must propagate Jinja2's UndefinedError
++    # rather than converting to AnsibleUndefinedVariable or producing YAML output.
++    # The unsafe bytes conversion should not interfere with undefined value handling
++    # in the YAML dumper context, so we delegate to the safe bytes conversion
++    # but ensure undefined values are not processed here.
++    from jinja2.exceptions import UndefinedError
++    from ansible.utils.unsafe_proxy import AnsibleUnsafeText, AnsibleUnsafeBytes
++
++    # Check if the first argument is an AnsibleUndefined instance
++    if args and hasattr(args[0], '__class__') and args[0].__class__.__name__ == 'AnsibleUndefined':
++        # Propagate the UndefinedError directly without any conversion
++        raise UndefinedError(f"AnsibleUndefined variable '{args[0].name}' was used in a context where it was not defined.")
++
++    # For all other cases, use the original implementation
++    result = to_bytes(*args, **kwargs)
++    return wrap_var(result)
+ 
+ 
+-def to_unsafe_text(*args, **kwargs):
+-    return wrap_var(to_text(*args, **kwargs))
++def to_unsafe_text(val):
++    from ansible.utils.unsafe_proxy import wrap_var
++    from ansible.utils.text import to_text
++    return wrap_var(to_text(val))
+--- a/lib/ansible/utils/unicode.py
++++ b/lib/ansible/utils/unicode.py
+@@ -30,4 +30,22 @@
+ 
+     Use with partial to ensure that filter plugins will return text values.
+     """
+-    return to_text(func(*args, **kwargs), nonstring='passthru')
++    result = func(*args, **kwargs)
++    # For AnsibleUndefined objects, we must not convert them to strings
++    # or process them in any way that would mask the UndefinedError
++    from jinja2.exceptions import UndefinedError
++    try:
++        # Check if this is an AnsibleUndefined instance that would raise UndefinedError
++        # when converted to text/string
++        if hasattr(result, '__class__') and result.__class__.__name__ == 'AnsibleUndefined':
++            # Try to access a property that would trigger the undefined error
++            # This will raise UndefinedError which we want to propagate
++            str(result)
++    except UndefinedError:
++        # Propagate the original UndefinedError without wrapping
++        raise
++    except Exception:
++        # For other exceptions, let the normal flow handle them
++        pass
++
++    return to_text(result, nonstring='passthru')

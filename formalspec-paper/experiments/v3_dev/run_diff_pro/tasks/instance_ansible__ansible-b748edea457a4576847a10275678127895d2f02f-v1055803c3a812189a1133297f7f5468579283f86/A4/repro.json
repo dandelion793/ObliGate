@@ -1,0 +1,132 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/module_utils/urls/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/module_utils/urls.py",
+      "lib/ansible/modules/uri.py",
+      "lib/ansible/plugins/action/uri.py",
+      "lib/ansible/galaxy/api.py"
+    ],
+    "style_test_file": "test/units/module_utils/urls/test_urls.py"
+  },
+  "symbol_locations": [
+    "AnsibleActionFail: lib/ansible/errors/__init__.py:304",
+    "_find_needle: lib/ansible/plugins/action/__init__.py:1180",
+    "bytes: lib/ansible/parsing/vault/__init__.py:300",
+    "bytes: lib/ansible/parsing/vault/__init__.py:324",
+    "bytes: lib/ansible/parsing/vault/__init__.py:408",
+    "publish_collection: lib/ansible/galaxy/api.py:411",
+    "publish_collection: lib/ansible/galaxy/collection.py:558",
+    "uri: lib/ansible/modules/uri.py:500"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The `publish_collection` method in `lib/ansible/galaxy/api.py` should support structured multipart/form-data payloads using the `prepare_multipart` utility. \\n\\n- The function `prepare_multipart` should be present in `lib/ansible/module_utils/urls.py` and capable of generating multipart/form-data bodies and `Content-Type` headers from dictionaries that include text fields and files. \\n\\n- File metadata such as `filename`, `content`, and `mime_type` should be supported in all multipart payloads, including those used in Galaxy publishing and the `uri` module. \\n\\n- The `body_format` option in `lib/ansible/modules/uri.py` should accept `form-multipart`, and its handling should rely on `prepare_multipart` for serialization. \\n\\n- When `body_format` is `form-multipart` in `lib/ansible/plugins/action/uri.py`, the plugin should check that `body` is a `Mapping` and raise an `AnsibleActionFail` with a type-specific message if it's not. \\n\\n- For any `body` field with a `filename` and no `content`, the plugin should resolve the file using `_find_needle`, transfer it to the remote system, and update the `filename` to point to the remote path. Errors during resolution should raise `AnsibleActionFail` with the appropriate message. \\n\\n- All multipart functionality, including `prepare_multipart`, should work with both Python 2 and Python 3 environments. \\n\\n- The `prepare_multipart` function should check that `fields` is of type Mapping. If it's not, it should raise a `TypeError` with an appropriate message. \\n\\n- In the `prepare_multipart` function, if the values in `fields` are not string types, bytes, or a Mapping, it should raise a `TypeError` with an appropriate message. \\n\\n- If a field value is a Mapping, it must contain at least a `\\\"filename\\\"` or a `\\\"content\\\"` key. If only `filename` is present, the file should be read from disk. If neither is present, raise a `ValueError`.\\n\\n- If the MIME type for a file cannot be determined or causes an error, the function should default to `\\\"application/octet-stream\\\"` as the content type.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_exists": "O01",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_basic_text_fields": "O01",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_file_field": "O01",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_filename_only": "O01",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_fields_not_mapping": "O01",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_invalid_field_value_type": "O01",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_mapping_missing_filename_and_content": "O01",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_mime_type_fallback": "O01"
+  },
+  "fail_on_base": [
+    "test/units/module_utils/urls/test_obligate_m4.py::test_prepare_multipart_exists"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-b748edea457a4576847a10275678127895d2f02f-v1055803c3a812189a1133297f7f5468579283f86/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/errors/__init__.py",
+    "lib/ansible/galaxy/api.py",
+    "lib/ansible/galaxy/collection.py",
+    "lib/ansible/module_utils/urls.py",
+    "lib/ansible/modules/uri.py",
+    "lib/ansible/parsing/vault/__init__.py",
+    "lib/ansible/plugins/action/__init__.py"
+  ],
+  "regression_changed_symbols": [
+    "AnsibleActionFail",
+    "_find_needle",
+    "bytes",
+    "publish_collection",
+    "uri"
+  ],
+  "regression_tests": [
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_display_galaxy_info",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_display_min",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_execute_remove",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_exit_without_ignore_with_flag",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_exit_without_ignore_without_flag",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_init",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_delete",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_import",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_info",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_init",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_install",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_invalid_action",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_list",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_login",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_no_action",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_remove",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_search",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_setup",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_run",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_apb_yml",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_main_ymls",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata_apb_tag",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata_contents",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_readme",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_readme_contents",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_role_dirs",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_test_yml",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_travis_yml",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitContainer::test_main_ymls"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_display_galaxy_info",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_display_min",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_execute_remove",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_exit_without_ignore_with_flag",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_exit_without_ignore_without_flag",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_init",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_delete",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_import",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_info",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_init",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_install",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_invalid_action",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_list",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_login",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_no_action",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_remove",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_search",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_parse_setup",
+    "test/units/cli/test_galaxy.py::TestGalaxy::test_run",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_apb_yml",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_main_ymls",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata_apb_tag",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_metadata_contents",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_readme",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_readme_contents",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_role_dirs",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_test_yml",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitAPB::test_travis_yml",
+    "test/units/cli/test_galaxy.py::TestGalaxyInitContainer::test_main_ymls"
+  ],
+  "tokens": {
+    "prompt_tokens": 16477,
+    "completion_tokens": 1678,
+    "total_tokens": 18155
+  }
+}

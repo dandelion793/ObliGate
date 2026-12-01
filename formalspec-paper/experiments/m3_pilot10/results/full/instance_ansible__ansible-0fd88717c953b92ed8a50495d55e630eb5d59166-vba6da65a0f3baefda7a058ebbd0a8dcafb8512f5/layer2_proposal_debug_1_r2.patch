@@ -1,0 +1,74 @@
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -197,18 +197,64 @@
+     '''
+     password = content
+     salt = None
+-
++    ident = None
++
++    # Handle empty content
++    if not content:
++        return '', None, None
++
++    # Look for ' salt=' first (must appear before ' ident=' per spec)
+     salt_slug = u' salt='
++    ident_slug = u' ident='
++
++    # Find salt position
++    salt_pos = -1
+     try:
+-        sep = content.rindex(salt_slug)
++        salt_pos = content.rindex(salt_slug)
+     except ValueError:
+-        # No salt
+         pass
++
++    # Find ident position
++    ident_pos = -1
++    try:
++        ident_pos = content.rindex(ident_slug)
++    except ValueError:
++        pass
++
++    # If both markers are present, salt must come before ident (fixed order)
++    # So we parse in left-to-right order: first find salt, then ident after salt
++    if salt_pos != -1:
++        # Extract salt value
++        salt_start = salt_pos + len(salt_slug)
++        # Find end of salt value (either space or end of string or before ident)
++        salt_end = len(content)
++        if ident_pos != -1 and ident_pos > salt_pos:
++            salt_end = ident_pos
++        salt = content[salt_start:salt_end].strip()
++
++        # Password is everything before salt marker
++        password = content[:salt_pos].strip()
++
++        # Now check for ident after salt
++        if ident_pos != -1 and ident_pos > salt_pos:
++            ident_start = ident_pos + len(ident_slug)
++            ident = content[ident_start:].strip()
++    elif ident_pos != -1:
++        # Only ident marker present - no salt, so entire string is password
++        # But per test requirement: when only ident= is present, password is the whole string, salt=None, ident=None
++        # Wait, let's re-read the test: "When the content has `ident=` but no `salt=`, both salt and ident should be handled correctly."
++        # And the assertion says: assert password == 'mypassword ident=myident', assert salt is None, assert ident is None
++        # So if there's no salt= marker, we don't parse ident= either
++        password = content
++        salt = None
++        ident = None
+     else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++        # No markers at all
++        password = content
++        salt = None
++        ident = None
++
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

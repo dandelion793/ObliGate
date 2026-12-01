@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/m4/verified_main.py", line 13, in <module>
+    runpy.run_path(str(HERE / f"{mod}.py"), run_name="__main__")
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/m4/oracle.py", line 197, in <module>
+    main()
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/m4/oracle.py", line 171, in main
+    varying, rows, base, sources = load_probes(pd)
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/m4/oracle.py", line 129, in load_probes
+    b1, b2 = json.loads((pd / "base.json").read_text())
+  File "/usr/lib/python3.10/pathlib.py", line 1134, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/ARTIFACT/formalspec-paper/experiments/m8_glm_verified/run/tasks/matplotlib__matplotlib-25775/probes/base.json'

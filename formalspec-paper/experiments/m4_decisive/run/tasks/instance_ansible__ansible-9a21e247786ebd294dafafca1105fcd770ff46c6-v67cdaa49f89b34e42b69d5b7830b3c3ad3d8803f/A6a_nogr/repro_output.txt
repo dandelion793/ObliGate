@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.4, py-1.10.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.6.1, forked-1.3.0, xdist-2.2.1, rerunfailures-10.0
+collected 7 items
+
+test/units/module_utils/common/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRF [ 57%]
+RRRFRRRFR                                                                [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_get_distribution_darwin _________________________
+test/units/module_utils/common/test_obligate_nogr_m4.py:29: in test_get_distribution_darwin
+    assert get_distribution() == "Darwin"
+E   AssertionError: assert None == 'Darwin'
+E    +  where None = get_distribution()
+_________________________ test_get_distribution_sunos __________________________
+test/units/module_utils/common/test_obligate_nogr_m4.py:35: in test_get_distribution_sunos
+    assert get_distribution() == "Solaris"
+E   AssertionError: assert None == 'Solaris'
+E    +  where None = get_distribution()
+________________________ test_get_distribution_freebsd _________________________
+test/units/module_utils/common/test_obligate_nogr_m4.py:41: in test_get_distribution_freebsd
+    assert get_distribution() == "Freebsd"
+E   AssertionError: assert None == 'Freebsd'
+E    +  where None = get_distribution()
+_____________________ test_get_distribution_version_darwin _____________________
+test/units/module_utils/common/test_obligate_nogr_m4.py:47: in test_get_distribution_version_darwin
+    assert get_distribution_version() == "19.6.0"
+E   AssertionError: assert None == '19.6.0'
+E    +  where None = get_distribution_version()
+_____________________ test_get_distribution_version_sunos ______________________
+test/units/module_utils/common/test_obligate_nogr_m4.py:53: in test_get_distribution_version_sunos
+    assert get_distribution_version() == "11.4"
+E   AssertionError: assert None == '11.4'
+E    +  where None = get_distribution_version()
+____________________ test_get_distribution_version_freebsd _____________________
+test/units/module_utils/common/test_obligate_nogr_m4.py:59: in test_get_distribution_version_freebsd
+    assert get_distribution_version() == "12.1"
+E   AssertionError: assert None == '12.1'
+E    +  where None = get_distribution_version()
+________________ test_get_distribution_and_version_consistency _________________
+test/units/module_utils/common/test_obligate_nogr_m4.py:66: in test_get_distribution_and_version_consistency
+    assert get_distribution() == "Darwin"
+E   AssertionError: assert None == 'Darwin'
+E    +  where None = get_distribution()
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_darwin
+FAILED test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_sunos
+FAILED test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_freebsd
+FAILED test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_darwin
+FAILED test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_sunos
+FAILED test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_freebsd
+FAILED test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_and_version_consistency
+========================= 7 failed, 21 rerun in 0.05s ==========================

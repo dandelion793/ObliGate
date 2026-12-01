@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/contrib/admin/utils.py", "django/db/models/fields/json.py", "django/contrib/admin/options.py", "django/contrib/admin/templates/admin/includes/fieldset.html"], "style_test_file": "tests/admin_changelist/tests.py"}, "symbol_locations": []}

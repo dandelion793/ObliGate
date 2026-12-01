@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.4, py-1.10.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.6.1, forked-1.3.0, xdist-2.2.1, rerunfailures-10.0
+collected 7 items
+
+test/units/module_utils/common/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFR [ 85%]
+RRFR                                                                     [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_get_distribution_darwin _________________________
+test/units/module_utils/common/test_obligate_m4.py:46: in test_get_distribution_darwin
+    assert get_distribution() == "Darwin"
+E   AssertionError: assert None == 'Darwin'
+E    +  where None = get_distribution()
+_________________________ test_get_distribution_sunos __________________________
+test/units/module_utils/common/test_obligate_m4.py:52: in test_get_distribution_sunos
+    assert get_distribution() == "Solaris"
+E   AssertionError: assert None == 'Solaris'
+E    +  where None = get_distribution()
+________________________ test_get_distribution_freebsd _________________________
+test/units/module_utils/common/test_obligate_m4.py:58: in test_get_distribution_freebsd
+    assert get_distribution() == "Freebsd"
+E   AssertionError: assert None == 'Freebsd'
+E    +  where None = get_distribution()
+_____________________ test_get_distribution_version_darwin _____________________
+test/units/module_utils/common/test_obligate_m4.py:68: in test_get_distribution_version_darwin
+    assert get_distribution_version() == "19.6.0"
+E   AssertionError: assert None == '19.6.0'
+E    +  where None = get_distribution_version()
+_____________________ test_get_distribution_version_sunos ______________________
+test/units/module_utils/common/test_obligate_m4.py:74: in test_get_distribution_version_sunos
+    assert get_distribution_version() == "11.4"
+E   AssertionError: assert None == '11.4'
+E    +  where None = get_distribution_version()
+____________________ test_get_distribution_version_freebsd _____________________
+test/units/module_utils/common/test_obligate_m4.py:80: in test_get_distribution_version_freebsd
+    assert get_distribution_version() == "12.1"
+E   AssertionError: assert None == '12.1'
+E    +  where None = get_distribution_version()
+_____________ test_get_distribution_and_version_match_requirements _____________
+test/units/module_utils/common/test_obligate_m4.py:91: in test_get_distribution_and_version_match_requirements
+    assert get_distribution() == "Darwin"
+E   AssertionError: assert None == 'Darwin'
+E    +  where None = get_distribution()
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/module_utils/common/test_obligate_m4.py::test_get_distribution_darwin
+FAILED test/units/module_utils/common/test_obligate_m4.py::test_get_distribution_sunos
+FAILED test/units/module_utils/common/test_obligate_m4.py::test_get_distribution_freebsd
+FAILED test/units/module_utils/common/test_obligate_m4.py::test_get_distribution_version_darwin
+FAILED test/units/module_utils/common/test_obligate_m4.py::test_get_distribution_version_sunos
+FAILED test/units/module_utils/common/test_obligate_m4.py::test_get_distribution_version_freebsd
+FAILED test/units/module_utils/common/test_obligate_m4.py::test_get_distribution_and_version_match_requirements
+========================= 7 failed, 21 rerun in 0.06s ==========================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f' locally
+ansible.ansible-ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f: Pulling from jefzda/sweap-images
+f557aa5ee224: Already exists
+12f4a363d8d8: Already exists
+4f4fb700ef54: Already exists
+0676b4768249: Pulling fs layer
+3aedfcf136b3: Pulling fs layer
+5da4ee58d535: Pulling fs layer
+6818e695ff1e: Pulling fs layer
+a973ef32ef56: Pulling fs layer
+b9e500df18b9: Pulling fs layer
+8631a7433436: Pulling fs layer
+eeaf506e06e0: Pulling fs layer
+8ad9354475a2: Pulling fs layer
+eeaf506e06e0: Waiting
+8ad9354475a2: Waiting
+a973ef32ef56: Waiting
+b9e500df18b9: Waiting
+6818e695ff1e: Waiting
+8631a7433436: Waiting
+5da4ee58d535: Verifying Checksum
+5da4ee58d535: Download complete
+6818e695ff1e: Download complete
+a973ef32ef56: Verifying Checksum
+a973ef32ef56: Download complete
+b9e500df18b9: Download complete
+0676b4768249: Verifying Checksum
+0676b4768249: Download complete
+8631a7433436: Verifying Checksum
+8631a7433436: Download complete
+3aedfcf136b3: Verifying Checksum
+3aedfcf136b3: Download complete
+eeaf506e06e0: Download complete
+8ad9354475a2: Download complete
+0676b4768249: Pull complete
+3aedfcf136b3: Pull complete
+5da4ee58d535: Pull complete
+6818e695ff1e: Pull complete
+a973ef32ef56: Pull complete
+b9e500df18b9: Pull complete
+8631a7433436: Pull complete
+eeaf506e06e0: Pull complete
+8ad9354475a2: Pull complete
+Digest: sha256:d3373aecd8783df8b4ba4ebc5a4e9fd40d48fc09a2af68390997205cbf7aa089
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f

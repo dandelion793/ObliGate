@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[ctx] sympy__sympy-20916 ['sympy/printing/pretty/pretty_symbology.py', 'sympy/printing/conventions.py', 'sympy/printing/pretty/pretty.py']
+[ctx] sympy__sympy-21379 ['sympy/core/basic.py', 'sympy/functions/elementary/hyperbolic.py', 'sympy/functions/elementary/piecewise.py', 'sympy/functions/elementary/exponential.py']
+[ctx] sympy__sympy-21612 ['sympy/parsing/latex/_parse_latex_antlr.py', 'sympy/parsing/latex/__init__.py']
+[ctx] sympy__sympy-22456 ['sympy/codegen/ast.py', 'sympy/core/basic.py']
+[ctx] sympy__sympy-23950 ['sympy/sets/contains.py', 'sympy/sets/sets.py', 'sympy/sets/fancysets.py', 'sympy/functions/elementary/piecewise.py']

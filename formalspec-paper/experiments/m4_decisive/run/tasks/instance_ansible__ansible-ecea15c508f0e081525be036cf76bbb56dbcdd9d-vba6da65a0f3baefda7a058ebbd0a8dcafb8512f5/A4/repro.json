@@ -1,0 +1,123 @@
+{
+  "attempt": 2,
+  "test_path": "test/units/galaxy/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/galaxy/collection.py",
+      "lib/ansible/galaxy/role.py",
+      "lib/ansible/cli/galaxy.py"
+    ],
+    "style_test_file": "test/units/galaxy/test_collection_install.py"
+  },
+  "symbol_locations": [
+    "requirements: lib/ansible/galaxy/role.py:380"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The `ansible-galaxy install -r requirements.yml` command should install all roles to `~/.ansible/roles` and all collections to `~/.ansible/collections/ansible_collections` when no custom path is provided.\\n\\n- If a custom path is set with `-p`, the command should install only roles to that path, skip collections, and display a warning stating collections are ignored and how to install them.\\n\\n- The `ansible-galaxy role install -r requirements.yml` command should install only roles, skip collections, and display a message stating collections are ignored and how to install them.\\n\\n- The `ansible-galaxy collection install -r requirements.yml` command should install only collections, skip roles, and display a message stating roles are ignored and how to install them.\\n\\n- The CLI should always display clear messages when starting role or collection installs and when skipping any items due to command options or requirements file content.\\n\\n- If `ansible-galaxy install` is called without specifying a subcommand (`role` or `collection`), the CLI must treat the command as implicitly targeting roles and apply collection skipping logic based on path arguments.\\n\\n- When collections are skipped due to a custom path (`-p` or `--roles-path`) and the subcommand was implicit, the CLI must display a warning message indicating that collections cannot be installed to a roles path.\\n\\n- When collections are skipped due to a custom path and the subcommand was explicit (`role`), the CLI must log the skipped collections only at verbose level (vvv), not as a warning.\\n\\n- The role installation logic must append unresolved transitive dependencies to the list of requirements being processed and must not reinstall them unless forced using `--force` or `--force-with-deps`.\\n\\n- The CLI must reject role requirements files that do not end in `.yml` or `.yaml` and must raise an error indicating that the format is invalid.\\n\\n- The CLI must skip installation entirely and display \u201cSkipping install, no requirements found\u201d if neither roles nor collections are detected in the input.\\n\\n- The CLI options parser must initialize all relevant keys in its context, ensuring that keys such as `requirements` are present and set to `None` when not explicitly provided by user arguments.\\n\\n- The installation logic for roles and collections must be clearly separated within the CLI, so that each type can be installed and handled independently, with appropriate messages displayed for each case.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/galaxy/test_obligate_m4.py::test_install_requires_requirements_file": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_install_with_custom_path_skips_collections_warning": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_role_install_subcommand_skips_collections_message": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_collection_install_subcommand_skips_roles_message": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_install_without_custom_path_installs_both": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_install_empty_requirements_file": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_install_invalid_requirements_extension": "O01",
+    "test/units/galaxy/test_obligate_m4.py::test_install_implicit_role_subcommand_with_custom_path": "O01"
+  },
+  "fail_on_base": [
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_collection_install_subcommand_skips_roles_message",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_empty_requirements_file",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_implicit_role_subcommand_with_custom_path",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_invalid_requirements_extension",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_requires_requirements_file[args0-requires at least one argument]",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_requires_requirements_file[args1-No such file or directory]",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_with_custom_path_skips_collections_warning",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_without_custom_path_installs_both",
+    "test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_role_install_subcommand_skips_collections_message"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 9,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-ecea15c508f0e081525be036cf76bbb56dbcdd9d-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/galaxy/collection.py",
+    "lib/ansible/galaxy/role.py"
+  ],
+  "regression_changed_symbols": [
+    "requirements"
+  ],
+  "regression_tests": [
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_all",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_no_valid_paths",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_one_invalid_path",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_duplicate",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_invalid_fqcn",
+    "test/units/galaxy/test_collection.py::test_build_collection_no_galaxy_yaml",
+    "test/units/galaxy/test_collection.py::test_build_copy_symlink_target_inside_collection",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_file",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_with_force",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_without_force",
+    "test/units/galaxy/test_collection.py::test_build_ignore_files_and_folders",
+    "test/units/galaxy/test_collection.py::test_build_ignore_older_release_in_root",
+    "test/units/galaxy/test_collection.py::test_build_ignore_patterns",
+    "test/units/galaxy/test_collection.py::test_build_ignore_symlink_target_outside_collection",
+    "test/units/galaxy/test_collection.py::test_build_with_symlink_inside_collection",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI_with_implicit_role",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI_with_role",
+    "test/units/galaxy/test_collection.py::test_consume_file",
+    "test/units/galaxy/test_collection.py::test_consume_file_and_write_contents",
+    "test/units/galaxy/test_collection.py::test_defaults_galaxy_yml[\\nnamespace: namespace\\nname: collection\\nauthors: Jordan\\nversion: 0.1.0\\nreadme: README.md]",
+    "test/units/galaxy/test_collection.py::test_download_file",
+    "test/units/galaxy/test_collection.py::test_download_file_hash_mismatch",
+    "test/units/galaxy/test_collection.py::test_execute_verify",
+    "test/units/galaxy/test_collection.py::test_execute_verify_with_defaults",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_invalid_hash",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_missing_member",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_missing_parent_dir",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_outside_dir"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_all",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_no_valid_paths",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_one_invalid_path",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_duplicate",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_invalid_fqcn",
+    "test/units/galaxy/test_collection.py::test_build_collection_no_galaxy_yaml",
+    "test/units/galaxy/test_collection.py::test_build_copy_symlink_target_inside_collection",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_file",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_with_force",
+    "test/units/galaxy/test_collection.py::test_build_existing_output_without_force",
+    "test/units/galaxy/test_collection.py::test_build_ignore_files_and_folders",
+    "test/units/galaxy/test_collection.py::test_build_ignore_older_release_in_root",
+    "test/units/galaxy/test_collection.py::test_build_ignore_patterns",
+    "test/units/galaxy/test_collection.py::test_build_ignore_symlink_target_outside_collection",
+    "test/units/galaxy/test_collection.py::test_build_with_symlink_inside_collection",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI_with_implicit_role",
+    "test/units/galaxy/test_collection.py::test_call_GalaxyCLI_with_role",
+    "test/units/galaxy/test_collection.py::test_consume_file",
+    "test/units/galaxy/test_collection.py::test_consume_file_and_write_contents",
+    "test/units/galaxy/test_collection.py::test_defaults_galaxy_yml[\\nnamespace: namespace\\nname: collection\\nauthors: Jordan\\nversion: 0.1.0\\nreadme: README.md]",
+    "test/units/galaxy/test_collection.py::test_download_file",
+    "test/units/galaxy/test_collection.py::test_download_file_hash_mismatch",
+    "test/units/galaxy/test_collection.py::test_execute_verify",
+    "test/units/galaxy/test_collection.py::test_execute_verify_with_defaults",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_invalid_hash",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_missing_member",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_missing_parent_dir",
+    "test/units/galaxy/test_collection.py::test_extract_tar_file_outside_dir"
+  ],
+  "tokens": {
+    "prompt_tokens": 32352,
+    "completion_tokens": 7569,
+    "total_tokens": 39921
+  }
+}

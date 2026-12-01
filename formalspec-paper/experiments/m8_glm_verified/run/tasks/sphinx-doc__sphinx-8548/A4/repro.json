@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/ext/autodoc/__init__.py", "sphinx/pycode/__init__.py"], "style_test_file": "tests/roots/test-ext-autodoc/target/__init__.py"}, "symbol_locations": ["find_attr_docs: sphinx/pycode/__init__.py:186", "is_filtered_inherited_member: sphinx/ext/autodoc/__init__.py:669"]}

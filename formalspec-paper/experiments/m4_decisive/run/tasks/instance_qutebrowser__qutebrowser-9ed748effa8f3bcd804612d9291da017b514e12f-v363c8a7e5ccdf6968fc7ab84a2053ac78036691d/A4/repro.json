@@ -1,0 +1,52 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/config/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/config/configexc.py",
+      "qutebrowser/config/parsers.py",
+      "qutebrowser/config/types.py",
+      "qutebrowser/utils/color.py"
+    ],
+    "style_test_file": "tests/unit/config/test_configexc.py"
+  },
+  "symbol_locations": [
+    "ValidationError: qutebrowser/config/configexc.py:70"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Accepted identifiers should be limited to `rgb`, `rgba`, `hsv`, and `hsva`. Any other identifier should trigger a `configexc.ValidationError` whose message ends with `\\\"<kind> not in ['hsv', 'hsva', 'rgb', 'rgba']\\\"`, where `<kind>` is replaced with the received identifier.\\n\\n- Component counts should strictly match the expected format: `rgb` and `hsv` require exactly three values, while `rgba` and `hsva` require exactly four. If the number of values does not match, a `configexc.ValidationError` should be raised with a message ending with `\\\"expected 3 values for rgb\\\"` or `\\\"expected 4 values for rgba\\\"` (or the corresponding variant for `hsv`/`hsva`).\\n\\n- Numeric inputs for color components should accept integers, decimals, or percentages. Percentages should be normalized relative to the component\u2019s range: hue (`h`) values mapped to `0\u2013359`, and all other channels (`r`, `g`, `b`, `s`, `v`, `a`) mapped to `0\u2013255`.\\n\\n- Decimal inputs should be interpreted as fractions of the respective range. If a component cannot be parsed or falls outside its valid range, a `configexc.ValidationError` should be raised with a message ending with `\\\"must be a valid color value\\\"`\\n\\n- Globally malformed or unsupported notations, such as free strings (e.g., \u2018foobar\u2019, \u201842\u2019), invalid hex (\u2018#00000G\u2019, \u2018#12\u2019), or missing/extra outer parentheses (\u2018rgb(1, 2, 3\u2019 or \u2018rgb)\u2019) should raise a \u2018configexc.ValidationError\u2019 whose message ends with \u2018\\\"must be a valid color\\\"\u2019.\\n\\n- For valid inputs using a supported identifier and a correct component count, the parsed components should produce a color in the corresponding space (RGB for \u2018rgb\u2019/\u2019rgba\u2019, HSV for \u2018hsv\u2019/\u2019hsva\u2019) while preserving the user-supplied component order.\""
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/config/test_obligate_m4.py::test_unknown_identifier": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_invalid_component_count_rgb": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_invalid_component_count_rgba": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_invalid_component_count_hsv": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_invalid_component_count_hsva": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_percentage_normalization_hue": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_malformed_input": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_decimal_inputs": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 0,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-9ed748effa8f3bcd804612d9291da017b514e12f-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/config/configexc.py",
+    "qutebrowser/config/parsers.py"
+  ],
+  "regression_changed_symbols": [
+    "ValidationError"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 9504,
+    "completion_tokens": 3469,
+    "total_tokens": 12973
+  }
+}

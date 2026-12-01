@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/middleware/common.py", "django/core/handlers/asgi.py", "django/utils/decorators.py", "django/utils/functional.py"], "style_test_file": "django/test/testcases.py"}, "symbol_locations": []}

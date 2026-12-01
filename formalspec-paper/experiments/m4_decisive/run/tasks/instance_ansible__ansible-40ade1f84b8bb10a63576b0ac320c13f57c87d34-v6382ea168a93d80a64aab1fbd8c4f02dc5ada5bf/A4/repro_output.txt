@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-8.3.3, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, rerunfailures-14.0, xdist-3.6.1
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_ ERROR collecting test/units/module_utils/facts/hardware/linux/test_obligate_m4.py _
+ImportError while importing test module '/app/test/units/module_utils/facts/hardware/linux/test_obligate_m4.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/units/module_utils/facts/hardware/linux/test_obligate_m4.py:10: in <module>
+    from ansible.module_utils.facts.hardware.linux import LinuxHardware, get_mount_facts
+E   ImportError: cannot import name 'get_mount_facts' from 'ansible.module_utils.facts.hardware.linux' (/app/lib/ansible/module_utils/facts/hardware/linux.py)
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR test/units/module_utils/facts/hardware/linux/test_obligate_m4.py
+=============================== 1 error in 0.11s ===============================

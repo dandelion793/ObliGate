@@ -1,0 +1,157 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/completion/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/commands.py",
+      "qutebrowser/completion/models/miscmodels.py",
+      "qutebrowser/completion/models/completionmodel.py",
+      "qutebrowser/mainwindow/tabbedbrowser.py"
+    ],
+    "style_test_file": "tests/unit/completion/test_completionmodel.py"
+  },
+  "symbol_locations": [
+    "index: qutebrowser/completion/models/completionmodel.py:109",
+    "last: qutebrowser/mainwindow/tabbedbrowser.py:114",
+    "tab_focus: qutebrowser/browser/commands.py:905"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "In `commands.py`, the decorator for the method `tab_focus` must register an argument `index` with completion provided by `miscmodels.tab_focus`."
+    },
+    {
+      "id": "O02",
+      "text": "In `miscmodels.py`, the new function `tab_focus(info)` must return a completion model limited to the tabs of the active window (`info.win_id`)."
+    },
+    {
+      "id": "O03",
+      "text": "Each tab entry in this model must expose its window id and its 1-based tab index as a single string (`\"<win_id>/<tab_index+1>\"`) together with its URL and title."
+    },
+    {
+      "id": "O04",
+      "text": "The completion model returned by `tab_focus(info)` must use the string form of `info.win_id` as the category key (for example `\"1\"`)."
+    },
+    {
+      "id": "O05",
+      "text": "The function `tab_focus(info)` in `miscmodels.py` must add a category named `Special` that contains exactly three entries, in this order: `last`, `stack-next`, `stack-prev`."
+    },
+    {
+      "id": "O06",
+      "text": "Each entry in the `Special` category must include its exact descriptive label and a third field with the value `None`:"
+    },
+    {
+      "id": "O07",
+      "text": "`(\"last\", \"Focus the last-focused tab\", None)`"
+    },
+    {
+      "id": "O08",
+      "text": "`(\"stack-next\", \"Go forward through a stack of focused tabs\", None)`"
+    },
+    {
+      "id": "O09",
+      "text": "`(\"stack-prev\", \"Go backward through a stack of focused tabs\", None)`"
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/completion/test_obligate_m4.py::test_O01_tab_focus_command_has_completion_argument": "O01",
+    "tests/unit/completion/test_obligate_m4.py::test_O02_tab_focus_returns_completion_model_for_active_window": "O02",
+    "tests/unit/completion/test_obligate_m4.py::test_O03_tab_entries_have_correct_format": "O03",
+    "tests/unit/completion/test_obligate_m4.py::test_O04_completion_model_uses_string_win_id_as_category_key": "O04",
+    "tests/unit/completion/test_obligate_m4.py::test_O05_O06_O07_O08_O09_special_category_with_three_entries": "O05",
+    "tests/unit/completion/test_obligate_m4.py::test_O02_and_O04_together_with_multiple_windows": "O02"
+  },
+  "fail_on_base": [
+    "tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O01_tab_focus_command_has_completion_argument",
+    "tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O02_and_O04_together_with_multiple_windows",
+    "tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O02_tab_focus_returns_completion_model_for_active_window",
+    "tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O03_tab_entries_have_correct_format",
+    "tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O04_completion_model_uses_string_win_id_as_category_key",
+    "tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O05_O06_O07_O08_O09_special_category_with_three_entries"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-305e7c96d5e2fdb3b248b27dfb21042fb2b7e0b8-v2ef375ac784985212b1805e1d0431dc8f1b3c171/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/commands.py",
+    "qutebrowser/completion/models/completionmodel.py",
+    "qutebrowser/completion/models/miscmodels.py",
+    "qutebrowser/mainwindow/tabbedbrowser.py"
+  ],
+  "regression_changed_symbols": [
+    "index",
+    "last",
+    "tab_focus"
+  ],
+  "regression_tests": [
+    "tests/unit/completion/test_completionmodel.py::test_count",
+    "tests/unit/completion/test_completionmodel.py::test_delete_cur_item_no_cat",
+    "tests/unit/completion/test_completionmodel.py::test_first_last_item",
+    "tests/unit/completion/test_completionmodel.py::test_set_pattern",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_del",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_del_no_selection",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree18-expected18]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree20-expected20]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree22-expected22]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree24-expected24]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree26-expected26]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree28-expected28]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree30-expected30]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree32-expected32]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree0-expected0]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree10-expected10]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree12-expected12]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree14-expected14]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree16-expected16]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree2-expected2]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree4-expected4]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree6-expected6]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree8-expected8]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree19-expected19]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree21-expected21]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree23-expected23]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree25-expected25]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree27-expected27]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree29-expected29]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree31-expected31]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/completion/test_completionmodel.py::test_count",
+    "tests/unit/completion/test_completionmodel.py::test_delete_cur_item",
+    "tests/unit/completion/test_completionmodel.py::test_delete_cur_item_no_cat",
+    "tests/unit/completion/test_completionmodel.py::test_delete_cur_item_no_func",
+    "tests/unit/completion/test_completionmodel.py::test_first_last_item",
+    "tests/unit/completion/test_completionmodel.py::test_set_pattern",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_del",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_del_no_selection",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree18-expected18]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree20-expected20]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree22-expected22]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree24-expected24]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree26-expected26]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree28-expected28]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree30-expected30]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-category-tree32-expected32]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree0-expected0]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree10-expected10]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree12-expected12]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree14-expected14]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree16-expected16]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree2-expected2]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree4-expected4]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree6-expected6]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[next-tree8-expected8]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree19-expected19]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree21-expected21]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree23-expected23]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree25-expected25]",
+    "tests/unit/completion/test_completionwidget.py::test_completion_item_focus[prev-category-tree27-expected27]"
+  ],
+  "tokens": {
+    "prompt_tokens": 25635,
+    "completion_tokens": 4781,
+    "total_tokens": 30416
+  }
+}

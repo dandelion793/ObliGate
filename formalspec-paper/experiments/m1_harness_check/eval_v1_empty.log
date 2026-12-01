@@ -1,0 +1,12 @@
+Running local-docker evaluation for instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+Running local-docker evaluation for instance_ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2
+Running local-docker evaluation for instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26
+Running local-docker evaluation for instance_qutebrowser__qutebrowser-01d1d1494411380d97cac14614a829d3a69cecaf-v2ef375ac784985212b1805e1d0431dc8f1b3c171
+Running local-docker evaluation for instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+  0%|          | 0/5 [00:00<?, ?it/s]Accuracy: 0.00%:   0%|          | 0/5 [00:23<?, ?it/s]Accuracy: 0.00%:  20%|██        | 1/5 [00:23<01:34, 23.71s/it]Accuracy: 0.00%:  20%|██        | 1/5 [00:23<01:34, 23.71s/it]Accuracy: 0.00%:  20%|██        | 1/5 [00:23<01:34, 23.71s/it]Accuracy: 0.00%:  20%|██        | 1/5 [00:23<01:34, 23.71s/it]Accuracy: 0.00%:  20%|██        | 1/5 [00:23<01:34, 23.71s/it]Accuracy: 0.00%: 100%|██████████| 5/5 [00:23<00:00,  3.59s/it]Accuracy: 0.00%: 100%|██████████| 5/5 [00:23<00:00,  4.80s/it]
+Using Docker Hub image: jefzda/sweap-images:ansible.ansible-ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2
+Using Docker Hub image: jefzda/sweap-images:ansible.ansible-ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+Using Docker Hub image: jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf81299
+Using Docker Hub image: jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda
+Using Docker Hub image: jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-01d1d1494411380d97cac14614a829d3a69cecaf-v2ef375ac784985212b1805e1d0431dc8f1b3c
+Overall accuracy:  0.0

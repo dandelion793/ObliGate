@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/query_utils.py", "django/db/models/expressions.py"], "style_test_file": "tests/query_utils/tests.py"}, "symbol_locations": ["Exists: django/db/models/expressions.py:1153", "_combine: django/contrib/postgres/search.py:66", "_combine: django/contrib/postgres/search.py:134", "_combine: django/db/models/expressions.py:58"]}

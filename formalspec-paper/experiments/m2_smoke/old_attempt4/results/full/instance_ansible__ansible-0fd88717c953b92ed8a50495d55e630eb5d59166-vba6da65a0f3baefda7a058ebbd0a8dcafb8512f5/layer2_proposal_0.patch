@@ -1,0 +1,46 @@
+diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -195,20 +195,31 @@
+     :arg content: The data read from the file
+     :returns: password and salt
+     '''
++    if not content:
++        return ('', None, None)
++    content = to_text(content)
+     password = content
+     salt = None
+-
+-    salt_slug = u' salt='
+-    try:
+-        sep = content.rindex(salt_slug)
+-    except ValueError:
+-        # No salt
+-        pass
++    ident = None
++
++    if 'salt=' in content:
++        parts = content.split('salt=', 1)
++        password = parts[0].strip()
++        rest = parts[1]
++        if 'ident=' in rest:
++            salt_parts = rest.split('ident=', 1)
++            salt = salt_parts[0].strip()
++            ident = salt_parts[1].strip()
++        else:
++            salt = rest.strip()
+     else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++        # No salt= found, check for ident= alone
++        if 'ident=' in content:
++            parts = content.split('ident=', 1)
++            password = parts[0].strip()
++            ident = parts[1].strip() if len(parts) > 1 else ''
++
++    return (password, salt, ident)
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

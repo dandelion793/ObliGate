@@ -1,0 +1,129 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/tests/solr/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/solr/data_provider.py",
+      "openlibrary/solr/update_work.py"
+    ],
+    "style_test_file": "openlibrary/tests/solr/test_update_work.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The data provider should accept optional `site`, `db`, and `ia_db` parameters in its constructor to support dependency injection for testing and production environments."
+    },
+    {
+      "id": "O02",
+      "text": "The data provider should implement an internal caching mechanism such that repeated calls to `get_document(key)` with the same string key return a cached result and do not trigger redundant fetches from the backing store."
+    },
+    {
+      "id": "O03",
+      "text": "The data provider must expose a `clear_cache()` method that resets all internal caches. After invoking this method, a subsequent call to `get_document(key)` must perform a fresh fetch even for keys previously cached."
+    },
+    {
+      "id": "O04",
+      "text": "The caching behavior of the data provider must be observable and verifiable through changes in call counts to the backing site object, such that before `clear_cache()` the count does not increase, and after `clear_cache()` it does."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O01_constructor_parameters": "O01",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O02_caching_get_document": "O02",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O03_clear_cache_resets_cache": "O03",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O04_cache_observability_via_call_count": "O04",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O03_clear_cache_works_on_LegacyDataProvider": "O03",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O03_clear_cache_works_on_BetterDataProvider": "O03",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O01_constructor_with_site_parameter": "O01",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O02_caching_works_across_multiple_keys": "O02"
+  },
+  "fail_on_base": [
+    "openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O01_constructor_parameters",
+    "openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O01_constructor_with_site_parameter",
+    "openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O02_caching_get_document",
+    "openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O02_caching_works_across_multiple_keys",
+    "openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O03_clear_cache_resets_cache",
+    "openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O03_clear_cache_works_on_BetterDataProvider",
+    "openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O03_clear_cache_works_on_LegacyDataProvider",
+    "openlibrary/tests/solr/test_obligate_m4.py::TestObligateM4::test_O04_cache_observability_via_call_count"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-acdddc590d0b3688f8f6386f43709049622a6e19-vfa6ff903cb27f336e17654595dd900fa943dcd91/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/solr/data_provider.py",
+    "openlibrary/solr/update_work.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_delete_editions",
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_delete_work",
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_no_title",
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_redirects",
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_work_no_title",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_author_info",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Does not skip 920s]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Does not skip 92s]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Handles alternate DDCs]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Handles empty string]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Handles full DDC]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Handles none]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Ignores ISBNs/LCCs]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Ignores superfluous 920s]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Ignores superfluous 92s (2)]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Ignores superfluous 92s]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Remove dupes]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Stores longest for sorting]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Stores multiple]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_edition_count_when_editions_in_data_provider",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_edition_count_when_editions_on_work",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_edition_key",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ia_boxid",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_identifiers",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_isbns",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_language",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_lccs[Handles empty string]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_lccs[Handles full LCC]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_lccs[Handles none]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_lccs[Ignores ISBNs/DDCs]"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_delete_editions",
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_delete_work",
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_no_title",
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_redirects",
+    "openlibrary/tests/solr/test_update_work.py::TestUpdateWork::test_work_no_title",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_author_info",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Does not skip 920s]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Does not skip 92s]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Handles alternate DDCs]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Handles empty string]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Handles full DDC]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Handles none]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Ignores ISBNs/LCCs]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Ignores superfluous 920s]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Ignores superfluous 92s (2)]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Ignores superfluous 92s]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Remove dupes]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Stores longest for sorting]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ddcs[Stores multiple]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_edition_count_when_editions_in_data_provider",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_edition_count_when_editions_on_work",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_edition_key",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_ia_boxid",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_identifiers",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_isbns",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_language",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_lccs[Handles empty string]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_lccs[Handles full LCC]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_lccs[Handles none]",
+    "openlibrary/tests/solr/test_update_work.py::Test_build_data::test_lccs[Ignores ISBNs/DDCs]"
+  ],
+  "tokens": {
+    "prompt_tokens": 8791,
+    "completion_tokens": 1705,
+    "total_tokens": 10496
+  }
+}

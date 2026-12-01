@@ -1,0 +1,74 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/utils/test_leakfree_repro.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/utils/vars.py",
+      "lib/ansible/vars/manager.py"
+    ],
+    "style_test_file": "test/units/utils/test_vars.py"
+  },
+  "symbol_locations": [
+    "VarsWithSources: lib/ansible/vars/manager.py:742",
+    "combine_vars: lib/ansible/utils/vars.py:81"
+  ],
+  "fail_on_base": [
+    "test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_in_replace_mode_must_have_b_keys_preval",
+    "test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_not_raise_typeerror_for_union_operation",
+    "test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_return_dict_like_mapping",
+    "test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_succeed_in_replace_mode",
+    "test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_work_with_empty_dict",
+    "test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_work_with_empty_vars_with_sources",
+    "test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_vars_with_sources_must_interoperate_with_standard_mapping_on_left_hand_side_of_union_operator"
+  ],
+  "pass_on_base": [
+    "test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_vars_with_sources_must_be_mutable_mapping_for_combine_vars_validation"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2/repro/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/utils/vars.py",
+    "lib/ansible/vars/manager.py"
+  ],
+  "regression_changed_symbols": [
+    "VarsWithSources",
+    "combine_vars"
+  ],
+  "regression_tests": [
+    "test/units/template/test_vars.py::test_globals",
+    "test/units/template/test_vars.py::test_globals_empty",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[   ]",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[ foo]",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[1234]",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[1234abc]",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[]",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[foo ]",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[foo bar]",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[no-dashed-names-for-you]",
+    "test/units/utils/test_isidentifier.py::test_invalid_identifier[pass]",
+    "test/units/utils/test_isidentifier.py::test_keywords_not_in_PY2",
+    "test/units/utils/test_isidentifier.py::test_non_ascii",
+    "test/units/utils/test_isidentifier.py::test_valid_identifier[foo1_23]",
+    "test/units/utils/test_isidentifier.py::test_valid_identifier[foo]",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_non_recursive_and_list_append",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_non_recursive_and_list_append_rp",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_non_recursive_and_list_keep",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_non_recursive_and_list_prepend",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_non_recursive_and_list_prepend_rp",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_non_recursive_and_list_replace",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_recursive_and_list_append",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_recursive_and_list_append_rp",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_recursive_and_list_keep",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_recursive_and_list_prepend",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_recursive_and_list_prepend_rp",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_recursive_and_list_replace",
+    "test/units/utils/test_vars.py::TestVariableUtils::test_merge_hash_simple"
+  ],
+  "tokens": {
+    "prompt_tokens": 9280,
+    "completion_tokens": 2514,
+    "total_tokens": 11794
+  }
+}

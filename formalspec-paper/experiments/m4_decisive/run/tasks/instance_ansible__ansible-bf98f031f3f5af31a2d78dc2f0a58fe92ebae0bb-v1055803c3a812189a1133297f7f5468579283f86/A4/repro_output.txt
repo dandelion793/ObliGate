@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.2.0, cov-2.10.0, forked-1.2.0, xdist-1.33.0, rerunfailures-9.0
+collected 6 items
+
+test/units/module_utils/basic/test_obligate_m4.py RRRFssRRRFsR           [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+__________________ TestObligateM4.test_remove_values_O01_O02 ___________________
+test/units/module_utils/basic/test_obligate_m4.py:52: in test_remove_values_O01_O02
+    assert result == {'username': 'john', 'password': '********123', 'api_key': 'abc********'}
+E   AssertionError: assert {'VALUE_SPECI...name': 'john'} == {'api_key': '...name': 'john'}
+E     Omitting 1 identical items, use -vv to show
+E     Left contains 2 more items:
+E     {'VALUE_SPECIFIED_IN_NO_LOG_PARAMETER': '********123', 'api_********': 'abc123'}
+E     Right contains 2 more items:
+E     {'api_key': 'abc********', 'password': '********123'}
+E     Use -v to get the full diff
+_______________ TestObligateM4.test_remove_values_edge_cases_O02 _______________
+test/units/module_utils/basic/test_obligate_m4.py:216: in test_remove_values_edge_cases_O02
+    assert '********' in str(result['list'][0])
+E   AssertionError: assert '********' in 'VALUE_SPECIFIED_IN_NO_LOG_PARAMETER'
+E    +  where 'VALUE_SPECIFIED_IN_NO_LOG_PARAMETER' = str('VALUE_SPECIFIED_IN_NO_LOG_PARAMETER')
+________ TestObligateM4.test_remove_values_no_log_strings_encoding_O09 _________
+test/units/module_utils/basic/test_obligate_m4.py:260: in test_remove_values_no_log_strings_encoding_O09
+    assert result['password'] == 'my********'
+E   KeyError: 'password'
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] /app/test/units/module_utils/basic/test_obligate_m4.py:95: sanitize_keys not yet implemented
+SKIPPED [1] /app/test/units/module_utils/basic/test_obligate_m4.py:167: sanitize_keys not yet implemented
+SKIPPED [1] /app/test/units/module_utils/basic/test_obligate_m4.py:230: sanitize_keys not yet implemented
+FAILED test/units/module_utils/basic/test_obligate_m4.py::TestObligateM4::test_remove_values_O01_O02
+FAILED test/units/module_utils/basic/test_obligate_m4.py::TestObligateM4::test_remove_values_edge_cases_O02
+FAILED test/units/module_utils/basic/test_obligate_m4.py::TestObligateM4::test_remove_values_no_log_strings_encoding_O09
+=============== 3 failed, 3 skipped, 1 warning, 9 rerun in 0.09s ===============

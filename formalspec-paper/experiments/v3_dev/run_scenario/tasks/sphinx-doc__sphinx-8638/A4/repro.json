@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/ext/autodoc/__init__.py", "sphinx/domains/python.py", "sphinx/roles.py", "sphinx/util/docstrings.py"], "style_test_file": "tests/ext_napoleon_pep526_data_google.py"}, "symbol_locations": []}

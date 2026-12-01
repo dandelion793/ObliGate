@@ -1,0 +1,59 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/module_utils/common/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/module_utils/common/sys_info.py"
+    ],
+    "style_test_file": "test/units/module_utils/common/test_sys_info.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The function `get_distribution` in `lib/ansible/module_utils/common/sys_info.py` must return a non-`None` distribution name string when executed on non-Linux platforms: Darwin, SunOS-family (e.g., SmartOS, Solaris), and FreeBSD."
+    },
+    {
+      "id": "O02",
+      "text": "The function `get_distribution_version` in `lib/ansible/module_utils/common/sys_info.py` must return a non-`None` version string when executed on the same non-Linux platforms: Darwin, SunOS-family, and FreeBSD."
+    },
+    {
+      "id": "O03",
+      "text": "The returned values from both functions must match the expected strings asserted in the test suite for each platform: `\"Darwin\"` with version `\"19.6.0\"`, `\"Solaris\"` with version `\"11.4\"`, and `\"Freebsd\"` with version `\"12.1\"`."
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_darwin": "O01",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_sunos": "O01",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_freebsd": "O01",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_darwin": "O02",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_sunos": "O02",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_freebsd": "O02",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_and_version_consistency": "O03"
+  },
+  "fail_on_base": [
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_and_version_consistency",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_darwin",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_freebsd",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_sunos",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_darwin",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_freebsd",
+    "test/units/module_utils/common/test_obligate_nogr_m4.py::test_get_distribution_version_sunos"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/common/sys_info.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 4155,
+    "completion_tokens": 649,
+    "total_tokens": 4804
+  }
+}

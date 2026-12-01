@@ -1,0 +1,67 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/add_book/tests/test_add_book.py",
+      "openlibrary/catalog/add_book/tests/test_load_book.py",
+      "openlibrary/catalog/add_book/tests/test_match.py",
+      "openlibrary/catalog/merge/test_normalize.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_add_book.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The process_user_query function should parse user queries and return normalized query strings with proper field mappings."
+    },
+    {
+      "id": "O02",
+      "text": "Field aliases should be mapped case-insensitively: \"title\" to \"alternative_title\" and \"author\"/\"authors\"/\"by\" to \"author_name\"."
+    },
+    {
+      "id": "O03",
+      "text": "Field binding should be greedy, where a field applies to all subsequent terms until another field is encountered."
+    },
+    {
+      "id": "O04",
+      "text": "LCC classification codes should be normalized to zero-padded sortable format when possible."
+    },
+    {
+      "id": "O05",
+      "text": "Boolean operators like \"OR\" should be preserved between fielded clauses."
+    },
+    {
+      "id": "O06",
+      "text": "Multi-word field values should be properly grouped to maintain search intent."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_user_query_obligations": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_user_query_O01_O02": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_user_query_O03": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_user_query_O04": "O04",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_user_query_O05": "O05",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_user_query_O06": "O06",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_process_user_query_comprehensive": "O02"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-9bdfd29fac883e77dcbc4208cab28c06fd963ab2-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/add_book/tests/test_add_book.py",
+    "openlibrary/catalog/add_book/tests/test_load_book.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 15363,
+    "completion_tokens": 2484,
+    "total_tokens": 17847
+  }
+}

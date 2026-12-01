@@ -1,0 +1,25 @@
+diff --git a/lib/ansible/utils/vars.py b/lib/ansible/utils/vars.py
+--- a/lib/ansible/utils/vars.py
++++ b/lib/ansible/utils/vars.py
+@@ -88,6 +88,8 @@
+     else:
+         # HASH_BEHAVIOUR == 'replace'
+         _validate_mutable_mappings(a, b)
++        if hasattr(b, 'items') and not isinstance(b, dict):
++            b = dict(b)
+         result = a | b
+         return result
+ 
+
+diff --git a/lib/ansible/utils/display.py b/lib/ansible/utils/display.py
+--- a/lib/ansible/utils/display.py
++++ b/lib/ansible/utils/display.py
+@@ -426,6 +426,8 @@
+             logger.log(lvl, msg2)
+ 
+     def v(self, msg: str, host: str | None = None) -> None:
++        if host is not None and not isinstance(host, str):
++            host = str(host)
+         return self.verbose(msg, host=host, caplevel=0)
+ 
+     def vv(self, msg: str, host: str | None = None) -> None:

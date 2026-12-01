@@ -1,0 +1,1 @@
+{"context": {"source_files": ["seaborn/_core/scales.py", "seaborn/_core/plot.py"], "style_test_file": "tests/_core/test_scales.py"}, "symbol_locations": ["Nominal: seaborn/_core/scales.py:138", "_finalize_figure: seaborn/_core/plot.py:1628"]}

@@ -1,0 +1,12 @@
+{
+ "probe_mr1_disable_similar": {
+  "qwen-plus": {
+   "explicit": true,
+   "reason": "The change request explicitly states 'Setting `min-similarity-lines` to `0` should disable the duplicate code check.' It further clarifies that the current behavior (raising many errors) is incorrect and that the desired behavior is disabling the check \u2014 i.e., no R0801 messages should be emitted. The precondition and assertion in the claimed relation directly follow from this explicit requirement: if the check is disabled, then R0801 messages must drop from \u22651 to 0 under the specified configuration change, which is unambiguously mandated by the verbatim statement."
+  },
+  "glm-5.1": {
+   "explicit": true,
+   "reason": "The change request explicitly states that setting `min-similarity-lines` to `0` should 'disable the duplicate code check'. Disabling the check unambiguously requires that no duplicate code errors (R0801) are reported, which directly matches the assertion that the number of R0801 messages equals zero in the follow-up execution."
+  }
+ }
+}

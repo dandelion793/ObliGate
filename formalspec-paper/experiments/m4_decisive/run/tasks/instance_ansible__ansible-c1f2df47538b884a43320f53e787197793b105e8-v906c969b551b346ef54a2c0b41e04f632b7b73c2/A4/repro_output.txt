@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+configfile: tox.ini
+plugins: mock-3.14.1, anyio-4.10.0, forked-1.6.0, rerunfailures-15.1, xdist-3.8.0
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+______ ERROR collecting test/units/modules/network/f5/test_obligate_m4.py ______
+test/units/modules/network/f5/test_obligate_m4.py:61: in <module>
+    class TestObligations(unittest.TestCase):
+                          ^^^^^^^^
+E   NameError: name 'unittest' is not defined
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/_pytest/config/__init__.py:1474
+  /usr/local/lib/python3.11/site-packages/_pytest/config/__init__.py:1474: PytestConfigWarning: Unknown config option: cache_dir
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR test/units/modules/network/f5/test_obligate_m4.py - NameError: name 'un...
+========================= 1 warning, 1 error in 0.07s ==========================

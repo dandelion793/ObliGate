@@ -1,0 +1,548 @@
+  [docker-runner] repo=ansible/ansible  tests=8  xvfb=False
+  [docker-runner] running before_repo_set_cmd...
+  [docker-runner] running test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_correctly_parse_password_salt_and_ident_from_example_content
+    outcome=failed  cov_files=61
+  [docker-runner] running test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_handle_content_with_only_ident_marker
+    outcome=failed  cov_files=61
+  [docker-runner] running test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_handle_content_with_salt_and_ident_in_reverse_order
+    outcome=failed  cov_files=61
+  [docker-runner] running test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_report_empty_password_with_no_salt_and_no_ident_for_empty_content
+    outcome=failed  cov_files=61
+  [docker-runner] running test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_return_none_for_ident_when_ident_marker_is_omitted
+    outcome=failed  cov_files=61
+  [docker-runner] running test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_return_none_for_salt_when_salt_marker_is_omitted
+    outcome=failed  cov_files=61
+  [docker-runner] running test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_use_literal_slug_salt_equals_and_ident_equals_in_fixed_order
+    outcome=failed  cov_files=61
+  [docker-runner] running test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_yield_three_values_in_order_password_salt_and_ident
+    outcome=failed  cov_files=61
+  [docker-runner] summary written  cov_files=61
+  [docker-runner] building import index...
+  [docker-runner] import index: 2053 files
+{
+  "full_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/trace_graph.full.json",
+  "hierarchical_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/trace_graph.hierarchical.json",
+  "node_count": 587,
+  "edge_count": 5150,
+  "hierarchical_node_count": 653,
+  "hierarchical_edge_count": 694
+}
+{
+  "output": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/file_ranking_stage1.json",
+  "total_covered_files": 57,
+  "top_k": 20,
+  "has_passing_coverage": false,
+  "top_files": [
+    {
+      "rank": 1,
+      "file": "lib/ansible/plugins/lookup/password.py",
+      "composite_score": 0.34,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 1.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 1.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 2,
+      "file": "hacking/report.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      }
+    },
+    {
+      "rank": 3,
+      "file": "lib/ansible/utils/encrypt.py",
+      "composite_score": 0.1253,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2373,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 4,
+      "file": "lib/ansible/module_utils/distro/_distro.py",
+      "composite_score": 0.1083,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1368,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 5,
+      "file": "lib/ansible/config/manager.py",
+      "composite_score": 0.1069,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1288,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 6,
+      "file": "lib/ansible/utils/singleton.py",
+      "composite_score": 0.0997,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0864,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 7,
+      "file": "lib/ansible/parsing/splitter.py",
+      "composite_score": 0.098,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0764,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 8,
+      "file": "lib/ansible/utils/display.py",
+      "composite_score": 0.0944,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0552,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 9,
+      "file": "lib/ansible/parsing/yaml/objects.py",
+      "composite_score": 0.0926,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.045,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 10,
+      "file": "lib/ansible/constants.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 11,
+      "file": "lib/ansible/module_utils/compat/selinux.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 12,
+      "file": "lib/ansible/module_utils/errors.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 13,
+      "file": "lib/ansible/module_utils/parsing/convert_bool.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 14,
+      "file": "lib/ansible/module_utils/pycompat24.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 15,
+      "file": "lib/ansible/parsing/quoting.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 16,
+      "file": "lib/ansible/utils/color.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 17,
+      "file": "lib/ansible/utils/fqcn.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 18,
+      "file": "lib/ansible/utils/path.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 19,
+      "file": "lib/ansible/utils/py3compat.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 20,
+      "file": "lib/ansible/utils/unsafe_proxy.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    }
+  ]
+}
+[localize] Extracting formal spec via LLM...
+  change_type:        R2
+  summary:            The _parse_content function fails to correctly extract salt and ident from stored password content w
+  affected_functions: ['_parse_content']
+  new_parameters:     []
+  semantic_keywords:  ['salt', 'ident', 'encryption identifier', 'password file', 'lookup']
+
+[Layer 1] Computing traceback scores...
+  [P2] fused call_depth_from_test for 1 files
+  [P0.2] loaded Stage1 signals for 57 files
+  [P1.1] SpecMatch re-scoring with 6 semantic tokens
+  [P1.1]  0.500  hacking/report.py
+  [P1.1]  0.358  lib/ansible/plugins/lookup/password.py
+  [P1.1]  0.358  lib/ansible/plugins/lookup/__init__.py
+  [P1.1]  0.300  lib/ansible/utils/encrypt.py
+  [P1.1]  0.300  lib/ansible/module_utils/distro/_distro.py
+  0.450  lib/ansible/plugins/lookup/password.py
+
+[Layer 2] Content search in repo source (graph files)...
+  0.900  lib/ansible/plugins/lookup/password.py
+  0.600  lib/ansible/module_utils/distro/_distro.py
+  0.500  lib/ansible/module_utils/basic.py
+  0.500  lib/ansible/errors/__init__.py
+  0.400  lib/ansible/utils/encrypt.py
+
+[Layer 2b] Repo-wide path-keyword search...
+  0.420  lib/ansible/plugins/lookup/csvfile.py
+  0.420  lib/ansible/plugins/lookup/file.py
+  0.420  lib/ansible/plugins/lookup/ini.py
+  0.420  lib/ansible/plugins/lookup/unvault.py
+  0.258  hacking/azp/incidental.py
+
+[Layer 2c] Symbol-based file search (git grep)...
+  (no new files found via symbol search)
+  [weights] change_type=R2  tb=0.28 content=0.42 path=0.10 sym=0.20 caller=0.00
+
+[Layer 3] Import-graph expansion...
+  +0.550  lib/ansible/utils/encrypt.py
+  +0.550  lib/ansible/parsing/splitter.py
+  +0.550  lib/ansible/module_utils/six/__init__.py
+  +0.550  lib/ansible/errors/__init__.py
+  +0.550  lib/ansible/module_utils/_text.py
+
+=================================================================
+TOP 20 FILES
+=================================================================
+   1. [0.478]  lib/ansible/plugins/lookup/password.py
+       tb=0.450  content=0.900  expand=0.000  penalty=1.00
+   2. [0.302]  lib/ansible/utils/encrypt.py
+       tb=0.000  content=0.400  expand=0.550  penalty=1.00
+   3. [0.257]  lib/ansible/errors/__init__.py
+       tb=0.000  content=0.500  expand=0.550  penalty=0.65
+   4. [0.233]  lib/ansible/parsing/splitter.py
+       tb=0.000  content=0.200  expand=0.550  penalty=1.00
+   5. [0.233]  lib/ansible/utils/path.py
+       tb=0.000  content=0.200  expand=0.550  penalty=1.00
+   6. [0.198]  lib/ansible/parsing/yaml/objects.py
+       tb=0.000  content=0.100  expand=0.550  penalty=1.00
+   7. [0.198]  lib/ansible/utils/display.py
+       tb=0.000  content=0.100  expand=0.550  penalty=1.00
+   8. [0.191]  lib/ansible/module_utils/six/__init__.py
+       tb=0.000  content=0.400  expand=0.550  penalty=0.42
+   9. [0.183]  lib/ansible/utils/color.py
+       tb=0.000  content=0.200  expand=0.302  penalty=1.00
+  10. [0.179]  lib/ansible/errors/yaml_strings.py
+       tb=0.000  content=0.200  expand=0.550  penalty=1.00
+  11. [0.174]  lib/ansible/plugins/lookup/__init__.py
+       tb=0.000  content=0.100  expand=0.550  penalty=0.65
+  12. [0.169]  lib/ansible/module_utils/distro/_distro.py
+       tb=0.000  content=0.600  expand=0.000  penalty=0.65
+  13. [0.164]  lib/ansible/parsing/quoting.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+  14. [0.157]  lib/ansible/config/manager.py
+       tb=0.000  content=0.300  expand=0.000  penalty=1.00
+  15. [0.155]  lib/ansible/module_utils/common/yaml.py
+       tb=0.000  content=0.200  expand=0.550  penalty=0.65
+  16. [0.149]  lib/ansible/utils/unsafe_proxy.py
+       tb=0.000  content=0.100  expand=0.302  penalty=1.00
+  17. [0.145]  lib/ansible/module_utils/parsing/convert_bool.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+  18. [0.118]  lib/ansible/module_utils/common/text/converters.py
+       tb=0.000  content=0.100  expand=0.302  penalty=0.65
+  19. [0.115]  lib/ansible/utils/singleton.py
+       tb=0.000  content=0.000  expand=0.302  penalty=1.00
+  20. [0.110]  lib/ansible/utils/__init__.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+
+======================================================================
+INSTANCE: 95d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+  GT files (0): []
+  Fail-to-pass tests: 8
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=518, filtered=309):
+  100%  lib/ansible/errors/__init__.py::AnsibleAction.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionFail.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionSkip.__init__
+  100%  lib/ansible/parsing/yaml/objects.py::AnsibleBaseYAMLObject._get_ansible_position
+  100%  lib/ansible/parsing/yaml/objects.py::AnsibleBaseYAMLObject._set_ansible_position
+
+[LAYER 1] Building patch contract from requirements + interface...
+  Change type: R2
+  Intent: Fix _parse_content to correctly extract password, salt, and ident from stored co
+  Root files: ['lib/ansible/plugins/lookup/password.py']
+  Target edits (1):
+    • lib/ansible/plugins/lookup/password.py::_parse_content  [modify]
+      Modify _parse_content to parse password, salt, and ident from content using 'salt=' and 'i
+  Parameters (0): []
+  Consistency rules (4):
+    • The output of _parse_content must always be a 3-tuple (str, Optional[str], Optional[str]).
+    • The parsing order must be strictly: password (leading prefix), then 'salt=' marker, then '
+    • Any whitespace surrounding password, salt, or ident values must be stripped before return.
+    • Missing 'salt=' or 'ident=' must never raise an exception and must yield None for that fie
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 4 candidate verifiers — validating...
+  [SPEC-VERIFIER] ✓ verify_1 discriminates
+  [SPEC-VERIFIER] ✗ verify_2 discarded (passes on base)
+  [SPEC-VERIFIER] ✓ verify_3 discriminates
+  [SPEC-VERIFIER] ✗ verify_4 discarded (passes on base)
+  2/4 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2-plan] _parse_content: type=modify_logic anchor='password = content'
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/plugins/lookup/password.py'] failed=[]
+  Proposal 1: files_patched=['lib/ansible/plugins/lookup/password.py'] failed=[]
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (5/5 checks)  struct=1.00(2) issues=[none]
+  Proposal 1: score=1.000 (5/5 checks)  struct=1.00(2) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=29/34  sv=1/2
+    [fail] test_parse_content_should_handle_content_with_only_ident_marker
+      ============================= test session starts ==============================
+      platform linux -- Python 3.9.5, pytest-7.2.2, pluggy-1.0.0
+      rootdir: /app
+      plugins: forked-1.6.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+      collected 1 item
+      
+      test/units/plugins/lookup/test_password.py .                             [100%]
+      
+      ============================== 1 passed in 0.17s ===============================
+      PASS:test/units/plugins/lookup/test_password.py::TestWritePasswordFile::test_content_written
+  Proposal 1: apply=OK  FTP=29/34  sv=1/2
+    [fail] test_parse_content_should_handle_content_with_only_ident_marker
+      ============================= test session starts ==============================
+      platform linux -- Python 3.9.5, pytest-7.2.2, pluggy-1.0.0
+      rootdir: /app
+      plugins: forked-1.6.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+      collected 1 item
+      
+      test/units/plugins/lookup/test_password.py .                             [100%]
+      
+      ============================== 1 passed in 0.13s ===============================
+      PASS:test/units/plugins/lookup/test_password.py::TestWritePasswordFile::test_content_written
+
+[DEBUG ROUND 1/2] Best so far: FTP=29/34. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/basic/test_leakfree_repro.py::test_parse_co
+    [debug] variant 0: files_patched=1 failed=0
+    [debug] variant 1: files_patched=1 failed=0
+  Debug variant debug_0: apply=OK  FTP=30/34  spec=0.800
+  Debug variant debug_1: apply=OK  FTP=29/34  spec=0.800
+  After debug round 1: best FTP=29/34
+
+[DEBUG ROUND 2/2] Best so far: FTP=29/34. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/basic/test_leakfree_repro.py::test_parse_co
+  Spec issues to fix: ["Target function '_parse_content' not modified"]
+    [debug] variant 0: files_patched=1 failed=0
+    [debug] variant 1: files_patched=1 failed=0
+  Debug variant debug_0: apply=OK  FTP=30/34  spec=0.800
+  Debug variant debug_1: apply=OK  FTP=30/34  spec=0.800
+  After debug round 2: best FTP=29/34
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: R2 change, 1 target edits, 0 params, 4 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v3): FTP=29/34 spec=0.800 struct=1.000 min=0.500 combined=0.849
+  Resolved: NO ✗
+  Elapsed: 325.3s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/full/instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+======================================================================
+

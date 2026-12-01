@@ -1,0 +1,275 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: Effectiveness Across Collections}
+\label{sec:rq1}
+
+\begin{table*}[t]
+\caption{Selection accuracy on the four collections (expected probability of selecting a correct candidate). Random = mean $k/4$. Development collections were used to design \ov{}; independent collections were run once with the frozen method. Lift column: paired task bootstrap 95\% CI. Conclusion: for development collections, whether the CI excludes zero; for independent collections, the pre-registered verdicts (\emph{consistent} = positive mean, CI includes zero). $^\ddagger$TestGRAD (our reimplementation) on the \VfreshTGN{} tasks it completed within budget; on these tasks $F(E_\text{union},J)$ is \VfreshFEuCommon{} (random \VfreshRandCommon), paired difference \VfreshHTwoDiff{} \VfreshHTwoDiffCI.}
+\label{tab:rq1}
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrccccccccl@{}}
+\toprule
+Collection & Role & Tasks & Random & $J$ & $E_\text{generic}$ & $F(E_\text{generic},J)$ & $E_\text{union}$ & $F(E_\text{union},J)$ & TestGRAD & $F(E_\text{union},J)-$Random & Conclusion (frozen rule) \\
+\midrule
+\TableRQOneRows
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Table~\ref{tab:rq1} reports the six selectors on all collections. The comparison across collections is observational: the collections differ in benchmark, agents, composition, and requirement input at once.
+On \emph{Pro}, the frozen selector reaches \ProFEu{} against \ProRand{}, a lift of \ProDFEuRand{} \ProDFEuRandCI{}, and our TestGRAD reimplementation stays near chance (\ProTG{}).
+On \emph{Verified dev}, the lift is \VdevDFEuRand{} \VdevDFEuRandCI{}.
+Both are development collections, and Pro in particular shaped the diff-targeted probe set.
+
+On the independent collections the gain shrinks.
+On \emph{Verified fresh}, H1 is \VfreshHOneVerdict{}: the lift is \VfreshDFEuRand{} \VfreshDFEuRandCI{}, and H2 against TestGRAD is \VfreshHTwoVerdict{}.
+On \emph{DeepSWE}, all three hypotheses are \DsweHOneVerdict{}: the lift is \DsweDFEuRand{} \DsweDFEuRandCI{}, and the gain over review alone is \DsweDFEuJ{} \DsweDFEuJCI{}.
+Normalized lift tells the same story on a common scale: \ProNLFEu{} on Pro and \VdevNLFEu{} on Verified dev, against \VfreshNLFEu{} and \DsweNLFEu{} on the independent collections.
+
+The components behave differently from the fused selector, which points to where the variation comes from (post hoc, not pre-registered).
+Probe evidence alone, $E_\text{union}$, has a positive mean lift on all four collections: \ProDEuRand{} \ProDEuRandCI{} on Pro, \VdevDEuRand{} and \VfreshDEuRand{} on the Verified collections (intervals include zero), and \DsweDEuRand{} \DsweDEuRandCI{} on DeepSWE.
+Review alone is not: it is \ProDJRand{} on Pro but \VfreshDJRand{} \VfreshDJRandCI{} on Verified fresh.
+Fusion follows the review.
+Adding $J$ to $E_\text{union}$ changes accuracy by \ProDFEuEu{} \ProDFEuEuCI{} on Pro, where $J$ is informative, and by \VfreshDFEuEu{} on Verified fresh and \DsweDFEuEu{} on DeepSWE, where it is weak; choosing $E_\text{union}$ after seeing this would repeat the selection that produced the development gain.
+
+\begin{table}[t]
+\caption{End-to-end cost per task on Verified fresh, the only collection with cost logs for both selectors (\ov{} on all \VfreshN{} tasks and on the \CostOGCN{} tasks TestGRAD completed; TestGRAD on those \CostTGN{}). On the common tasks, \ov{}'s requirement, checker, and review tokens are apportioned from logged run totals by call count. \ov{} executes a median of \ColVfreshProbesSet{} probes per container run.}
+\label{tab:cost}
+\small\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \ov{} (\VfreshN) & \ov{} (\CostOGCN) & TestGRAD (\CostTGN) \\
+\midrule
+Probe / test generation, prompt tokens & \CostOGProbePrompt & \CostOGCProbePrompt & \CostTGPrompt \\
+Total LLM tokens (prompt / completion) & \CostOGTotalPrompt\,/\,\CostOGTotalCompl & \CostOGCPrompt\,/\,\CostOGCCompl & \CostTGPrompt\,/\,\CostTGCompl \\
+\quad of which requirement list (prompt) & \CostOGLedgerPrompt & -- & -- \\
+\quad of which checker (prompt) & \CostOGCheckerPrompt & -- & -- \\
+\quad of which review (prompt) & \CostOGReviewPrompt & -- & -- \\
+Dollar cost & \CostOGUsd & \CostOGCUsd & \CostTGUsd \\
+Executions (container / test runs) & \CostOGRuns & \CostOGCRuns & \CostTGRuns \\
+Wall clock (s) & \multicolumn{2}{c}{not instrumented} & \CostTGWall \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:cost} compares cost under one accounting, covering every LLM call, including requirement generation, checker, review, and retries.
+End to end on the \CostOGCN{} tasks both completed, \ov{} costs about \CostRatio{} times less than our TestGRAD reimplementation; its mean over all \VfreshN{} tasks is nearly the same.
+Comparing probe generation alone with all of TestGRAD would overstate the difference, and half of \ov{}'s prompt tokens go to the generated requirement list.
+
+\finding{1}{A selector significantly better than random on its development collection is not significantly better on either independent collection (\VfreshDFEuRand{}, \DsweDFEuRand{}). Post hoc, probe evidence alone has a positive mean lift everywhere, and fusion with the review follows the review's quality.}
+
+\subsection{RQ2: Where Evidence Is Lost}
+\label{sec:rq2}
+
+On Verified dev we traced which changed lines each probe executes on each candidate (instrumented and plain outputs agree on $\ge$\FAInstrAgree{} of pairs).
+For the generic set, \FAGenValidPct{} of \FAGenAll{} probes run validly on the base commit; of these, \FAGenRReach{} execute a line changed by some candidate; of those, only \FAGenRDiff{} produce outputs that differ between candidates.
+Once outputs differ, the checker almost always issues a verdict (\FAGenRJudge{}) and the verdict is helpful, i.e., rejects incorrect more than correct candidates as judged by the benchmark labels, in \FAGenHelpShare{} of cases. We call this the \emph{helpful-verdict rate}; it measures agreement with the benchmark's tests, not the checker's semantic accuracy, since a verdict faithful to the issue is unhelpful wherever the issue and the tests diverge (Figure~\ref{fig:case}).
+The diff-targeted set reaches more (\FADiffRReach{}; task-level difference \FAdeltaReach{} \FAdeltaReachCI{}) and differs more often given reach (\FADiffRDiff{}; \FAdeltaDiff{} \FAdeltaDiffCI{}), at a lower helpful-verdict rate (\FADiffHelpShare{}).
+Of all generic probes, \FAGenAbsInvalid{} are invalid, \FAGenAbsUnreached{} never execute a changed line, \FAGenAbsReachNoDiff{} reach it without a difference, and \FAGenAbsReachDiff{} reach it and differ.
+
+\begin{table}[t]
+\caption{Evidence funnel on all collections, both probe sets pooled. Raised: share of probes raising on the base commit. Varying: share of probes whose outputs differ across candidates. Informative: separating verdicts per task. Helpful: helpful-verdict rate, the share of separating verdicts rejecting incorrect candidates more than correct ones (by benchmark labels).}
+\label{tab:funnel}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Collection & Probes & Raised & Varying & Inform. & Tasks w/ ev. & Helpful \\
+\midrule
+\TableFunnelRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:funnel} extends the funnel to all collections without line tracing.
+The collections differ most in how often probes vary at all: \ProFunVary{} and \DsweFunVary{} of probes on Pro and DeepSWE, against \VdevFunVary{} and \VfreshFunVary{} on the Verified collections, which leaves \VdevFunInfPerTask{} and \VfreshFunInfPerTask{} separating verdicts per Verified task against \ProFunInfPerTask{} on Pro.
+Part of this gap is mechanical: on Pro and DeepSWE probes run on up to 22 candidates, on Verified on four; the line-level funnel above has no such confound.
+Verdict quality differs too: on Verified fresh only \VfreshFunHelp{} of separating verdicts are helpful. To separate reliability from the structure of the outputs, we compare each verdict with every random verdict that accepts the same number of output classes of the same partition (enumerated exactly). Pooled over verdicts, the helpful-verdict rate on Verified fresh shows no statistically detectable advantage over this baseline (\ChanceVfreshExcess{} pp \ChanceVfreshExcessCI{}), whereas on the other three collections it exceeds it by \ChanceProExcess{} \ChanceProExcessCI{} (Pro) to \ChanceDsweExcess{} pp (DeepSWE). The Verified fresh null is driven by a few tasks with many unhelpful verdicts: averaged per task, the excess is \OSixHelpVfresh{} \OSixHelpVfreshCI{} pp.
+To see why verdicts go wrong, two LLMs classified \AttrN{} wrong checker decisions without seeing labels.
+Where they agreed (\AttrAgreed{} cases), \AttrConflictPct{} were issue--test gaps, in which both models, reading only the issue, judge an output to be allowed that the hidden tests reject; only \AttrInterpPct{} were misreadings of the issue.
+Agreement was low ($\kappa=\AttrKappa$), below our plan's threshold, so this classification is descriptive only.
+
+\finding{2}{Evidence is lost at every stage: most probes never reach the changed code, and most that reach it expose no difference. Collections differ several-fold in how often probes vary. Per task, verdicts beat partition-matched chance on all collections (verdict-weighted, not detectably on fresh Verified); wrong verdicts often reflect issue--test gaps (descriptive).}
+
+\subsection{RQ3: Candidate Composition}
+\label{sec:rq3}
+
+Pro subsets contain one correct candidate, whereas the median Verified fresh task has three of four.
+Random accuracy and the room for gain therefore differ across collections before any evidence is considered.
+To isolate composition, we use a controlled design and recompose pools within the \CompProN{} Pro tasks whose balanced pool has at least three candidates of each label: for each $k\in\{1,2,3\}$ we draw 60 four-candidate pools with balanced candidate usage, holding fixed everything except which candidates are in the pool (probes, executions, verdicts, and $J$); $E$ and the ranks are recomputed per pool.
+Because the diff-targeted probes were generated from all candidates, this estimates the effect of composition with the evidence held fixed, not of re-running the pipeline.
+
+\begin{table}[t]
+\caption{Composition and lift of $F(E_\text{union},J)$. Pro: same-task recomposition (\CompProN{} tasks). Verified: tasks stratified by their natural $k$ (number of tasks in parentheses).}
+\label{tab:composition}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Pro recomposition} & Verified dev & Verified fresh \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}
+$k$ & Acc & Lift & Norm.\ lift & Lift & Lift \\
+\midrule
+1 & \CompProAccOne & \CompProLiftOne & \CompProNormLiftOne & \CompVdevLiftOne{} (\CompVdevNOne) & \CompVfreshLiftOne{} (\CompVfreshNOne) \\
+2 & \CompProAccTwo & \CompProLiftTwo & \CompProNormLiftTwo & \CompVdevLiftTwo{} (\CompVdevNTwo) & \CompVfreshLiftTwo{} (\CompVfreshNTwo) \\
+3 & \CompProAccThree & \CompProLiftThree & \CompProNormLiftThree & \CompVdevLiftThree{} (\CompVdevNThree) & \CompVfreshLiftThree{} (\CompVfreshNThree) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:composition} shows the result.
+On the same tasks with the same evidence, the lift at 1+3 exceeds the lift at 3+1 by \CompProDiff{} \ci{\CompProDiffLo}{\CompProDiffHi}, positive on \CompProPos{} of \CompProN{} tasks, and every component selector points the same way ($E_\text{union}$ \CompProDiffEU{}, $F(E_\text{generic},J)$ \CompProDiffFG{}, $J$ \CompProDiffJ{}).
+Normalized lift moves in the opposite direction, from \CompProNormLiftOne{} to \CompProNormLiftThree{}.
+Part of the fall in absolute lift is arithmetic: lift is bounded by the headroom $1-k/4$ (0.75 at $k=1$, 0.25 at $k=3$), so it shrinks with $k$ even if the ranking were unchanged.
+Normalized lift removes this bound, and it rises, consistent with a ranking that does not degrade with more correct candidates.
+On Verified, lift turns negative when correct candidates are the majority (\CompVdevLiftThree{} on Verified dev at $k=3$, normalized \CompVdevNormLiftThree{}).
+This is not a ceiling effect, since a negative normalized lift means the selector picks the lone incorrect candidate more often than random would; and because the Verified strata are different tasks, the comparison is observational and does not isolate composition.
+
+A reweighting estimate attributes only part of the gap between collections to composition.
+Reweighting Pro's per-$k$ lift to the $k$-mix of Verified dev predicts \ReweightVdevPred{} against an observed \ReweightVdevObs{}; for Verified fresh it predicts \ReweightVfreshPred{} against \ReweightVfreshObs{}.
+Reweighting thus accounts for \ReweightVdevShare{} and \ReweightVfreshShare{} of the gap. This is conditional on Pro's per-$k$ lift holding on Verified tasks, not a causal decomposition; the gap is measured from the 1+3 lift on the \CompProN{} recomposed tasks.
+Label-free pool features (patch size, code similarity, behavioral diversity, share of varying probes) do not close it either: matched on them, the lift on Verified fresh remains \MatchVfresh{} \MatchVfreshCI{} below matched Pro tasks.
+One measurable difference is the review: $J$'s within-task AUC for flagging the lone incorrect candidate at $k=3$ is \HNJAUCVdev{} and \HNJAUCVfresh{} on Verified, against \HNJAUCPro{} on Pro.
+
+Composition changes the margins between selectors without robustly reversing their order: across \CompNSel{} selectors on the same tasks, Kendall's $\tau_b$ between the rankings at $k=1$ and $k=3$ is \CompTauOneThree{}, no pair reverses robustly (\CompRobustRev{}), and choosing a selector at one $k$ and using it at another costs at most \CompCVRegretMax{} pp under cross-validation.
+
+\finding{3}{With the evidence fixed on the same tasks, absolute lift is \CompProDiff{} higher with one correct candidate than with three, while normalized lift rises from \CompProNormLiftOne{} to \CompProNormLiftThree{}, consistent with fewer opportunities rather than a weaker ranking. Composition accounts for only \ReweightVfreshShare--\ReweightVdevShare{} of the Pro--Verified gap; the remainder coincides with a review that does not separate the incorrect candidate on Verified.}
+
+\subsection{RQ4: Evidence Utility}
+\label{sec:rq4}
+
+On Verified dev, diff-targeted probes reached and separated more candidates than generic ones (\S\ref{sec:rq2}) at a lower helpful-verdict rate, and raised accuracy only modestly ($F(E_\text{generic},J)$ \VdevFEg{}, $F(E_\text{union},J)$ \VdevFEu{}).
+A second attempt, execution-feedback counterexample search (EFCS), revised probe inputs using the observed outputs.
+On 20 tasks, feedback-guided revision (B2) produced differing outputs on \EfcsBTwoDiffRate{} of its valid probes against \EfcsBOneDiffRate{} for budget-matched diff-targeted probes (B1), yet adding either arm's evidence lowered accuracy from \EfcsBaseAcc{} to \EfcsBTwoAcc{} (B2) and \EfcsBOneAcc{} (B1).
+To explain this, we use the identity $\Delta\mathrm{Acc} = P(\text{wrong}\to\text{correct}) - P(\text{correct}\to\text{wrong})$ and decompose added evidence by its effect. With ties, accuracy is the expected accuracy under uniform tie-breaking, and a verdict's effect is the change in this expectation; we say it changes the selection (a flip) if it changes the set of candidates tied for first, which can raise or lower expected accuracy without a full top-1 reversal.
+
+\begin{table*}[t]
+\caption{Utility of added elimination evidence. Each added separating verdict is classified as a correct elimination (rejects only incorrect candidates), a false elimination (rejects only correct ones), or mixed. ``Flips, effect'': number of verdicts of that type that, added alone, change the selection, and the mean accuracy effect per verdict of that type, averaged over all verdicts of the type (those that change nothing count as zero).}
+\label{tab:utility}
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Added evidence & Base Acc & Correct / false / mixed & Correct elim.: flips, effect & False elim.: flips, effect & Acc with all & Acc without false \\
+\midrule
+\TableEvidenceUtilityRows
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_impact}
+\caption{Decision impact of added separating verdicts, each added alone. Most change nothing; among those that do, false eliminations dominate once the base selection is good (EFCS).}
+\Description{Stacked horizontal bars for three settings: diff-targeted probes, EFCS B1, EFCS B2. Each bar splits added verdicts into fixes a wrong selection, breaks a correct selection, mixed flip, and no change. No change is the largest share in every setting.}
+\label{fig:impact}
+\end{figure}
+
+Table~\ref{tab:utility} and Figure~\ref{fig:impact} show an asymmetry.
+Most added verdicts change nothing.
+When the base evidence already selects well, correct eliminations are redundant because they hit candidates that are already ranked low, whereas false eliminations remove the selected correct candidate.
+Every selection-changing false elimination in EFCS B1 removed a correct leader (\DCFalseLeaderCorrectBOne{}), with a mean effect of \DCFalseEffectBOne{}; conversely, \DCCorrectLeaderWrongA{} of selection-changing correct eliminations from the diff-targeted set removed a wrong leader (mean effect \DCCorrectEffectA{}).
+Requiring corroboration does not help (\DCPolicyMTwoBOne{} on B1 against \DCPolicyMOneBOne{} without added evidence; \DCFalseCorrobBOne{} of \DCFalseCritBOne{} selection-changing false eliminations were corroborated).
+Checker errors are correlated, but mildly: at a fixed per-task error count, pairs of verdicts that share a rejected patch, an output partition, changed lines, or a failure signature are both wrong \ErrRatioLo--\ErrRatioHi{} times as often as chance.
+
+\paragraph{A case: more evidence, wrong choice.}
+Figure~\ref{fig:case} shows in full one of the \CaseNCritBOne{} false eliminations of EFCS B1 that lowered accuracy (of the 6 that changed the selection), on Django ticket 14534 (Verified dev).
+The issue asks that \texttt{BoundWidget.id\_for\_label} return the \texttt{id} stored in the widget's attributes instead of rebuilding it from the name and index, and is silent on what to return when no \texttt{id} is set.
+The requirement list that \ov{} generated from the issue filled this gap with backward compatibility: keep returning \texttt{id\_<name>\_<index>}.
+The pool has \CaseNCorrect{} correct candidates and one incorrect one.
+Before EFCS, the frozen evidence penalized the incorrect candidate slightly more ($E={}$\CaseEWrongBefore{} against \CaseECorrectBefore{}), the review strongly preferred it ($J=\CaseJWrong$ against \CaseJCorrectLo--\CaseJCorrectHi), and fusion selected a correct candidate.
+An EFCS probe then called \texttt{id\_for\_label} on a widget without an \texttt{id}.
+All correct candidates returned \texttt{\CaseOutCorrect}; the incorrect one returned the old format, as the base commit does.
+The checker, following the generated requirement, accepted only the old format and rejected all correct candidates.
+That one verdict tied $E$ across the pool, so the ranking fell back on $J$ and selected the incorrect candidate.
+The generated requirement was inconsistent with the benchmark's tested behavior: the test asserts that \texttt{id\_for\_label} must be \texttt{None} when no \texttt{id} is set, as the reference fix \texttt{self.data['attrs'].get('id')} returns.
+The verdict was not a reasoning slip; it was faithful to a requirement that the issue did not state.
+It was also not isolated: in total \CaseNUnitsBOne{} B1 probes and \CaseNUnitsBTwo{} B2 probes on this task, this one included, produced the same flip, so ``corroboration'' by several probes repeated the same misreading.
+The case combines the mechanisms of RQ2--RQ4: a difference exposed exactly where the issue is silent, a judgment grounded in a gap-filling requirement, a review that favored the incorrect candidate, and a correct leader with no margin to absorb one false elimination.
+
+\begin{figure}[t]
+\begin{tcolorbox}[colback=gray!5,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt,fontupper=\scriptsize]
+\textbf{Issue (excerpt).} \emph{BoundWidget.id\_for\_label ignores id set by ChoiceWidget.options} \dots\ ``By changing the code \dots\ to \texttt{return self.data['attrs']['id']} that function behaves as expected.''\\[2pt]
+\textbf{Generated requirement.} ``\dots\ should preserve the existing behavior of returning \texttt{'id\_\%s\_\%s' \% (self.data['name'], self.data['index'])} when \texttt{self.data['attrs']} does not contain an \texttt{'id'} key.''\\[2pt]
+\textbf{EFCS probe.} \texttt{BoundWidget(CheckboxSelectMultiple(), \{'name': 'test\_field', 'index': 0, 'attrs': \{\}, \dots\}, None).id\_for\_label}\\[2pt]
+\textbf{Outputs.} \CaseNCorrect{} correct candidates: \texttt{\CaseOutCorrect}; incorrect candidate and base commit: \texttt{\CaseOutWrong}.\\[2pt]
+\textbf{Checker.} Accepts \texttt{\CaseOutWrong} only $\Rightarrow$ rejects all correct candidates.\\[2pt]
+\textbf{Ranking.} $E$: correct \CaseECorrectBefore{}$\to$\CaseECorrectAfter, incorrect \CaseEWrongBefore{} (unchanged). $J$: correct \CaseJCorrectLo--\CaseJCorrectHi, incorrect \CaseJWrong. Fused score of the leader \CaseFLeadBefore{}$\to$\CaseFLeadAfter; of the incorrect candidate \CaseFWrongBefore{}$\to$\CaseFWrongAfter{} $\Rightarrow$ selection flips to the incorrect candidate.\\[2pt]
+\textbf{Benchmark test.} \texttt{assertEqual(fields[0].id\_for\_label, None)}.
+\end{tcolorbox}
+\caption{A selection-changing false elimination (Django 14534, EFCS B1), from the stored run records.}
+\Description{A boxed case record listing the issue excerpt, the generated requirement, the probe, the candidate outputs, the checker decision, the ranking before and after, and the benchmark test assertion.}
+\label{fig:case}
+\end{figure}
+
+\paragraph{Chance-adjusted utility of real verdicts.}
+We add each separating verdict alone to the review-only state and compare its effect on expected accuracy with the mean effect of all random verdicts that accept the same number of classes of the same output partition (exact enumeration; task bootstrap).
+On \ov{}'s probes the excess is \OTwoOGProEx{} \OTwoOGProExCI{} pp on Pro, \OTwoOGVdevEx{} \OTwoOGVdevExCI{} on Verified dev, \OTwoOGVfreshEx{} \OTwoOGVfreshExCI{} on Verified fresh, and \OTwoOGDsweEx{} \OTwoOGDsweExCI{} on DeepSWE; on tests from our TestGRAD reimplementation no interval excludes zero.
+On the same tasks, weighted per task, verdicts exceed chance helpfulness everywhere (\OSixHelpPro{}, \OSixHelpVdev{}, \OSixHelpVfresh{}, \OSixHelpDswe{} pp), so helpfulness above chance does not guarantee utility above chance (Pro, Verified dev). The two are related but not interchangeable: across tasks, Spearman's $\rho$ of excess helpfulness with the gain of fusion over review is \OFourLo{} to \OFourHi{}. Because they are on different scales we do not test their difference.
+Utility also depends on the state a verdict enters. Removing one verdict from the state with all evidence (leave-one-out) yields a lower excess than adding it to the review alone on all four collections (\OFiveLooPro{} to \OFiveLooVfresh{} pp; interval excludes zero on DeepSWE, \OFiveLooDsweCI{}), and on Verified dev the excess is \OSixVdevGood{} pp on tasks where the review alone beats random against \OSixVdevBad{} elsewhere (difference \OSixVdevDiff{} \OSixVdevDiffCI{}). On tests from our TestGRAD reimplementation the leave-one-out shift is mixed (\OFiveTGLo{} to \OFiveTGHi{} pp), so the state dependence is established on \ov{}'s evidence only.
+
+\paragraph{Counterfactual injection.}
+To see what governs this, we inject synthetic eliminations into real decision states.
+Let $q$ be the probability that an injected single-candidate rejection falls on an \emph{incorrect} candidate.
+$q$ is a simulation parameter, neither the checker's semantic accuracy nor the helpful-verdict rate of RQ2: a real verdict may reject several candidates. The simulation asks how the selector responds to eliminations of a given reliability, not how often a real checker errs.
+For a task with decision state $(E, J)$ on a four-candidate pool,
+for each $q \in \{0.3, 0.4, \ldots, 0.9\}$ we twice draw the kind of candidate hit (incorrect with probability $q$) and lower by one the $E$ of a candidate of that kind, chosen uniformly (\emph{random placement}) or, under \emph{leader placement}, the current fused leader if it is of that kind (drawn uniformly among tied leaders and recomputed after the first injection); we record the change in expected accuracy of $F(E,J)$, average over repetitions (200 per Verified task; 30 for each of 20 recomposed pools per $k$ on Pro) and over tasks, and take $q^*$ as the zero crossing of the mean curve by linear interpolation, with 2{,}000 task-bootstrap resamples for intervals.
+Values outside the grid are reported as bounds (``$<0.3$'', ``$>0.9$'') and never replaced by the grid edge.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_breakeven}
+\caption{Break-even reliability $q^*$ of an added elimination by pool composition, with task-bootstrap 95\% CIs. Hollow markers at 0.3: $q^*$ below the search grid. Dashed: the chance rate $(4-k)/4$ of hitting an incorrect candidate.}
+\Description{Two panels, random and leader placement. In each, break-even q* falls from left (one correct of four) to right (three correct of four) for Pro, Verified dev, and Verified fresh.}
+\label{fig:breakeven}
+\end{figure}
+
+\begin{table*}[t]
+\caption{Break-even $q^*$ of an added elimination (random / leader placement). Upper rows: two injections, simulated, with task-bootstrap 95\% CIs; bounds mark values outside the search grid. Lower rows: computed exactly for one and for two injections.}
+\label{tab:breakeven}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+& \multicolumn{2}{c}{$k=1$} & \multicolumn{2}{c}{$k=2$} & \multicolumn{2}{c}{$k=3$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Source & random & leader & random & leader & random & leader \\
+\midrule
+\TableBreakevenRows
+\midrule
+\multicolumn{7}{@{}l}{\emph{Exact}, one / two eliminations; one: $q^*=H/(B+H)$; chance rate 0.75 / 0.50 / 0.25} \\
+Pro recomposition & \OThreeProOneRand\,/\,\OSevenProOneRand & \OThreeProOneLead\,/\,\OSevenProOneLead & \OThreeProTwoRand\,/\,\OSevenProTwoRand & \OThreeProTwoLead\,/\,\OSevenProTwoLead & \OThreeProThreeRand\,/\,\OSevenProThreeRand & \OThreeProThreeLead\,/\,\OSevenProThreeLead \\
+Verified dev & \OThreeVdevOneRand\,/\,\OSevenVdevOneRand & \OThreeVdevOneLead\,/\,\OSevenVdevOneLead & \OThreeVdevTwoRand\,/\,\OSevenVdevTwoRand & \OThreeVdevTwoLead\,/\,\OSevenVdevTwoLead & \OThreeVdevThreeRand\,/\,\OSevenVdevThreeRand & \OThreeVdevThreeLead\,/\,\OSevenVdevThreeLead \\
+Verified fresh & \OThreeVfreshOneRand\,/\,\OSevenVfreshOneRand & \OThreeVfreshOneLead\,/\,\OSevenVfreshOneLead & \OThreeVfreshTwoRand\,/\,\OSevenVfreshTwoRand & \OThreeVfreshTwoLead\,/\,\OSevenVfreshTwoLead & \OThreeVfreshThreeRand\,/\,\OSevenVfreshThreeRand & \OThreeVfreshThreeLead\,/\,\OSevenVfreshThreeLead \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Figure~\ref{fig:breakeven} and Table~\ref{tab:breakeven} give the result for the three collections with decision states at all $k$.
+In all three, $q^*$ falls as correct candidates become more common; under random placement it tracks the chance rate $(4-k)/4$, e.g., \BEProOneRand{} at $k=1$ and \BEProThreeRand{} at $k=3$ on Pro.
+Much of this fall is arithmetic. For one elimination, $\mathbb{E}[\Delta\mathrm{Acc}] = qB-(1-q)H$, where $B$ is the mean gain of eliminating an incorrect candidate and $H$ the mean loss of eliminating a correct one, so $q^*=H/(B+H)$ exactly. Enumerating $B$ and $H$ on the same states (last rows of Table~\ref{tab:breakeven}, which also give the exact two-injection roots; they agree with the simulation inside the grid), random placement gives $q^*$ at the chance rate on Pro and Verified fresh; what departs from chance is leader placement and the decision states of Verified dev, where eliminating a correct candidate at $k=1$ costs \OThreeVdevOneH{} pp and eliminating an incorrect one gains \OThreeVdevOneB{} pp ($q^*=\OThreeVdevOneRand$).
+Placement matters in a state-dependent way.
+Targeting the leader lowers the bar when the leader is usually wrong ($k=1$, on all three collections; \BEProOneLead{} against \BEProOneRand{} on Pro) and raises it when the leader is usually right ($k=3$: \BEProThreeLead{} instead of \BEProThreeRand{} on Pro, \BEVfreshThreeLead{} on Verified fresh); at $k=2$ the two placements are close.
+This characterizes a mechanism, not a deployable rule: a selector observes neither $k$ nor $q$.
+
+\paragraph{Replication on TestGRAD evidence.}
+We repeated the analysis with the tests from our TestGRAD reimplementation on the same tasks and pools (criteria fixed beforehand); each test with a PASS or FAIL verdict becomes a rejection unit, and the units reproduce the reimplementation's stored scores and accuracies exactly.
+Two findings replicate on all three collections.
+More discrimination does not reliably raise accuracy: adding all tests to the review changes accuracy by \TGDeltaPro{}, \TGDeltaVdev{}, and \TGDeltaVfresh{} pp (upper bounds \TGDeltaProHi{}, \TGDeltaVdevHi{}, \TGDeltaVfreshHi{} pp); native TestGRAD minus the review is \TGNativeVsJPro{} pp on Pro \TGNativeVsJProCI{}; and across its iterations the share of Pro tasks with separating evidence grows from \TGCovStart{} to \TGCovEnd{} while accuracy stays at \TGAccStart{}--\TGAccEnd{}.
+And the break-even reliability falls with prevalence under each of the three ranking rules tested.
+The asymmetry replicates only in part: selection-changing false eliminations mostly remove a correct leader (\TGLeaderFalseLo{}--\TGLeaderFalseHi{}), but correct eliminations are not consistently redundant (\TGRedundVdev{} change nothing on Verified dev, below our 80\% criterion).
+Evidence-selection headroom over the best fixed ranking rule appears only on Pro (\TGGtwoxBstarPro{} pp); on Verified, where tests separate candidates in \TGSepVdev{}--\TGSepVfresh{} of pools, the label-aware headroom lies in joint evidence-and-review decisions (\TGJointLo{}--\TGJointHi{} pp).
+Discrimination and utility thus diverge beyond our probes; where the headroom lies depends on the evidence source.
+Table~\ref{tab:oracle} sets the two sources side by side against the same reference, the best fixed ranking rule per collection: label-aware selection of evidence or of evidence-and-review decisions could gain much, but no label-free group scoring or adaptive fusion that we tested recovers more than \PtwoABestGain{} pp of it (\S\ref{sec:discussion}).
+
+\begin{table}[t]
+\caption{Label-aware headroom (pp) over the best fixed ranking rule $B^*$ on the 120 subsets. Evidence selection: best subset of rejection units under mean-rank fusion (exact). Joint: best of review only, evidence selection, and evidence alone. TestGRAD rows cover the tasks it completed; a negative value means $B^*$ is not a fusion rule.}
+\label{tab:oracle}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Evidence & Oracle & Pro & V.\ dev & V.\ fresh & DeepSWE \\
+\midrule
+\TableOracleRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\finding{4}{Discriminating more is not helping more, and verdicts that beat chance are not necessarily more useful than chance; a verdict's utility depends on the state it enters (on \ov{}'s evidence). Added eliminations help mainly by displacing wrong leaders from the top tie; when the selection is mostly right, correct eliminations tend to be redundant (on \ov{}'s evidence) and false ones overturn correct leaders, with or without corroboration. Under random placement the break-even reliability follows the chance rate; striking the leader lowers it at $k=1$ and raises it at $k=3$. On tests from our TestGRAD reimplementation, the discrimination--accuracy gap and the fall of the break-even reliability replicate; the asymmetry replicates in part.}

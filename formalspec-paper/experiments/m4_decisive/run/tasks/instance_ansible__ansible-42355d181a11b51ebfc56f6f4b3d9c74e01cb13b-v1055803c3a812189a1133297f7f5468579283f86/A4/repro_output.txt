@@ -1,0 +1,78 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2.2, pluggy-1.0.0
+rootdir: /app
+plugins: forked-1.6.0, cov-4.0.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+collected 7 items
+
+test/units/vars/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRFR            [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_____ TestObligateM4.test_O01_delegate_to_resolved_before_loop_iterations ______
+test/units/vars/test_obligate_m4.py:51: in test_O01_delegate_to_resolved_before_loop_iterations
+    task = Task.load(task_data, block=mock_block)
+lib/ansible/playbook/task.py:136: in load
+    return t.load_data(data, variable_manager=variable_manager, loader=loader)
+lib/ansible/playbook/base.py:171: in load_data
+    setattr(self, name, method(name, ds[name]))
+lib/ansible/playbook/collectionsearch.py:45: in _load_collections
+    ds = self.get_validated_value('collections', self.fattributes.get('collections'), ds, None)
+lib/ansible/playbook/base.py:463: in get_validated_value
+    raise AnsibleParserError("the field '%s' should be a list of %s, "
+E   ansible.errors.AnsibleParserError: the field 'collections' should be a list of (<class 'str'>,), but the item '<MagicMock name='mock._get_parent_attribute()' id='127322643718096'>' is a <class 'unittest.mock.MagicMock'>
+__ TestObligateM4.test_O02_task_executor_has_variable_management_capabilities __
+test/units/vars/test_obligate_m4.py:84: in test_O02_task_executor_has_variable_management_capabilities
+    assert method_exists, "VariableManager must have get_delegated_vars_and_hostname method"
+E   AssertionError: VariableManager must have get_delegated_vars_and_hostname method
+E   assert False
+_ TestObligateM4.test_O03_variable_manager_retrieves_delegated_hostname_and_vars _
+test/units/vars/test_obligate_m4.py:105: in test_O03_variable_manager_retrieves_delegated_hostname_and_vars
+    method = getattr(var_mgr, 'get_delegated_vars_and_hostname')
+E   AttributeError: 'VariableManager' object has no attribute 'get_delegated_vars_and_hostname'
+
+During handling of the above exception, another exception occurred:
+test/units/vars/test_obligate_m4.py:118: in test_O03_variable_manager_retrieves_delegated_hostname_and_vars
+    pytest.fail("VariableManager.get_delegated_vars_and_hostname method not found")
+E   Failed: VariableManager.get_delegated_vars_and_hostname method not found
+__ TestObligateM4.test_O04_task_exposes_play_context_through_parent_hierarchy __
+test/units/vars/test_obligate_m4.py:131: in test_O04_task_exposes_play_context_through_parent_hierarchy
+    play = task.get_play()
+E   AttributeError: 'Task' object has no attribute 'get_play'
+
+During handling of the above exception, another exception occurred:
+test/units/vars/test_obligate_m4.py:134: in test_O04_task_exposes_play_context_through_parent_hierarchy
+    pytest.fail("Task.get_play method not found")
+E   Failed: Task.get_play method not found
+_ TestObligateM4.test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default _
+test/units/vars/test_obligate_m4.py:147: in test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default
+    job_vars = var_mgr.get_vars(task=mock_task, include_delegate_to=False)
+lib/ansible/vars/manager.py:170: in get_vars
+    magic_variables = self._get_magic_variables(
+lib/ansible/vars/manager.py:481: in _get_magic_variables
+    if task._role:
+/usr/local/lib/python3.9/unittest/mock.py:630: in __getattr__
+    raise AttributeError("Mock object has no attribute %r" % name)
+E   AttributeError: Mock object has no attribute '_role'
+_______ TestObligateM4.test_O06_internal_loop_caching_mechanisms_removed _______
+test/units/vars/test_obligate_m4.py:188: in test_O06_internal_loop_caching_mechanisms_removed
+    assert has_new_method, "New delegation method must exist to replace old caching"
+E   AssertionError: New delegation method must exist to replace old caching
+E   assert False
+__ TestObligateM4.test_O01_and_O03_combined_delegation_resolution_consistency __
+test/units/vars/test_obligate_m4.py:208: in test_O01_and_O03_combined_delegation_resolution_consistency
+    method = getattr(var_mgr, 'get_delegated_vars_and_hostname')
+E   AttributeError: 'VariableManager' object has no attribute 'get_delegated_vars_and_hostname'
+
+During handling of the above exception, another exception occurred:
+test/units/vars/test_obligate_m4.py:217: in test_O01_and_O03_combined_delegation_resolution_consistency
+    pytest.fail("get_delegated_vars_and_hostname method not available")
+E   Failed: get_delegated_vars_and_hostname method not available
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/vars/test_obligate_m4.py::TestObligateM4::test_O01_delegate_to_resolved_before_loop_iterations
+FAILED test/units/vars/test_obligate_m4.py::TestObligateM4::test_O02_task_executor_has_variable_management_capabilities
+FAILED test/units/vars/test_obligate_m4.py::TestObligateM4::test_O03_variable_manager_retrieves_delegated_hostname_and_vars
+FAILED test/units/vars/test_obligate_m4.py::TestObligateM4::test_O04_task_exposes_play_context_through_parent_hierarchy
+FAILED test/units/vars/test_obligate_m4.py::TestObligateM4::test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default
+FAILED test/units/vars/test_obligate_m4.py::TestObligateM4::test_O06_internal_loop_caching_mechanisms_removed
+FAILED test/units/vars/test_obligate_m4.py::TestObligateM4::test_O01_and_O03_combined_delegation_resolution_consistency
+========================= 7 failed, 21 rerun in 7.72s ==========================

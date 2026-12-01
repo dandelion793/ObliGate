@@ -1,0 +1,79 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.3.1, pluggy-1.0.0
+rootdir: /app
+plugins: anyio-4.10.0, rerunfailures-11.1.2, mock-3.10.0
+collected 13 items
+
+test/units/module_utils/facts/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRF. [ 38%]
+RRRFRRRF....RRRF.                                                        [100%]
+
+=================================== FAILURES ===================================
+_______________ TestPkgMgrFactCollectorObligations.test_collect ________________
+test/units/module_utils/facts/base.py:51: in test_collect
+    self._test_collect()
+test/units/module_utils/facts/base.py:56: in _test_collect
+    facts_dict = fact_collector.collect(module=module, collected_facts=self.collected_facts)
+lib/ansible/module_utils/facts/system/pkg_mgr.py:146: in collect
+    for pkg in self.pkg_mgrs(collected_facts):
+lib/ansible/module_utils/facts/system/pkg_mgr.py:136: in pkg_mgrs
+    if collected_facts['ansible_os_family'] == 'Altlinux':
+E   KeyError: 'ansible_os_family'
+________ TestPkgMgrFactCollectorObligations.test_collect_with_namespace ________
+test/units/module_utils/facts/base.py:65: in test_collect_with_namespace
+    facts_dict = fact_collector.collect_with_namespace(module=module,
+lib/ansible/module_utils/facts/collector.py:103: in collect_with_namespace
+    facts_dict = self.collect(module=module, collected_facts=collected_facts)
+lib/ansible/module_utils/facts/system/pkg_mgr.py:146: in collect
+    for pkg in self.pkg_mgrs(collected_facts):
+lib/ansible/module_utils/facts/system/pkg_mgr.py:136: in pkg_mgrs
+    if collected_facts['ansible_os_family'] == 'Altlinux':
+E   KeyError: 'ansible_os_family'
+_ TestPkgMgrFactCollectorObligations.test_obligation_o01_always_returns_pkg_mgr_key _
+/usr/local/lib/python3.11/unittest/case.py:57: in testPartExecutor
+    yield
+/usr/local/lib/python3.11/unittest/case.py:623: in run
+    self._callTestMethod(testMethod)
+/usr/local/lib/python3.11/unittest/case.py:579: in _callTestMethod
+    if method() is not None:
+E   TypeError: TestPkgMgrFactCollectorObligations.test_obligation_o01_always_returns_pkg_mgr_key() missing 3 required positional arguments: 'distribution', 'major_version', and 'expected_pkg_mgr'
+_ TestPkgMgrFactCollectorObligations.test_obligation_o02_fedora_dnf_realpath_dnf5 _
+test/units/module_utils/facts/test_obligate_nogr_m4.py:82: in test_obligation_o02_fedora_dnf_realpath_dnf5
+    assert facts_dict['pkg_mgr'] == 'dnf5'
+E   AssertionError: assert 'dnf' == 'dnf5'
+E     - dnf5
+E     ?    -
+E     + dnf
+_ TestPkgMgrFactCollectorObligations.test_obligation_o03_microdnf_when_dnf_absent _
+test/units/module_utils/facts/test_obligate_nogr_m4.py:122: in test_obligation_o03_microdnf_when_dnf_absent
+    assert facts_dict['pkg_mgr'] == 'dnf5'
+E   AssertionError: assert 'unknown' == 'dnf5'
+E     - dnf5
+E     + unknown
+_ TestPkgMgrFactCollectorObligations.test_obligation_o03_microdnf_when_dnf_absent_not_dnf5 _
+test/units/module_utils/facts/test_obligate_nogr_m4.py:142: in test_obligation_o03_microdnf_when_dnf_absent_not_dnf5
+    assert facts_dict['pkg_mgr'] == 'dnf'
+E   AssertionError: assert 'unknown' == 'dnf'
+E     - dnf
+E     + unknown
+_ TestPkgMgrFactCollectorObligations.test_obligation_o08_os_path_realpath_used_for_dnf_and_microdnf _
+test/units/module_utils/facts/test_obligate_nogr_m4.py:246: in test_obligation_o08_os_path_realpath_used_for_dnf_and_microdnf
+    assert mock_realpath.called
+E   AssertionError: assert False
+E    +  where False = <MagicMock name='realpath' id='136846221452496'>.called
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o02_fedora_dnf_realpath_not_dnf5
+PASSED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o04_priority_of_dnf_over_microdnf
+PASSED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o05_only_secondary_binaries_present
+PASSED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o06_collected_facts_includes_distribution_keys
+PASSED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o07_os_path_exists_used_for_dnf_and_microdnf
+PASSED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o09_only_dnf_and_microdnf_determine_pkg_mgr
+FAILED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_collect
+FAILED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_collect_with_namespace
+FAILED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o01_always_returns_pkg_mgr_key
+FAILED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o02_fedora_dnf_realpath_dnf5
+FAILED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o03_microdnf_when_dnf_absent
+FAILED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o03_microdnf_when_dnf_absent_not_dnf5
+FAILED test/units/module_utils/facts/test_obligate_nogr_m4.py::TestPkgMgrFactCollectorObligations::test_obligation_o08_os_path_realpath_used_for_dnf_and_microdnf
+==================== 7 failed, 6 passed, 21 rerun in 0.34s =====================

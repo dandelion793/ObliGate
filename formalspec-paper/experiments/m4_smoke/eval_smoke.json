@@ -1,0 +1,327 @@
+{
+  "n_tasks_done": 2,
+  "n_primary": 2,
+  "qutebrowser_timeout_rate": 0.0,
+  "qutebrowser_excluded": false,
+  "summary": {
+    "A1_regression": {
+      "n_tasks": 2,
+      "auc": 0.4062,
+      "auc_ci": [
+        0.3125,
+        0.5
+      ],
+      "best4": 0.0347,
+      "abstain_rate": 0.0
+    },
+    "A2_n40": {
+      "n_tasks": 2,
+      "auc": 0.4062,
+      "auc_ci": [
+        0.3125,
+        0.5
+      ],
+      "best4": 0.0347,
+      "abstain_rate": 0.0
+    },
+    "A3_n8": {
+      "n_tasks": 2,
+      "auc": 0.4062,
+      "auc_ci": [
+        0.3125,
+        0.5
+      ],
+      "best4": 0.0347,
+      "abstain_rate": 0.0
+    },
+    "A4_obligate": {
+      "n_tasks": 2,
+      "auc": 0.8438,
+      "auc_ci": [
+        0.8125,
+        0.875
+      ],
+      "best4": 0.1576,
+      "abstain_rate": 0.0
+    },
+    "A4_obligation_only": {
+      "n_tasks": 2,
+      "auc": 0.8125,
+      "auc_ci": [
+        0.8125,
+        0.8125
+      ],
+      "best4": 0.1513,
+      "abstain_rate": 0.0
+    },
+    "A5_obligate_d": {
+      "n_tasks": 2,
+      "auc": 0.8125,
+      "auc_ci": [
+        0.8125,
+        0.8125
+      ],
+      "best4": 0.1513,
+      "abstain_rate": 0.0
+    },
+    "A6a_no_grounding": {
+      "n_tasks": 2,
+      "auc": 0.6562,
+      "auc_ci": [
+        0.3125,
+        1.0
+      ],
+      "best4": 0.1347,
+      "abstain_rate": 0.0
+    },
+    "A6b_no_failure_filter": {
+      "n_tasks": 2,
+      "auc": 0.8438,
+      "auc_ci": [
+        0.8125,
+        0.875
+      ],
+      "best4": 0.1576,
+      "abstain_rate": 0.0
+    },
+    "A6c_no_pinning_filter": {
+      "n_tasks": 2,
+      "auc": 0.8438,
+      "auc_ci": [
+        0.8125,
+        0.875
+      ],
+      "best4": 0.1576,
+      "abstain_rate": 0.0
+    },
+    "random": {
+      "n_tasks": 2,
+      "auc": 0.5,
+      "auc_ci": [
+        0.5,
+        0.5
+      ],
+      "best4": 0.0667,
+      "abstain_rate": 0.0
+    },
+    "stability_A2_n40_s2": {
+      "n_tasks": 1,
+      "auc": 0.5,
+      "auc_ci": [
+        0.5,
+        0.5
+      ],
+      "best4": 0.0667,
+      "abstain_rate": 0.0
+    },
+    "stability_A2_n40_s3": {
+      "n_tasks": 1,
+      "auc": 0.5,
+      "auc_ci": [
+        0.5,
+        0.5
+      ],
+      "best4": 0.0667,
+      "abstain_rate": 0.0
+    },
+    "stability_A3_n8_s2": {
+      "n_tasks": 1,
+      "auc": 0.5,
+      "auc_ci": [
+        0.5,
+        0.5
+      ],
+      "best4": 0.0667,
+      "abstain_rate": 0.0
+    },
+    "stability_A3_n8_s3": {
+      "n_tasks": 1,
+      "auc": 0.5,
+      "auc_ci": [
+        0.5,
+        0.5
+      ],
+      "best4": 0.0667,
+      "abstain_rate": 0.0
+    },
+    "stability_A4_s2": {
+      "n_tasks": 1,
+      "auc": 0.5,
+      "auc_ci": [
+        0.5,
+        0.5
+      ],
+      "best4": 0.0667,
+      "abstain_rate": 0.0
+    },
+    "stability_A4_s3": {
+      "n_tasks": 1,
+      "auc": 1.0,
+      "auc_ci": [
+        1.0,
+        1.0
+      ],
+      "best4": 0.2667,
+      "abstain_rate": 0.0
+    },
+    "paired_A4_minus_A2_auc": {
+      "mean": 0.4375,
+      "ci": [
+        0.3125,
+        0.5625
+      ],
+      "n": 2
+    }
+  },
+  "decision": "GO-method",
+  "per_task": {
+    "instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.3125,
+        "best4": 0.0027472527472527475,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.875,
+        "best4": 0.16385836385836386,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.8125,
+        "best4": 0.1512820512820514,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.3125,
+        "best4": 0.0027472527472527475,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.875,
+        "best4": 0.16385836385836386,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.875,
+        "best4": 0.16385836385836386,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.3125,
+        "best4": 0.0027472527472527475,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.3125,
+        "best4": 0.0027472527472527475,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.8125,
+        "best4": 0.1512820512820514,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.8125,
+        "best4": 0.15128205128205133,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.8125,
+        "best4": 0.15128205128205133,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 1.0,
+        "best4": 0.26666666666666666,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.8125,
+        "best4": 0.15128205128205133,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.8125,
+        "best4": 0.15128205128205133,
+        "abstain": false
+      },
+      "stability_A4_s2": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A4_s3": {
+        "auc": 1.0,
+        "best4": 0.26666666666666666,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A2_n40_s2": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A2_n40_s3": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A3_n8_s2": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A3_n8_s3": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.8125,
+        "best4": 0.15128205128205133,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    }
+  },
+  "meta": {
+    "instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 529.8
+    },
+    "instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 325.8
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard 50350d0432e2edf3429552bd9b50e78e662df8eb",
+    "returncode": 0,
+    "stdout": "HEAD is now at 50350d043 Merge pull request #9931 from internetarchive/fix-star-rating-null-cases\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q 50350d0432e2edf3429552bd9b50e78e662df8eb",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:27: trailing whitespace.\n        \n/output/repro.patch:32: trailing whitespace.\n        \n/output/repro.patch:54: trailing whitespace.\n        \n/output/repro.patch:111: trailing whitespace.\n        \n/output/repro.patch:125: trailing whitespace.\n        \nwarning: squelched 3 whitespace errors\nwarning: 8 lines add whitespace errors.\n"
+  }
+]

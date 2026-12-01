@@ -1,0 +1,200 @@
+platform linux -- Python 3.9.5, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.1.0, forked-1.1.3, rerunfailures-9.0, xdist-1.32.0
+collected 9 items
+
+test/units/galaxy/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFR  [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestGalaxyInstallRequirements.test_install_requires_requirements_file[args0-requires at least one argument] _
+test/units/galaxy/test_obligate_m4.py:149: in test_install_requires_requirements_file
+    assert expected_message.lower() in str(exc_info.value).lower()
+E   AssertionError: assert 'requires at least one argument' in '2'
+E    +  where 'requires at least one argument' = <built-in method lower of str object at 0x7520eca8fee0>()
+E    +    where <built-in method lower of str object at 0x7520eca8fee0> = 'requires at least one argument'.lower
+E    +  and   '2' = <built-in method lower of str object at 0x7520eb468630>()
+E    +    where <built-in method lower of str object at 0x7520eb468630> = '2'.lower
+E    +      where '2' = str(SystemExit(2))
+E    +        where SystemExit(2) = <ExceptionInfo SystemExit(2) tblen=19>.value
+----------------------------- Captured stderr call -----------------------------
+[WARNING]: You are running the development version of Ansible. You should only
+run Ansible from "devel" if you are modifying the Ansible engine, or trying out
+features under development. This is a rapidly changing source of code and can
+become unstable at any point.
+usage: ansible-galaxy role install [-h] [-s API_SERVER] [--token API_KEY] [-c]
+                                   [-v] [-f] [-p ROLES_PATH] [-i]
+                                   [-n | --force-with-deps] [-r ROLE_FILE]
+                                   [-g]
+                                   [role_name ...]
+ansible-galaxy role install: error: argument -r/--role-file: expected one argument
+----------------------------- Captured stderr call -----------------------------
+usage: ansible-galaxy role install [-h] [-s API_SERVER] [--token API_KEY] [-c]
+                                   [-v] [-f] [-p ROLES_PATH] [-i]
+                                   [-n | --force-with-deps] [-r ROLE_FILE]
+                                   [-g]
+                                   [role_name ...]
+ansible-galaxy role install: error: argument -r/--role-file: expected one argument
+----------------------------- Captured stderr call -----------------------------
+usage: ansible-galaxy role install [-h] [-s API_SERVER] [--token API_KEY] [-c]
+                                   [-v] [-f] [-p ROLES_PATH] [-i]
+                                   [-n | --force-with-deps] [-r ROLE_FILE]
+                                   [-g]
+                                   [role_name ...]
+ansible-galaxy role install: error: argument -r/--role-file: expected one argument
+----------------------------- Captured stderr call -----------------------------
+usage: ansible-galaxy role install [-h] [-s API_SERVER] [--token API_KEY] [-c]
+                                   [-v] [-f] [-p ROLES_PATH] [-i]
+                                   [-n | --force-with-deps] [-r ROLE_FILE]
+                                   [-g]
+                                   [role_name ...]
+ansible-galaxy role install: error: argument -r/--role-file: expected one argument
+_ TestGalaxyInstallRequirements.test_install_requires_requirements_file[args1-No such file or directory] _
+test/units/galaxy/test_obligate_m4.py:148: in test_install_requires_requirements_file
+    call_galaxy_cli(args)
+test/units/galaxy/test_obligate_m4.py:38: in call_galaxy_cli
+    GalaxyCLI(args=['ansible-galaxy'] + args).run()
+lib/ansible/cli/galaxy.py:486: in run
+    context.CLIARGS['func']()
+lib/ansible/cli/galaxy.py:1024: in execute_install
+    roles_left = self._parse_requirements_file(role_file)['roles']
+lib/ansible/cli/galaxy.py:526: in _parse_requirements_file
+    raise AnsibleError("The requirements file '%s' does not exist." % to_native(requirements_file))
+E   ansible.errors.AnsibleError: The requirements file 'nonexistent.yml' does not exist.
+_ TestGalaxyInstallRequirements.test_install_with_custom_path_skips_collections_warning _
+test/units/galaxy/test_obligate_m4.py:177: in test_install_with_custom_path_skips_collections_warning
+    call_galaxy_cli(['install', '-r', requirements_file, '-p', '/tmp/roles'])
+E   Failed: DID NOT RAISE <class 'SystemExit'>
+----------------------------- Captured stderr call -----------------------------
+[WARNING]: Meta file /tmp/roles/geerlingguy.docker is empty. Skipping
+dependencies.
+[WARNING]: Meta file /tmp/roles/geerlingguy.java is empty. Skipping
+dependencies.
+_ TestGalaxyInstallRequirements.test_role_install_subcommand_skips_collections_message _
+test/units/galaxy/test_obligate_m4.py:213: in test_role_install_subcommand_skips_collections_message
+    call_galaxy_cli(['role', 'install', '-r', requirements_file])
+E   Failed: DID NOT RAISE <class 'SystemExit'>
+----------------------------- Captured stderr call -----------------------------
+[WARNING]: Meta file /root/.ansible/roles/geerlingguy.docker is empty. Skipping
+dependencies.
+[WARNING]: Meta file /root/.ansible/roles/geerlingguy.java is empty. Skipping
+dependencies.
+_ TestGalaxyInstallRequirements.test_collection_install_subcommand_skips_roles_message _
+/usr/lib/python3.9/urllib/request.py:1346: in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+/usr/lib/python3.9/http/client.py:1257: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/usr/lib/python3.9/http/client.py:1303: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/usr/lib/python3.9/http/client.py:1252: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/lib/python3.9/http/client.py:1012: in _send_output
+    self.send(msg)
+/usr/lib/python3.9/http/client.py:952: in send
+    self.connect()
+lib/ansible/module_utils/urls.py:417: in connect
+    sock = socket.create_connection((self.host, self.port), self.timeout, self.source_address)
+/usr/lib/python3.9/socket.py:822: in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+/usr/lib/python3.9/socket.py:953: in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+E   socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+lib/ansible/galaxy/api.py:195: in _call_galaxy
+    resp = open_url(to_native(url), data=args, validate_certs=self.validate_certs, headers=headers,
+lib/ansible/module_utils/urls.py:1377: in open_url
+    return Request().open(method, url, data=data, headers=headers, use_proxy=use_proxy,
+lib/ansible/module_utils/urls.py:1288: in open
+    return urllib_request.urlopen(request, None, timeout)
+/usr/lib/python3.9/urllib/request.py:214: in urlopen
+    return opener.open(url, data, timeout)
+/usr/lib/python3.9/urllib/request.py:517: in open
+    response = self._open(req, data)
+/usr/lib/python3.9/urllib/request.py:534: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/usr/lib/python3.9/urllib/request.py:494: in _call_chain
+    result = func(*args)
+lib/ansible/module_utils/urls.py:443: in https_open
+    return self.do_open(
+/usr/lib/python3.9/urllib/request.py:1349: in do_open
+    raise URLError(err)
+E   urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+
+During handling of the above exception, another exception occurred:
+test/units/galaxy/test_obligate_m4.py:249: in test_collection_install_subcommand_skips_roles_message
+    call_galaxy_cli(['collection', 'install', '-r', requirements_file])
+test/units/galaxy/test_obligate_m4.py:38: in call_galaxy_cli
+    GalaxyCLI(args=['ansible-galaxy'] + args).run()
+lib/ansible/cli/galaxy.py:486: in run
+    context.CLIARGS['func']()
+lib/ansible/cli/galaxy.py:1003: in execute_install
+    install_collections(requirements, output_path, self.api_servers, (not ignore_certs), ignore_errors,
+lib/ansible/galaxy/collection.py:613: in install_collections
+    dependency_map = _build_dependency_map(collections, existing_collections, b_temp_path, apis,
+lib/ansible/galaxy/collection.py:1037: in _build_dependency_map
+    _get_collection_info(dependency_map, existing_collections, name, version, source, b_temp_path, apis,
+lib/ansible/galaxy/collection.py:1110: in _get_collection_info
+    collection_info = CollectionRequirement.from_name(collection, apis, requirement, force, parent=parent,
+lib/ansible/galaxy/collection.py:467: in from_name
+    versions = api.get_collection_versions(namespace, name)
+lib/ansible/galaxy/api.py:55: in wrapped
+    data = self._call_galaxy(n_url, method='GET', error_context_msg=error_context_msg)
+lib/ansible/galaxy/api.py:200: in _call_galaxy
+    raise AnsibleError("Unknown error when attempting to call Galaxy at '%s': %s" % (url, to_native(e)))
+E   ansible.errors.AnsibleError: Unknown error when attempting to call Galaxy at 'https://galaxy.ansible.com/api/': <urlopen error [Errno -3] Temporary failure in name resolution>
+----------------------------- Captured stdout call -----------------------------
+Process install dependency map
+----------------------------- Captured stdout call -----------------------------
+Process install dependency map
+----------------------------- Captured stdout call -----------------------------
+Process install dependency map
+----------------------------- Captured stdout call -----------------------------
+Process install dependency map
+_ TestGalaxyInstallRequirements.test_install_without_custom_path_installs_both _
+test/units/galaxy/test_obligate_m4.py:284: in test_install_without_custom_path_installs_both
+    call_galaxy_cli(['install', '-r', requirements_file])
+E   Failed: DID NOT RAISE <class 'SystemExit'>
+______ TestGalaxyInstallRequirements.test_install_empty_requirements_file ______
+test/units/galaxy/test_obligate_m4.py:320: in test_install_empty_requirements_file
+    call_galaxy_cli(['install', '-r', empty_requirements_file])
+test/units/galaxy/test_obligate_m4.py:38: in call_galaxy_cli
+    GalaxyCLI(args=['ansible-galaxy'] + args).run()
+lib/ansible/cli/galaxy.py:486: in run
+    context.CLIARGS['func']()
+lib/ansible/cli/galaxy.py:1024: in execute_install
+    roles_left = self._parse_requirements_file(role_file)['roles']
+lib/ansible/cli/galaxy.py:538: in _parse_requirements_file
+    raise AnsibleError("No requirements found in file '%s'" % to_native(requirements_file))
+E   ansible.errors.AnsibleError: No requirements found in file '/tmp/pytest-of-root/pytest-0/test_install_empty_requirement3/requirements.yml'
+__ TestGalaxyInstallRequirements.test_install_invalid_requirements_extension ___
+test/units/galaxy/test_obligate_m4.py:359: in test_install_invalid_requirements_extension
+    assert error_found or "json" in str(exc_info.value).lower(), \
+E   AssertionError: Expected error about invalid format not found: [] | Invalid role requirements file, it must end with a .yml or .yaml extension
+E   assert (False or 'json' in 'invalid role requirements file, it must end with a .yml or .yaml extension')
+E    +  where 'invalid role requirements file, it must end with a .yml or .yaml extension' = <built-in method lower of str object at 0x7520eb89e3b0>()
+E    +    where <built-in method lower of str object at 0x7520eb89e3b0> = 'Invalid role requirements file, it must end with a .yml or .yaml extension'.lower
+E    +      where 'Invalid role requirements file, it must end with a .yml or .yaml extension' = str(Invalid role requirements file, it must end with a .yml or .yaml extension)
+E    +        where Invalid role requirements file, it must end with a .yml or .yaml extension = <ExceptionInfo Invalid role requirements file, it must end with a .yml or .yaml extension tblen=4>.value
+_ TestGalaxyInstallRequirements.test_install_implicit_role_subcommand_with_custom_path _
+test/units/galaxy/test_obligate_m4.py:385: in test_install_implicit_role_subcommand_with_custom_path
+    call_galaxy_cli(['install', '-r', requirements_file, '-p', '/tmp/roles'])
+E   Failed: DID NOT RAISE <class 'SystemExit'>
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/dist-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/dist-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_requires_requirements_file[args0-requires at least one argument]
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_requires_requirements_file[args1-No such file or directory]
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_with_custom_path_skips_collections_warning
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_role_install_subcommand_skips_collections_message
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_collection_install_subcommand_skips_roles_message
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_without_custom_path_installs_both
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_empty_requirements_file
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_invalid_requirements_extension
+FAILED test/units/galaxy/test_obligate_m4.py::TestGalaxyInstallRequirements::test_install_implicit_role_subcommand_with_custom_path
+==================== 9 failed, 1 warning, 27 rerun in 3.78s ====================

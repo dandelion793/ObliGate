@@ -1,0 +1,1 @@
+{"context": {"source_files": ["src/_pytest/config/__init__.py", "src/_pytest/_code/__init__.py", "src/_pytest/assertion/__init__.py", "src/_pytest/__init__.py"], "style_test_file": "testing/example_scripts/collect/collect_init_tests/tests/__init__.py"}, "symbol_locations": []}

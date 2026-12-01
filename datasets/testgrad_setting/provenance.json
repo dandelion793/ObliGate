@@ -1,0 +1,618 @@
+{
+ "astropy__astropy-14182": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-10323": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": true
+  }
+ ],
+ "sphinx-doc__sphinx-10673": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-7440": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-8548": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-8595": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-8638": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-9258": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-9461": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-9591": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-9602": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sphinx-doc__sphinx-9711": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-13031": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-13974": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-14248": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-15017": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-15599": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": true
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-15976": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-16792": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-17630": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-18211": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-18763": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-19495": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-20916": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-21379": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-21612": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": false,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-22456": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": false,
+   "empty": true
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ],
+ "sympy__sympy-23950": [
+  {
+   "agent": "20251215_livesweagent_claude-opus-4-5",
+   "resolved": true,
+   "empty": false
+  },
+  {
+   "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20251127_openhands_claude-opus-4-5",
+   "resolved": false,
+   "empty": false
+  },
+  {
+   "agent": "20250928_trae_doubao_seed_code",
+   "resolved": true,
+   "empty": false
+  }
+ ]
+}

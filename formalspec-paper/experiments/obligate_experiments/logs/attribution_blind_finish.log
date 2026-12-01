@@ -1,0 +1,533 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+183 decisions, 0 to classify
+tokens {'prompt_tokens': 0, 'completion_tokens': 0, 'total_tokens': 0}
+{
+ "Original": {
+  "decisions": 63,
+  "agreed": {
+   "Execution Artifact": {
+    "k": 1,
+    "share": 0.022,
+    "wilson95": [
+     0.004,
+     0.116
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.079
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.079
+    ]
+   },
+   "Specification-Test Conflict": {
+    "k": 40,
+    "share": 0.889,
+    "wilson95": [
+     0.765,
+     0.952
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 3,
+    "share": 0.067,
+    "wilson95": [
+     0.023,
+     0.179
+    ]
+   },
+   "Unparsed": {
+    "k": 1,
+    "share": 0.022,
+    "wilson95": [
+     0.004,
+     0.116
+    ]
+   }
+  },
+  "unresolved": 18,
+  "n_agreed": 45,
+  "qwen": {
+   "Execution Artifact": 1,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 4,
+   "Specification-Test Conflict": 42,
+   "Incorrect Interpretation": 5,
+   "Unparsed": 11
+  },
+  "glm": {
+   "Execution Artifact": 1,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Specification-Test Conflict": 51,
+   "Incorrect Interpretation": 9,
+   "Unparsed": 2
+  },
+  "determined_rate": {
+   "qwen": 0.746,
+   "glm": 0.952
+  }
+ },
+ "S4": {
+  "decisions": 77,
+  "agreed": {
+   "Execution Artifact": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.071
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.071
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.071
+    ]
+   },
+   "Specification-Test Conflict": {
+    "k": 44,
+    "share": 0.88,
+    "wilson95": [
+     0.762,
+     0.944
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 6,
+    "share": 0.12,
+    "wilson95": [
+     0.056,
+     0.238
+    ]
+   },
+   "Unparsed": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.071
+    ]
+   }
+  },
+  "unresolved": 27,
+  "n_agreed": 50,
+  "qwen": {
+   "Execution Artifact": 5,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 7,
+   "Specification-Test Conflict": 51,
+   "Incorrect Interpretation": 6,
+   "Unparsed": 8
+  },
+  "glm": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Specification-Test Conflict": 58,
+   "Incorrect Interpretation": 17,
+   "Unparsed": 2
+  },
+  "determined_rate": {
+   "qwen": 0.74,
+   "glm": 0.974
+  }
+ },
+ "EFCS_B2": {
+  "decisions": 11,
+  "agreed": {
+   "Execution Artifact": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     -0.0,
+     0.434
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     -0.0,
+     0.434
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     -0.0,
+     0.434
+    ]
+   },
+   "Specification-Test Conflict": {
+    "k": 3,
+    "share": 0.6,
+    "wilson95": [
+     0.231,
+     0.882
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 2,
+    "share": 0.4,
+    "wilson95": [
+     0.118,
+     0.769
+    ]
+   },
+   "Unparsed": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     -0.0,
+     0.434
+    ]
+   }
+  },
+  "unresolved": 6,
+  "n_agreed": 5,
+  "qwen": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 2,
+   "Specification-Test Conflict": 3,
+   "Incorrect Interpretation": 2,
+   "Unparsed": 4
+  },
+  "glm": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Specification-Test Conflict": 6,
+   "Incorrect Interpretation": 5,
+   "Unparsed": 0
+  },
+  "determined_rate": {
+   "qwen": 0.455,
+   "glm": 1.0
+  }
+ },
+ "EFCS_B1": {
+  "decisions": 32,
+  "agreed": {
+   "Execution Artifact": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.168
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.168
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.168
+    ]
+   },
+   "Specification-Test Conflict": {
+    "k": 14,
+    "share": 0.737,
+    "wilson95": [
+     0.512,
+     0.882
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 5,
+    "share": 0.263,
+    "wilson95": [
+     0.118,
+     0.488
+    ]
+   },
+   "Unparsed": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.168
+    ]
+   }
+  },
+  "unresolved": 13,
+  "n_agreed": 19,
+  "qwen": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 3,
+   "Specification-Test Conflict": 14,
+   "Incorrect Interpretation": 10,
+   "Unparsed": 5
+  },
+  "glm": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Specification-Test Conflict": 23,
+   "Incorrect Interpretation": 9,
+   "Unparsed": 0
+  },
+  "determined_rate": {
+   "qwen": 0.75,
+   "glm": 1.0
+  }
+ },
+ "Original+S4": {
+  "decisions": 140,
+  "agreed": {
+   "Execution Artifact": {
+    "k": 1,
+    "share": 0.011,
+    "wilson95": [
+     0.002,
+     0.057
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.039
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.039
+    ]
+   },
+   "Specification-Test Conflict": {
+    "k": 84,
+    "share": 0.884,
+    "wilson95": [
+     0.804,
+     0.934
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 9,
+    "share": 0.095,
+    "wilson95": [
+     0.051,
+     0.17
+    ]
+   },
+   "Unparsed": {
+    "k": 1,
+    "share": 0.011,
+    "wilson95": [
+     0.002,
+     0.057
+    ]
+   }
+  },
+  "unresolved": 45,
+  "n_agreed": 95,
+  "qwen": {
+   "Execution Artifact": 6,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 11,
+   "Specification-Test Conflict": 93,
+   "Incorrect Interpretation": 11,
+   "Unparsed": 19
+  },
+  "glm": {
+   "Execution Artifact": 1,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Specification-Test Conflict": 109,
+   "Incorrect Interpretation": 26,
+   "Unparsed": 4
+  },
+  "determined_rate": {
+   "qwen": 0.743,
+   "glm": 0.964
+  }
+ },
+ "EFCS (B1+B2)": {
+  "decisions": 43,
+  "agreed": {
+   "Execution Artifact": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.138
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.138
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.138
+    ]
+   },
+   "Specification-Test Conflict": {
+    "k": 17,
+    "share": 0.708,
+    "wilson95": [
+     0.508,
+     0.851
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 7,
+    "share": 0.292,
+    "wilson95": [
+     0.149,
+     0.492
+    ]
+   },
+   "Unparsed": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.138
+    ]
+   }
+  },
+  "unresolved": 19,
+  "n_agreed": 24,
+  "qwen": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 5,
+   "Specification-Test Conflict": 17,
+   "Incorrect Interpretation": 12,
+   "Unparsed": 9
+  },
+  "glm": {
+   "Execution Artifact": 0,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Specification-Test Conflict": 29,
+   "Incorrect Interpretation": 14,
+   "Unparsed": 0
+  },
+  "determined_rate": {
+   "qwen": 0.674,
+   "glm": 1.0
+  }
+ },
+ "ALL": {
+  "decisions": 183,
+  "agreed": {
+   "Execution Artifact": {
+    "k": 1,
+    "share": 0.008,
+    "wilson95": [
+     0.001,
+     0.046
+    ]
+   },
+   "Irrelevant Difference": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.031
+    ]
+   },
+   "Specification Gap": {
+    "k": 0,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.031
+    ]
+   },
+   "Specification-Test Conflict": {
+    "k": 101,
+    "share": 0.849,
+    "wilson95": [
+     0.774,
+     0.902
+    ]
+   },
+   "Incorrect Interpretation": {
+    "k": 16,
+    "share": 0.134,
+    "wilson95": [
+     0.084,
+     0.207
+    ]
+   },
+   "Unparsed": {
+    "k": 1,
+    "share": 0.008,
+    "wilson95": [
+     0.001,
+     0.046
+    ]
+   }
+  },
+  "unresolved": 64,
+  "n_agreed": 119,
+  "qwen": {
+   "Execution Artifact": 6,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 16,
+   "Specification-Test Conflict": 110,
+   "Incorrect Interpretation": 23,
+   "Unparsed": 28
+  },
+  "glm": {
+   "Execution Artifact": 1,
+   "Irrelevant Difference": 0,
+   "Specification Gap": 0,
+   "Specification-Test Conflict": 138,
+   "Incorrect Interpretation": 40,
+   "Unparsed": 4
+  },
+  "determined_rate": {
+   "qwen": 0.727,
+   "glm": 0.973
+  }
+ },
+ "raw_agreement": 0.65,
+ "cohen_kappa": 0.322
+}
+DONE

@@ -1,0 +1,42 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[done] django__django-11728 reqs 5 calls 10 $0.06
+[done] django__django-12965 reqs 5 calls 10 $0.07
+[done] django__django-13121 reqs 4 calls 10 $0.07
+[done] django__django-12741 reqs 5 calls 9 $0.07
+[done] django__django-12325 reqs 7 calls 10 $0.08
+[done] django__django-11138 reqs 11 calls 10 $0.08
+[done] django__django-13158 reqs 6 calls 10 $0.12
+[done] django__django-13346 reqs 8 calls 12 $0.12
+[done] django__django-13551 reqs 5 calls 10 $0.15
+[done] django__django-13568 reqs 6 calls 10 $0.16
+[done] django__django-13401 reqs 7 calls 10 $0.16
+[done] django__django-15280 reqs 7 calls 10 $0.17
+[done] matplotlib__matplotlib-24149 reqs 5 calls 10 $0.18
+[done] pydata__xarray-6721 reqs 6 calls 10 $0.26
+[done] psf__requests-1766 reqs 4 calls 8 $0.27
+[done] matplotlib__matplotlib-22871 reqs 6 calls 10 $0.27
+[done] pytest-dev__pytest-6197 reqs 6 calls 10 $0.27
+  [invalid submit] pytest-dev__pytest-7490: '{"interface": "None", "requirements": ["`evaluate_xfail_marks` in `src/_pytest/skipping.py` should return an `Xfail` object when `item.iter_markers(name=\\"xfail\\")` finds xfail markers added dynamical'
+  [invalid submit] pytest-dev__pytest-7490: '{"interface": "None", "requirements": ["`evaluate_xfail_marks` in `src/_pytest/skipping.py` should return an `Xfail` instance when `item.iter_markers(name=\\"xfail\\")` returns markers added dynamically'
+[done] matplotlib__matplotlib-24570 reqs 5 calls 8 $0.31
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] pytest-dev__pytest-7490 reqs 5 calls 10 $0.33
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[done] scikit-learn__scikit-learn-14629 reqs 5 calls 10 $0.34
+[done] scikit-learn__scikit-learn-12973 reqs 6 calls 10 $0.37
+[done] scikit-learn__scikit-learn-13124 reqs 7 calls 10 $0.38
+[done] scikit-learn__scikit-learn-14983 reqs 5 calls 10 $0.41
+[done] sphinx-doc__sphinx-9229 reqs 6 calls 10 $0.42
+[done] sphinx-doc__sphinx-9658 reqs 6 calls 10 $0.46
+[done] sympy__sympy-13091 reqs 6 calls 10 $0.46
+[done] sympy__sympy-15875 reqs 5 calls 10 $0.47
+[done] sympy__sympy-13877 reqs 6 calls 10 $0.48
+[done] sympy__sympy-20801 reqs 9 calls 10 $0.49
+[done] sympy__sympy-23413 reqs 6 calls 10 $0.49
+spend {'prompt': 1141192, 'completion': 31635, 'usd': 0.4944}

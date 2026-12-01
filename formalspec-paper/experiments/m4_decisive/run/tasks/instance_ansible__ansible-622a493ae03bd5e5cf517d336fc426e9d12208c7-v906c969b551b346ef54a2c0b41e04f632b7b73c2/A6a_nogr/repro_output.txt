@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: f5-sdk-3.0.21, mock-3.14.1, anyio-4.10.0, forked-1.6.0, rerunfailures-15.1, xdist-3.8.0
+collected 1 item
+
+test/integration/targets/async/library/test_obligate_nogr_m4.py RRRF     [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_obligate_nogr_m4 _____________________________
+test/integration/targets/async/library/test_obligate_nogr_m4.py:208: in test_obligate_nogr_m4
+    test_o01_parameter_validation()
+test/integration/targets/async/library/test_obligate_nogr_m4.py:59: in test_o01_parameter_validation
+    with pytest.raises(ValueError, match="timeout must be between 1 and 4294967294"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/integration/targets/async/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4
+========================== 1 failed, 3 rerun in 0.13s ==========================

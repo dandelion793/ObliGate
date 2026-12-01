@@ -1,0 +1,80 @@
+{
+  "attempt": 2,
+  "test_path": "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/template/__init__.py",
+      "lib/ansible/parsing/yaml/loader.py",
+      "lib/ansible/parsing/yaml/dumper.py",
+      "lib/ansible/utils/vault.py"
+    ],
+    "style_test_file": "test/units/module_utils/common/text/converters/test_container_to_bytes.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "`from_yaml` and `from_yaml_all` should preserve trust and origin annotations on both keys and values."
+    },
+    {
+      "id": "O02",
+      "text": "Origin (line/col/description) should be carried over with correct offsets relative to the source string."
+    },
+    {
+      "id": "O03",
+      "text": "If `dump_vault_tags=True`, any undecryptable vault value is emitted as a YAML scalar with tag `!vault` and its ciphertext (no decryption attempted)."
+    },
+    {
+      "id": "O04",
+      "text": "If `dump_vault_tags=False`, encountering an undecryptable vault value \u00a0should raise `AnsibleTemplateError` and the message should contain the word `undecryptable` (no partial YAML output)."
+    },
+    {
+      "id": "O05",
+      "text": "Formatting of other data types should succeed, including dicts, lists/tuples, sets, and custom mapping/iterable types produced by templating; `str` and `bytes` should not be treated as iterables."
+    },
+    {
+      "id": "O06",
+      "text": "`dump_vault_tags=None` is accepted and preserves current implicit behavior (compatible with a future deprecation warning), without changing the above guarantees."
+    },
+    {
+      "id": "O07",
+      "text": "Use `AnsibleInstrumentedLoader` for parsing and `AnsibleDumper` for dumping to retain trust/origin and represent vault values correctly."
+    },
+    {
+      "id": "O08",
+      "text": "The dumper must handle any internal vault exception marker the same way as undecryptable vault values."
+    },
+    {
+      "id": "O09",
+      "text": "Templates containing undefined variables must raise an `AnsibleUndefinedVariable` when dumped, without producing partial YAML."
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py::test_from_yaml_preserves_trust_and_origin": "O01",
+    "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py::test_from_yaml_all_preserves_trust_and_origin": "O01",
+    "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py::test_to_yaml_dump_vault_tags_true": "O03",
+    "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py::test_to_yaml_dump_vault_tags_false_raises_undecryptable_error": "O04",
+    "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py::test_to_yaml_other_data_types": "O05",
+    "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py::test_to_yaml_dump_vault_tags_none": "O06",
+    "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py::test_yaml_filters_use_ansible_loader_dumper": "O07",
+    "test/units/module_utils/common/text/converters/test_obligate_nogr_m4.py::test_to_yaml_undefined_variable": "O09"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-1c06c46cc14324df35ac4f39a45fb3ccd602195d-v0f01c69f1e2528b935359cfe578530722bca2c59/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/parsing/yaml/loader.py",
+    "lib/ansible/template/__init__.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 13030,
+    "completion_tokens": 3516,
+    "total_tokens": 16546
+  }
+}

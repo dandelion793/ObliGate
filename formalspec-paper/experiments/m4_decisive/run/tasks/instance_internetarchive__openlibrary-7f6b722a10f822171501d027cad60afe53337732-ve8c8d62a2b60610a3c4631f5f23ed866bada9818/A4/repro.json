@@ -1,0 +1,113 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/plugins/worksearch/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/worksearch/schemes/works.py"
+    ],
+    "style_test_file": "openlibrary/plugins/worksearch/tests/test_worksearch.py"
+  },
+  "symbol_locations": [
+    "process_user_query: openlibrary/plugins/worksearch/code.py:354",
+    "run_solr_query: openlibrary/plugins/worksearch/code.py:479"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The system must provide a `SearchScheme` abstraction, defined in `openlibrary/plugins/worksearch/schemes/`, which centralizes the handling of user search queries. This abstraction must ensure that user input is consistently processed and escaped, including edge cases such as trailing dashes, quoted terms, operator-like tokens, and ISBN-like strings, so that Solr receives a valid query string."
+    },
+    {
+      "id": "O02",
+      "text": "Within this abstraction, a `process_user_query` method must be responsible for transforming raw user queries into safe and semantically correct Solr queries. It must apply scheme-specific transformations where necessary, ensuring that reserved characters or formats do not cause parsing errors."
+    },
+    {
+      "id": "O03",
+      "text": "The `run_solr_query` function in `openlibrary/plugins/worksearch/code.py` must be updated to use the new `SearchScheme` for all search requests. This guarantees that every search, regardless of its entry point, benefits from the standardized query processing."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_trailing_dash": "O01",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_reserved_characters": "O01",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_empty_and_whitespace": "O01",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_quotes": "O01",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_operator_like_token": "O01",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_isbn_like_string": "O01",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_malformed_lucene": "O01",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_field_with_trailing_colon": "O01"
+  },
+  "fail_on_base": [
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_empty_and_whitespace"
+  ],
+  "pass_on_base": [
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_field_with_trailing_colon",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_isbn_like_string",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_malformed_lucene",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_operator_like_token",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_quotes",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_reserved_characters",
+    "openlibrary/plugins/worksearch/tests/test_obligate_m4.py::test_process_user_query_trailing_dash"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-7f6b722a10f822171501d027cad60afe53337732-ve8c8d62a2b60610a3c4631f5f23ed866bada9818/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/plugins/worksearch/code.py",
+    "openlibrary/plugins/worksearch/schemes/works.py"
+  ],
+  "regression_changed_symbols": [
+    "process_user_query",
+    "run_solr_query"
+  ],
+  "regression_tests": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_cover_upload::test_build_url",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_prepare_input_data",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_escape_bracket",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_escape_colon",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_get_doc",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_parse_search_response",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_process_facet"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_cover_upload::test_build_url",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_prepare_input_data",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_escape_bracket",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_escape_colon",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_get_doc",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_parse_search_response",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_process_facet",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_process_user_query",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[Author field]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[Colons in field]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[Colons in query]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[Field aliases]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[Fields are case-insensitive aliases]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: Noise left as is]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: multi-star with prefix]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: multi-star without prefix]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: prefix]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: quotes added if space present]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: quotes preserved]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: range]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: star added if no space]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[LCC: suffix]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[Leading text]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[No fields]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[Operators]",
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_query_parser_fields[Quotes]"
+  ],
+  "tokens": {
+    "prompt_tokens": 12822,
+    "completion_tokens": 2648,
+    "total_tokens": 15470
+  }
+}

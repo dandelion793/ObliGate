@@ -1,0 +1,21 @@
+{
+ "task": "pylint-dev__pylint-4970",
+ "dataset": "verified",
+ "relations": {
+  "probe_mr1_disable_similar": {
+   "function": "probe_mr1_disable_similar",
+   "type": "output-equivalence",
+   "quote": "Setting `min-similarity-lines` to `0` should disable the duplicate code check.",
+   "quote_location": "Desired solution",
+   "support": "explicit",
+   "precondition": "The input contains duplicate code that would trigger R0801 with default `min-similarity-lines`",
+   "source_input": "Configuration with `min-similarity-lines=4` (default) and source file containing duplicate code blocks",
+   "followup_input": "Same configuration and source file, but with `min-similarity-lines=0`",
+   "assertion": "Number of R0801 messages in follow-up execution equals zero, while source execution reports \u22651 R0801 messages",
+   "quote_ok": true
+  }
+ },
+ "functions": [
+  "probe_mr1_disable_similar"
+ ]
+}

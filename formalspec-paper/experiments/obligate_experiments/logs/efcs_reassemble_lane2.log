@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[done] astropy__astropy-14598 B2 attempts 6 diff 0 tokens B2 17547 B1 17601 (1 gens)
+[done] django__django-13023 B2 attempts 6 diff 0 tokens B2 14120 B1 14185 (1 gens)
+[done] django__django-16560 B2 attempts 6 diff 0 tokens B2 43849 B1 59508 (3 gens)
+[done] pylint-dev__pylint-7080 B2 attempts 6 diff 0 tokens B2 59455 B1 59796 (3 gens)
+[done] sympy__sympy-13031 B2 attempts 6 diff 0 tokens B2 23265 B1 36424 (2 gens)
+[done] sympy__sympy-18211 B2 attempts 5 diff 1 tokens B2 20711 B1 24047 (2 gens)

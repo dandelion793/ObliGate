@@ -1,0 +1,87 @@
+{
+  "selection": {
+    "variant": 2,
+    "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -43,7 +43,29 @@\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment: '*' * level + (label if label else '')\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # Base columns: level-and-label, title, pagenum\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add optional metadata JSON column if any of authors, subtitle, or description is not None\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        return \" | \".join(columns)\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+    "combined_score": 0.528,
+    "ftp_score": 0.467,
+    "spec_score": 0.75,
+    "sv_score": 0.5,
+    "structural_score": 1.0,
+    "fail_to_pass": 7,
+    "fail_to_pass_total": 15,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Target function 'from_markdown' not modified",
+      "Repair obligation 1 not clearly reflected in patch"
+    ],
+    "apply_ok": true
+  },
+  "all_ranked": [
+    {
+      "variant": 2,
+      "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -43,7 +43,29 @@\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment: '*' * level + (label if label else '')\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # Base columns: level-and-label, title, pagenum\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add optional metadata JSON column if any of authors, subtitle, or description is not None\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        return \" | \".join(columns)\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.528,
+      "ftp_score": 0.467,
+      "spec_score": 0.75,
+      "sv_score": 0.5,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'from_markdown' not modified",
+        "Repair obligation 1 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 3,
+      "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -43,7 +43,29 @@\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment: '*' * level + (label if label else '')\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # Base columns: level-and-label, title, pagenum\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add optional metadata JSON column if any of authors, subtitle, or description is not None\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        return \" | \".join(columns)\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.528,
+      "ftp_score": 0.467,
+      "spec_score": 0.75,
+      "sv_score": 0.5,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'from_markdown' not modified",
+        "Repair obligation 1 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 0,
+      "patch": "diff --git a/openlibrary/plugins/upstream/table_of_contents.py b/openlibrary/plugins/upstream/table_of_contents.py\n--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -38,12 +38,12 @@\n             [\n                 TocEntry.from_markdown(line)\n                 for line in text.splitlines()\n-                if line.strip(\" |\")\n+                if line.strip()\n             ]\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        return \"\\n\".join(r.to_markdown() for r in self.entries if r.to_markdown().strip())\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.483,
+      "ftp_score": 0.467,
+      "spec_score": 0.875,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 1,
+      "patch": "diff --git a/openlibrary/plugins/upstream/table_of_contents.py b/openlibrary/plugins/upstream/table_of_contents.py\n--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -38,12 +38,12 @@\n             [\n                 TocEntry.from_markdown(line)\n                 for line in text.splitlines()\n-                if line.strip(\" |\")\n+                if line.strip()\n             ]\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        return \"\\n\".join(r.to_markdown() for r in self.entries if r.to_markdown().strip())\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.483,
+      "ftp_score": 0.467,
+      "spec_score": 0.875,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    }
+  ]
+}

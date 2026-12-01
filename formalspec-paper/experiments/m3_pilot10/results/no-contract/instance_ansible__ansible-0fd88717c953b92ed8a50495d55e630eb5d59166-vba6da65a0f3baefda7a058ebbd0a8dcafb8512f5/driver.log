@@ -1,0 +1,87 @@
+
+======================================================================
+INSTANCE: 95d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+  GT files (0): []
+  Fail-to-pass tests: 8
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=518, filtered=309):
+  100%  lib/ansible/errors/__init__.py::AnsibleAction.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionFail.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionSkip.__init__
+  100%  lib/ansible/parsing/yaml/objects.py::AnsibleBaseYAMLObject._get_ansible_position
+  100%  lib/ansible/parsing/yaml/objects.py::AnsibleBaseYAMLObject._set_ansible_position
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/plugins/lookup/password.py', 'lib/ansible/utils/encrypt.py', 'lib/ansible/errors/__init__.py'] failed=[]
+  Proposal 1: files_patched=['lib/ansible/plugins/lookup/password.py', 'lib/ansible/utils/encrypt.py', 'lib/ansible/errors/__init__.py'] failed=[]
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (6/6 checks) issues=[none]
+  Proposal 1: score=1.000 (6/6 checks) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=26/34
+    [fail] test_parse_content_should_correctly_parse_password_salt_and_ident_from_example_content
+      ============================= test session starts ==============================
+      platform linux -- Python 3.9.5, pytest-7.2.2, pluggy-1.0.0
+      rootdir: /app
+      plugins: forked-1.6.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+      collected 1 item
+      
+      test/units/plugins/lookup/test_password.py .                             [100%]
+      
+      ============================== 1 passed in 0.12s ===============================
+      PASS:test/units/plugins/lookup/test_password.py::TestWritePasswordFile::test_content_written
+  Proposal 1: apply=OK  FTP=26/34
+    [fail] test_parse_content_should_correctly_parse_password_salt_and_ident_from_example_content
+      ============================= test session starts ==============================
+      platform linux -- Python 3.9.5, pytest-7.2.2, pluggy-1.0.0
+      rootdir: /app
+      plugins: forked-1.6.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+      collected 1 item
+      
+      test/units/plugins/lookup/test_password.py .                             [100%]
+      
+      ============================== 1 passed in 0.12s ===============================
+      PASS:test/units/plugins/lookup/test_password.py::TestWritePasswordFile::test_content_written
+
+[DEBUG ROUND 1/2] Best so far: FTP=26/34. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/basic/test_leakfree_repro.py::test_parse_co
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=8/34  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=8/34  spec=1.000
+  After debug round 1: best FTP=26/34
+
+[DEBUG ROUND 2/2] Best so far: FTP=26/34. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/basic/test_leakfree_repro.py::test_parse_co
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=8/34  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=8/34  spec=1.000
+  After debug round 2: best FTP=26/34
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v0): FTP=26/34 spec=1.000 struct=1.000 min=0.500 combined=0.815
+  Resolved: NO ✗
+  Elapsed: 827.6s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+======================================================================
+

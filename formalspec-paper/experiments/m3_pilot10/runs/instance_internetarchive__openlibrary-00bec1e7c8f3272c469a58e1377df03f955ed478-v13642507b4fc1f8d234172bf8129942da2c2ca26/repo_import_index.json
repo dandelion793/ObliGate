@@ -1,0 +1,3591 @@
+{
+  "forward": {
+    "openlibrary/accounts/__init__.py": [
+      ".model",
+      "web"
+    ],
+    "openlibrary/accounts/model.py": [
+      "datetime",
+      "hashlib",
+      "hmac",
+      "infogami",
+      "infogami.infobase.client",
+      "infogami.utils.view",
+      "logging",
+      "openlibrary.core",
+      "openlibrary.core.booknotes",
+      "openlibrary.core.bookshelves",
+      "openlibrary.core.edits",
+      "openlibrary.core.observations",
+      "openlibrary.core.ratings",
+      "random",
+      "requests",
+      "secrets",
+      "string",
+      "time",
+      "typing",
+      "uuid",
+      "validate_email",
+      "web"
+    ],
+    "openlibrary/actions.py": [
+      "infogami",
+      "sys"
+    ],
+    "openlibrary/admin/code.py": [
+      "infogami.utils.view",
+      "openlibrary.admin",
+      "openlibrary.core",
+      "os",
+      "web"
+    ],
+    "openlibrary/admin/numbers.py": [
+      "functools",
+      "logging",
+      "web"
+    ],
+    "openlibrary/admin/stats.py": [
+      "datetime",
+      "logging",
+      "openlibrary.admin",
+      "os",
+      "web",
+      "yaml"
+    ],
+    "openlibrary/admin/utils.py": [
+      "infogami.utils",
+      "infogami.utils.view",
+      "web"
+    ],
+    "openlibrary/api.py": [
+      "configparser",
+      "datetime",
+      "json",
+      "logging",
+      "os",
+      "re",
+      "requests",
+      "web"
+    ],
+    "openlibrary/app.py": [
+      "infogami.utils",
+      "infogami.utils.macro",
+      "infogami.utils.view"
+    ],
+    "openlibrary/book_providers.py": [
+      "collections.abc",
+      "openlibrary.app",
+      "openlibrary.plugins.upstream.models",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.utils",
+      "typing",
+      "web"
+    ],
+    "openlibrary/catalog/add_book/__init__.py": [
+      "collections",
+      "copy",
+      "infogami",
+      "itertools",
+      "openlibrary",
+      "openlibrary.catalog.add_book.load_book",
+      "openlibrary.catalog.add_book.match",
+      "openlibrary.catalog.utils",
+      "openlibrary.core",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.utils",
+      "openlibrary.utils.isbn",
+      "openlibrary.utils.lccn",
+      "re",
+      "requests",
+      "time",
+      "typing",
+      "web"
+    ],
+    "openlibrary/catalog/add_book/load_book.py": [
+      "openlibrary.catalog.utils",
+      "openlibrary.core.helpers",
+      "typing",
+      "web"
+    ],
+    "openlibrary/catalog/add_book/match.py": [
+      "re",
+      "unicodedata",
+      "web"
+    ],
+    "openlibrary/catalog/add_book/tests/conftest.py": [
+      "pytest"
+    ],
+    "openlibrary/catalog/add_book/tests/test_add_book.py": [
+      "datetime",
+      "infogami.infobase.client",
+      "infogami.infobase.core",
+      "openlibrary.catalog",
+      "openlibrary.catalog.add_book",
+      "openlibrary.catalog.marc.marc_binary",
+      "openlibrary.catalog.marc.parse",
+      "os",
+      "pytest"
+    ],
+    "openlibrary/catalog/add_book/tests/test_load_book.py": [
+      "openlibrary.catalog.add_book",
+      "openlibrary.catalog.add_book.load_book",
+      "pytest"
+    ],
+    "openlibrary/catalog/add_book/tests/test_match.py": [
+      "copy",
+      "openlibrary.catalog.add_book",
+      "openlibrary.catalog.add_book.match",
+      "pytest"
+    ],
+    "openlibrary/catalog/get_ia.py": [
+      "infogami",
+      "lxml",
+      "openlibrary.catalog.marc.marc_binary",
+      "openlibrary.catalog.marc.marc_xml",
+      "openlibrary.core",
+      "requests",
+      "time"
+    ],
+    "openlibrary/catalog/marc/get_subjects.py": [
+      "collections",
+      "openlibrary.catalog.utils",
+      "re"
+    ],
+    "openlibrary/catalog/marc/html.py": [
+      "pymarc.record",
+      "re"
+    ],
+    "openlibrary/catalog/marc/marc_base.py": [
+      "abc",
+      "collections",
+      "collections.abc",
+      "re"
+    ],
+    "openlibrary/catalog/marc/marc_binary.py": [
+      "collections.abc",
+      "openlibrary.catalog.marc",
+      "openlibrary.catalog.marc.marc_base",
+      "pymarc",
+      "unicodedata"
+    ],
+    "openlibrary/catalog/marc/marc_xml.py": [
+      "collections.abc",
+      "lxml",
+      "openlibrary.catalog.marc.marc_base",
+      "unicodedata"
+    ],
+    "openlibrary/catalog/marc/mnemonics.py": [
+      "re"
+    ],
+    "openlibrary/catalog/marc/parse.py": [
+      "collections.abc",
+      "openlibrary.catalog.marc.get_subjects",
+      "openlibrary.catalog.marc.marc_base",
+      "openlibrary.catalog.utils",
+      "re",
+      "typing"
+    ],
+    "openlibrary/catalog/marc/tests/test_get_subjects.py": [
+      "lxml",
+      "openlibrary.catalog.marc.get_subjects",
+      "openlibrary.catalog.marc.marc_binary",
+      "openlibrary.catalog.marc.marc_xml",
+      "pathlib",
+      "pytest"
+    ],
+    "openlibrary/catalog/marc/tests/test_marc.py": [
+      "openlibrary.catalog.marc.get_subjects",
+      "openlibrary.catalog.marc.marc_base",
+      "openlibrary.catalog.marc.parse"
+    ],
+    "openlibrary/catalog/marc/tests/test_marc_binary.py": [
+      "openlibrary.catalog.marc.marc_binary",
+      "pathlib"
+    ],
+    "openlibrary/catalog/marc/tests/test_marc_html.py": [
+      "openlibrary.catalog.marc.html",
+      "pathlib"
+    ],
+    "openlibrary/catalog/marc/tests/test_mnemonics.py": [
+      "openlibrary.catalog.marc.mnemonics"
+    ],
+    "openlibrary/catalog/marc/tests/test_parse.py": [
+      "collections.abc",
+      "json",
+      "lxml",
+      "openlibrary.catalog.marc.marc_binary",
+      "openlibrary.catalog.marc.marc_xml",
+      "openlibrary.catalog.marc.parse",
+      "pathlib",
+      "pytest"
+    ],
+    "openlibrary/catalog/utils/__init__.py": [
+      "datetime",
+      "re",
+      "typing",
+      "unicodedata",
+      "web"
+    ],
+    "openlibrary/catalog/utils/edit.py": [
+      "openlibrary.api",
+      "openlibrary.catalog.utils.query",
+      "re",
+      "requests",
+      "time",
+      "web"
+    ],
+    "openlibrary/catalog/utils/query.py": [
+      "json",
+      "requests",
+      "sys",
+      "time",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/code.py": [
+      "infogami",
+      "infogami.utils",
+      "logging",
+      "logging.config",
+      "os",
+      "sys"
+    ],
+    "openlibrary/config.py": [
+      "infogami",
+      "infogami.infobase",
+      "os",
+      "sys",
+      "yaml"
+    ],
+    "openlibrary/conftest.py": [
+      "infogami.infobase.tests.pytest_wildcard",
+      "infogami.utils",
+      "infogami.utils.view",
+      "openlibrary.core",
+      "openlibrary.i18n",
+      "openlibrary.mocks.mock_ia",
+      "openlibrary.mocks.mock_infobase",
+      "openlibrary.mocks.mock_memcache",
+      "pytest",
+      "web"
+    ],
+    "openlibrary/core/admin.py": [
+      "calendar",
+      "datetime",
+      "infogami",
+      "openlibrary.core",
+      "requests",
+      "web"
+    ],
+    "openlibrary/core/batch_imports.py": [
+      "dataclasses",
+      "hashlib",
+      "json",
+      "json.decoder",
+      "openlibrary",
+      "openlibrary.catalog.add_book",
+      "openlibrary.core.imports",
+      "openlibrary.plugins.importapi.import_edition_builder",
+      "pydantic",
+      "pydantic_core"
+    ],
+    "openlibrary/core/booknotes.py": [
+      ".",
+      "openlibrary.utils.dateutil"
+    ],
+    "openlibrary/core/bookshelves.py": [
+      ".",
+      "collections.abc",
+      "dataclasses",
+      "datetime",
+      "infogami.infobase.utils",
+      "logging",
+      "openlibrary.plugins.worksearch.search",
+      "openlibrary.utils.dateutil",
+      "typing",
+      "web"
+    ],
+    "openlibrary/core/bookshelves_events.py": [
+      ".",
+      "datetime",
+      "enum"
+    ],
+    "openlibrary/core/cache.py": [
+      "collections.abc",
+      "functools",
+      "infogami",
+      "infogami.infobase.client",
+      "infogami.utils",
+      "json",
+      "memcache",
+      "openlibrary.core.helpers",
+      "openlibrary.utils",
+      "openlibrary.utils.dateutil",
+      "random",
+      "string",
+      "threading",
+      "time",
+      "typing",
+      "web"
+    ],
+    "openlibrary/core/civicrm.py": [
+      "json",
+      "logging",
+      "openlibrary.core",
+      "requests"
+    ],
+    "openlibrary/core/db.py": [
+      "datetime",
+      "infogami.utils",
+      "psycopg2.errors",
+      "sqlite3",
+      "web"
+    ],
+    "openlibrary/core/edits.py": [
+      ".",
+      "datetime",
+      "infogami.utils.view",
+      "json",
+      "openlibrary.core",
+      "openlibrary.i18n",
+      "openlibrary.utils",
+      "psycopg2.errors",
+      "sqlite3",
+      "web"
+    ],
+    "openlibrary/core/follows.py": [
+      ".",
+      "logging",
+      "openlibrary.core.bookshelves",
+      "openlibrary.utils.dateutil",
+      "typing"
+    ],
+    "openlibrary/core/formats.py": [
+      "json",
+      "openlibrary.core.helpers",
+      "yaml"
+    ],
+    "openlibrary/core/fulltext.py": [
+      "infogami",
+      "json",
+      "logging",
+      "openlibrary.core.lending",
+      "openlibrary.plugins.openlibrary.home",
+      "requests",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/core/helpers.py": [
+      "babel",
+      "babel.core",
+      "babel.dates",
+      "babel.numbers",
+      "datetime",
+      "infogami",
+      "infogami.infobase.client",
+      "infogami.infobase.utils",
+      "infogami.utils.view",
+      "json",
+      "re",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/core/ia.py": [
+      "datetime",
+      "infogami",
+      "infogami.utils",
+      "logging",
+      "openlibrary.core",
+      "requests",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/core/imports.py": [
+      ".",
+      "collections",
+      "collections.abc",
+      "contextlib",
+      "datetime",
+      "json",
+      "logging",
+      "openlibrary.catalog",
+      "openlibrary.core",
+      "psycopg2.errors",
+      "pydantic",
+      "time",
+      "typing",
+      "web",
+      "web.db"
+    ],
+    "openlibrary/core/lending.py": [
+      ".",
+      "datetime",
+      "eventer",
+      "infogami.utils",
+      "infogami.utils.view",
+      "logging",
+      "openlibrary.accounts.model",
+      "openlibrary.core",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.utils",
+      "requests",
+      "time",
+      "typing",
+      "uuid",
+      "web"
+    ],
+    "openlibrary/core/lists/engine.py": [
+      "collections",
+      "re"
+    ],
+    "openlibrary/core/lists/model.py": [
+      "collections.abc",
+      "contextlib",
+      "functools",
+      "infogami",
+      "infogami.infobase",
+      "infogami.utils",
+      "logging",
+      "openlibrary.core",
+      "openlibrary.core.models",
+      "openlibrary.plugins.upstream.models",
+      "openlibrary.plugins.worksearch.search",
+      "openlibrary.plugins.worksearch.subjects",
+      "typing",
+      "web"
+    ],
+    "openlibrary/core/middleware.py": [
+      "gzip",
+      "io",
+      "web"
+    ],
+    "openlibrary/core/models.py": [
+      ".",
+      "..accounts",
+      "..plugins.upstream.utils",
+      ".ia",
+      ".waitinglist",
+      "collections",
+      "dataclasses",
+      "datetime",
+      "infogami.infobase",
+      "json",
+      "logging",
+      "openlibrary",
+      "openlibrary.catalog",
+      "openlibrary.core",
+      "openlibrary.core.booknotes",
+      "openlibrary.core.bookshelves",
+      "openlibrary.core.follows",
+      "openlibrary.core.helpers",
+      "openlibrary.core.imports",
+      "openlibrary.core.observations",
+      "openlibrary.core.ratings",
+      "openlibrary.core.vendors",
+      "openlibrary.core.wikidata",
+      "openlibrary.utils",
+      "openlibrary.utils.isbn",
+      "pydantic",
+      "requests",
+      "typing",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/core/observations.py": [
+      ".",
+      "collections",
+      "infogami",
+      "infogami.utils.view",
+      "openlibrary.utils",
+      "openlibrary.utils.dateutil"
+    ],
+    "openlibrary/core/olmarkdown.py": [
+      "infogami.utils.markdown",
+      "openlibrary.core",
+      "re"
+    ],
+    "openlibrary/core/processors/__init__.py": [
+      "openlibrary.core.processors.readableurls"
+    ],
+    "openlibrary/core/processors/invalidation.py": [
+      "contextlib",
+      "datetime",
+      "infogami.infobase",
+      "openlibrary.core",
+      "web"
+    ],
+    "openlibrary/core/processors/readableurls.py": [
+      "infogami.utils.view",
+      "logging",
+      "openlibrary.core",
+      "os",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/core/ratings.py": [
+      ".",
+      "math",
+      "openlibrary.utils.dateutil",
+      "typing"
+    ],
+    "openlibrary/core/schema.py": [
+      "infogami.infobase",
+      "web"
+    ],
+    "openlibrary/core/sendmail.py": [
+      "infogami",
+      "infogami.utils.view",
+      "web"
+    ],
+    "openlibrary/core/sponsorships.py": [
+      "collections",
+      "infogami.utils.view",
+      "internetarchive",
+      "json",
+      "logging",
+      "openlibrary",
+      "openlibrary.accounts.model",
+      "openlibrary.core",
+      "openlibrary.core.civicrm",
+      "openlibrary.core.vendors",
+      "requests",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/core/stats.py": [
+      "infogami",
+      "logging",
+      "statsd"
+    ],
+    "openlibrary/core/statsdb.py": [
+      ".db",
+      "datetime",
+      "json",
+      "logging"
+    ],
+    "openlibrary/core/vendors.py": [
+      "__future__",
+      "datetime",
+      "dateutil",
+      "infogami.utils.view",
+      "logging",
+      "openlibrary",
+      "openlibrary.catalog.add_book",
+      "openlibrary.core",
+      "openlibrary.utils",
+      "openlibrary.utils.isbn",
+      "paapi5_python_sdk.api.default_api",
+      "paapi5_python_sdk.get_items_request",
+      "paapi5_python_sdk.get_items_resource",
+      "paapi5_python_sdk.partner_type",
+      "paapi5_python_sdk.rest",
+      "paapi5_python_sdk.search_items_request",
+      "re",
+      "requests",
+      "time",
+      "typing"
+    ],
+    "openlibrary/core/waitinglist.py": [
+      ".",
+      ".sendmail",
+      "datetime",
+      "logging",
+      "openlibrary.accounts.model",
+      "web"
+    ],
+    "openlibrary/core/wikidata.py": [
+      "dataclasses",
+      "datetime",
+      "json",
+      "logging",
+      "openlibrary.core",
+      "openlibrary.core.helpers",
+      "requests"
+    ],
+    "openlibrary/core/yearly_reading_goals.py": [
+      ".",
+      "datetime",
+      "openlibrary.utils.dateutil"
+    ],
+    "openlibrary/coverstore/archive.py": [
+      "glob",
+      "infogami.infobase",
+      "internetarchive",
+      "openlibrary.coverstore",
+      "openlibrary.coverstore.coverlib",
+      "os",
+      "re",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "subprocess",
+      "sys",
+      "time",
+      "web",
+      "zipfile"
+    ],
+    "openlibrary/coverstore/code.py": [
+      "PIL",
+      "array",
+      "datetime",
+      "io",
+      "json",
+      "logging",
+      "openlibrary.coverstore",
+      "openlibrary.coverstore.coverlib",
+      "openlibrary.coverstore.utils",
+      "openlibrary.plugins.openlibrary.processors",
+      "os",
+      "requests",
+      "textwrap",
+      "web"
+    ],
+    "openlibrary/coverstore/coverlib.py": [
+      "PIL",
+      "datetime",
+      "io",
+      "logging",
+      "openlibrary.coverstore",
+      "openlibrary.coverstore.utils",
+      "os",
+      "web"
+    ],
+    "openlibrary/coverstore/db.py": [
+      "datetime",
+      "openlibrary.coverstore",
+      "web"
+    ],
+    "openlibrary/coverstore/disk.py": [
+      "os",
+      "random",
+      "string"
+    ],
+    "openlibrary/coverstore/oldb.py": [
+      "json",
+      "openlibrary.coverstore",
+      "openlibrary.utils",
+      "web"
+    ],
+    "openlibrary/coverstore/schema.py": [
+      "openlibrary.utils"
+    ],
+    "openlibrary/coverstore/server.py": [
+      "openlibrary.coverstore",
+      "openlibrary.utils.sentry",
+      "sys",
+      "web",
+      "yaml"
+    ],
+    "openlibrary/coverstore/tests/test_archive.py": [
+      ".."
+    ],
+    "openlibrary/coverstore/tests/test_code.py": [
+      "..",
+      "datetime",
+      "io",
+      "web"
+    ],
+    "openlibrary/coverstore/tests/test_coverstore.py": [
+      "openlibrary.coverstore",
+      "os.path",
+      "pytest",
+      "web"
+    ],
+    "openlibrary/coverstore/tests/test_doctests.py": [
+      "doctest",
+      "pytest"
+    ],
+    "openlibrary/coverstore/tests/test_webapp.py": [
+      "json",
+      "openlibrary.coverstore",
+      "os",
+      "os.path",
+      "pytest",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/coverstore/utils.py": [
+      "contextlib",
+      "io",
+      "json",
+      "mimetypes",
+      "openlibrary.coverstore",
+      "os",
+      "random",
+      "requests",
+      "socket",
+      "string",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/data/__init__.py": [
+      "json",
+      "openlibrary.data.dump"
+    ],
+    "openlibrary/data/db.py": [
+      "datetime",
+      "json",
+      "openlibrary.utils",
+      "sys",
+      "time",
+      "web"
+    ],
+    "openlibrary/data/dump.py": [
+      "datetime",
+      "gzip",
+      "itertools",
+      "json",
+      "logging",
+      "openlibrary.data",
+      "openlibrary.data.sitemap",
+      "openlibrary.plugins.openlibrary.processors",
+      "os",
+      "re",
+      "sys",
+      "web"
+    ],
+    "openlibrary/data/mapreduce.py": [
+      "gzip",
+      "itertools",
+      "logging",
+      "os",
+      "subprocess",
+      "sys"
+    ],
+    "openlibrary/data/sitemap.py": [
+      "datetime",
+      "gzip",
+      "openlibrary.plugins.openlibrary.processors",
+      "os",
+      "sys",
+      "web"
+    ],
+    "openlibrary/i18n/__init__.py": [
+      ".validators",
+      "babel",
+      "babel.messages",
+      "babel.messages.extract",
+      "babel.messages.mofile",
+      "babel.messages.pofile",
+      "babel.support",
+      "collections.abc",
+      "datetime",
+      "io",
+      "os",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys",
+      "web"
+    ],
+    "openlibrary/i18n/test_po_files.py": [
+      "babel.messages.pofile",
+      "openlibrary.i18n",
+      "os",
+      "pytest",
+      "xml.etree.ElementTree"
+    ],
+    "openlibrary/i18n/validators.py": [
+      "babel.messages.catalog",
+      "babel.messages.checkers",
+      "itertools",
+      "re"
+    ],
+    "openlibrary/mocks/mock_ia.py": [
+      "openlibrary.core",
+      "pytest"
+    ],
+    "openlibrary/mocks/mock_infobase.py": [
+      "datetime",
+      "glob",
+      "infogami",
+      "infogami.infobase",
+      "itertools",
+      "json",
+      "openlibrary.plugins.upstream.models",
+      "openlibrary.plugins.upstream.utils",
+      "pytest",
+      "re",
+      "web"
+    ],
+    "openlibrary/mocks/mock_memcache.py": [
+      "memcache",
+      "pytest"
+    ],
+    "openlibrary/mocks/mock_ol.py": [
+      "infogami",
+      "infogami.utils",
+      "openlibrary.mocks.mock_infobase",
+      "openlibrary.plugins",
+      "pytest",
+      "re",
+      "web"
+    ],
+    "openlibrary/mocks/tests/test_mock_infobase.py": [
+      "datetime",
+      "web"
+    ],
+    "openlibrary/mocks/tests/test_mock_memcache.py": [
+      "..",
+      "memcache"
+    ],
+    "openlibrary/olbase/__init__.py": [
+      ".",
+      "..plugins"
+    ],
+    "openlibrary/olbase/events.py": [
+      "eventer",
+      "infogami.infobase",
+      "logging",
+      "openlibrary.utils",
+      "web"
+    ],
+    "openlibrary/olbase/tests/test_events.py": [
+      ".."
+    ],
+    "openlibrary/olbase/tests/test_ol_infobase.py": [
+      "openlibrary.plugins.ol_infobase"
+    ],
+    "openlibrary/plugins/admin/code.py": [
+      "collections.abc",
+      "datetime",
+      "infogami",
+      "infogami.plugins.api.code",
+      "infogami.utils",
+      "infogami.utils.context",
+      "infogami.utils.view",
+      "internetarchive.exceptions",
+      "json",
+      "logging",
+      "openlibrary",
+      "openlibrary.accounts.model",
+      "openlibrary.catalog.add_book",
+      "openlibrary.core",
+      "openlibrary.core.models",
+      "openlibrary.core.sponsorships",
+      "openlibrary.plugins.upstream",
+      "openlibrary.plugins.upstream.account",
+      "os",
+      "requests",
+      "subprocess",
+      "sys",
+      "traceback",
+      "web"
+    ],
+    "openlibrary/plugins/admin/graphs.py": [
+      "infogami",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/plugins/admin/mem.py": [
+      "gc",
+      "infogami.utils",
+      "infogami.utils.view",
+      "openlibrary.plugins.admin",
+      "web"
+    ],
+    "openlibrary/plugins/admin/memory.py": [
+      "collections",
+      "gc",
+      "web"
+    ],
+    "openlibrary/plugins/admin/services.py": [
+      "bs4",
+      "collections",
+      "re",
+      "requests"
+    ],
+    "openlibrary/plugins/admin/tests/conftest.py": [
+      "pytest"
+    ],
+    "openlibrary/plugins/admin/tests/test_code.py": [
+      "openlibrary.accounts.model",
+      "openlibrary.plugins.admin.code",
+      "openlibrary.plugins.upstream.models",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/books/code.py": [
+      "infogami.plugins.api.code",
+      "infogami.utils",
+      "json",
+      "openlibrary.plugins.books",
+      "re",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/plugins/books/dynlinks.py": [
+      "collections.abc",
+      "importlib",
+      "infogami.utils.delegate",
+      "json",
+      "openlibrary.core",
+      "openlibrary.core.imports",
+      "openlibrary.core.models",
+      "openlibrary.plugins.openlibrary.processors",
+      "sys",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/books/readlinks.py": [
+      "infogami",
+      "infogami.utils",
+      "infogami.utils.delegate",
+      "openlibrary.api",
+      "openlibrary.core",
+      "openlibrary.plugins.books",
+      "re",
+      "requests",
+      "sys",
+      "web"
+    ],
+    "openlibrary/plugins/books/tests/test_doctests.py": [
+      "doctest",
+      "pytest"
+    ],
+    "openlibrary/plugins/books/tests/test_dynlinks.py": [
+      "json",
+      "openlibrary.core",
+      "openlibrary.mocks",
+      "openlibrary.plugins.books",
+      "pytest",
+      "re",
+      "web"
+    ],
+    "openlibrary/plugins/books/tests/test_readlinks.py": [
+      "openlibrary.plugins.books",
+      "pytest",
+      "web"
+    ],
+    "openlibrary/plugins/importapi/code.py": [
+      "base64",
+      "infogami.infobase.client",
+      "infogami.plugins.api.code",
+      "json",
+      "logging",
+      "lxml",
+      "openlibrary",
+      "openlibrary.catalog",
+      "openlibrary.catalog.get_ia",
+      "openlibrary.catalog.marc.marc_binary",
+      "openlibrary.catalog.marc.marc_xml",
+      "openlibrary.catalog.marc.parse",
+      "openlibrary.catalog.utils",
+      "openlibrary.core",
+      "openlibrary.plugins.importapi",
+      "openlibrary.plugins.openlibrary.code",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.utils.isbn",
+      "pydantic",
+      "re",
+      "typing",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/plugins/importapi/import_edition_builder.py": [
+      "openlibrary.plugins.importapi.import_validator"
+    ],
+    "openlibrary/plugins/importapi/import_opds.py": [
+      "openlibrary.plugins.importapi"
+    ],
+    "openlibrary/plugins/importapi/import_rdf.py": [
+      "openlibrary.plugins.importapi"
+    ],
+    "openlibrary/plugins/importapi/import_validator.py": [
+      "annotated_types",
+      "pydantic",
+      "typing"
+    ],
+    "openlibrary/plugins/importapi/metaxml_to_json.py": [
+      "openlibrary.plugins.importapi.import_edition_builder"
+    ],
+    "openlibrary/plugins/importapi/tests/test_code.py": [
+      "..",
+      "openlibrary.catalog.add_book.tests.conftest",
+      "pytest",
+      "web"
+    ],
+    "openlibrary/plugins/importapi/tests/test_code_ils.py": [
+      "datetime",
+      "openlibrary.plugins.importapi"
+    ],
+    "openlibrary/plugins/importapi/tests/test_import_edition_builder.py": [
+      "openlibrary.plugins.importapi.import_edition_builder",
+      "pytest"
+    ],
+    "openlibrary/plugins/importapi/tests/test_import_validator.py": [
+      "openlibrary.plugins.importapi.import_validator",
+      "pydantic",
+      "pytest"
+    ],
+    "openlibrary/plugins/inside/code.py": [
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "openlibrary.core.fulltext",
+      "time",
+      "web"
+    ],
+    "openlibrary/plugins/ol_infobase.py": [
+      "..utils.isbn",
+      ".openlibrary",
+      "datetime",
+      "infogami.infobase",
+      "json",
+      "logging",
+      "logging.config",
+      "openlibrary.plugins.upstream.utils",
+      "os",
+      "re",
+      "requests",
+      "sys",
+      "traceback",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/api.py": [
+      "collections",
+      "infogami",
+      "infogami.plugins.api.code",
+      "infogami.utils",
+      "infogami.utils.view",
+      "io",
+      "json",
+      "openlibrary",
+      "openlibrary.accounts.model",
+      "openlibrary.core",
+      "openlibrary.core.bookshelves_events",
+      "openlibrary.core.follows",
+      "openlibrary.core.helpers",
+      "openlibrary.core.models",
+      "openlibrary.core.observations",
+      "openlibrary.core.sponsorships",
+      "openlibrary.core.vendors",
+      "openlibrary.plugins.openlibrary.code",
+      "openlibrary.plugins.worksearch.subjects",
+      "openlibrary.utils",
+      "openlibrary.utils.isbn",
+      "openlibrary.views.loanstats",
+      "qrcode",
+      "re",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/authors.py": [
+      "infogami.utils",
+      "infogami.utils.view"
+    ],
+    "openlibrary/plugins/openlibrary/borrow_home.py": [
+      "datetime",
+      "eventer",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "openlibrary.core",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/bulk_tag.py": [
+      "infogami.utils",
+      "json",
+      "openlibrary.core",
+      "openlibrary.utils",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/code.py": [
+      "datetime",
+      "infogami",
+      "infogami.core.db",
+      "infogami.infobase",
+      "infogami.utils",
+      "infogami.utils.app",
+      "infogami.utils.view",
+      "json",
+      "logging",
+      "math",
+      "openlibrary.core",
+      "openlibrary.core.batch_imports",
+      "openlibrary.core.lending",
+      "openlibrary.core.lists.model",
+      "openlibrary.core.models",
+      "openlibrary.core.stats",
+      "openlibrary.core.vendors",
+      "openlibrary.plugins.openlibrary",
+      "openlibrary.plugins.openlibrary.home",
+      "openlibrary.plugins.openlibrary.stats",
+      "openlibrary.utils",
+      "openlibrary.utils.isbn",
+      "os",
+      "random",
+      "requests",
+      "socket",
+      "time",
+      "urllib",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/connection.py": [
+      "datetime",
+      "infogami",
+      "infogami.infobase",
+      "infogami.utils",
+      "json",
+      "logging",
+      "openlibrary.core",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/design.py": [
+      "infogami.utils",
+      "infogami.utils.view",
+      "logging",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/dev_instance.py": [
+      "infogami",
+      "infogami.utils",
+      "openlibrary.core.task",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/events.py": [
+      "eventer",
+      "infogami.infobase",
+      "logging",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/filters.py": [
+      "infogami",
+      "logging",
+      "re",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/home.py": [
+      "infogami",
+      "infogami.infobase.client",
+      "infogami.utils",
+      "infogami.utils.view",
+      "logging",
+      "openlibrary.core",
+      "openlibrary.i18n",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.plugins.worksearch",
+      "openlibrary.utils",
+      "random",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/infobase_hook.py": [
+      "datetime",
+      "infogami.infobase",
+      "infogami.infobase.logger"
+    ],
+    "openlibrary/plugins/openlibrary/lists.py": [
+      "dataclasses",
+      "infogami.infobase",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "openlibrary.accounts",
+      "openlibrary.core",
+      "openlibrary.core.helpers",
+      "openlibrary.core.lists.model",
+      "openlibrary.core.models",
+      "openlibrary.coverstore.code",
+      "openlibrary.i18n",
+      "openlibrary.plugins.upstream",
+      "openlibrary.plugins.upstream.account",
+      "openlibrary.plugins.upstream.addbook",
+      "openlibrary.plugins.worksearch",
+      "openlibrary.utils",
+      "random",
+      "typing",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/opds.py": [
+      "infogami.infobase.utils",
+      "lxml.etree"
+    ],
+    "openlibrary/plugins/openlibrary/processors.py": [
+      "openlibrary.accounts",
+      "openlibrary.core",
+      "openlibrary.core.processors",
+      "openlibrary.plugins.openlibrary.home",
+      "openlibrary.utils",
+      "re",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/schema.py": [
+      "openlibrary.core.schema"
+    ],
+    "openlibrary/plugins/openlibrary/sentry.py": [
+      "infogami",
+      "infogami.utils",
+      "openlibrary.utils.sentry"
+    ],
+    "openlibrary/plugins/openlibrary/stats.py": [
+      "infogami",
+      "infogami.utils",
+      "infogami.utils.app",
+      "logging",
+      "openlibrary.core",
+      "openlibrary.plugins.openlibrary.filters",
+      "os",
+      "re",
+      "sys",
+      "time",
+      "traceback",
+      "types",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/status.py": [
+      "dataclasses",
+      "datetime",
+      "functools",
+      "infogami",
+      "infogami.utils",
+      "infogami.utils.view",
+      "openlibrary.core",
+      "openlibrary.utils",
+      "pathlib",
+      "re",
+      "socket",
+      "sys",
+      "typing"
+    ],
+    "openlibrary/plugins/openlibrary/support.py": [
+      "hashlib",
+      "infogami",
+      "infogami.utils",
+      "infogami.utils.view",
+      "logging",
+      "openlibrary",
+      "openlibrary.core",
+      "openlibrary.core.cache",
+      "openlibrary.plugins.upstream.addbook",
+      "openlibrary.utils.dateutil",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/swagger.py": [
+      "infogami.utils",
+      "infogami.utils.view"
+    ],
+    "openlibrary/plugins/openlibrary/tests/test_home.py": [
+      "bs4",
+      "datetime",
+      "openlibrary.core.admin",
+      "openlibrary.mocks.mock_infobase",
+      "openlibrary.plugins.openlibrary",
+      "web"
+    ],
+    "openlibrary/plugins/openlibrary/tests/test_listapi.py": [
+      "cookielib",
+      "json",
+      "urllib"
+    ],
+    "openlibrary/plugins/openlibrary/tests/test_lists.py": [
+      "json",
+      "openlibrary.plugins.openlibrary.lists",
+      "pytest",
+      "unittest.mock"
+    ],
+    "openlibrary/plugins/openlibrary/tests/test_ratingsapi.py": [
+      "cookielib",
+      "json",
+      "openlibrary",
+      "openlibrary.core",
+      "urllib"
+    ],
+    "openlibrary/plugins/openlibrary/tests/test_stats.py": [
+      "..",
+      "calendar",
+      "datetime",
+      "openlibrary.core.admin"
+    ],
+    "openlibrary/plugins/openlibrary/utils.py": [
+      "openlibrary.core.helpers"
+    ],
+    "openlibrary/plugins/recaptcha/recaptcha.py": [
+      "logging",
+      "requests",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/account.py": [
+      "collections.abc",
+      "datetime",
+      "infogami",
+      "infogami.core.code",
+      "infogami.infobase.client",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "logging",
+      "math",
+      "openlibrary",
+      "openlibrary.accounts",
+      "openlibrary.core",
+      "openlibrary.core.booknotes",
+      "openlibrary.core.bookshelves",
+      "openlibrary.core.follows",
+      "openlibrary.core.lending",
+      "openlibrary.core.observations",
+      "openlibrary.core.ratings",
+      "openlibrary.i18n",
+      "openlibrary.plugins",
+      "openlibrary.plugins.recaptcha",
+      "openlibrary.plugins.upstream",
+      "openlibrary.plugins.upstream.mybooks",
+      "openlibrary.utils.dateutil",
+      "re",
+      "requests",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/adapter.py": [
+      "json",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/addbook.py": [
+      "csv",
+      "datetime",
+      "infogami",
+      "infogami.core.db",
+      "infogami.infobase.client",
+      "infogami.utils",
+      "infogami.utils.view",
+      "io",
+      "json",
+      "logging",
+      "openlibrary",
+      "openlibrary.core.helpers",
+      "openlibrary.i18n",
+      "openlibrary.plugins.recaptcha",
+      "openlibrary.plugins.upstream",
+      "openlibrary.plugins.upstream.account",
+      "openlibrary.plugins.upstream.models",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.plugins.worksearch.search",
+      "typing",
+      "urllib",
+      "web",
+      "web.webapi"
+    ],
+    "openlibrary/plugins/upstream/addtag.py": [
+      "infogami.core.db",
+      "infogami.infobase",
+      "infogami.infobase.client",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "logging",
+      "openlibrary.i18n",
+      "openlibrary.plugins.openlibrary.processors",
+      "openlibrary.plugins.upstream",
+      "openlibrary.plugins.upstream.addbook",
+      "openlibrary.plugins.upstream.models",
+      "openlibrary.plugins.upstream.utils",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/borrow.py": [
+      "copy",
+      "datetime",
+      "hashlib",
+      "hmac",
+      "infogami",
+      "infogami.infobase.utils",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "logging",
+      "lxml",
+      "openlibrary",
+      "openlibrary.accounts.model",
+      "openlibrary.core",
+      "openlibrary.i18n",
+      "openlibrary.utils",
+      "re",
+      "requests",
+      "time",
+      "typing",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/checkins.py": [
+      "datetime",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "math",
+      "openlibrary.accounts",
+      "openlibrary.app",
+      "openlibrary.core.bookshelves_events",
+      "openlibrary.core.yearly_reading_goals",
+      "openlibrary.utils",
+      "openlibrary.utils.decorators",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/code.py": [
+      "datetime",
+      "hashlib",
+      "infogami",
+      "infogami.core",
+      "infogami.infobase",
+      "infogami.plugins.api.code",
+      "infogami.utils",
+      "infogami.utils.context",
+      "infogami.utils.view",
+      "json",
+      "logging",
+      "openlibrary",
+      "openlibrary.plugins.upstream",
+      "openlibrary.plugins.upstream.utils",
+      "os.path",
+      "random",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/covers.py": [
+      "infogami.utils",
+      "infogami.utils.view",
+      "io",
+      "logging",
+      "openlibrary",
+      "openlibrary.plugins.upstream.models",
+      "openlibrary.plugins.upstream.utils",
+      "requests",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/data.py": [
+      "infogami",
+      "infogami.utils",
+      "infogami.utils.view",
+      "requests",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/edits.py": [
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "openlibrary",
+      "openlibrary.core.edits",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/forms.py": [
+      ".",
+      "infogami.core",
+      "infogami.infobase.client",
+      "openlibrary",
+      "openlibrary.accounts",
+      "openlibrary.i18n",
+      "openlibrary.utils.form",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/jsdef.py": [
+      "json",
+      "web",
+      "web.template"
+    ],
+    "openlibrary/plugins/upstream/merge_authors.py": [
+      "infogami.infobase.client",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "openlibrary.accounts",
+      "openlibrary.plugins.upstream.edits",
+      "openlibrary.plugins.worksearch.code",
+      "openlibrary.utils",
+      "re",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/models.py": [
+      "collections",
+      "functools",
+      "infogami",
+      "infogami.infobase",
+      "infogami.utils",
+      "infogami.utils.view",
+      "isbnlib",
+      "logging",
+      "openlibrary.core",
+      "openlibrary.core.models",
+      "openlibrary.plugins.upstream",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.plugins.worksearch.code",
+      "openlibrary.plugins.worksearch.search",
+      "openlibrary.utils",
+      "openlibrary.utils.isbn",
+      "openlibrary.utils.lccn",
+      "re",
+      "sys",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/mybooks.py": [
+      "infogami",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "openlibrary",
+      "openlibrary.accounts.model",
+      "openlibrary.core.booknotes",
+      "openlibrary.core.bookshelves",
+      "openlibrary.core.follows",
+      "openlibrary.core.lending",
+      "openlibrary.core.models",
+      "openlibrary.core.observations",
+      "openlibrary.core.sponsorships",
+      "openlibrary.core.yearly_reading_goals",
+      "openlibrary.i18n",
+      "openlibrary.utils",
+      "openlibrary.utils.dateutil",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/recentchanges.py": [
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.utils",
+      "web",
+      "yaml"
+    ],
+    "openlibrary/plugins/upstream/spamcheck.py": [
+      "collections.abc",
+      "re",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/tests/test_account.py": [
+      "..",
+      "os",
+      "pytest",
+      "re",
+      "sys",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/tests/test_addbook.py": [
+      "..",
+      "openlibrary",
+      "openlibrary.mocks.mock_infobase",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/tests/test_checkins.py": [
+      "openlibrary.plugins.upstream.checkins"
+    ],
+    "openlibrary/plugins/upstream/tests/test_forms.py": [
+      ".."
+    ],
+    "openlibrary/plugins/upstream/tests/test_merge_authors.py": [
+      "infogami.infobase",
+      "openlibrary.plugins.upstream.merge_authors",
+      "openlibrary.utils",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/tests/test_models.py": [
+      "..",
+      "infogami.infobase",
+      "openlibrary.core.lists.model",
+      "openlibrary.mocks.mock_infobase",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/tests/test_related_carousels.py": [
+      ".."
+    ],
+    "openlibrary/plugins/upstream/tests/test_utils.py": [
+      "..",
+      "openlibrary.catalog.add_book.tests.conftest",
+      "openlibrary.mocks.mock_infobase",
+      "pytest",
+      "web"
+    ],
+    "openlibrary/plugins/upstream/utils.py": [
+      "babel",
+      "babel.core",
+      "babel.dates",
+      "babel.lists",
+      "collections",
+      "collections.abc",
+      "datetime",
+      "functools",
+      "html",
+      "html.parser",
+      "infogami",
+      "infogami.infobase.client",
+      "infogami.utils",
+      "infogami.utils.context",
+      "infogami.utils.macro",
+      "infogami.utils.view",
+      "json",
+      "logging",
+      "memcache",
+      "openlibrary.core",
+      "openlibrary.core.helpers",
+      "openlibrary.core.middleware",
+      "openlibrary.core.olmarkdown",
+      "openlibrary.plugins.upstream",
+      "openlibrary.utils",
+      "openlibrary.utils.olcompress",
+      "pathlib",
+      "random",
+      "re",
+      "requests",
+      "typing",
+      "unicodedata",
+      "urllib",
+      "urllib.parse",
+      "web",
+      "web.template",
+      "web.utils",
+      "xml.etree.ElementTree",
+      "yaml"
+    ],
+    "openlibrary/plugins/worksearch/autocomplete.py": [
+      "infogami.utils",
+      "infogami.utils.view",
+      "itertools",
+      "json",
+      "openlibrary.core.models",
+      "openlibrary.plugins.upstream",
+      "openlibrary.plugins.worksearch.search",
+      "openlibrary.utils",
+      "web"
+    ],
+    "openlibrary/plugins/worksearch/code.py": [
+      "collections.abc",
+      "copy",
+      "dataclasses",
+      "infogami",
+      "infogami.utils",
+      "infogami.utils.view",
+      "itertools",
+      "json",
+      "logging",
+      "openlibrary.core",
+      "openlibrary.core.lending",
+      "openlibrary.core.models",
+      "openlibrary.plugins.openlibrary.processors",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.plugins.worksearch.schemes",
+      "openlibrary.plugins.worksearch.schemes.authors",
+      "openlibrary.plugins.worksearch.schemes.editions",
+      "openlibrary.plugins.worksearch.schemes.subjects",
+      "openlibrary.plugins.worksearch.schemes.works",
+      "openlibrary.plugins.worksearch.search",
+      "openlibrary.solr.query_utils",
+      "openlibrary.solr.solr_types",
+      "openlibrary.utils.isbn",
+      "re",
+      "requests",
+      "time",
+      "typing",
+      "unicodedata",
+      "urllib",
+      "web"
+    ],
+    "openlibrary/plugins/worksearch/languages.py": [
+      ".",
+      "infogami.plugins.api.code",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "logging",
+      "openlibrary.plugins.upstream.utils",
+      "web"
+    ],
+    "openlibrary/plugins/worksearch/publishers.py": [
+      ".",
+      "infogami.utils",
+      "infogami.utils.view",
+      "logging",
+      "web"
+    ],
+    "openlibrary/plugins/worksearch/schemes/__init__.py": [
+      "collections.abc",
+      "logging",
+      "luqum.exceptions",
+      "luqum.tree",
+      "openlibrary.solr.query_utils"
+    ],
+    "openlibrary/plugins/worksearch/schemes/authors.py": [
+      "collections.abc",
+      "datetime",
+      "logging",
+      "openlibrary.plugins.worksearch.schemes"
+    ],
+    "openlibrary/plugins/worksearch/schemes/editions.py": [
+      "datetime",
+      "logging",
+      "openlibrary.plugins.worksearch.schemes"
+    ],
+    "openlibrary/plugins/worksearch/schemes/subjects.py": [
+      "collections.abc",
+      "datetime",
+      "logging",
+      "openlibrary.plugins.worksearch.schemes"
+    ],
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py": [
+      "openlibrary.plugins.worksearch.schemes.works",
+      "pytest",
+      "unittest.mock"
+    ],
+    "openlibrary/plugins/worksearch/schemes/works.py": [
+      "collections.abc",
+      "copy",
+      "datetime",
+      "logging",
+      "luqum.tree",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.plugins.worksearch.schemes",
+      "openlibrary.solr.query_utils",
+      "openlibrary.utils.ddc",
+      "openlibrary.utils.isbn",
+      "openlibrary.utils.lcc",
+      "re",
+      "sys",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/worksearch/search.py": [
+      "infogami",
+      "openlibrary.utils.solr"
+    ],
+    "openlibrary/plugins/worksearch/subjects.py": [
+      "dataclasses",
+      "datetime",
+      "infogami.plugins.api.code",
+      "infogami.utils",
+      "infogami.utils.view",
+      "json",
+      "openlibrary.core.lending",
+      "openlibrary.core.models",
+      "openlibrary.solr.query_utils",
+      "openlibrary.utils",
+      "typing",
+      "web"
+    ],
+    "openlibrary/plugins/worksearch/tests/test_autocomplete.py": [
+      "json",
+      "openlibrary.plugins.worksearch.autocomplete",
+      "openlibrary.utils.solr",
+      "unittest.mock",
+      "web"
+    ],
+    "openlibrary/plugins/worksearch/tests/test_worksearch.py": [
+      "openlibrary.plugins.worksearch.code",
+      "web"
+    ],
+    "openlibrary/records/__init__.py": [
+      ".driver",
+      ".functions"
+    ],
+    "openlibrary/records/driver.py": [
+      ".functions",
+      ".matchers",
+      "itertools",
+      "logging",
+      "web"
+    ],
+    "openlibrary/records/functions.py": [
+      "copy",
+      "openlibrary.catalog.add_book",
+      "openlibrary.core.helpers",
+      "openlibrary.core.models",
+      "web"
+    ],
+    "openlibrary/records/matchers.py": [
+      "collections",
+      "copy",
+      "infogami",
+      "logging",
+      "openlibrary.utils.solr",
+      "web"
+    ],
+    "openlibrary/records/tests/test_functions.py": [
+      "..functions",
+      "json",
+      "pytest"
+    ],
+    "openlibrary/solr/data_provider.py": [
+      "asyncio",
+      "collections.abc",
+      "httpx",
+      "infogami.infobase.client",
+      "itertools",
+      "logging",
+      "openlibrary.core",
+      "openlibrary.core.bookshelves",
+      "openlibrary.core.ratings",
+      "openlibrary.utils",
+      "re",
+      "requests",
+      "typing",
+      "web"
+    ],
+    "openlibrary/solr/query_utils.py": [
+      "collections.abc",
+      "luqum.parser",
+      "luqum.tree",
+      "re",
+      "typing"
+    ],
+    "openlibrary/solr/solr_types.py": [
+      "typing"
+    ],
+    "openlibrary/solr/types_generator.py": [
+      "os",
+      "typing"
+    ],
+    "openlibrary/solr/update.py": [
+      "aiofiles",
+      "json",
+      "logging",
+      "openlibrary.catalog.utils.query",
+      "openlibrary.solr.data_provider",
+      "openlibrary.solr.updater.abstract",
+      "openlibrary.solr.updater.author",
+      "openlibrary.solr.updater.edition",
+      "openlibrary.solr.updater.list",
+      "openlibrary.solr.updater.work",
+      "openlibrary.solr.utils",
+      "openlibrary.utils",
+      "openlibrary.utils.open_syllabus_project",
+      "pathlib",
+      "typing",
+      "web"
+    ],
+    "openlibrary/solr/updater/abstract.py": [
+      "collections.abc",
+      "openlibrary.book_providers",
+      "openlibrary.solr.data_provider",
+      "openlibrary.solr.solr_types",
+      "openlibrary.solr.utils",
+      "typing"
+    ],
+    "openlibrary/solr/updater/author.py": [
+      "httpx",
+      "openlibrary.solr.updater.abstract",
+      "openlibrary.solr.utils"
+    ],
+    "openlibrary/solr/updater/edition.py": [
+      "functools",
+      "logging",
+      "openlibrary.book_providers",
+      "openlibrary.solr.solr_types",
+      "openlibrary.solr.updater.abstract",
+      "openlibrary.solr.utils",
+      "openlibrary.utils",
+      "openlibrary.utils.isbn",
+      "re",
+      "requests",
+      "typing"
+    ],
+    "openlibrary/solr/updater/list.py": [
+      "collections",
+      "httpx",
+      "openlibrary.plugins.openlibrary.lists",
+      "openlibrary.plugins.worksearch.subjects",
+      "openlibrary.solr.solr_types",
+      "openlibrary.solr.updater.abstract",
+      "openlibrary.solr.utils",
+      "re",
+      "typing"
+    ],
+    "openlibrary/solr/updater/work.py": [
+      "collections",
+      "collections.abc",
+      "datetime",
+      "functools",
+      "itertools",
+      "logging",
+      "math",
+      "openlibrary.book_providers",
+      "openlibrary.core",
+      "openlibrary.core.ratings",
+      "openlibrary.plugins.upstream.utils",
+      "openlibrary.plugins.worksearch.subjects",
+      "openlibrary.solr.data_provider",
+      "openlibrary.solr.solr_types",
+      "openlibrary.solr.updater.abstract",
+      "openlibrary.solr.updater.edition",
+      "openlibrary.solr.utils",
+      "openlibrary.utils",
+      "openlibrary.utils.ddc",
+      "openlibrary.utils.lcc",
+      "openlibrary.utils.open_syllabus_project",
+      "re",
+      "statistics",
+      "time",
+      "typing"
+    ],
+    "openlibrary/solr/utils.py": [
+      "dataclasses",
+      "httpx",
+      "json",
+      "logging",
+      "openlibrary",
+      "openlibrary.solr.solr_types",
+      "openlibrary.utils.retry"
+    ],
+    "openlibrary/tests/accounts/test_models.py": [
+      "openlibrary.accounts",
+      "requests.models",
+      "unittest"
+    ],
+    "openlibrary/tests/catalog/test_get_ia.py": [
+      "openlibrary.catalog",
+      "openlibrary.catalog.marc.marc_binary",
+      "openlibrary.catalog.marc.marc_xml",
+      "openlibrary.core",
+      "pathlib",
+      "pytest"
+    ],
+    "openlibrary/tests/catalog/test_utils.py": [
+      "datetime",
+      "openlibrary.catalog.utils",
+      "pytest"
+    ],
+    "openlibrary/tests/core/conftest.py": [
+      "os",
+      "pytest"
+    ],
+    "openlibrary/tests/core/lists/test_model.py": [
+      "openlibrary.core.lists.model",
+      "openlibrary.mocks.mock_infobase"
+    ],
+    "openlibrary/tests/core/test_cache.py": [
+      "openlibrary.core",
+      "openlibrary.mocks",
+      "time"
+    ],
+    "openlibrary/tests/core/test_connections.py": [
+      "json",
+      "openlibrary.plugins.openlibrary"
+    ],
+    "openlibrary/tests/core/test_db.py": [
+      "openlibrary.core.booknotes",
+      "openlibrary.core.bookshelves",
+      "openlibrary.core.bookshelves_events",
+      "openlibrary.core.db",
+      "openlibrary.core.edits",
+      "openlibrary.core.observations",
+      "openlibrary.core.ratings",
+      "openlibrary.core.yearly_reading_goals",
+      "web"
+    ],
+    "openlibrary/tests/core/test_fulltext.py": [
+      "infogami",
+      "json.decoder",
+      "openlibrary.core",
+      "requests",
+      "unittest.mock"
+    ],
+    "openlibrary/tests/core/test_helpers.py": [
+      "openlibrary.core",
+      "openlibrary.mocks.mock_infobase",
+      "web"
+    ],
+    "openlibrary/tests/core/test_i18n.py": [
+      "openlibrary",
+      "openlibrary.mocks.mock_infobase",
+      "web"
+    ],
+    "openlibrary/tests/core/test_ia.py": [
+      "openlibrary.core"
+    ],
+    "openlibrary/tests/core/test_imports.py": [
+      "openlibrary.core.db",
+      "openlibrary.core.imports",
+      "pytest",
+      "typing",
+      "web"
+    ],
+    "openlibrary/tests/core/test_lending.py": [
+      "openlibrary.core",
+      "unittest.mock"
+    ],
+    "openlibrary/tests/core/test_lists_engine.py": [
+      "openlibrary.core.lists"
+    ],
+    "openlibrary/tests/core/test_lists_model.py": [
+      "openlibrary.core.lists.model",
+      "typing"
+    ],
+    "openlibrary/tests/core/test_models.py": [
+      "openlibrary.core",
+      "pytest"
+    ],
+    "openlibrary/tests/core/test_observations.py": [
+      "openlibrary.core.observations"
+    ],
+    "openlibrary/tests/core/test_olmarkdown.py": [
+      "openlibrary.core.olmarkdown"
+    ],
+    "openlibrary/tests/core/test_processors.py": [
+      "infogami.infobase",
+      "openlibrary.core.processors",
+      "web"
+    ],
+    "openlibrary/tests/core/test_processors_invalidation.py": [
+      "datetime",
+      "infogami.infobase",
+      "openlibrary.core.processors",
+      "openlibrary.mocks.mock_infobase",
+      "web"
+    ],
+    "openlibrary/tests/core/test_sponsors.py": [
+      "openlibrary.core",
+      "openlibrary.core.sponsorships",
+      "web"
+    ],
+    "openlibrary/tests/core/test_unmarshal.py": [
+      "datetime",
+      "openlibrary.api",
+      "pytest",
+      "re"
+    ],
+    "openlibrary/tests/core/test_vendors.py": [
+      "openlibrary.core.vendors",
+      "pytest",
+      "unittest.mock"
+    ],
+    "openlibrary/tests/core/test_waitinglist.py": [
+      "json",
+      "openlibrary.core",
+      "openlibrary.core.waitinglist",
+      "pytest"
+    ],
+    "openlibrary/tests/core/test_wikidata.py": [
+      "datetime",
+      "openlibrary.core",
+      "pytest",
+      "unittest.mock"
+    ],
+    "openlibrary/tests/data/test_dump.py": [
+      "json",
+      "openlibrary.data.dump"
+    ],
+    "openlibrary/tests/solr/test_data_provider.py": [
+      "infogami.infobase.client",
+      "openlibrary.solr.data_provider",
+      "pytest",
+      "unittest.mock"
+    ],
+    "openlibrary/tests/solr/test_query_utils.py": [
+      "openlibrary.solr.query_utils",
+      "pytest"
+    ],
+    "openlibrary/tests/solr/test_types_generator.py": [
+      "openlibrary.solr.types_generator",
+      "os"
+    ],
+    "openlibrary/tests/solr/test_update.py": [
+      "openlibrary.core.ratings",
+      "openlibrary.solr",
+      "openlibrary.solr.data_provider",
+      "pytest"
+    ],
+    "openlibrary/tests/solr/test_utils.py": [
+      "httpx",
+      "json",
+      "openlibrary.solr.utils",
+      "unittest.mock"
+    ],
+    "openlibrary/tests/solr/updater/test_author.py": [
+      "httpx",
+      "openlibrary.solr.updater.author",
+      "openlibrary.tests.solr.test_update",
+      "pytest"
+    ],
+    "openlibrary/tests/solr/updater/test_edition.py": [
+      "openlibrary.solr.updater.edition",
+      "openlibrary.tests.solr.test_update",
+      "pytest"
+    ],
+    "openlibrary/tests/solr/updater/test_work.py": [
+      "openlibrary.solr.updater.work",
+      "openlibrary.tests.solr.test_update",
+      "pytest"
+    ],
+    "openlibrary/utils/__init__.py": [
+      "collections.abc",
+      "enum",
+      "re",
+      "subprocess",
+      "typing"
+    ],
+    "openlibrary/utils/bulkimport.py": [
+      "collections",
+      "datetime",
+      "json",
+      "os",
+      "web"
+    ],
+    "openlibrary/utils/compress.py": [
+      "zlib"
+    ],
+    "openlibrary/utils/dateutil.py": [
+      "calendar",
+      "contextlib",
+      "datetime",
+      "infogami.utils.view",
+      "sys",
+      "time"
+    ],
+    "openlibrary/utils/ddc.py": [
+      "__future__",
+      "collections.abc",
+      "re",
+      "string"
+    ],
+    "openlibrary/utils/decorators.py": [
+      "functools",
+      "openlibrary.accounts",
+      "web"
+    ],
+    "openlibrary/utils/form.py": [
+      "copy",
+      "infogami.utils.view",
+      "re",
+      "web"
+    ],
+    "openlibrary/utils/ia.py": [
+      "re",
+      "socket"
+    ],
+    "openlibrary/utils/isbn.py": [
+      "__future__",
+      "isbnlib"
+    ],
+    "openlibrary/utils/lcc.py": [
+      "__future__",
+      "collections.abc",
+      "openlibrary.utils.ddc",
+      "re"
+    ],
+    "openlibrary/utils/lccn.py": [
+      "re"
+    ],
+    "openlibrary/utils/olcompress.py": [
+      "openlibrary.utils.compress"
+    ],
+    "openlibrary/utils/olmemcache.py": [
+      "memcache",
+      "openlibrary.utils.olcompress",
+      "web"
+    ],
+    "openlibrary/utils/open_syllabus_project.py": [
+      "contextlib",
+      "gzip",
+      "json",
+      "logging",
+      "os",
+      "pathlib",
+      "sqlite3"
+    ],
+    "openlibrary/utils/processors.py": [
+      "time",
+      "web"
+    ],
+    "openlibrary/utils/retry.py": [
+      "time"
+    ],
+    "openlibrary/utils/sentry.py": [
+      "dataclasses",
+      "infogami.utils.app",
+      "infogami.utils.types",
+      "logging",
+      "openlibrary.utils",
+      "re",
+      "sentry_sdk",
+      "sentry_sdk.tracing",
+      "sentry_sdk.utils",
+      "web"
+    ],
+    "openlibrary/utils/solr.py": [
+      "collections.abc",
+      "logging",
+      "re",
+      "requests",
+      "typing",
+      "urllib.parse",
+      "web"
+    ],
+    "openlibrary/utils/tests/test_dateutil.py": [
+      "..",
+      "datetime"
+    ],
+    "openlibrary/utils/tests/test_ddc.py": [
+      "openlibrary.utils.ddc",
+      "pytest"
+    ],
+    "openlibrary/utils/tests/test_isbn.py": [
+      "openlibrary.utils.isbn",
+      "pytest"
+    ],
+    "openlibrary/utils/tests/test_lcc.py": [
+      "openlibrary.utils.lcc",
+      "pytest"
+    ],
+    "openlibrary/utils/tests/test_lccn.py": [
+      "openlibrary.utils.lccn",
+      "pytest"
+    ],
+    "openlibrary/utils/tests/test_processors.py": [
+      "..processors",
+      "time",
+      "web"
+    ],
+    "openlibrary/utils/tests/test_retry.py": [
+      "openlibrary.utils.retry",
+      "pytest",
+      "unittest.mock"
+    ],
+    "openlibrary/utils/tests/test_solr.py": [
+      "..solr"
+    ],
+    "openlibrary/utils/tests/test_utils.py": [
+      "openlibrary.utils"
+    ],
+    "openlibrary/views/loanstats.py": [
+      "..",
+      "..core",
+      "..core.booknotes",
+      "..core.bookshelves",
+      "..core.follows",
+      "..core.lending",
+      "..core.observations",
+      "..core.ratings",
+      "..core.yearly_reading_goals",
+      "..plugins.admin.code",
+      "..plugins.worksearch.code",
+      "..utils",
+      "infogami.utils",
+      "infogami.utils.view",
+      "web"
+    ],
+    "openlibrary/views/showmarc.py": [
+      "..",
+      "re",
+      "requests",
+      "web"
+    ],
+    "scripts/_init_path.py": [
+      "os",
+      "os.path",
+      "sys"
+    ],
+    "scripts/affiliate_server.py": [
+      "_init_path",
+      "collections.abc",
+      "dataclasses",
+      "datetime",
+      "enum",
+      "infogami",
+      "itertools",
+      "json",
+      "logging",
+      "openlibrary.config",
+      "openlibrary.core",
+      "openlibrary.core.imports",
+      "openlibrary.core.vendors",
+      "openlibrary.utils.dateutil",
+      "openlibrary.utils.isbn",
+      "os",
+      "queue",
+      "sys",
+      "threading",
+      "time",
+      "typing",
+      "web"
+    ],
+    "scripts/copydocs.py": [
+      "__future__",
+      "collections",
+      "collections.abc",
+      "json",
+      "openlibrary.api",
+      "os",
+      "scripts._init_path",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "scripts.tests.test_copydocs",
+      "sys",
+      "web"
+    ],
+    "scripts/cron_watcher.py": [
+      "datetime",
+      "internetarchive"
+    ],
+    "scripts/delete_import_items.py": [
+      "_init_path",
+      "argparse",
+      "configparser",
+      "openlibrary.config",
+      "openlibrary.core.edits",
+      "openlibrary.core.imports",
+      "pathlib",
+      "time"
+    ],
+    "scripts/detect_missing_i18n.py": [
+      "_init_path",
+      "enum",
+      "glob",
+      "pathlib",
+      "re",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "sys"
+    ],
+    "scripts/expire_accounts.py": [
+      "datetime",
+      "web"
+    ],
+    "scripts/fake_loan_server.py": [
+      "web"
+    ],
+    "scripts/generate-api-docs.py": [
+      "collections",
+      "os",
+      "re",
+      "shutil",
+      "web"
+    ],
+    "scripts/get_web_error.py": [
+      "subprocess",
+      "sys"
+    ],
+    "scripts/gh_scripts/issue_comment_bot.py": [
+      "argparse",
+      "datetime",
+      "errno",
+      "json",
+      "os",
+      "requests",
+      "sys",
+      "time",
+      "typing"
+    ],
+    "scripts/import_open_textbook_library.py": [
+      "collections.abc",
+      "itertools",
+      "json",
+      "openlibrary.config",
+      "openlibrary.core.imports",
+      "requests",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "time",
+      "typing"
+    ],
+    "scripts/import_pressbooks.py": [
+      "datetime",
+      "html",
+      "infogami",
+      "json",
+      "logging",
+      "openlibrary.config",
+      "openlibrary.core.imports",
+      "requests",
+      "scripts.solr_builder.solr_builder.fn_to_cli"
+    ],
+    "scripts/import_standard_ebooks.py": [
+      "feedparser",
+      "infogami",
+      "json",
+      "openlibrary.config",
+      "openlibrary.core.imports",
+      "requests",
+      "requests.auth",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "time",
+      "typing"
+    ],
+    "scripts/lc_marc_update.py": [
+      "argparse",
+      "ftplib",
+      "httplib",
+      "json",
+      "lxml",
+      "openlibrary",
+      "openlibrary.catalog.importer.scribe",
+      "openlibrary.catalog.read_rc",
+      "sys",
+      "time"
+    ],
+    "scripts/mail_bad_author_query.py": [
+      "email.mime.text",
+      "os",
+      "smtplib",
+      "sys",
+      "web"
+    ],
+    "scripts/manage-imports.py": [
+      "datetime",
+      "json",
+      "logging",
+      "openlibrary.api",
+      "openlibrary.config",
+      "openlibrary.core.ia",
+      "openlibrary.core.imports",
+      "os",
+      "sys",
+      "time",
+      "web"
+    ],
+    "scripts/migrate_db.py": [
+      "itertools",
+      "json",
+      "os",
+      "sys",
+      "web"
+    ],
+    "scripts/obfi/hide.py": [
+      "hashlib",
+      "os",
+      "struct",
+      "sys",
+      "typing",
+      "urllib.request"
+    ],
+    "scripts/obfi/mktable.py": [
+      "dbm.ndbm",
+      "hashlib",
+      "os",
+      "re",
+      "struct",
+      "sys",
+      "time",
+      "typing",
+      "urllib.request"
+    ],
+    "scripts/obfi/reveal.py": [
+      "dbm.ndbm",
+      "re",
+      "sys",
+      "time"
+    ],
+    "scripts/obfi/shownames.py": [
+      "re",
+      "socket",
+      "sys"
+    ],
+    "scripts/oclc_to_marc.py": [
+      "requests",
+      "urllib"
+    ],
+    "scripts/oldump.py": [
+      "_init_path",
+      "datetime",
+      "logging",
+      "os",
+      "sys"
+    ],
+    "scripts/open_syllabus_project_parser.py": [
+      "openlibrary.utils.open_syllabus_project",
+      "scripts.solr_builder.solr_builder.fn_to_cli"
+    ],
+    "scripts/partner_batch_imports.py": [
+      "collections.abc",
+      "datetime",
+      "infogami",
+      "logging",
+      "openlibrary.config",
+      "openlibrary.core.imports",
+      "os",
+      "re",
+      "requests",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "typing"
+    ],
+    "scripts/pr_slack_digest.py": [
+      "datetime",
+      "os",
+      "requests"
+    ],
+    "scripts/promise_batch_imports.py": [
+      "__future__",
+      "_init_path",
+      "datetime",
+      "ijson",
+      "infogami",
+      "json",
+      "logging",
+      "openlibrary.config",
+      "openlibrary.core",
+      "openlibrary.core.imports",
+      "openlibrary.core.vendors",
+      "requests",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "typing",
+      "urllib.parse"
+    ],
+    "scripts/providers/isbndb.py": [
+      "json",
+      "logging",
+      "openlibrary.config",
+      "openlibrary.core.imports",
+      "openlibrary.plugins.upstream.utils",
+      "os",
+      "re",
+      "requests",
+      "scripts.partner_batch_imports",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "typing"
+    ],
+    "scripts/pull-templates.py": [
+      "_init_path",
+      "openlibrary.api",
+      "optparse",
+      "os",
+      "web"
+    ],
+    "scripts/sitemaps/sitemap.py": [
+      "collections.abc",
+      "contextlib",
+      "datetime",
+      "gzip",
+      "itertools",
+      "json",
+      "logging",
+      "os",
+      "re",
+      "time",
+      "web"
+    ],
+    "scripts/solr_builder/setup.py": [
+      "Cython.Build",
+      "pathlib",
+      "setuptools"
+    ],
+    "scripts/solr_builder/solr_builder/fn_to_cli.py": [
+      "argparse",
+      "asyncio",
+      "pathlib",
+      "types",
+      "typing"
+    ],
+    "scripts/solr_builder/solr_builder/index_subjects.py": [
+      "asyncio",
+      "httpx",
+      "json",
+      "openlibrary.solr.utils",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "scripts.solr_builder.solr_builder.solr_builder",
+      "typing"
+    ],
+    "scripts/solr_builder/solr_builder/solr_builder.py": [
+      "__future__",
+      "aiofiles",
+      "collections",
+      "collections.abc",
+      "configparser",
+      "json",
+      "logging",
+      "openlibrary.core.bookshelves",
+      "openlibrary.core.ratings",
+      "openlibrary.solr",
+      "openlibrary.solr.data_provider",
+      "openlibrary.solr.update",
+      "openlibrary.utils.open_syllabus_project",
+      "pathlib",
+      "psycopg2",
+      "time",
+      "typing",
+      "uuid"
+    ],
+    "scripts/solr_builder/tests/test_fn_to_cli.py": [
+      "argparse",
+      "pathlib",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "typing"
+    ],
+    "scripts/solr_dump_xisbn.py": [
+      "asyncio",
+      "collections.abc",
+      "httpx",
+      "sys",
+      "typing"
+    ],
+    "scripts/solr_updater.py": [
+      "_init_path",
+      "aiofiles",
+      "asyncio",
+      "collections.abc",
+      "datetime",
+      "infogami",
+      "json",
+      "logging",
+      "openlibrary.config",
+      "openlibrary.solr",
+      "openlibrary.utils.open_syllabus_project",
+      "pathlib",
+      "re",
+      "socket",
+      "sys",
+      "typing",
+      "urllib",
+      "web"
+    ],
+    "scripts/sponsor_update_prices.py": [
+      "getpass",
+      "internetarchive",
+      "json",
+      "requests",
+      "sys"
+    ],
+    "scripts/store_counts.py": [
+      "_init_path",
+      "openlibrary.admin",
+      "sys"
+    ],
+    "scripts/tests/test_affiliate_server.py": [
+      "json",
+      "openlibrary.mocks.mock_infobase",
+      "pytest",
+      "scripts.affiliate_server",
+      "sys",
+      "typing",
+      "unittest.mock"
+    ],
+    "scripts/tests/test_copydocs.py": [
+      "..copydocs",
+      "__future__"
+    ],
+    "scripts/tests/test_import_open_textbook_library.py": [
+      "..import_open_textbook_library",
+      "pytest"
+    ],
+    "scripts/tests/test_import_standard_ebooks.py": [
+      "scripts.import_standard_ebooks"
+    ],
+    "scripts/tests/test_isbndb.py": [
+      "..providers.isbndb",
+      "pathlib",
+      "pytest"
+    ],
+    "scripts/tests/test_obfi.py": [
+      "..obfi",
+      "collections.abc",
+      "io",
+      "os",
+      "pathlib",
+      "pytest",
+      "socket",
+      "sys",
+      "time",
+      "urllib.request"
+    ],
+    "scripts/tests/test_partner_batch_imports.py": [
+      "..partner_batch_imports",
+      "datetime",
+      "pytest"
+    ],
+    "scripts/tests/test_promise_batch_imports.py": [
+      "..promise_batch_imports",
+      "pytest"
+    ],
+    "scripts/tests/test_solr_updater.py": [
+      "scripts.solr_updater",
+      "sys",
+      "unittest.mock"
+    ],
+    "scripts/update-loans.py": [
+      "openlibrary.core",
+      "openlibrary.plugins.upstream",
+      "sys",
+      "web"
+    ],
+    "scripts/update_stale_work_references.py": [
+      "datetime",
+      "infogami",
+      "openlibrary.config",
+      "openlibrary.core.models",
+      "scripts.solr_builder.solr_builder.fn_to_cli",
+      "web"
+    ],
+    "setup.py": [
+      "Cython.Build",
+      "glob",
+      "os",
+      "setuptools",
+      "stat"
+    ],
+    "tests/test_docker_compose.py": [
+      "os",
+      "yaml"
+    ]
+  },
+  "reverse": {
+    "openlibrary/core/__init__.py": [
+      "openlibrary/accounts/model.py",
+      "openlibrary/admin/code.py",
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/catalog/get_ia.py",
+      "openlibrary/conftest.py",
+      "openlibrary/core/admin.py",
+      "openlibrary/core/civicrm.py",
+      "openlibrary/core/edits.py",
+      "openlibrary/core/ia.py",
+      "openlibrary/core/imports.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/core/lists/model.py",
+      "openlibrary/core/models.py",
+      "openlibrary/core/olmarkdown.py",
+      "openlibrary/core/processors/invalidation.py",
+      "openlibrary/core/processors/readableurls.py",
+      "openlibrary/core/sponsorships.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/core/wikidata.py",
+      "openlibrary/mocks/mock_ia.py",
+      "openlibrary/plugins/admin/code.py",
+      "openlibrary/plugins/books/dynlinks.py",
+      "openlibrary/plugins/books/readlinks.py",
+      "openlibrary/plugins/books/tests/test_dynlinks.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/openlibrary/borrow_home.py",
+      "openlibrary/plugins/openlibrary/bulk_tag.py",
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/plugins/openlibrary/connection.py",
+      "openlibrary/plugins/openlibrary/home.py",
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/openlibrary/processors.py",
+      "openlibrary/plugins/openlibrary/stats.py",
+      "openlibrary/plugins/openlibrary/status.py",
+      "openlibrary/plugins/openlibrary/support.py",
+      "openlibrary/plugins/openlibrary/tests/test_ratingsapi.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/borrow.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/solr/data_provider.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/tests/catalog/test_get_ia.py",
+      "openlibrary/tests/core/test_cache.py",
+      "openlibrary/tests/core/test_fulltext.py",
+      "openlibrary/tests/core/test_helpers.py",
+      "openlibrary/tests/core/test_ia.py",
+      "openlibrary/tests/core/test_lending.py",
+      "openlibrary/tests/core/test_models.py",
+      "openlibrary/tests/core/test_sponsors.py",
+      "openlibrary/tests/core/test_waitinglist.py",
+      "openlibrary/tests/core/test_wikidata.py",
+      "scripts/affiliate_server.py",
+      "scripts/promise_batch_imports.py",
+      "scripts/update-loans.py"
+    ],
+    "openlibrary/core/booknotes.py": [
+      "openlibrary/accounts/model.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/tests/core/test_db.py"
+    ],
+    "openlibrary/core/bookshelves.py": [
+      "openlibrary/accounts/model.py",
+      "openlibrary/core/follows.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/solr/data_provider.py",
+      "openlibrary/tests/core/test_db.py",
+      "scripts/solr_builder/solr_builder/solr_builder.py"
+    ],
+    "openlibrary/core/edits.py": [
+      "openlibrary/accounts/model.py",
+      "openlibrary/plugins/upstream/edits.py",
+      "openlibrary/tests/core/test_db.py",
+      "scripts/delete_import_items.py"
+    ],
+    "openlibrary/core/observations.py": [
+      "openlibrary/accounts/model.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/tests/core/test_db.py",
+      "openlibrary/tests/core/test_observations.py"
+    ],
+    "openlibrary/core/ratings.py": [
+      "openlibrary/accounts/model.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/solr/data_provider.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/tests/core/test_db.py",
+      "openlibrary/tests/solr/test_update.py",
+      "scripts/solr_builder/solr_builder/solr_builder.py"
+    ],
+    "openlibrary/admin/__init__.py": [
+      "openlibrary/admin/code.py",
+      "openlibrary/admin/stats.py",
+      "scripts/store_counts.py"
+    ],
+    "openlibrary/app.py": [
+      "openlibrary/book_providers.py",
+      "openlibrary/plugins/upstream/checkins.py"
+    ],
+    "openlibrary/plugins/upstream/models.py": [
+      "openlibrary/book_providers.py",
+      "openlibrary/core/lists/model.py",
+      "openlibrary/mocks/mock_infobase.py",
+      "openlibrary/plugins/admin/tests/test_code.py",
+      "openlibrary/plugins/upstream/addbook.py",
+      "openlibrary/plugins/upstream/addtag.py",
+      "openlibrary/plugins/upstream/covers.py"
+    ],
+    "openlibrary/plugins/upstream/utils.py": [
+      "openlibrary/book_providers.py",
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/mocks/mock_infobase.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/ol_infobase.py",
+      "openlibrary/plugins/openlibrary/home.py",
+      "openlibrary/plugins/upstream/addbook.py",
+      "openlibrary/plugins/upstream/addtag.py",
+      "openlibrary/plugins/upstream/code.py",
+      "openlibrary/plugins/upstream/covers.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/upstream/recentchanges.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/worksearch/languages.py",
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/solr/updater/work.py",
+      "scripts/providers/isbndb.py"
+    ],
+    "openlibrary/utils/__init__.py": [
+      "openlibrary/book_providers.py",
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/core/cache.py",
+      "openlibrary/core/edits.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/core/models.py",
+      "openlibrary/core/observations.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/coverstore/oldb.py",
+      "openlibrary/coverstore/schema.py",
+      "openlibrary/data/db.py",
+      "openlibrary/olbase/events.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/openlibrary/bulk_tag.py",
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/plugins/openlibrary/home.py",
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/openlibrary/processors.py",
+      "openlibrary/plugins/openlibrary/status.py",
+      "openlibrary/plugins/upstream/borrow.py",
+      "openlibrary/plugins/upstream/checkins.py",
+      "openlibrary/plugins/upstream/merge_authors.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/plugins/upstream/recentchanges.py",
+      "openlibrary/plugins/upstream/tests/test_merge_authors.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/plugins/worksearch/autocomplete.py",
+      "openlibrary/plugins/worksearch/subjects.py",
+      "openlibrary/solr/data_provider.py",
+      "openlibrary/solr/update.py",
+      "openlibrary/solr/updater/edition.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/utils/sentry.py",
+      "openlibrary/utils/tests/test_utils.py"
+    ],
+    "openlibrary/__init__.py": [
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/core/batch_imports.py",
+      "openlibrary/core/models.py",
+      "openlibrary/core/sponsorships.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/plugins/admin/code.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/openlibrary/dev_instance.py",
+      "openlibrary/plugins/openlibrary/support.py",
+      "openlibrary/plugins/openlibrary/tests/test_ratingsapi.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/addbook.py",
+      "openlibrary/plugins/upstream/borrow.py",
+      "openlibrary/plugins/upstream/code.py",
+      "openlibrary/plugins/upstream/covers.py",
+      "openlibrary/plugins/upstream/edits.py",
+      "openlibrary/plugins/upstream/forms.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/plugins/upstream/tests/test_addbook.py",
+      "openlibrary/solr/utils.py",
+      "openlibrary/tests/core/test_i18n.py",
+      "scripts/lc_marc_update.py"
+    ],
+    "openlibrary/catalog/add_book/load_book.py": [
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/catalog/add_book/tests/test_load_book.py"
+    ],
+    "openlibrary/catalog/add_book/match.py": [
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/catalog/add_book/tests/test_match.py"
+    ],
+    "openlibrary/catalog/utils/__init__.py": [
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/catalog/add_book/load_book.py",
+      "openlibrary/catalog/marc/get_subjects.py",
+      "openlibrary/catalog/marc/parse.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/tests/catalog/test_utils.py"
+    ],
+    "openlibrary/utils/isbn.py": [
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/core/models.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/solr/updater/edition.py",
+      "openlibrary/utils/tests/test_isbn.py",
+      "scripts/affiliate_server.py"
+    ],
+    "openlibrary/utils/lccn.py": [
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/utils/tests/test_lccn.py"
+    ],
+    "openlibrary/core/helpers.py": [
+      "openlibrary/catalog/add_book/load_book.py",
+      "openlibrary/core/cache.py",
+      "openlibrary/core/formats.py",
+      "openlibrary/core/models.py",
+      "openlibrary/core/wikidata.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/openlibrary/utils.py",
+      "openlibrary/plugins/upstream/addbook.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/records/functions.py"
+    ],
+    "openlibrary/catalog/__init__.py": [
+      "openlibrary/catalog/add_book/tests/test_add_book.py",
+      "openlibrary/core/imports.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/tests/catalog/test_get_ia.py"
+    ],
+    "openlibrary/catalog/add_book/__init__.py": [
+      "openlibrary/catalog/add_book/tests/test_add_book.py",
+      "openlibrary/catalog/add_book/tests/test_load_book.py",
+      "openlibrary/catalog/add_book/tests/test_match.py",
+      "openlibrary/core/batch_imports.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/plugins/admin/code.py",
+      "openlibrary/records/functions.py"
+    ],
+    "openlibrary/catalog/marc/marc_binary.py": [
+      "openlibrary/catalog/add_book/tests/test_add_book.py",
+      "openlibrary/catalog/get_ia.py",
+      "openlibrary/catalog/marc/tests/test_get_subjects.py",
+      "openlibrary/catalog/marc/tests/test_marc_binary.py",
+      "openlibrary/catalog/marc/tests/test_parse.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/tests/catalog/test_get_ia.py"
+    ],
+    "openlibrary/catalog/marc/parse.py": [
+      "openlibrary/catalog/add_book/tests/test_add_book.py",
+      "openlibrary/catalog/marc/tests/test_marc.py",
+      "openlibrary/catalog/marc/tests/test_parse.py",
+      "openlibrary/plugins/importapi/code.py"
+    ],
+    "openlibrary/catalog/marc/marc_xml.py": [
+      "openlibrary/catalog/get_ia.py",
+      "openlibrary/catalog/marc/tests/test_get_subjects.py",
+      "openlibrary/catalog/marc/tests/test_parse.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/tests/catalog/test_get_ia.py"
+    ],
+    "openlibrary/catalog/marc/__init__.py": [
+      "openlibrary/catalog/marc/marc_binary.py"
+    ],
+    "openlibrary/catalog/marc/marc_base.py": [
+      "openlibrary/catalog/marc/marc_binary.py",
+      "openlibrary/catalog/marc/marc_xml.py",
+      "openlibrary/catalog/marc/parse.py",
+      "openlibrary/catalog/marc/tests/test_marc.py"
+    ],
+    "openlibrary/catalog/marc/get_subjects.py": [
+      "openlibrary/catalog/marc/parse.py",
+      "openlibrary/catalog/marc/tests/test_get_subjects.py",
+      "openlibrary/catalog/marc/tests/test_marc.py"
+    ],
+    "openlibrary/catalog/marc/html.py": [
+      "openlibrary/catalog/marc/tests/test_marc_html.py"
+    ],
+    "openlibrary/catalog/marc/mnemonics.py": [
+      "openlibrary/catalog/marc/tests/test_mnemonics.py"
+    ],
+    "openlibrary/api.py": [
+      "openlibrary/catalog/utils/edit.py",
+      "openlibrary/plugins/books/readlinks.py",
+      "openlibrary/tests/core/test_unmarshal.py",
+      "scripts/copydocs.py",
+      "scripts/manage-imports.py",
+      "scripts/pull-templates.py"
+    ],
+    "openlibrary/catalog/utils/query.py": [
+      "openlibrary/catalog/utils/edit.py",
+      "openlibrary/solr/update.py"
+    ],
+    "openlibrary/i18n/__init__.py": [
+      "openlibrary/conftest.py",
+      "openlibrary/core/edits.py",
+      "openlibrary/i18n/test_po_files.py",
+      "openlibrary/plugins/openlibrary/home.py",
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/addbook.py",
+      "openlibrary/plugins/upstream/addtag.py",
+      "openlibrary/plugins/upstream/borrow.py",
+      "openlibrary/plugins/upstream/forms.py",
+      "openlibrary/plugins/upstream/mybooks.py"
+    ],
+    "openlibrary/mocks/mock_ia.py": [
+      "openlibrary/conftest.py"
+    ],
+    "openlibrary/mocks/mock_infobase.py": [
+      "openlibrary/conftest.py",
+      "openlibrary/mocks/mock_ol.py",
+      "openlibrary/plugins/openlibrary/tests/test_home.py",
+      "openlibrary/plugins/upstream/tests/test_addbook.py",
+      "openlibrary/plugins/upstream/tests/test_models.py",
+      "openlibrary/plugins/upstream/tests/test_utils.py",
+      "openlibrary/tests/core/lists/test_model.py",
+      "openlibrary/tests/core/test_helpers.py",
+      "openlibrary/tests/core/test_i18n.py",
+      "openlibrary/tests/core/test_processors_invalidation.py",
+      "scripts/tests/test_affiliate_server.py"
+    ],
+    "openlibrary/mocks/mock_memcache.py": [
+      "openlibrary/conftest.py"
+    ],
+    "openlibrary/core/imports.py": [
+      "openlibrary/core/batch_imports.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/books/dynlinks.py",
+      "openlibrary/tests/core/test_imports.py",
+      "scripts/affiliate_server.py",
+      "scripts/delete_import_items.py",
+      "scripts/import_open_textbook_library.py",
+      "scripts/import_pressbooks.py",
+      "scripts/import_standard_ebooks.py",
+      "scripts/manage-imports.py",
+      "scripts/partner_batch_imports.py",
+      "scripts/promise_batch_imports.py",
+      "scripts/providers/isbndb.py"
+    ],
+    "openlibrary/plugins/importapi/import_edition_builder.py": [
+      "openlibrary/core/batch_imports.py",
+      "openlibrary/plugins/importapi/metaxml_to_json.py",
+      "openlibrary/plugins/importapi/tests/test_import_edition_builder.py"
+    ],
+    "openlibrary/utils/dateutil.py": [
+      "openlibrary/core/booknotes.py",
+      "openlibrary/core/bookshelves.py",
+      "openlibrary/core/cache.py",
+      "openlibrary/core/follows.py",
+      "openlibrary/core/observations.py",
+      "openlibrary/core/ratings.py",
+      "openlibrary/core/yearly_reading_goals.py",
+      "openlibrary/plugins/openlibrary/support.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "scripts/affiliate_server.py"
+    ],
+    "openlibrary/plugins/worksearch/search.py": [
+      "openlibrary/core/bookshelves.py",
+      "openlibrary/core/lists/model.py",
+      "openlibrary/plugins/upstream/addbook.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/worksearch/autocomplete.py",
+      "openlibrary/plugins/worksearch/code.py"
+    ],
+    "openlibrary/core/lending.py": [
+      "openlibrary/core/fulltext.py",
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/worksearch/subjects.py"
+    ],
+    "openlibrary/plugins/openlibrary/home.py": [
+      "openlibrary/core/fulltext.py",
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/plugins/openlibrary/processors.py"
+    ],
+    "openlibrary/accounts/model.py": [
+      "openlibrary/core/lending.py",
+      "openlibrary/core/sponsorships.py",
+      "openlibrary/core/waitinglist.py",
+      "openlibrary/plugins/admin/code.py",
+      "openlibrary/plugins/admin/tests/test_code.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/upstream/borrow.py",
+      "openlibrary/plugins/upstream/mybooks.py"
+    ],
+    "openlibrary/core/models.py": [
+      "openlibrary/core/lists/model.py",
+      "openlibrary/plugins/admin/code.py",
+      "openlibrary/plugins/books/dynlinks.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/plugins/worksearch/autocomplete.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/worksearch/subjects.py",
+      "openlibrary/records/functions.py",
+      "scripts/update_stale_work_references.py"
+    ],
+    "openlibrary/plugins/worksearch/subjects.py": [
+      "openlibrary/core/lists/model.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/solr/updater/list.py",
+      "openlibrary/solr/updater/work.py"
+    ],
+    "openlibrary/core/follows.py": [
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/mybooks.py"
+    ],
+    "openlibrary/core/vendors.py": [
+      "openlibrary/core/models.py",
+      "openlibrary/core/sponsorships.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/tests/core/test_vendors.py",
+      "scripts/affiliate_server.py",
+      "scripts/promise_batch_imports.py"
+    ],
+    "openlibrary/core/wikidata.py": [
+      "openlibrary/core/models.py"
+    ],
+    "openlibrary/core/processors/readableurls.py": [
+      "openlibrary/core/processors/__init__.py"
+    ],
+    "openlibrary/core/civicrm.py": [
+      "openlibrary/core/sponsorships.py"
+    ],
+    "openlibrary/coverstore/__init__.py": [
+      "openlibrary/coverstore/archive.py",
+      "openlibrary/coverstore/code.py",
+      "openlibrary/coverstore/coverlib.py",
+      "openlibrary/coverstore/db.py",
+      "openlibrary/coverstore/oldb.py",
+      "openlibrary/coverstore/server.py",
+      "openlibrary/coverstore/tests/test_coverstore.py",
+      "openlibrary/coverstore/tests/test_webapp.py",
+      "openlibrary/coverstore/utils.py"
+    ],
+    "openlibrary/coverstore/coverlib.py": [
+      "openlibrary/coverstore/archive.py",
+      "openlibrary/coverstore/code.py"
+    ],
+    "scripts/solr_builder/solr_builder/fn_to_cli.py": [
+      "openlibrary/coverstore/archive.py",
+      "scripts/copydocs.py",
+      "scripts/detect_missing_i18n.py",
+      "scripts/import_open_textbook_library.py",
+      "scripts/import_pressbooks.py",
+      "scripts/import_standard_ebooks.py",
+      "scripts/open_syllabus_project_parser.py",
+      "scripts/partner_batch_imports.py",
+      "scripts/promise_batch_imports.py",
+      "scripts/providers/isbndb.py",
+      "scripts/solr_builder/solr_builder/index_subjects.py",
+      "scripts/solr_builder/tests/test_fn_to_cli.py",
+      "scripts/update_stale_work_references.py"
+    ],
+    "openlibrary/coverstore/utils.py": [
+      "openlibrary/coverstore/code.py",
+      "openlibrary/coverstore/coverlib.py"
+    ],
+    "openlibrary/plugins/openlibrary/processors.py": [
+      "openlibrary/coverstore/code.py",
+      "openlibrary/data/dump.py",
+      "openlibrary/data/sitemap.py",
+      "openlibrary/plugins/books/dynlinks.py",
+      "openlibrary/plugins/upstream/addtag.py",
+      "openlibrary/plugins/worksearch/code.py"
+    ],
+    "openlibrary/utils/sentry.py": [
+      "openlibrary/coverstore/server.py",
+      "openlibrary/plugins/openlibrary/sentry.py"
+    ],
+    "openlibrary/data/dump.py": [
+      "openlibrary/data/__init__.py",
+      "openlibrary/tests/data/test_dump.py"
+    ],
+    "openlibrary/data/__init__.py": [
+      "openlibrary/data/dump.py"
+    ],
+    "openlibrary/data/sitemap.py": [
+      "openlibrary/data/dump.py"
+    ],
+    "openlibrary/plugins/__init__.py": [
+      "openlibrary/mocks/mock_ol.py",
+      "openlibrary/plugins/upstream/account.py"
+    ],
+    "openlibrary/plugins/ol_infobase.py": [
+      "openlibrary/olbase/tests/test_ol_infobase.py"
+    ],
+    "openlibrary/core/sponsorships.py": [
+      "openlibrary/plugins/admin/code.py",
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/tests/core/test_sponsors.py"
+    ],
+    "openlibrary/plugins/upstream/__init__.py": [
+      "openlibrary/plugins/admin/code.py",
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/addbook.py",
+      "openlibrary/plugins/upstream/addtag.py",
+      "openlibrary/plugins/upstream/code.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/plugins/worksearch/autocomplete.py",
+      "scripts/update-loans.py"
+    ],
+    "openlibrary/plugins/upstream/account.py": [
+      "openlibrary/plugins/admin/code.py",
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/upstream/addbook.py"
+    ],
+    "openlibrary/plugins/admin/__init__.py": [
+      "openlibrary/plugins/admin/mem.py"
+    ],
+    "openlibrary/plugins/admin/code.py": [
+      "openlibrary/plugins/admin/tests/test_code.py"
+    ],
+    "openlibrary/plugins/books/__init__.py": [
+      "openlibrary/plugins/books/code.py",
+      "openlibrary/plugins/books/readlinks.py",
+      "openlibrary/plugins/books/tests/test_dynlinks.py",
+      "openlibrary/plugins/books/tests/test_readlinks.py"
+    ],
+    "openlibrary/mocks/__init__.py": [
+      "openlibrary/plugins/books/tests/test_dynlinks.py",
+      "openlibrary/tests/core/test_cache.py"
+    ],
+    "openlibrary/catalog/get_ia.py": [
+      "openlibrary/plugins/importapi/code.py"
+    ],
+    "openlibrary/plugins/importapi/__init__.py": [
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/importapi/import_opds.py",
+      "openlibrary/plugins/importapi/import_rdf.py",
+      "openlibrary/plugins/importapi/tests/test_code_ils.py"
+    ],
+    "openlibrary/plugins/openlibrary/code.py": [
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/openlibrary/api.py"
+    ],
+    "openlibrary/plugins/importapi/import_validator.py": [
+      "openlibrary/plugins/importapi/import_edition_builder.py",
+      "openlibrary/plugins/importapi/tests/test_import_validator.py"
+    ],
+    "openlibrary/catalog/add_book/tests/conftest.py": [
+      "openlibrary/plugins/importapi/tests/test_code.py",
+      "openlibrary/plugins/upstream/tests/test_utils.py"
+    ],
+    "openlibrary/core/fulltext.py": [
+      "openlibrary/plugins/inside/code.py"
+    ],
+    "openlibrary/core/bookshelves_events.py": [
+      "openlibrary/plugins/openlibrary/api.py",
+      "openlibrary/plugins/upstream/checkins.py",
+      "openlibrary/tests/core/test_db.py"
+    ],
+    "openlibrary/views/loanstats.py": [
+      "openlibrary/plugins/openlibrary/api.py"
+    ],
+    "openlibrary/core/batch_imports.py": [
+      "openlibrary/plugins/openlibrary/code.py"
+    ],
+    "openlibrary/core/lists/model.py": [
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/upstream/tests/test_models.py",
+      "openlibrary/tests/core/lists/test_model.py",
+      "openlibrary/tests/core/test_lists_model.py"
+    ],
+    "openlibrary/core/stats.py": [
+      "openlibrary/plugins/openlibrary/code.py"
+    ],
+    "openlibrary/plugins/openlibrary/__init__.py": [
+      "openlibrary/plugins/openlibrary/code.py",
+      "openlibrary/plugins/openlibrary/tests/test_home.py",
+      "openlibrary/tests/core/test_connections.py"
+    ],
+    "openlibrary/plugins/openlibrary/stats.py": [
+      "openlibrary/plugins/openlibrary/code.py"
+    ],
+    "openlibrary/plugins/worksearch/__init__.py": [
+      "openlibrary/plugins/openlibrary/home.py",
+      "openlibrary/plugins/openlibrary/lists.py"
+    ],
+    "openlibrary/accounts/__init__.py": [
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/openlibrary/processors.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/checkins.py",
+      "openlibrary/plugins/upstream/forms.py",
+      "openlibrary/plugins/upstream/merge_authors.py",
+      "openlibrary/tests/accounts/test_models.py",
+      "openlibrary/utils/decorators.py"
+    ],
+    "openlibrary/coverstore/code.py": [
+      "openlibrary/plugins/openlibrary/lists.py"
+    ],
+    "openlibrary/plugins/upstream/addbook.py": [
+      "openlibrary/plugins/openlibrary/lists.py",
+      "openlibrary/plugins/openlibrary/support.py",
+      "openlibrary/plugins/upstream/addtag.py"
+    ],
+    "openlibrary/core/processors/__init__.py": [
+      "openlibrary/plugins/openlibrary/processors.py",
+      "openlibrary/tests/core/test_processors.py",
+      "openlibrary/tests/core/test_processors_invalidation.py"
+    ],
+    "openlibrary/core/schema.py": [
+      "openlibrary/plugins/openlibrary/schema.py"
+    ],
+    "openlibrary/plugins/openlibrary/filters.py": [
+      "openlibrary/plugins/openlibrary/stats.py"
+    ],
+    "openlibrary/core/cache.py": [
+      "openlibrary/plugins/openlibrary/support.py"
+    ],
+    "openlibrary/core/admin.py": [
+      "openlibrary/plugins/openlibrary/tests/test_home.py",
+      "openlibrary/plugins/openlibrary/tests/test_stats.py"
+    ],
+    "openlibrary/plugins/openlibrary/lists.py": [
+      "openlibrary/plugins/openlibrary/tests/test_lists.py",
+      "openlibrary/solr/updater/list.py"
+    ],
+    "openlibrary/plugins/recaptcha/__init__.py": [
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/addbook.py"
+    ],
+    "openlibrary/plugins/upstream/mybooks.py": [
+      "openlibrary/plugins/upstream/account.py"
+    ],
+    "openlibrary/core/yearly_reading_goals.py": [
+      "openlibrary/plugins/upstream/checkins.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/tests/core/test_db.py"
+    ],
+    "openlibrary/utils/decorators.py": [
+      "openlibrary/plugins/upstream/checkins.py"
+    ],
+    "openlibrary/utils/form.py": [
+      "openlibrary/plugins/upstream/forms.py"
+    ],
+    "openlibrary/plugins/upstream/edits.py": [
+      "openlibrary/plugins/upstream/merge_authors.py"
+    ],
+    "openlibrary/plugins/worksearch/code.py": [
+      "openlibrary/plugins/upstream/merge_authors.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/worksearch/tests/test_worksearch.py"
+    ],
+    "openlibrary/plugins/upstream/checkins.py": [
+      "openlibrary/plugins/upstream/tests/test_checkins.py"
+    ],
+    "openlibrary/plugins/upstream/merge_authors.py": [
+      "openlibrary/plugins/upstream/tests/test_merge_authors.py"
+    ],
+    "openlibrary/core/middleware.py": [
+      "openlibrary/plugins/upstream/utils.py"
+    ],
+    "openlibrary/core/olmarkdown.py": [
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/tests/core/test_olmarkdown.py"
+    ],
+    "openlibrary/utils/olcompress.py": [
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/utils/olmemcache.py"
+    ],
+    "openlibrary/plugins/worksearch/schemes/__init__.py": [
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/worksearch/schemes/authors.py",
+      "openlibrary/plugins/worksearch/schemes/editions.py",
+      "openlibrary/plugins/worksearch/schemes/subjects.py",
+      "openlibrary/plugins/worksearch/schemes/works.py"
+    ],
+    "openlibrary/plugins/worksearch/schemes/authors.py": [
+      "openlibrary/plugins/worksearch/code.py"
+    ],
+    "openlibrary/plugins/worksearch/schemes/editions.py": [
+      "openlibrary/plugins/worksearch/code.py"
+    ],
+    "openlibrary/plugins/worksearch/schemes/subjects.py": [
+      "openlibrary/plugins/worksearch/code.py"
+    ],
+    "openlibrary/plugins/worksearch/schemes/works.py": [
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/worksearch/schemes/tests/test_works.py"
+    ],
+    "openlibrary/solr/query_utils.py": [
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/worksearch/schemes/__init__.py",
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/plugins/worksearch/subjects.py",
+      "openlibrary/tests/solr/test_query_utils.py"
+    ],
+    "openlibrary/solr/solr_types.py": [
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/solr/updater/abstract.py",
+      "openlibrary/solr/updater/edition.py",
+      "openlibrary/solr/updater/list.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/solr/utils.py"
+    ],
+    "openlibrary/utils/ddc.py": [
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/utils/lcc.py",
+      "openlibrary/utils/tests/test_ddc.py"
+    ],
+    "openlibrary/utils/lcc.py": [
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/utils/tests/test_lcc.py"
+    ],
+    "openlibrary/utils/solr.py": [
+      "openlibrary/plugins/worksearch/search.py",
+      "openlibrary/plugins/worksearch/tests/test_autocomplete.py",
+      "openlibrary/records/matchers.py"
+    ],
+    "openlibrary/plugins/worksearch/autocomplete.py": [
+      "openlibrary/plugins/worksearch/tests/test_autocomplete.py"
+    ],
+    "openlibrary/solr/data_provider.py": [
+      "openlibrary/solr/update.py",
+      "openlibrary/solr/updater/abstract.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/tests/solr/test_data_provider.py",
+      "openlibrary/tests/solr/test_update.py",
+      "scripts/solr_builder/solr_builder/solr_builder.py"
+    ],
+    "openlibrary/solr/updater/abstract.py": [
+      "openlibrary/solr/update.py",
+      "openlibrary/solr/updater/author.py",
+      "openlibrary/solr/updater/edition.py",
+      "openlibrary/solr/updater/list.py",
+      "openlibrary/solr/updater/work.py"
+    ],
+    "openlibrary/solr/updater/author.py": [
+      "openlibrary/solr/update.py",
+      "openlibrary/tests/solr/updater/test_author.py"
+    ],
+    "openlibrary/solr/updater/edition.py": [
+      "openlibrary/solr/update.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/tests/solr/updater/test_edition.py"
+    ],
+    "openlibrary/solr/updater/list.py": [
+      "openlibrary/solr/update.py"
+    ],
+    "openlibrary/solr/updater/work.py": [
+      "openlibrary/solr/update.py",
+      "openlibrary/tests/solr/updater/test_work.py"
+    ],
+    "openlibrary/solr/utils.py": [
+      "openlibrary/solr/update.py",
+      "openlibrary/solr/updater/abstract.py",
+      "openlibrary/solr/updater/author.py",
+      "openlibrary/solr/updater/edition.py",
+      "openlibrary/solr/updater/list.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/tests/solr/test_utils.py",
+      "scripts/solr_builder/solr_builder/index_subjects.py"
+    ],
+    "openlibrary/utils/open_syllabus_project.py": [
+      "openlibrary/solr/update.py",
+      "openlibrary/solr/updater/work.py",
+      "scripts/open_syllabus_project_parser.py",
+      "scripts/solr_builder/solr_builder/solr_builder.py",
+      "scripts/solr_updater.py"
+    ],
+    "openlibrary/book_providers.py": [
+      "openlibrary/solr/updater/abstract.py",
+      "openlibrary/solr/updater/edition.py",
+      "openlibrary/solr/updater/work.py"
+    ],
+    "openlibrary/utils/retry.py": [
+      "openlibrary/solr/utils.py",
+      "openlibrary/utils/tests/test_retry.py"
+    ],
+    "openlibrary/core/db.py": [
+      "openlibrary/tests/core/test_db.py",
+      "openlibrary/tests/core/test_imports.py"
+    ],
+    "openlibrary/core/lists/__init__.py": [
+      "openlibrary/tests/core/test_lists_engine.py"
+    ],
+    "openlibrary/core/waitinglist.py": [
+      "openlibrary/tests/core/test_waitinglist.py"
+    ],
+    "openlibrary/solr/types_generator.py": [
+      "openlibrary/tests/solr/test_types_generator.py"
+    ],
+    "openlibrary/solr/__init__.py": [
+      "openlibrary/tests/solr/test_update.py",
+      "scripts/solr_builder/solr_builder/solr_builder.py",
+      "scripts/solr_updater.py"
+    ],
+    "openlibrary/tests/solr/test_update.py": [
+      "openlibrary/tests/solr/updater/test_author.py",
+      "openlibrary/tests/solr/updater/test_edition.py",
+      "openlibrary/tests/solr/updater/test_work.py"
+    ],
+    "openlibrary/utils/compress.py": [
+      "openlibrary/utils/olcompress.py"
+    ],
+    "openlibrary/config.py": [
+      "scripts/affiliate_server.py",
+      "scripts/delete_import_items.py",
+      "scripts/import_open_textbook_library.py",
+      "scripts/import_pressbooks.py",
+      "scripts/import_standard_ebooks.py",
+      "scripts/manage-imports.py",
+      "scripts/partner_batch_imports.py",
+      "scripts/promise_batch_imports.py",
+      "scripts/providers/isbndb.py",
+      "scripts/solr_updater.py",
+      "scripts/update_stale_work_references.py"
+    ],
+    "scripts/_init_path.py": [
+      "scripts/copydocs.py"
+    ],
+    "scripts/tests/test_copydocs.py": [
+      "scripts/copydocs.py"
+    ],
+    "openlibrary/core/ia.py": [
+      "scripts/manage-imports.py"
+    ],
+    "scripts/partner_batch_imports.py": [
+      "scripts/providers/isbndb.py"
+    ],
+    "scripts/solr_builder/solr_builder/solr_builder.py": [
+      "scripts/solr_builder/solr_builder/index_subjects.py"
+    ],
+    "openlibrary/solr/update.py": [
+      "scripts/solr_builder/solr_builder/solr_builder.py"
+    ],
+    "scripts/affiliate_server.py": [
+      "scripts/tests/test_affiliate_server.py"
+    ],
+    "scripts/import_standard_ebooks.py": [
+      "scripts/tests/test_import_standard_ebooks.py"
+    ],
+    "scripts/solr_updater.py": [
+      "scripts/tests/test_solr_updater.py"
+    ]
+  }
+}

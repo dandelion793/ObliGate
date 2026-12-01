@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/ext/napoleon/__init__.py", "sphinx/ext/napoleon/docstring.py", "sphinx/ext/napoleon/google.py", "sphinx/ext/napoleon/numpy.py"], "style_test_file": "tests/roots/test-apidoc-pep420/a/b/c/__init__.py"}, "symbol_locations": []}

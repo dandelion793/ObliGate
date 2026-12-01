@@ -1,0 +1,141 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[ctx] astropy__astropy-14182 ['astropy/io/ascii/rst.py', 'astropy/io/ascii/fixedwidth.py', 'astropy/table/table.py', 'astropy/io/ascii/core.py']
+[ctx] astropy__astropy-14365 ['astropy/io/ascii/qdp.py', 'astropy/table/table.py', 'astropy/io/ascii/core.py']
+[ctx] astropy__astropy-14369 ['astropy/units/format/cds.py', 'astropy/io/ascii/cds.py']
+[ctx] astropy__astropy-14539 ['astropy/io/fits/diff.py', 'astropy/io/fits/convenience.py', 'astropy/io/fits/column.py']
+[ctx] astropy__astropy-14598 ['astropy/io/fits/card.py', 'astropy/io/fits/__init__.py']
+[ctx] astropy__astropy-8707 ['astropy/io/fits/header.py', 'astropy/io/fits/card.py']
+[ctx] astropy__astropy-8872 ['astropy/units/quantity.py', 'astropy/units/quantity_helper/converters.py', 'astropy/units/core.py']
+[ctx] django__django-10097 ['django/core/validators.py', 'django/core/exceptions.py']
+[ctx] django__django-10973 ['django/db/backends/postgresql/client.py', 'django/db/backends/base/client.py']
+[ctx] django__django-11141 ['django/db/migrations/loader.py', 'django/db/migrations/questioner.py', 'django/db/migrations/executor.py']
+[ctx] django__django-11149 ['django/contrib/admin/options.py', 'django/db/models/options.py', 'django/contrib/contenttypes/admin.py']
+[ctx] django__django-11206 ['django/utils/numberformat.py']
+[ctx] django__django-11239 ['django/db/backends/postgresql/client.py', 'django/db/backends/base/client.py']
+[ctx] django__django-11265 ['django/db/models/sql/query.py', 'django/db/models/query.py', 'tests/filtered_relation/models.py']
+[ctx] django__django-11433 ['django/forms/models.py', 'tests/model_forms/models.py', 'django/db/models/fields/files.py', 'django/forms/fields.py']
+[ctx] django__django-11490 ['django/db/models/sql/compiler.py', 'django/db/models/query.py', 'django/db/models/sql/query.py']
+[ctx] django__django-11790 ['django/contrib/auth/forms.py', 'django/forms/fields.py']
+[ctx] django__django-11885 ['django/db/models/deletion.py', 'django/db/models/query.py', 'django/db/models/base.py']
+[ctx] django__django-11964 ['django/db/models/fields/__init__.py', 'django/db/models/enums.py']
+[ctx] django__django-12193 ['django/forms/widgets.py', 'django/contrib/postgres/forms/array.py']
+[ctx] django__django-12273 ['django/db/models/base.py', 'django/db/models/__init__.py']
+[ctx] django__django-12663 ['django/db/models/fields/__init__.py', 'django/utils/functional.py', 'django/db/models/query.py', 'django/db/models/lookups.py']
+[ctx] django__django-13023 ['django/db/models/fields/__init__.py', 'django/core/exceptions.py']
+[ctx] django__django-13344 ['django/core/handlers/base.py', 'django/core/handlers/exception.py', 'django/utils/deprecation.py']
+[ctx] django__django-13512 ['django/forms/fields.py', 'django/db/models/fields/json.py']
+[ctx] django__django-13925 ['django/db/models/base.py']
+[ctx] django__django-14053 ['django/contrib/staticfiles/storage.py', 'django/contrib/staticfiles/management/commands/collectstatic.py']
+[ctx] django__django-14140 ['django/db/models/query_utils.py', 'django/db/models/expressions.py']
+[ctx] django__django-14170 ['django/db/models/lookups.py', 'django/db/models/functions/datetime.py', 'tests/db_functions/models.py']
+[ctx] django__django-14349 ['django/core/validators.py', 'django/core/exceptions.py']
+[ctx] django__django-14351 ['django/db/models/fields/related_lookups.py', 'django/db/models/sql/query.py', 'django/db/models/query_utils.py', 'django/db/models/query.py']
+[ctx] django__django-14404 ['django/contrib/admin/sites.py', 'django/http/request.py', 'django/http/response.py']
+[ctx] django__django-14534 ['django/forms/boundfield.py', 'django/forms/widgets.py', 'django/forms/forms.py']
+[ctx] django__django-14725 ['django/forms/models.py', 'django/forms/formsets.py']
+[ctx] django__django-15022 ['django/contrib/admin/options.py', 'django/contrib/admin/utils.py', 'tests/admin_changelist/admin.py', 'tests/admin_views/admin.py']
+[ctx] django__django-15127 ['django/contrib/messages/storage/base.py', 'django/conf/global_settings.py', 'django/contrib/messages/storage/cookie.py', 'django/contrib/messages/storage/session.py']
+[ctx] django__django-15503 ['django/db/models/fields/json.py', 'django/contrib/postgres/fields/jsonb.py', 'tests/model_fields/models.py']
+[ctx] django__django-15554 ['django/db/models/sql/query.py', 'django/db/models/query_utils.py', 'django/db/models/query.py', 'tests/filtered_relation/models.py']
+[ctx] django__django-15563 ['django/db/models/sql/subqueries.py', 'django/db/models/sql/compiler.py', 'django/db/models/query.py', 'django/db/models/base.py']
+[ctx] django__django-15695 ['django/db/migrations/operations/models.py', 'django/db/backends/base/schema.py']
+[ctx] django__django-15732 ['django/db/backends/base/schema.py', 'django/db/backends/postgresql/schema.py', 'django/db/backends/mysql/schema.py']
+[ctx] django__django-15916 ['django/forms/models.py', 'django/db/models/__init__.py', 'django/forms/__init__.py']
+[ctx] django__django-15973 ['django/db/migrations/operations/models.py', 'django/db/migrations/operations/fields.py', 'django/db/backends/base/schema.py', 'django/db/migrations/state.py']
+[ctx] django__django-16454 ['django/core/management/base.py']
+[ctx] django__django-16560 ['django/db/models/constraints.py', 'django/contrib/postgres/constraints.py', 'django/core/exceptions.py']
+[ctx] django__django-16642 ['django/http/response.py', 'django/http/__init__.py']
+[ctx] django__django-16938 ['django/core/serializers/python.py', 'django/core/serializers/xml_serializer.py', 'django/core/serializers/__init__.py', 'django/db/models/query.py']
+[ctx] django__django-16950 ['django/forms/models.py', 'django/db/models/fields/__init__.py', 'django/db/models/fields/related.py']
+[ctx] matplotlib__matplotlib-20676 ['lib/matplotlib/widgets.py', 'lib/matplotlib/axes/_axes.py']
+[ctx] matplotlib__matplotlib-24870 ['lib/matplotlib/axes/_axes.py', 'lib/matplotlib/contour.py', 'lib/matplotlib/pyplot.py']
+[ctx] matplotlib__matplotlib-25775 ['lib/matplotlib/text.py', 'lib/matplotlib/backends/backend_agg.py', 'lib/matplotlib/_mathtext.py', 'lib/matplotlib/backends/backend_cairo.py']
+[ctx] psf__requests-1142 ['requests/models.py', 'requests/__init__.py']
+[ctx] psf__requests-1724 ['requests/models.py', 'requests/compat.py', 'requests/api.py', 'requests/sessions.py']
+[ctx] psf__requests-1921 ['requests/structures.py', 'requests/sessions.py', 'requests/models.py']
+[ctx] psf__requests-2317 ['requests/sessions.py', 'requests/models.py', 'requests/utils.py', 'requests/compat.py']
+[ctx] psf__requests-6028 ['requests/utils.py', 'requests/adapters.py', 'requests/sessions.py']
+[ctx] pydata__xarray-4687 ['xarray/core/computation.py', 'xarray/core/common.py', 'xarray/core/options.py', 'xarray/core/dataarray.py']
+[ctx] pydata__xarray-6599 ['xarray/core/computation.py', 'xarray/core/duck_array_ops.py']
+[ctx] pylint-dev__pylint-4970 ['pylint/checkers/similar.py', 'pylint/lint/pylinter.py', 'pylint/checkers/base_checker.py', 'pylint/config/option.py']
+[ctx] pylint-dev__pylint-7080 ['pylint/lint/expand_modules.py', 'pylint/lint/pylinter.py']
+[ctx] pylint-dev__pylint-8898 ['pylint/config/argument.py', 'pylint/utils/utils.py', 'pylint/checkers/base/name_checker/checker.py', 'pylint/config/arguments_manager.py']
+[ctx] pytest-dev__pytest-10356 ['src/_pytest/mark/structures.py', 'src/_pytest/nodes.py', 'src/_pytest/mark/__init__.py', 'src/_pytest/python.py']
+[ctx] pytest-dev__pytest-7205 ['src/_pytest/setuponly.py', 'src/_pytest/_io/saferepr.py', 'src/_pytest/fixtures.py']
+[ctx] scikit-learn__scikit-learn-25102 ['sklearn/utils/_set_output.py', 'sklearn/_config.py', 'sklearn/feature_selection/_univariate_selection.py', 'sklearn/compose/_column_transformer.py']
+[ctx] scikit-learn__scikit-learn-25747 ['sklearn/utils/_set_output.py', 'sklearn/pipeline.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-10323 ['sphinx/directives/code.py', 'sphinx/directives/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-10673 ['sphinx/directives/other.py', 'sphinx/util/__init__.py', 'sphinx/environment/__init__.py', 'sphinx/search/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-7440 ['sphinx/domains/std.py', 'sphinx/domains/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-8548 ['sphinx/ext/autodoc/__init__.py', 'sphinx/pycode/__init__.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-8595 ['sphinx/ext/autodoc/__init__.py', 'sphinx/util/inspect.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-8638 ['sphinx/domains/python.py', 'sphinx/domains/__init__.py', 'sphinx/ext/intersphinx.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9258 ['sphinx/util/docfields.py', 'sphinx/domains/python.py', 'sphinx/addnodes.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9461 ['sphinx/ext/autodoc/__init__.py', 'sphinx/util/inspect.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9591 ['sphinx/ext/autodoc/__init__.py', 'sphinx/ext/autodoc/typehints.py', 'sphinx/ext/autodoc/importer.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9602 ['sphinx/util/typing.py', 'sphinx/domains/python.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9711 ['sphinx/extension.py', 'sphinx/config.py', 'sphinx/errors.py']
+[ctx] sympy__sympy-13031 ['sympy/matrices/common.py', 'sympy/matrices/__init__.py', 'sympy/matrices/dense.py', 'sympy/matrices/matrices.py']
+[ctx] sympy__sympy-13974 ['sympy/physics/quantum/tensorproduct.py', 'sympy/physics/quantum/pauli.py', 'sympy/physics/quantum/commutator.py', 'sympy/physics/quantum/anticommutator.py']
+[ctx] sympy__sympy-14248 ['sympy/printing/str.py', 'sympy/printing/latex.py', 'sympy/printing/pretty/pretty.py', 'sympy/matrices/expressions/matadd.py']
+[ctx] sympy__sympy-15017 ['sympy/tensor/array/ndim_array.py', 'sympy/tensor/array/dense_ndim_array.py', 'sympy/tensor/array/sparse_ndim_array.py']
+[ctx] sympy__sympy-15599 ['sympy/core/mod.py', 'sympy/core/expr.py', 'sympy/core/basic.py', 'sympy/core/evaluate.py']
+[ctx] sympy__sympy-15976 ['sympy/printing/mathml.py', 'sympy/printing/conventions.py']
+[ctx] sympy__sympy-16792 ['sympy/utilities/codegen.py', 'sympy/utilities/autowrap.py', 'sympy/matrices/expressions/matexpr.py']
+[ctx] sympy__sympy-17630 ['sympy/matrices/expressions/blockmatrix.py', 'sympy/matrices/expressions/matexpr.py', 'sympy/core/numbers.py']
+[ctx] sympy__sympy-18211 ['sympy/solvers/solveset.py', 'sympy/sets/conditionset.py']
+[ctx] sympy__sympy-18763 ['sympy/printing/latex.py', 'sympy/core/function.py', 'sympy/printing/pretty/pretty.py', 'sympy/printing/str.py']
+[ctx] sympy__sympy-19495 ['sympy/sets/conditionset.py', 'sympy/sets/fancysets.py', 'sympy/sets/contains.py', 'sympy/core/basic.py']
+Traceback (most recent call last):
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/m4/verified_setup.py", line 71, in <module>
+    main()
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/m4/verified_setup.py", line 60, in main
+    ctx = gen_repro._pick_context(inst, src, tst, locs)
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/gen_repro.py", line 126, in _pick_context
+    return _json_block(rp._call_llm([{"role": "user", "content": prompt}], temperature=0.0, max_tokens=512))
+  File "/ARTIFACT/formalspec-agentbench/leakfree_v2/run_pipeline.py", line 100, in _call_llm
+    raise RuntimeError(f"LLM_CAP_USD {cap} reached ({usd:.2f})")
+RuntimeError: LLM_CAP_USD 0.5 reached (0.50)

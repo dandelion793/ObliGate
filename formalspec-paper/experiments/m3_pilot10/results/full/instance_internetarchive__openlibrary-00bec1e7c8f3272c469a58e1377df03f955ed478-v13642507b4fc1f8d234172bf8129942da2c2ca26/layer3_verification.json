@@ -1,0 +1,90 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 4,
+    "checks_total": 4,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(validate)",
+        "passed": true,
+        "detail": "'validate' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(import_validator.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(import_validator.py)",
+        "passed": true,
+        "detail": "-3 lines from 36 total (8%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['valid', 'strong'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(validate)",
+        "passed": true,
+        "detail": "hunks [(29, 36)] overlap suspicious spans [(22, 28), (28, 37)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.75,
+    "issues": []
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 4,
+    "checks_total": 4,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(validate)",
+        "passed": true,
+        "detail": "'validate' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(import_validator.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(import_validator.py)",
+        "passed": true,
+        "detail": "-3 lines from 36 total (8%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['valid', 'strong'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(validate)",
+        "passed": true,
+        "detail": "hunks [(29, 36)] overlap suspicious spans [(22, 28), (28, 37)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.75,
+    "issues": []
+  }
+]

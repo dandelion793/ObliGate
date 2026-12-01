@@ -1,0 +1,76 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.4.0, pluggy-1.2.0
+rootdir: /app
+plugins: anyio-4.10.0, rerunfailures-12.0, mock-3.11.1
+collected 6 items
+
+test/units/modules/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFR             [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestIptablesObligateM4.test_chain_management_false_on_nonexistent_chain_fails _
+test/units/modules/test_obligate_m4.py:91: in test_chain_management_false_on_nonexistent_chain_fails
+    iptables.main()
+lib/ansible/modules/iptables.py:926: in main
+    module.exit_json(**args)
+test/units/modules/utils.py:29: in exit_json
+    raise AnsibleExitJson(kwargs)
+E   units.modules.utils.AnsibleExitJson: {'changed': True, 'failed': False, 'ip_version': 'ipv4', 'table': 'filter', 'chain': 'NONEXISTENT_CHAIN', 'flush': False, 'rule': '', 'state': 'present', 'chain_management': False}
+_ TestIptablesObligateM4.test_check_mode_empty_chain_creation_reports_changed_without_execution _
+test/units/modules/test_obligate_m4.py:154: in test_check_mode_empty_chain_creation_reports_changed_without_execution
+    self.assertEqual(run_command.call_count, 1)
+E   AssertionError: 2 != 1
+_ TestIptablesObligateM4.test_check_mode_existing_chain_reports_unchanged_without_execution _
+test/units/modules/test_obligate_m4.py:175: in test_check_mode_existing_chain_reports_unchanged_without_execution
+    self.assertEqual(run_command.call_args[0][0], ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN'])
+E   AssertionError: Lists differ: ['/sbin/iptables', '-t', 'filter', '-C', 'TESTCHAIN'] != ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN']
+E   
+E   First differing element 3:
+E   '-C'
+E   '-L'
+E   
+E   - ['/sbin/iptables', '-t', 'filter', '-C', 'TESTCHAIN']
+E   ?                                      ^
+E   
+E   + ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN']
+E   ?                                      ^
+_ TestIptablesObligateM4.test_create_chain_with_rule_arguments_creates_chain_and_rule _
+test/units/modules/test_obligate_m4.py:126: in test_create_chain_with_rule_arguments_creates_chain_and_rule
+    self.assertEqual(run_command.call_count, 4)
+E   AssertionError: 3 != 4
+__ TestIptablesObligateM4.test_create_empty_chain_with_chain_management_true ___
+test/units/modules/test_obligate_m4.py:54: in test_create_empty_chain_with_chain_management_true
+    self.assertEqual(run_command.call_args_list[0][0][0], ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN'])
+E   AssertionError: Lists differ: ['/sbin/iptables', '-t', 'filter', '-C', 'TESTCHAIN'] != ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN']
+E   
+E   First differing element 3:
+E   '-C'
+E   '-L'
+E   
+E   - ['/sbin/iptables', '-t', 'filter', '-C', 'TESTCHAIN']
+E   ?                                      ^
+E   
+E   + ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN']
+E   ?                                      ^
+_________ TestIptablesObligateM4.test_idempotent_empty_chain_creation __________
+test/units/modules/test_obligate_m4.py:76: in test_idempotent_empty_chain_creation
+    self.assertEqual(run_command.call_args[0][0], ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN'])
+E   AssertionError: Lists differ: ['/sbin/iptables', '-t', 'filter', '-C', 'TESTCHAIN'] != ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN']
+E   
+E   First differing element 3:
+E   '-C'
+E   '-L'
+E   
+E   - ['/sbin/iptables', '-t', 'filter', '-C', 'TESTCHAIN']
+E   ?                                      ^
+E   
+E   + ['/sbin/iptables', '-t', 'filter', '-L', 'TESTCHAIN']
+E   ?                                      ^
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_chain_management_false_on_nonexistent_chain_fails
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_check_mode_empty_chain_creation_reports_changed_without_execution
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_check_mode_existing_chain_reports_unchanged_without_execution
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_create_chain_with_rule_arguments_creates_chain_and_rule
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_create_empty_chain_with_chain_management_true
+FAILED test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_idempotent_empty_chain_creation
+========================= 6 failed, 18 rerun in 0.12s ==========================

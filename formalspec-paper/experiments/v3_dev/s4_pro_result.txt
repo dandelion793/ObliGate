@@ -1,0 +1,9 @@
+tasks with both probe sets: 80 / 80
+control  probes 1602, varying 610 (38.1%), base raised 18%, informative verdicts 575 (helpful 335, harmful 201, 62%), tasks with evidence 61, missing 0, varying with name errors 101
+         Random 0.250  E 0.305  F(E,J) 0.376  Lex(E,J) 0.365
+diff     probes 1581, varying 645 (40.8%), base raised 27%, informative verdicts 615 (helpful 352, harmful 223, 61%), tasks with evidence 60, missing 0, varying with name errors 78
+         Random 0.250  E 0.338  F(E,J) 0.368  Lex(E,J) 0.371
+diff - control, E        : +0.033 [-0.028, +0.098]
+diff - control, F(E,J)   : -0.009 [-0.066, +0.047]
+diff - control, Lex(E,J) : +0.006 [-0.059, +0.073]
+Keep rule (E mean > 0 AND evidence tasks > control's 61): E +0.033, evidence 60 -> FAIL

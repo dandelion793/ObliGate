@@ -1,0 +1,62 @@
+model.patch bytes: 2163
+model.patch bytes: 4855
+model.patch bytes: 3338
+model.patch bytes: 5325
+model.patch bytes: 1902
+model.patch bytes: 2957
+model.patch bytes: 6248
+model.patch bytes: 13845
+model.patch bytes: 2761
+model.patch bytes: 9286
+  10/10 Mean: 0.400 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:28:52 0:00:00
+tasks • mini-swe-agent-locked • qwen-plus
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│     10 │          0 │ 0.400 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+│ 0.0    │     6 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 28m 52s
+Results written to 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs/m
+ini-qwen-s4/result.json
+Inspect results by running `harbor view 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs`
+Share results by running `harbor upload 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs/m
+ini-qwen-s4`
+
+  10/10 Mean: 0.400 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:00 0:00:00
+tasks • patch-replay-agent
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│     10 │          0 │ 0.400 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+│ 0.0    │     6 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 0s
+Results written to 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs/m
+ini-qwen-s4-regrade/result.json
+Inspect results by running `harbor view 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs`
+Share results by running `harbor upload 
+/ARTIFACT/formalspec-paper/experiments/m3_pilot10/baseline/harbor_jobs/m
+ini-qwen-s4-regrade`
+

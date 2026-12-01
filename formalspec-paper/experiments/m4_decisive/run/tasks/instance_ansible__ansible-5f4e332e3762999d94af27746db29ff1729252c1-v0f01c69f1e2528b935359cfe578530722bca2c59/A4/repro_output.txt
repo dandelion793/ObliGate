@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.1.1, pluggy-1.4.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-14.0
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_ ERROR collecting test/integration/targets/ansible-config/files/test_obligate_m4.py _
+ImportError while importing test module '/app/test/integration/targets/ansible-config/files/test_obligate_m4.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/integration/targets/ansible-config/files/test_obligate_m4.py:12: in <module>
+    from lib.ansible.config.manager import ensure_type, get_config_value_and_origin
+E   ImportError: cannot import name 'get_config_value_and_origin' from 'lib.ansible.config.manager' (/app/lib/ansible/config/manager.py)
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR test/integration/targets/ansible-config/files/test_obligate_m4.py
+=============================== 1 error in 2.04s ===============================

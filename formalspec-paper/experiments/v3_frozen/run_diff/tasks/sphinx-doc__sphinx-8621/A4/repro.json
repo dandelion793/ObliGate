@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/roles.py", "sphinx/writers/html.py", "sphinx/writers/html5.py", "sphinx/domains/std.py"], "style_test_file": "tests/test_roles.py"}, "symbol_locations": []}

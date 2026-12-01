@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sklearn/linear_model/least_angle.py"], "style_test_file": "sklearn/linear_model/tests/test_least_angle.py"}, "symbol_locations": ["LassoLarsIC: sklearn/linear_model/least_angle.py:1351", "fit: benchmarks/bench_plot_nmf.py:212", "fit: examples/applications/svm_gui.py:87", "fit: examples/compose/plot_column_transformer.py:49"]}

@@ -1,0 +1,91 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/tests/catalog/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/catalog/get_ia.py",
+      "openlibrary/solr/update_edition.py"
+    ],
+    "style_test_file": "openlibrary/tests/catalog/test_get_ia.py"
+  },
+  "symbol_locations": [
+    "number_of_pages: openlibrary/solr/update_edition.py:86"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- New exception classes named LanguageNoMatchError and LanguageMultipleMatchError need to be implemented to represent the conditions where no language matches a given full language name or where multiple languages match a given full language name, respectively.\\n\\n- A new helper function get_abbrev_from_full_lang_name must be implemented to convert a full language name into its corresponding 3-character code. It must raise LanguageNoMatchError if no language matches the given name, and LanguageMultipleMatchError if more than one match is found.\\n\\n- When get_abbrev_from_full_lang_name raises LanguageNoMatchError or LanguageMultipleMatchError, get_ia_record must log a warning using logger.warning and must include the language name and the record identifier from metadata.get(\\\"identifier\\\") in the log message.\\n\\n- The get_abbrev_from_full_lang_name function must normalize language names by stripping accents, converting to lowercase, and trimming whitespace.\\n\\n- The get_abbrev_from_full_lang_name function must consider the canonical language name, translated names (from name_translated), and alternative labels or identifiers (e.g., alt_labels) when searching for a match.\\n\\n- The method get_ia_record must be updated to handle full language names using get_abbrev_from_full_lang_name, \u00a0ensure that the edition language is not set if a language cannot be uniquely resolved, and handle imagecount from IA metadata to compute number_of_pages by subtracting 4 from imagecount when the result is at least 1. If subtracting 4 would produce a value less than 1, get_ia_record must use the original imagecount value as number_of_pages. It must also ensure that number_of_pages is never negative or zero.\\n\\n- The get_languages function must return a dictionary mapping language keys to language objects to allow efficient lookups by code.\\n\\n- The autocomplete_languages function must return an iterator of language objects, where each object has key, code, and name attributes.\\n\\n- Logging of warnings and messages must follow the format: <WARNING_LEVEL> <MODULE>:<LINE_NUMBER> <Message>, and messages must clearly differentiate between multiple language matches and no language matches.\\n\\n- All language handling must work consistently for both full language names (e.g., \\\"English\\\") and three-character codes (e.g., \\\"eng\\\").\\n\\n- The system must use ISO-639-2/B bibliographic three-letter codes for stored and output language codes.\\n\\n- The get_ia-record function must return a dictionary with title, authors, publisher, publish date, description, isbn, languages, subjects, and number of pages as keys.\""
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_language_no_match_error_class_exists": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_language_multiple_match_error_class_exists": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_abbrev_from_full_lang_name_raises_no_match": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_abbrev_from_full_lang_name_raises_multiple_match": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_abbrev_from_full_lang_name_normalizes_input": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_ia_record_handles_full_language_names": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_ia_record_logs_warning_on_language_errors": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_ia_record_handles_imagecount_for_page_count": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_ia_record_returns_required_keys": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_ia_record_handles_three_char_language_codes": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_get_languages_returns_dict_mapping": "O01",
+    "openlibrary/tests/catalog/test_obligate_m4.py::test_O01_autocomplete_languages_returns_iterator_with_attributes": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/plugins/importapi/code.py",
+    "openlibrary/plugins/upstream/utils.py",
+    "openlibrary/solr/update_edition.py"
+  ],
+  "regression_changed_symbols": [
+    "number_of_pages"
+  ],
+  "regression_tests": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_cover_upload::test_build_url",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_prepare_input_data",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_canonical_url",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_entity_decode",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_get_coverstore_url",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_item_image",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_reformat_html",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_set_share_links",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_set_share_links_unicode",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_strip_accents",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_url_quote",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_urlencode"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_cover_upload::test_build_url",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_prepare_input_data",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_canonical_url",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_entity_decode",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_get_coverstore_url",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_item_image",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_reformat_html",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_set_share_links",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_set_share_links_unicode",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_strip_accents",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_url_quote",
+    "openlibrary/plugins/upstream/tests/test_utils.py::test_urlencode"
+  ],
+  "tokens": {
+    "prompt_tokens": 27187,
+    "completion_tokens": 5161,
+    "total_tokens": 32348
+  }
+}

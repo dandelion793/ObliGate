@@ -1,0 +1,16 @@
+{"cid": "c0", "label": 1, "seconds": 35.9, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "c1", "label": 1, "seconds": 35.9, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "c2", "label": 1, "seconds": 36.3, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "c3", "label": 1, "seconds": 35.8, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "c4", "label": 1, "seconds": 36.3, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "c5", "label": 1, "seconds": 36.3, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "c6", "label": 1, "seconds": 35.9, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "c7", "label": 1, "seconds": 36.3, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "w0", "label": 0, "seconds": 35.8, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "w1", "label": 0, "seconds": 35.8, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "w2", "label": 0, "seconds": 35.8, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "w3", "label": 0, "seconds": 35.8, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "w4", "label": 0, "seconds": 35.3, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "w5", "label": 0, "seconds": 35.3, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}
+{"cid": "w6", "label": 0, "seconds": 35.3, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "REPRODUCED", "A3_n8_main": "REPRODUCED"}}
+{"cid": "w7", "label": 0, "seconds": 35.4, "status": "OK", "binary_hunks_dropped": 0, "test_patch_failures": 1, "nodes": {}, "scripts": {"A2_n40_main": "RESOLVED", "A3_n8_main": "RESOLVED"}}

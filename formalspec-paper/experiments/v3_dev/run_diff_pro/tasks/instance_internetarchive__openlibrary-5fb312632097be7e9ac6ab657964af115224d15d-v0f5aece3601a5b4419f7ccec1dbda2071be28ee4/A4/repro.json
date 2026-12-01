@@ -1,0 +1,100 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/core/wikidata.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_add_book.py"
+  },
+  "symbol_locations": [
+    "WikidataEntity: openlibrary/core/wikidata.py:24",
+    "language: openlibrary/solr/updater/edition.py:147",
+    "language: openlibrary/solr/updater/work.py:583",
+    "url: openlibrary/core/lists/model.py:83",
+    "url: openlibrary/core/lists/model.py:548",
+    "url: openlibrary/core/models.py:77"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `WikidataEntity` class should provide the method `_get_wikipedia_link()`, returning the Wikipedia URL in the requested language when available, falling back to the English URL when the requested language is unavailable, and returning `None` when neither exists."
+    },
+    {
+      "id": "O02",
+      "text": "The `WikidataEntity` class should provide the method `_get_statement_values()`, returning the list of values for a Wikidata property while correctly handling a single value, multiple values, the property being absent, and malformed entries by only returning valid values."
+    },
+    {
+      "id": "O03",
+      "text": "The `WikidataEntity` class should provide the method `get_external_profiles()`, returning a list of profiles where each item includes the keys `url`, `icon_url`, and `label`. The result must include, when applicable, a Wikipedia profile."
+    },
+    {
+      "id": "O04",
+      "text": "The method `get_external_profiles` must produce multiple entries when a supported profile has multiple identifiers."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_en_available": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_fallback_to_en": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_no_links_available": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_single_value": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_multiple_values": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_property_absent": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_malformed_entries": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_external_profiles_O03_and_O04_basic_structure": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_external_profiles_O03_no_wikipedia": "O03"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_external_profiles_O03_and_O04_basic_structure",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_external_profiles_O03_no_wikipedia",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_malformed_entries",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_multiple_values",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_property_absent",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_statement_values_O02_single_value",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_en_available",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_fallback_to_en",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_get_wikipedia_link_O01_no_links_available"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 9,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-5fb312632097be7e9ac6ab657964af115224d15d-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/core/lists/model.py",
+    "openlibrary/core/models.py",
+    "openlibrary/core/wikidata.py",
+    "openlibrary/solr/updater/edition.py",
+    "openlibrary/solr/updater/work.py"
+  ],
+  "regression_changed_symbols": [
+    "WikidataEntity",
+    "language",
+    "url"
+  ],
+  "regression_tests": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner"
+  ],
+  "tokens": {
+    "prompt_tokens": 3956,
+    "completion_tokens": 2214,
+    "total_tokens": 6170
+  }
+}

@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/contrib/auth/checks.py", "django/contrib/auth/models.py", "django/db/models/options.py", "django/db/models/constraints.py"], "style_test_file": "tests/forms_tests/field_tests/test_charfield.py"}, "symbol_locations": []}

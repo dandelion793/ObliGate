@@ -1,0 +1,50 @@
+{
+ "n_dev": 92,
+ "n_fresh": 68,
+ "task_overlap": 0,
+ "repos_dev": {
+  "astropy/astropy": 7,
+  "django/django": 41,
+  "matplotlib/matplotlib": 3,
+  "psf/requests": 5,
+  "pydata/xarray": 2,
+  "pylint-dev/pylint": 3,
+  "pytest-dev/pytest": 2,
+  "scikit-learn/scikit-learn": 2,
+  "sphinx-doc/sphinx": 11,
+  "sympy/sympy": 16
+ },
+ "repos_fresh": {
+  "astropy/astropy": 2,
+  "django/django": 30,
+  "matplotlib/matplotlib": 4,
+  "mwaskom/seaborn": 1,
+  "psf/requests": 2,
+  "pydata/xarray": 2,
+  "pylint-dev/pylint": 3,
+  "pytest-dev/pytest": 3,
+  "scikit-learn/scikit-learn": 4,
+  "sphinx-doc/sphinx": 6,
+  "sympy/sympy": 11
+ },
+ "shared_repos": [
+  "astropy/astropy",
+  "django/django",
+  "matplotlib/matplotlib",
+  "psf/requests",
+  "pydata/xarray",
+  "pylint-dev/pylint",
+  "pytest-dev/pytest",
+  "scikit-learn/scikit-learn",
+  "sphinx-doc/sphinx",
+  "sympy/sympy"
+ ],
+ "n_shared_repos": 10,
+ "fresh_tasks_in_shared_repos": 67,
+ "dev_tasks_in_shared_repos": 92,
+ "max_issue_jaccard_dev_fresh": [
+  0.28106508875739644,
+  "pydata__xarray-4687",
+  "pydata__xarray-2905"
+ ]
+}

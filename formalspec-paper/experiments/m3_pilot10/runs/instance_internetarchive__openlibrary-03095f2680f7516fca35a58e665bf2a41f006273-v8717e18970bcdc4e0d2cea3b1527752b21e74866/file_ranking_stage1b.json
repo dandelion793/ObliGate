@@ -1,0 +1,252 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-03095f2680f7516fca35a58e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+  "top_files": [
+    {
+      "file": "openlibrary/mocks/mock_infobase.py",
+      "score": 0.2779,
+      "tb_score": 0.0,
+      "content_score": 0.65,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/olbase/events.py",
+      "score": 0.2319,
+      "tb_score": 0.0,
+      "content_score": 0.5167,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/__init__.py",
+      "score": 0.2272,
+      "tb_score": 0.0,
+      "content_score": 0.3667,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/plugins/ol_infobase.py",
+      "score": 0.1803,
+      "tb_score": 0.0,
+      "content_score": 0.3667,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/i18n/validators.py",
+      "score": 0.1573,
+      "tb_score": 0.0,
+      "content_score": 0.3,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "scripts/solr_updater/solr_updater.py",
+      "score": 0.1555,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.9,
+      "caller_score": 0.0,
+      "stage1_score": 0.0437,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/cache.py",
+      "score": 0.1516,
+      "tb_score": 0.0,
+      "content_score": 0.2833,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/ia.py",
+      "score": 0.1458,
+      "tb_score": 0.0,
+      "content_score": 0.2667,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/helpers.py",
+      "score": 0.1171,
+      "tb_score": 0.0,
+      "content_score": 0.1833,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/schema.py",
+      "score": 0.1114,
+      "tb_score": 0.0,
+      "content_score": 0.1667,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/compress.py",
+      "score": 0.1114,
+      "tb_score": 0.0,
+      "content_score": 0.1667,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/olmemcache.py",
+      "score": 0.0884,
+      "tb_score": 0.0,
+      "content_score": 0.1,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/dateutil.py",
+      "score": 0.0884,
+      "tb_score": 0.0,
+      "content_score": 0.1,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/catalog/marc/fast_parse.py",
+      "score": 0.083,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.2778,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/olcompress.py",
+      "score": 0.0827,
+      "tb_score": 0.0,
+      "content_score": 0.0833,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/other_editions.py",
+      "score": 0.0818,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3216,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/parse.py",
+      "score": 0.0806,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.2778,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/i18n/__init__.py",
+      "score": 0.0799,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/catalog/importer/db_read.py",
+      "score": 0.0789,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.2778,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/catalog/marc/build_record.py",
+      "score": 0.0789,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.2778,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    }
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "Source works are not reindexed in Solr when editions are moved, causing stale edition references; the fix must ensure reindexing includes both current and previously referenced document keys to remove stale associations.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R2",
+    "summary": "Source works are not reindexed in Solr when editions are moved, causing stale edition references; the fix must ensure reindexing includes both current and previously referenced document keys to remove stale associations.",
+    "affected_functions": [
+      "find_keys",
+      "parse_log"
+    ],
+    "affected_classes": [],
+    "new_parameters": [],
+    "semantic_keywords": [
+      "Solr",
+      "edition",
+      "work",
+      "reindex",
+      "document key",
+      "source work"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 1361,
+    "edge_count": 1363
+  }
+}

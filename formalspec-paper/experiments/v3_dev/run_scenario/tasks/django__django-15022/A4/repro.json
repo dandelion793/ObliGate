@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/contrib/admin/options.py", "django/contrib/admin/views/main.py", "django/db/models/sql/query.py", "django/db/models/sql/where.py"], "style_test_file": "tests/modeladmin/tests.py"}, "symbol_locations": []}

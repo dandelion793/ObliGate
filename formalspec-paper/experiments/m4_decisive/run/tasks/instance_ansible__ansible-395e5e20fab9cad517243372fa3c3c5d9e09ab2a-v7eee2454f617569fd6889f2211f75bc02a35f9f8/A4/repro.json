@@ -1,0 +1,152 @@
+{
+  "attempt": 2,
+  "test_path": "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/executor/play_iterator.py",
+      "lib/ansible/plugins/strategy/__init__.py",
+      "lib/ansible/plugins/strategy/linear.py",
+      "lib/ansible/executor/playbook_executor.py"
+    ],
+    "style_test_file": "test/lib/ansible_test/_internal/cli/commands/integration/__init__.py"
+  },
+  "symbol_locations": [
+    "HostState: lib/ansible/executor/play_iterator.py:37",
+    "PlayIterator: lib/ansible/executor/play_iterator.py:127",
+    "__str__: lib/ansible/errors/__init__.py:85",
+    "__str__: lib/ansible/executor/interpreter_discovery.py:30",
+    "__str__: lib/ansible/executor/play_iterator.py:57"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The module `lib/ansible/executor/play_iterator.py` must expose two public enumerations: IteratingStates with members `SETUP`, `TASKS`, `RESCUE`, `ALWAYS`, and `COMPLETE`, and `FailedStates` as an `IntFlag` with members `NONE`, `SETUP`, `TASKS`, `RESCUE`, and `ALWAYS`. These enumerations must represent valid execution states and combinable failure states for hosts during play iteration."
+    },
+    {
+      "id": "O02",
+      "text": "All logic across the modified files must use the `IteratingStates` and `FailedStates` enumerations instead of legacy integer constants for state transitions, comparisons, and assignments. This includes usage within `run_state`, `fail_state`, and related control structures in `play_iterator.py`, `strategy/__init__.py`, and `strategy/linear.py`."
+    },
+    {
+      "id": "O03",
+      "text": "Attribute access using legacy constants such as `PlayIterator.ITERATING_TASKS` must remain functional. The `PlayIterator` class must redirect these accesses to the corresponding members of `IteratingStates` or `FailedStates`, and a deprecation warning must be issued upon access."
+    },
+    {
+      "id": "O04",
+      "text": "Attribute access at the instance level using deprecated constants must also resolve to the appropriate enum members and emit deprecation warnings, preserving compatibility with third-party code that references instance-level constants."
+    },
+    {
+      "id": "O05",
+      "text": "State descriptions produced by `HostState.__str__()` must reflect the names of the new enum members directly, preserving clear and consistent textual output."
+    },
+    {
+      "id": "O06",
+      "text": "Logic that determines whether hosts are in `SETUP`, `TASKS`, `RESCUE`, `ALWAYS`, or `COMPLETE` states must correctly evaluate the corresponding values of `IteratingStates`. All comparisons and transitions involving failure conditions must respect the bitwise semantics of `FailedStates`."
+    }
+  ],
+  "test_obligations": {
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_iterating_states_enum_exists_and_has_correct_members": "O01",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_failed_states_intflag_exists_and_has_correct_members": "O01",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_legacy_attribute_access_works_with_deprecation_warning": "O03",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_str_returns_readable_state_names": "O05",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_playiterator_state_transitions_use_new_enums": "O02",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_equality_with_enum_values": "O06",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_meta_playiterator_redirects_legacy_attributes": "O03",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_str_shows_enum_names_not_numeric_values": "O05"
+  },
+  "fail_on_base": [
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_failed_states_intflag_exists_and_has_correct_members",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_equality_with_enum_values",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_str_returns_readable_state_names",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_hoststate_str_shows_enum_names_not_numeric_values",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_iterating_states_enum_exists_and_has_correct_members",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_legacy_attribute_access_works_with_deprecation_warning",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_playiterator_state_transitions_use_new_enums"
+  ],
+  "pass_on_base": [
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_m4.py::test_meta_playiterator_redirects_legacy_attributes"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-395e5e20fab9cad517243372fa3c3c5d9e09ab2a-v7eee2454f617569fd6889f2211f75bc02a35f9f8/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/errors/__init__.py",
+    "lib/ansible/executor/interpreter_discovery.py",
+    "lib/ansible/executor/play_iterator.py",
+    "lib/ansible/plugins/strategy/__init__.py"
+  ],
+  "regression_changed_symbols": [
+    "HostState",
+    "PlayIterator",
+    "__str__"
+  ],
+  "regression_tests": [
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_collection_path_re[/root/ansible_collections/ns/col/plugins/modules/ping.py-ansible_collections/ns/col/plugins/modules/ping]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_collection_path_re[/root/ansible_collections/ns/col/plugins/modules/subdir/ping.py-ansible_collections/ns/col/plugins/modules/subdir/ping]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_core_library_path_re[/app/lib/ansible/modules/cloud/amazon/s3.py-ansible/modules/cloud/amazon/s3]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_core_library_path_re[/app/lib/ansible/modules/from_role.py-ansible/modules/from_role]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_core_library_path_re[/app/lib/ansible/modules/system/ping.py-ansible/modules/system/ping]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from .. module_utils import basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ....module_utils import basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ..module_utils import basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ..module_utils.basic import AnsibleModule]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ansible.module_utils import basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ansible.module_utils.basic import AnsibleModule]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ansible_collections.my_ns.my_col.plugins.module_utils import my_util]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ansible_collections.my_ns.my_col.plugins.module_utils.my_util import my_func]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[import ansible.module_utils.basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[import ansible_collections.my_ns.my_col.plugins.module_utils.my_util]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_collection_path_re[/app/lib/ansible/modules/cloud/amazon/s3.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_collection_path_re[/app/lib/ansible/modules/from_role.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_collection_path_re[/app/lib/ansible/modules/system/ping.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_core_library_path_re[/root/ansible_collections/ns/col/plugins/modules/ping.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_core_library_path_re[/root/ansible_collections/ns/col/plugins/modules/subdir/ping.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from .. import release]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from ..release import __version__]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from ansible import release]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from ansible.modules.system import ping]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from ansible_collecitons.my_ns.my_col.plugins.modules import function]",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_interpreter_set_in_task_vars",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_no_interpreter_set",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_non_python_interpreter",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_non_python_interpreter_in_task_vars",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_python_via_env"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_collection_path_re[/root/ansible_collections/ns/col/plugins/modules/ping.py-ansible_collections/ns/col/plugins/modules/ping]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_collection_path_re[/root/ansible_collections/ns/col/plugins/modules/subdir/ping.py-ansible_collections/ns/col/plugins/modules/subdir/ping]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_core_library_path_re[/app/lib/ansible/modules/cloud/amazon/s3.py-ansible/modules/cloud/amazon/s3]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_core_library_path_re[/app/lib/ansible/modules/from_role.py-ansible/modules/from_role]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_core_library_path_re[/app/lib/ansible/modules/system/ping.py-ansible/modules/system/ping]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from .. module_utils import basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ....module_utils import basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ..module_utils import basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ..module_utils.basic import AnsibleModule]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ansible.module_utils import basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ansible.module_utils.basic import AnsibleModule]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ansible_collections.my_ns.my_col.plugins.module_utils import my_util]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[from ansible_collections.my_ns.my_col.plugins.module_utils.my_util import my_func]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[import ansible.module_utils.basic]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_detect_new_style_python_module_re[import ansible_collections.my_ns.my_col.plugins.module_utils.my_util]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_collection_path_re[/app/lib/ansible/modules/cloud/amazon/s3.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_collection_path_re[/app/lib/ansible/modules/from_role.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_collection_path_re[/app/lib/ansible/modules/system/ping.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_core_library_path_re[/root/ansible_collections/ns/col/plugins/modules/ping.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_core_library_path_re[/root/ansible_collections/ns/col/plugins/modules/subdir/ping.py]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from .. import release]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from ..release import __version__]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from ansible import release]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from ansible.modules.system import ping]",
+    "test/units/executor/module_common/test_module_common.py::TestDetectionRegexes::test_no_detect_new_style_python_module_re[from ansible_collecitons.my_ns.my_col.plugins.modules import function]",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_interpreter_set_in_task_vars",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_no_interpreter_set",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_non_python_interpreter",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_non_python_interpreter_in_task_vars",
+    "test/units/executor/module_common/test_module_common.py::TestGetShebang::test_python_via_env"
+  ],
+  "tokens": {
+    "prompt_tokens": 34379,
+    "completion_tokens": 3871,
+    "total_tokens": 38250
+  }
+}

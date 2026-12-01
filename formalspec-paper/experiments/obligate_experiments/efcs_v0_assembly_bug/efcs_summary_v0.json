@@ -1,0 +1,53 @@
+{
+ "B2_search": {
+  "attempts": 105,
+  "valid": 81,
+  "mutation_validity_rate": 0.771,
+  "differing": 18,
+  "mutation_disagreement_rate": 0.222,
+  "seeds": 58,
+  "seeds_turned_differing": 18
+ },
+ "B1": {
+  "new_probes": 634,
+  "new_valid_differing_probes": 44,
+  "task_level_gain": 9,
+  "judged_verdicts": 44,
+  "helpful": 26,
+  "harmful": 18,
+  "correct_elimination_tasks": 5,
+  "false_eliminations": 24,
+  "usd": 0.347,
+  "accuracy_B0": 0.667,
+  "accuracy_with_arm": 0.554
+ },
+ "B2": {
+  "new_probes": 59,
+  "new_valid_differing_probes": 12,
+  "task_level_gain": 6,
+  "judged_verdicts": 11,
+  "helpful": 5,
+  "harmful": 6,
+  "correct_elimination_tasks": 3,
+  "false_eliminations": 6,
+  "usd": 0.271,
+  "accuracy_B0": 0.667,
+  "accuracy_with_arm": 0.588
+ },
+ "task_gain_B2_minus_B1": [
+  -0.15,
+  -0.4,
+  0.1
+ ],
+ "accuracy_B2_minus_B1": [
+  0.033,
+  -0.079,
+  0.167
+ ],
+ "continue_rule": {
+  "(1) B2 task gain > B1": false,
+  "(2) B2 correct-elimination tasks > B1": false,
+  "(3) B2 false eliminations < B2 correct-elimination tasks": false,
+  "CONTINUE": false
+ }
+}

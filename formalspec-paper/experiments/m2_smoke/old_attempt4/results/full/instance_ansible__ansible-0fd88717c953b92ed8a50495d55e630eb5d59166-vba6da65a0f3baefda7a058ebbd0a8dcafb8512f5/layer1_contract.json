@@ -1,0 +1,72 @@
+{
+  "change_type": "R2",
+  "semantic_intent": "Fix _parse_content to correctly extract password, salt, and ident from stored content using strict 'salt=' and 'ident=' delimiters, returning None for missing markers and handling empty input safely.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "_parse_content currently fails to parse salt and ident when they are present in the stored content, causing subsequent password lookups to raise unhandled errors or return incorrect values.",
+      "trigger": "Stored content containing 'salt=...' and/or 'ident=...' (e.g., '12345678 salt=87654321 ident=2a') is passed to _parse_content.",
+      "expected_behavior": "A single call to _parse_content must return a 3-tuple (password, salt, ident) where password is the substring before 'salt=', salt is the substring after 'salt=' and before 'ident=', and ident is the substring after 'ident='; if 'salt=' is absent, salt=None; if 'ident=' is absent, ident=None; if con",
+      "must_not_break": [
+        "Given '12345678 salt=87654321 ident=2a', must return ('12345678', '87654321', '2a')",
+        "Given empty string '', must return ('', None, None)"
+      ]
+    },
+    {
+      "bad_behavior": "_parse_content does not handle missing 'salt=' or 'ident=' markers robustly \u2014 it may raise ValueError, IndexError, or return malformed values instead of None.",
+      "trigger": "Content missing 'salt=' (e.g., 'pass123 ident=2b') or missing 'ident=' (e.g., 'pass123 salt=abc') or both (e.g., 'pass123').",
+      "expected_behavior": "When 'salt=' is absent, salt=None; when 'ident=' is absent, ident=None \u2014 regardless of order or presence of other whitespace or tokens.",
+      "must_not_break": [
+        "Input 'pass123' \u2192 ('pass123', None, None)",
+        "Input 'pass123 ident=2b' \u2192 ('pass123', None, '2b')",
+        "Input 'pass123 salt=abc' \u2192 ('pass123', 'abc', None)"
+      ]
+    }
+  ],
+  "root_files": [
+    "lib/ansible/plugins/lookup/password.py"
+  ],
+  "target_edits": [
+    {
+      "file": "lib/ansible/plugins/lookup/password.py",
+      "function": "_parse_content",
+      "action": "modify",
+      "description": "Modify _parse_content to parse password, salt, and ident using fixed 'salt=' and 'ident=' delimiters in left-to-right order, with None fallbacks for missing markers and safe empty-string handling.",
+      "implementation_hint": "# Replace entire function body with:\n  if not content:\n      return ('', None, None)\n  content = to_text(content)\n  # Extract password: everything before first 'salt=' or whole string if no 'salt='\n  if 'salt=' in content:\n      password_part, rest = content.split('salt=', 1)\n      password = password_part.strip()\n      # Extract salt: up to next 'ident=' or end\n      if 'ident=' in rest:\n          salt, ident_part = rest.split('ident=', 1)\n          salt = salt.strip()\n          ident = ident_part.strip()\n      else:\n          salt = rest.strip()\n          ident = None\n  else:\n      password = content.strip()\n      salt = None\n      ident = None\n      # But still check for standalone 'ident=' *after* 'salt=' is confirmed absent\n      if 'ident=' in content:\n          # This means 'ident=' appears without preceding 'salt=' \u2014 treat as ident only\n          parts = content.split('ident=', 1)\n          password = parts[0].strip()\n          ident = parts[1].strip() if len(parts) > 1 else ''\n  # Final cleanup: ensure password is never None, and salt/ident are None if not found\n  password = password if password != 'ident=' else ''  # edge: avoid misparsing 'ident=' as password\n  return (password, salt, ident)",
+      "suspicious_spans": [
+        {
+          "function": "_parse_content",
+          "short_name": "_parse_content",
+          "owner": "",
+          "decl_start": 192,
+          "decl_end": 211,
+          "start": 192,
+          "end": 192
+        },
+        {
+          "function": "_parse_content",
+          "short_name": "_parse_content",
+          "owner": "",
+          "decl_start": 192,
+          "decl_end": 211,
+          "start": 198,
+          "end": 199
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "consistency_rules": [
+    "The parsing order must be strictly: password (prefix before 'salt='), then salt (substring between 'salt=' and 'ident='), then ident (suffix after 'ident=').",
+    "All three return values must always be present in the tuple; salt and ident must be None if their respective markers are absent.",
+    "Whitespace around extracted values must be stripped, but original internal spacing in password/salt/ident must be preserved.",
+    "Empty or whitespace-only content must yield ('', None, None)."
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "The _parse_content function fails to correctly extract salt and ident from stored password content when encryption identifiers are present, causing subsequent lookups to raise unhandled errors; the fix must enforce strict parsing using 'salt=' and 'ident=' delimiters and handle missing markers by returning None.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "# Title: Password lookup fails on subsequent runs when an encryption identifier is stored in the password file\n\n## Description\nCurrently, the lookup works correctly the first time it creates and stores a password, but on any subsequent run it fails whenever an encryption identifier was previously saved alongside the stored credential, because that stored value is not read back and interpreted correctly; instead of returning the expected stored values, the lookup raises an unhandled error, which ",
+  "requirements": "- When `_parse_content` is called on the stored content, it should yield three values in the order password, salt, and ident, so a single call provides the full breakdown of what was saved.\n\n- The stored content given to `_parse_content` should rely on the literal slug `salt=` and then the literal slug `ident=`, kept in that fixed left-to-right order, as the markers separating the password, the salt, and the ident.\n\n- When the content given to `_parse_content` omits the `salt=` marker, the salt value should come back as `None`, and likewise when it omits the `ident=` marker, the ident value should come back as `None`.\n\n- Given empty content, `_parse_content` should report an empty password with no salt and no ident; and given the content `'12345678 salt=87654321 ident=2a'`, it should report the password as `'12345678'`, the salt as `'87654321'`, and the ident as `'2a'`.",
+  "interface_note": "No new interfaces are introduced"
+}

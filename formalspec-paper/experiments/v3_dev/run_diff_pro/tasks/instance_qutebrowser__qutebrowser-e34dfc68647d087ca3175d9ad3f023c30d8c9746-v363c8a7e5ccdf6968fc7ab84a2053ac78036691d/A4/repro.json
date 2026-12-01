@@ -1,0 +1,62 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/utils/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/utils/urlutils.py",
+      "qutebrowser/utils/qtutils.py",
+      "qutebrowser/browser/urlmarks.py"
+    ],
+    "style_test_file": "tests/unit/utils/test_urlutils.py"
+  },
+  "symbol_locations": [
+    "InvalidUrlError: qutebrowser/browser/urlmarks.py:48",
+    "InvalidUrlError: qutebrowser/utils/urlutils.py:58",
+    "_is_url_naive: qutebrowser/utils/urlutils.py:128",
+    "ensure_valid: qutebrowser/utils/qtutils.py:155",
+    "ensure_valid: qutebrowser/utils/urlutils.py:346",
+    "fuzzy_url: qutebrowser/utils/urlutils.py:182",
+    "is_url: qutebrowser/utils/urlutils.py:253"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Raise a `ValueError` when parsing search terms if the input string is empty or contains only whitespace.\\n\\n- Distinguish between valid search engine prefixes (those present in `url.searchengines`) and regular input; if a prefix is unrecognized, treat the whole string as the search term.\\n\\n- If a search engine prefix is provided without a query term and `url.open_base_url` is enabled, interpret it as a request to open the corresponding base URL.\\n\\n- When constructing a search URL, use the engine\u2019s template only if a query term is provided; otherwise, use the base URL for that engine.\\n\\n- Do not classify inputs containing spaces as URLs unless they include an explicit scheme and pass validation.\\n\\n- In `_is_url_naive`, reject hosts with invalid top-level domains or forbidden characters.\\n\\n- Ensure that `is_url` correctly respects the `auto_search` setting (`dns`, `naive`, `never`) and handles ambiguous inputs consistently, including cases where the username or host contains spaces.\\n\\n- Always validate the final URL in `fuzzy_url` with `ensure_valid`, regardless of the `do_search` setting, and raise `InvalidUrlError` for malformed inputs.\""
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/utils/test_obligate_m4.py::test_empty_search_term_raises_value_error": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_search_engine_prefix_without_query_with_open_base_url": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_space_containing_inputs_not_classified_as_urls": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_internationalized_domain_names_valid": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_fuzzy_url_raises_invalid_url_error_consistently": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_is_url_naive_rejects_hosts_with_invalid_tlds_or_forbidden_chars": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_is_url_respects_auto_search_setting_and_handles_ambiguous_inputs": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_parse_search_term_distinguishes_valid_prefixes": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 0,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/urlmarks.py",
+    "qutebrowser/utils/qtutils.py",
+    "qutebrowser/utils/urlutils.py"
+  ],
+  "regression_changed_symbols": [
+    "InvalidUrlError",
+    "_is_url_naive",
+    "ensure_valid",
+    "fuzzy_url",
+    "is_url"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 22497,
+    "completion_tokens": 3597,
+    "total_tokens": 26094
+  }
+}

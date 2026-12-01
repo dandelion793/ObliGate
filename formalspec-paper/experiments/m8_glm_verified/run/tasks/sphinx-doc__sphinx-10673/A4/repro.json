@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/directives/other.py", "sphinx/util/__init__.py", "sphinx/environment/__init__.py", "sphinx/search/__init__.py"], "style_test_file": "tests/test_search.py"}, "symbol_locations": ["docname_join: sphinx/util/__init__.py:47", "found_docs: sphinx/environment/__init__.py:350"]}

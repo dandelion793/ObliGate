@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/ext/autodoc/__init__.py", "sphinx/domains/python.py", "sphinx/util/docstrings.py", "sphinx/ext/autodoc/type_aliases.py"], "style_test_file": "tests/roots/test-autosummary/conf.py"}, "symbol_locations": []}

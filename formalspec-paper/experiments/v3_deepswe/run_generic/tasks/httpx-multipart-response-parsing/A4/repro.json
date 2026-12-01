@@ -1,0 +1,1 @@
+{"context": {"source_files": ["httpx/_models.py", "httpx/_multipart.py", "httpx/_exceptions.py", "httpx/_content.py"], "style_test_file": "tests/test_multipart.py"}, "symbol_locations": ["DecodingError: httpx/_exceptions.py:243", "StreamConsumed: httpx/_exceptions.py:309"]}

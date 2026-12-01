@@ -1,0 +1,144 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/config/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/config/qtargs.py"
+    ],
+    "style_test_file": "tests/unit/config/test_qtargs.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The file `qtargs.py` should provide a helper named `_get_locale_pak_path` that constructs the filesystem location of a locale\u2019s .pak by combining the resolved locales directory with the locale identifier and .pak suffix, returning a path object suitable for existence checks."
+    },
+    {
+      "id": "O02",
+      "text": "The file `qtargs.py` should expose a function named `_get_lang_override(webengine_version, locale_name)` that is only active when the boolean setting config.val.qt.workarounds.locale is enabled, otherwise producing no override value, and where locale_name is a BCP-47 string such as the value returned by `QLocale(...).bcp47Name()`."
+    },
+    {
+      "id": "O03",
+      "text": "The function `_get_lang_override` should consider an override only when running on Linux with QtWebEngine version exactly 5.15.3, returning no override in any other operating system or version context."
+    },
+    {
+      "id": "O04",
+      "text": "The function should locate the WebEngine locales directory by taking Qt\u2019s QLibraryInfo.TranslationsPath and appending the qtwebengine_locales subdirectory, yielding no override when that directory is unavailable."
+    },
+    {
+      "id": "O05",
+      "text": "The function should check the original locale\u2019s .pak via _get_locale_pak_path and, when present, refrain from providing any override so the original locale remains in effect."
+    },
+    {
+      "id": "O06",
+      "text": "The function should compute a Chromium-compatible fallback locale when the original .pak is missing, following these precedence rules: en, en-PH, or en-LR \u2192 en-US; any other en-* \u2192 en-GB; any es-* \u2192 es-419; pt \u2192 pt-BR; any other pt-* \u2192 pt-PT; zh-HK or zh-MO \u2192 zh-TW; zh or any other zh-* \u2192 zh-CN; otherwise the base language before the hyphen."
+    },
+    {
+      "id": "O07",
+      "text": "The function should return the computed fallback only when its .pak exists in the locales directory, and otherwise return en-US as the final default when neither the original nor the mapped fallback is available."
+    },
+    {
+      "id": "O08",
+      "text": "The change set should avoid altering how Chromium arguments are composed at runtime (for example, no --lang=<\u2026> injection in _qtwebengine_args) and keep documentation or changelog updates out of scope for this iteration."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/config/test_obligate_m4.py::test_O01_get_locale_pak_path": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O02_get_lang_override_disabled_when_config_off": "O02",
+    "tests/unit/config/test_obligate_m4.py::test_O03_get_lang_override_only_on_linux_5153": "O03",
+    "tests/unit/config/test_obligate_m4.py::test_O04_get_lang_override_no_locales_dir": "O04",
+    "tests/unit/config/test_obligate_m4.py::test_O05_get_lang_override_original_pak_exists": "O05",
+    "tests/unit/config/test_obligate_m4.py::test_O06_get_lang_override_fallback_rules": "O06",
+    "tests/unit/config/test_obligate_m4.py::test_O07_get_lang_override_fallback_pak_exists_or_en_US_default": "O07",
+    "tests/unit/config/test_obligate_m4.py::test_O08_no_runtime_chromium_arg_injection": "O08"
+  },
+  "fail_on_base": [
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O02_get_lang_override_disabled_when_config_off",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O03_get_lang_override_only_on_linux_5153",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O04_get_lang_override_no_locales_dir",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O05_get_lang_override_original_pak_exists",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O06_get_lang_override_fallback_rules",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O07_get_lang_override_fallback_pak_exists_or_en_US_default",
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O08_no_runtime_chromium_arg_injection"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [
+    "tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_get_locale_pak_path"
+  ],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-ef5ba1a0360b39f9eff027fbdc57f363597c3c3b-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/config/qtargs.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_env_vars_webkit",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebEngine--'']",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebEngine---xyz-'--xyz']",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebEngine-None-None]",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebKit---test-None]",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebKit-None-None]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args0-expected0]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args1-expected1]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args2-expected2]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args3-expected3]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args4-expected4]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_both",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_with_settings",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_blink_settings_passthrough",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_canvas_reading[False-True]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_canvas_reading[True-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_chromium_flags[flags0-args0]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_chromium_flags[flags1-args1]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_chromium_flags[flags2-args2]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_dark_mode_settings[qt_515_1-expected0]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_dark_mode_settings[qt_515_2-expected1]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_dark_mode_settings[qt_515_3-expected2]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_features_passthrough[passed_features0-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_features_passthrough[passed_features0-True]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_features_passthrough[passed_features1-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_features_passthrough[passed_features1-True]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_gpu[chromium-True]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_gpu[none-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_gpu[qt-quick-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_gpu[software-opengl-False]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_env_vars_webkit",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebEngine--'']",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebEngine---xyz-'--xyz']",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebEngine-None-None]",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebKit---test-None]",
+    "tests/unit/config/test_qtargs.py::TestEnvVars::test_qtwe_flags_warning[Backend.QtWebKit-None-None]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args0-expected0]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args1-expected1]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args2-expected2]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args3-expected3]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_args[args4-expected4]",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_qt_both",
+    "tests/unit/config/test_qtargs.py::TestQtArgs::test_with_settings",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_blink_settings_passthrough",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_canvas_reading[False-True]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_canvas_reading[True-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_chromium_flags[flags0-args0]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_chromium_flags[flags1-args1]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_chromium_flags[flags2-args2]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_dark_mode_settings[qt_515_1-expected0]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_dark_mode_settings[qt_515_2-expected1]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_dark_mode_settings[qt_515_3-expected2]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_features_passthrough[passed_features0-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_features_passthrough[passed_features0-True]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_features_passthrough[passed_features1-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_features_passthrough[passed_features1-True]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_gpu[chromium-True]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_gpu[none-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_gpu[qt-quick-False]",
+    "tests/unit/config/test_qtargs.py::TestWebEngineArgs::test_disable_gpu[software-opengl-False]"
+  ],
+  "tokens": {
+    "prompt_tokens": 6280,
+    "completion_tokens": 3079,
+    "total_tokens": 9359
+  }
+}

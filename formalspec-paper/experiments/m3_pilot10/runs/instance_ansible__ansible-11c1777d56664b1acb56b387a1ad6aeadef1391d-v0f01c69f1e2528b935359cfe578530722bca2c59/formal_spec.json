@@ -1,0 +1,22 @@
+{
+  "change_type": "R3",
+  "summary": "LinuxNetwork lacks a helper to parse locally reachable IPv4 and IPv6 routes from the Linux local routing tables, so a new method must be added to query and filter 'local' entries from 'ip route show table local' output.",
+  "affected_functions": [
+    "get_locally_reachable_ips"
+  ],
+  "affected_classes": [
+    "LinuxNetwork"
+  ],
+  "new_parameters": [
+    "ip_path"
+  ],
+  "semantic_keywords": [
+    "local",
+    "route",
+    "table",
+    "ipv4",
+    "ipv6",
+    "broadcast",
+    "multicast"
+  ]
+}

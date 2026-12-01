@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard 46bcf7c30178f53ef427a5840c4b24717ed79fb0",
+    "returncode": 0,
+    "stdout": "HEAD is now at 46bcf7c30 Merge pull request #6392 from jimman2003/refactor_add_ebook_info\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q 46bcf7c30178f53ef427a5840c4b24717ed79fb0",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:27: trailing whitespace.\n    \n/output/repro.patch:50: trailing whitespace.\n    \n/output/repro.patch:64: trailing whitespace.\n    \n/output/repro.patch:84: trailing whitespace.\n    \n/output/repro.patch:108: trailing whitespace.\n    \nwarning: squelched 33 whitespace errors\nwarning: 38 lines add whitespace errors.\n"
+  }
+]

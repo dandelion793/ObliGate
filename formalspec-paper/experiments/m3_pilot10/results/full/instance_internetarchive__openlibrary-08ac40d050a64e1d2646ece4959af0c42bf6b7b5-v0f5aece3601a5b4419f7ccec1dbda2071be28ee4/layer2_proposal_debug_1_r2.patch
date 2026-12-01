@@ -1,0 +1,93 @@
+--- a/openlibrary/catalog/add_book/__init__.py
++++ b/openlibrary/catalog/add_book/__init__.py
+@@ -248,6 +248,8 @@
+     :rtype: dict
+     :return: a work to save
+     """
++    from infogami.infobase.client import Nothing
++
+     w = {
+         'type': {'key': '/type/work'},
+         'title': rec['title'],
+@@ -257,10 +259,22 @@
+             w[s] = rec[s]
+ 
+     if 'authors' in edition:
+-        w['authors'] = [
+-            {'type': {'key': '/type/author_role'}, 'author': akey}
+-            for akey in edition['authors']
+-        ]
++        # Get parsed authors from rec['authors'] if available, otherwise use empty list
++        parsed_authors = rec.get('authors', [])
++
++        # Create author_role entries preserving one-to-one correspondence
++        # between edition authors and parsed authors (by position)
++        w['authors'] = []
++        for i, akey in enumerate(edition['authors']):
++            author_role = {'type': {'key': '/type/author_role'}, 'author': akey}
++
++            # Add role from parsed author if available at same index
++            if i < len(parsed_authors) and 'role' in parsed_authors[i]:
++                author_role['role'] = parsed_authors[i]['role']
++            else:
++                author_role['role'] = Nothing()
++
++            w['authors'].append(author_role)
+ 
+     if 'description' in rec:
+         w['description'] = {'type': '/type/text', 'value': rec['description']}
+--- a/openlibrary/catalog/marc/parse.py
++++ b/openlibrary/catalog/marc/parse.py
+@@ -439,7 +439,7 @@
+     and returns an author import dict.
+     """
+     author: dict[str, Any] = {}
+-    contents = field.get_contents('abcde6')
++    contents = field.get_contents('abcde46')
+     if 'a' not in contents and 'c' not in contents:
+         # Should have at least a name or title.
+         return author
+@@ -451,7 +451,6 @@
+         ('a', 'personal_name'),
+         ('b', 'numeration'),
+         ('c', 'title'),
+-        ('e', 'role'),
+     ]
+     for subfield, field_name in subfields:
+         if subfield in contents:
+@@ -467,6 +466,35 @@
+         ):
+             author['alternate_names'] = [author['name']]
+             author['name'] = name_from_list(name)
++
++    # Handle role from $e and $4 subfields with ROLES mapping
++    ROLES = {
++        'ed.': 'Editor',
++        'comp.': 'Compiler',
++        'trans.': 'Translator',
++        'tr.': 'Translator',
++        'auth.': 'Author',
++        'afr': 'Author',
++        'edt': 'Editor',
++        'trl': 'Translator',
++        'cmp': 'Compiler',
++    }
++
++    # Check $4 first (MARC 21 relator codes), then $e (relator terms)
++    role = None
++    if '4' in contents and contents['4']:
++        raw_role = contents['4'][0].strip()
++        role = ROLES.get(raw_role.lower(), raw_role)
++    elif 'e' in contents and contents['e']:
++        raw_role = contents['e'][0].strip()
++        # Strip trailing dot for role normalization
++        if raw_role.endswith('.'):
++            raw_role = raw_role[:-1]
++        role = ROLES.get(raw_role.lower(), raw_role)
++
++    if role is not None:
++        author['role'] = role
++
+     return author
+ 
+ 

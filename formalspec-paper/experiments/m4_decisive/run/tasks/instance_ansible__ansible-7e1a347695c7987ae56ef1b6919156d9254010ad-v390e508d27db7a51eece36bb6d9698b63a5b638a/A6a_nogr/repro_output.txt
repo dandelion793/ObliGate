@@ -1,0 +1,101 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 8 items
+
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py R [ 12%]
+RRFRRRFRRRFRRRFRRRFRRRFRRRFRRRF                                          [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_range_to_members_O01 ___________________________
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:27: in test_range_to_members_O01
+    from ansible.modules.network.icx.icx_linkagg import range_to_members
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:30: in test_range_to_members_O01
+    assert False, "icx_linkagg module not found - O01 requirement not met"
+E   AssertionError: icx_linkagg module not found - O01 requirement not met
+E   assert False
+__________________________ test_map_config_to_obj_O01 __________________________
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:47: in test_map_config_to_obj_O01
+    from ansible.modules.network.icx.icx_linkagg import map_config_to_obj
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:49: in test_map_config_to_obj_O01
+    assert False, "icx_linkagg module not found - O01 requirement not met"
+E   AssertionError: icx_linkagg module not found - O01 requirement not met
+E   assert False
+______________________________ test_is_member_O01 ______________________________
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:77: in test_is_member_O01
+    from ansible.modules.network.icx.icx_linkagg import is_member
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:79: in test_is_member_O01
+    assert False, "icx_linkagg module not found - O01 requirement not met"
+E   AssertionError: icx_linkagg module not found - O01 requirement not met
+E   assert False
+_________________________ test_map_obj_to_commands_O01 _________________________
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:94: in test_map_obj_to_commands_O01
+    from ansible.modules.network.icx.icx_linkagg import map_obj_to_commands
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:96: in test_map_obj_to_commands_O01
+    assert False, "icx_linkagg module not found - O01 requirement not met"
+E   AssertionError: icx_linkagg module not found - O01 requirement not met
+E   assert False
+_________________________ test_purge_functionality_O01 _________________________
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:125: in test_purge_functionality_O01
+    from ansible.modules.network.icx.icx_linkagg import map_obj_to_commands
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:127: in test_purge_functionality_O01
+    assert False, "icx_linkagg module not found - O01 requirement not met"
+E   AssertionError: icx_linkagg module not found - O01 requirement not met
+E   assert False
+______________________ test_mode_parameter_validation_O01 ______________________
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:149: in test_mode_parameter_validation_O01
+    from ansible.modules.network.icx.icx_linkagg import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:151: in test_mode_parameter_validation_O01
+    assert False, "icx_linkagg module not found - O01 requirement not met"
+E   AssertionError: icx_linkagg module not found - O01 requirement not met
+E   assert False
+__________________________ test_exec_command_skip_O01 __________________________
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:165: in test_exec_command_skip_O01
+    from ansible.modules.network.icx.icx_linkagg import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:167: in test_exec_command_skip_O01
+    assert False, "icx_linkagg module not found - O01 requirement not met"
+E   AssertionError: icx_linkagg module not found - O01 requirement not met
+E   assert False
+______________________ test_lag_configuration_format_O01 _______________________
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:177: in test_lag_configuration_format_O01
+    from ansible.modules.network.icx.icx_linkagg import map_obj_to_commands
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py:179: in test_lag_configuration_format_O01
+    assert False, "icx_linkagg module not found - O01 requirement not met"
+E   AssertionError: icx_linkagg module not found - O01 requirement not met
+E   assert False
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py::test_range_to_members_O01
+FAILED test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py::test_map_config_to_obj_O01
+FAILED test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py::test_is_member_O01
+FAILED test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py::test_map_obj_to_commands_O01
+FAILED test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py::test_purge_functionality_O01
+FAILED test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py::test_mode_parameter_validation_O01
+FAILED test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py::test_exec_command_skip_O01
+FAILED test/integration/targets/want_json_modules_posix/library/test_obligate_nogr_m4.py::test_lag_configuration_format_O01
+========================= 8 failed, 24 rerun in 0.21s ==========================

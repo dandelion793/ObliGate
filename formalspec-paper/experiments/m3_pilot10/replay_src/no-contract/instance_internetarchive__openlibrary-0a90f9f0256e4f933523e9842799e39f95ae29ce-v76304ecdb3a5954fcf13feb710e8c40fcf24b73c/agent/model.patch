@@ -1,0 +1,19 @@
+diff --git a/openlibrary/utils/olcompress.py b/openlibrary/utils/olcompress.py
+--- a/openlibrary/utils/olcompress.py
++++ b/openlibrary/utils/olcompress.py
+@@ -17,4 +17,4 @@
+ 
+ def OLCompressor():
+     """Create a compressor object for compressing OL data."""
+-    return Compressor(seed)
++    return Compressor(seed.encode('utf-8'))
+
+diff --git a/openlibrary/utils/dateutil.py b/openlibrary/utils/dateutil.py
+--- a/openlibrary/utils/dateutil.py
++++ b/openlibrary/utils/dateutil.py
+@@ -132,4 +132,4 @@
+     """
+     start = perf_counter()
+     yield
+-    print(f"Elapsed time ({name}): {perf_counter() - start:0.8} seconds", file=stderr)
++    print(f"Elapsed time ({name}): {perf_counter() - start:0.8f} seconds", file=stderr)

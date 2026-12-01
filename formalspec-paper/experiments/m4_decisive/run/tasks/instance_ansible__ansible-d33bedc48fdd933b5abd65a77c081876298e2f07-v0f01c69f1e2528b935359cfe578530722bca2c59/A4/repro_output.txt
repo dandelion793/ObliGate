@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.3.5, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-15.0
+collected 8 items
+
+lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py R [ 12%]
+RRFRRRFRRRFRRRFRRRF...                                                   [100%]
+
+=================================== FAILURES ===================================
+_________________ test_obligate_m4_ensure_type_preserves_tags __________________
+lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py:51: in test_obligate_m4_ensure_type_preserves_tags
+    tagged_value = create_tagged_value('test')
+lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py:41: in create_tagged_value
+    return _datatag.AnsibleTagHelper.tag(value, 'test_tag')
+lib/ansible/module_utils/_internal/_datatag/__init__.py:193: in tag
+    raise TypeError(f'tags[{idx}] of type {type(tag)} is not one of {_known_tag_types}')
+E   TypeError: tags[0] of type <class 'str'> is not one of {<class 'ansible._internal._datatag._tags.SourceWasEncrypted'>, <class 'ansible._internal._datatag._tags.Origin'>, <class 'ansible.module_utils._internal._datatag._tags.Deprecated'>, <class 'ansible._internal._datatag._tags.VaultedValue'>, <class 'ansible._internal._datatag._tags.TrustedAsTemplate'>}
+___________ test_obligate_m4_ensure_type_boolean_handles_unhashable ____________
+lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py:79: in test_obligate_m4_ensure_type_boolean_handles_unhashable
+    result = ensure_type(unhashable, 'boolean')
+lib/ansible/config/manager.py:105: in ensure_type
+    value = boolean(value, strict=False)
+lib/ansible/module_utils/parsing/convert_bool.py:23: in boolean
+    if normalized_value in BOOLEANS_TRUE:
+lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py:33: in __hash__
+    raise TypeError("unhashable type")
+E   TypeError: unhashable type
+_____________ test_obligate_m4_ensure_type_byte_values_clear_error _____________
+lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py:90: in test_obligate_m4_ensure_type_byte_values_clear_error
+    result = ensure_type(byte_value, 'str')
+lib/ansible/config/manager.py:188: in ensure_type
+    raise ValueError(f'Invalid type provided for {errmsg!r}: {value!r}')
+E   ValueError: Invalid type provided for 'string': b'test'
+________________ test_obligate_m4_ensure_type_sequence_to_list _________________
+lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py:109: in test_obligate_m4_ensure_type_sequence_to_list
+    assert isinstance(result, list)
+E   AssertionError: assert False
+E    +  where False = isinstance(('a', 1, 'b'), list)
+_________________ test_obligate_m4_ensure_type_mapping_to_dict _________________
+lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py:124: in test_obligate_m4_ensure_type_mapping_to_dict
+    assert isinstance(result, dict)
+E   assert False
+E    +  where False = isinstance(<test_obligate_m4.CustomMapping object at 0x7673c8d72690>, dict)
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py::test_obligate_m4_ensure_type_boolean_to_integer
+PASSED lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py::test_obligate_m4_ensure_type_integer_decimal_handling
+PASSED lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py::test_obligate_m4_ensure_type_pathspec_pathlist_string_verification
+FAILED lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py::test_obligate_m4_ensure_type_preserves_tags
+FAILED lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py::test_obligate_m4_ensure_type_boolean_handles_unhashable
+FAILED lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py::test_obligate_m4_ensure_type_byte_values_clear_error
+FAILED lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py::test_obligate_m4_ensure_type_sequence_to_list
+FAILED lib/ansible/_internal/ansible_collections/ansible/_protomatter/plugins/test/test_obligate_m4.py::test_obligate_m4_ensure_type_mapping_to_dict
+==================== 5 failed, 3 passed, 15 rerun in 0.23s =====================

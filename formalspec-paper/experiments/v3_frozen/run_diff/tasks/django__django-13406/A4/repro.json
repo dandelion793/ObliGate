@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/query.py", "django/db/models/sql/query.py", "django/db/models/sql/compiler.py", "django/db/models/query_utils.py"], "style_test_file": "tests/forms_tests/field_tests/test_charfield.py"}, "symbol_locations": []}

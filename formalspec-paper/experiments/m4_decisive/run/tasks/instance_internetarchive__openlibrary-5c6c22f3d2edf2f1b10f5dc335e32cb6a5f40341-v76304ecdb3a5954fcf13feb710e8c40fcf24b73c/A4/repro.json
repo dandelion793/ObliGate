@@ -1,0 +1,93 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/plugins/upstream/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/utils/isbn.py",
+      "openlibrary/plugins/worksearch/publishers.py"
+    ],
+    "style_test_file": "openlibrary/plugins/upstream/tests/test_utils.py"
+  },
+  "symbol_locations": [
+    "get_ia_record: openlibrary/plugins/importapi/code.py:336",
+    "isbn: openlibrary/solr/update_edition.py:93",
+    "languages: openlibrary/plugins/worksearch/languages.py:22",
+    "languages: openlibrary/solr/update_edition.py:69",
+    "number_of_pages: openlibrary/solr/update_edition.py:86",
+    "publish_date: openlibrary/solr/update_edition.py:109",
+    "publisher: openlibrary/solr/update_edition.py:79",
+    "publishers: openlibrary/plugins/worksearch/publishers.py:17",
+    "subjects: openlibrary/plugins/worksearch/subjects.py:54",
+    "title: openlibrary/core/lists/model.py:394",
+    "title: openlibrary/solr/update_edition.py:40"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The `get_ia_record(metadata: dict)` function must produce editions with bibliographic identification fields in the format expected by Open Library: when `metadata[\\\"isbn\\\"]` is present (string or list), the output must include `isbn_10` and/or `isbn_13` as separate lists based on ISBN type; an `isbn` field must not be exposed in the result.\\n\\n- `get_ia_record` must accept `metadata[\\\"publisher\\\"]` as both a string and a list; when present, the output must normalize a separate `publishers` field (list of publisher names) and, if applicable, a `publish_places` field (list of publication places) from entries of type `Place: Publisher`.\\n\\n- The above normalization should work for mixed inputs (lists with combinations of simple strings and `\\\"Place : Publisher\\\"`), inputs with extra spaces, and empty or missing inputs without generating errors; if there is no valid data, the corresponding normalized fields should be omitted.\\n\\n- The `get_ia_record` function should maintain the existing behavior for the remaining fields: `title`, `authors` (derived from `creator` separated by `;`), `publish_date` (from `date`), `description`, `languages` (3-letter codes), `lccn`, `oclc`, `subjects`, and `number_of_pages` (derived from `imagecount` following the established logic).\\n\\n- Public utilities must exist in the `openlibrary/plugins/upstream/utils.py` module to split ISBNs into `isbn_10` and `isbn_13` and split `publisher` into `publishers` and `publish_places`, accepting both strings and lists and returning tuples of lists; these utilities must be importable from `openlibrary.plugins.upstream.utils`.\\n\\n- The implementation must be robust to whitespace-containing inputs and empty lists, sorting only values \u200b\u200bthat have a usable format and returning empty lists when there are no matches.\""
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_get_ia_record_publisher_normalization_O01": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_get_ia_record_isbn_normalization_O01": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_get_publisher_and_place_string_input_O01": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_get_publisher_and_place_list_input_O01": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_get_publisher_and_place_empty_input_O01": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_get_isbn_10_and_13_mixed_input_O01": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_get_isbn_10_and_13_string_input_O01": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_get_isbn_10_and_13_empty_input_O01": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-5c6c22f3d2edf2f1b10f5dc335e32cb6a5f40341-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/core/lists/model.py",
+    "openlibrary/plugins/importapi/code.py",
+    "openlibrary/plugins/upstream/utils.py",
+    "openlibrary/plugins/worksearch/languages.py",
+    "openlibrary/plugins/worksearch/publishers.py",
+    "openlibrary/plugins/worksearch/subjects.py",
+    "openlibrary/solr/update_edition.py"
+  ],
+  "regression_changed_symbols": [
+    "get_ia_record",
+    "isbn",
+    "languages",
+    "number_of_pages",
+    "publish_date",
+    "publisher",
+    "publishers",
+    "subjects",
+    "title"
+  ],
+  "regression_tests": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/tests/accounts/test_models.py::TestInternetArchiveAccount::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::TestInternetArchiveAccount::test_xauth_http_error_without_json",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/core/test_lists_model.py::test_seed_with_nonstring",
+    "openlibrary/tests/core/test_lists_model.py::test_seed_with_string"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/tests/accounts/test_models.py::TestInternetArchiveAccount::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::TestInternetArchiveAccount::test_xauth_http_error_without_json",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/core/test_lists_model.py::test_seed_with_nonstring",
+    "openlibrary/tests/core/test_lists_model.py::test_seed_with_string"
+  ],
+  "tokens": {
+    "prompt_tokens": 23950,
+    "completion_tokens": 4034,
+    "total_tokens": 27984
+  }
+}

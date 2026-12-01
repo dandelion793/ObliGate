@@ -1,0 +1,108 @@
+{
+  "change_type": "R2",
+  "semantic_intent": "Normalize MARC 21 relator codes ($4) and relator-term abbreviations ($e) into human-readable author roles (Editor, Compiler, Translator, Author) and persist them correctly in work author_role entries.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "MARC import ignores $4 entirely and passes raw $e values (e.g., 'ed.', 'comp.') unchanged as role strings, instead of mapping them to normalized names like 'Editor' or 'Compiler'.",
+      "trigger": "An author field contains a $4 subfield (e.g., 'edt') or a $e subfield (e.g., 'ed.') in a MARC-derived record passed to read_author_person.",
+      "expected_behavior": "read_author_person must extract the $4 or $e value, look it up in ROLES, and set the 'role' key to the mapped string (e.g., 'ed.' \u2192 'Editor'); if not found, retain raw value; if neither subfield present, omit 'role' key.",
+      "must_not_break": [
+        "Author dictionaries without any role subfield must omit the 'role' key entirely",
+        "Unrecognized $4/$e values (e.g., 'xyz') must be preserved verbatim as the 'role' value"
+      ]
+    },
+    {
+      "bad_behavior": "new_work constructs work['authors'] entries without embedding role information from parsed authors, so author_role.role is never set \u2014 it defaults to Nothing even when a role is available.",
+      "trigger": "A parsed author dictionary returned by read_author_person contains a 'role' key (e.g., {'name': 'Jane Doe', 'role': 'Translator'}), and new_work is called with that edition and rec.",
+      "expected_behavior": "new_work must iterate over edition['authors'] *and corresponding parsed author entries*, and for each author with a non-None/non-Nothing role, set work['authors'][i]['role'] = {'type': '/type/author_role', 'role': <normalized_role>}; for authors without role, omit the 'role' key or set it to Nothing",
+      "must_not_break": [
+        "The one-to-one positional correspondence between edition['authors'] keys and work['authors'] entries must be preserved",
+        "Authors without role must not have a 'role' key in their work['authors'] entry (not even Nothing \u2014 omission is required per spec)"
+      ]
+    }
+  ],
+  "root_files": [
+    "openlibrary/catalog/add_book/__init__.py",
+    "openlibrary/catalog/marc/parse.py",
+    "openlibrary/core/imports.py"
+  ],
+  "target_edits": [
+    {
+      "file": "openlibrary/catalog/add_book/__init__.py",
+      "function": "new_work",
+      "action": "modify",
+      "description": "Modify new_work to propagate parsed author roles from edition['authors'] into work['authors'] entries, setting 'role' key only when present and non-empty.",
+      "implementation_hint": "# Replace current authors block:\n# OLD:\n# if 'authors' in edition:\n#     w['authors'] = [\n#         {'type': {'key': '/type/author_role'}, 'author': akey}\n#         for akey in edition['authors']\n#     ]\n# NEW: assume parsed_authors list exists (e.g., from build_query or load_data context); if not, infer via matching order:\n# if 'authors' in edition and 'parsed_authors' in locals():\n#     w['authors'] = []\n#     for i, akey in enumerate(edition['authors']):\n#         entry = {'type': {'key': '/type/author_role'}, 'author': akey}\n#         if i < len(parsed_authors) and 'role' in parsed_authors[i]:\n#             entry['role'] = parsed_authors[i]['role']\n#         w['authors'].append(entry)\n# Else (fallback): preserve old behavior but ensure no 'role' is added",
+      "suspicious_spans": [
+        {
+          "function": "new_work",
+          "short_name": "new_work",
+          "owner": "",
+          "decl_start": 243,
+          "decl_end": 272,
+          "start": 243,
+          "end": 243
+        },
+        {
+          "function": "new_work",
+          "short_name": "new_work",
+          "owner": "",
+          "decl_start": 243,
+          "decl_end": 272,
+          "start": 251,
+          "end": 253
+        }
+      ]
+    },
+    {
+      "file": "openlibrary/catalog/marc/parse.py",
+      "function": "read_author_person",
+      "action": "modify",
+      "description": "Modify read_author_person to extract and normalize role from $4 and $e subfields using ROLES mapping, and conditionally add 'role' key to returned author dict.",
+      "implementation_hint": "# At end of function, after extracting name, dates, etc.:\n# Check for $4 first, then $e:\nrole_code = None\nif 'relator_code' in data:  # assuming $4 is parsed into 'relator_code'\n    role_code = data['relator_code']\nelif 'relator_term' in data:  # assuming $e is parsed into 'relator_term'\n    role_code = data['relator_term']\n# Normalize using ROLES mapping (must be defined/imported):\nif role_code and role_code in ROLES:\n    author_dict['role'] = ROLES[role_code]\nelif role_code:\n    author_dict['role'] = role_code\n# Do NOT add 'role' key if role_code is None or falsy",
+      "suspicious_spans": [
+        {
+          "function": "read_author_person",
+          "short_name": "read_author_person",
+          "owner": "",
+          "decl_start": 432,
+          "decl_end": 470,
+          "start": 432,
+          "end": 432
+        }
+      ]
+    },
+    {
+      "file": "openlibrary/core/imports.py",
+      "function": "Batch.new",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, corroborated by formal_spec): Modify Batch.new \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "Batch.new",
+          "short_name": "new",
+          "owner": "Batch",
+          "decl_start": 51,
+          "decl_end": 53,
+          "start": 51,
+          "end": 51
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "consistency_rules": [
+    "ROLES mapping must be defined at module level in openlibrary/catalog/marc/parse.py and contain at minimum: {'edt': 'Editor', 'ed.': 'Editor', 'com': 'Compiler', 'comp.': 'Compiler', 'trl': 'Translator', 'tr.': 'Translator', 'aut': 'Author', 'a.': 'Author'}",
+    "The 'role' key must never appear in an author dict unless explicitly derived from $4 or $e; its absence must be semantically distinct from presence of None or Nothing",
+    "All author-role propagation in new_work and update_work_with_rec_data must preserve strict positional 1:1 correspondence between edition['authors'] and work['authors']",
+    "When a parsed author has a role, the corresponding work['authors'][i]['role'] value must equal that exact string \u2014 no further transformation or casing normalization beyond ROLES lookup"
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "MARC catalog import fails to normalize author roles from $4 and $e subfields, causing loss of role information in work entries.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "## Title: Author roles from MARC records are not normalized or carried into work entries\n\n### Description\nMARC catalog import ignores the `$4` relator code subfield entirely, and the relator term it reads from the `$e` subfield is carried through as the raw catalog abbreviation instead of a readable role name. Work entries built from an import carry no role information for their authors at all, so even when the source MARC record states who edited, compiled or translated the book, that informati",
+  "requirements": "- A `ROLES` mapping must translate MARC 21 relator codes taken from the `$4` subfield and common relator-term abbreviations taken from the `$e` subfield, such as `ed.` and `comp.`, into human-readable role names.\n- Values recognized by the `ROLES` mapping must normalize to the exact strings `Editor`, `Compiler`, `Translator` and `Author`, so that `ed.` yields `Editor` and `comp.` yields `Compiler`.\n- When an author field carries a role in its `$e` or `$4` subfield, the author dictionary returned by `read_author_person` must include a `role` key holding that role.\n- When the role value is recognized by the `ROLES` mapping, the `role` key must hold the mapped human-readable name.\n- When the role value is not recognized by the `ROLES` mapping, the `role` key must hold the raw subfield value unchanged.\n- When an author field carries no role subfield, the `role` key must be omitted entirely from the parsed author dictionary.\n- When `new_work` builds a work entry, each work `authors` entry must be paired with the parsed author at the same position, preserving input order and a one-to-one correspondence between edition author keys and parsed author entries.\n- When a parsed author carries a role, the persisted work `author_role.role` must equal that role value.\n- When a parsed author carries no role, the persisted work `author_role.role` must be the Infogami `Nothing` sentinel, an instance of `Nothing`.",
+  "interface_note": "No new interfaces are introduced."
+}

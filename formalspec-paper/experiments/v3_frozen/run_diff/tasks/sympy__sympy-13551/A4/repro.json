@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/concrete/products.py", "sympy/functions/special/qgamma.py", "sympy/simplify/simplify.py", "sympy/core/expr.py"], "style_test_file": "sympy/calculus/tests/test_euler.py"}, "symbol_locations": []}

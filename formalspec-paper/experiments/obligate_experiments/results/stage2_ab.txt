@@ -1,0 +1,28 @@
+
+#### (a) candidate-pool characterization
+  DV: items 92  size median 15.000  sim median 0.195  div median 0.250  vshare median 0.000  correct_share median 0.500  fail_obs median 0.000  gain median 0.208
+  DF: items 68  size median 43.000  sim median 0.031  div median 0.500  vshare median 0.051  correct_share median 0.750  fail_obs median 0.000  gain median 0.125
+  DP: items 1600  size median 118.250  sim median 0.092  div median 1.000  vshare median 0.225  correct_share median 0.250  fail_obs median 0.000  gain median 0.000
+  behavioural-diversity tertile cut points 0.750, 1.000
+  DV gain by diversity: low n=71 gain +0.083 | mid n=11 gain -0.129 | high n=10 gain +0.133
+  DF gain by diversity: low n=43 gain -0.023 | mid n=15 gain -0.033 | high n=10 gain +0.008
+  DP gain by diversity: low n=389 gain +0.161 | mid n=249 gain +0.134 | high n=962 gain +0.159
+  matched DV vs nearest Pro items: DV gain +0.063, matched-Pro gain +0.150; difference -0.087 [-0.207, +0.030]; unmatched Pro gain +0.156
+  matched DF vs nearest Pro items: DF gain -0.021, matched-Pro gain +0.287; difference -0.308 [-0.453, -0.162]; unmatched Pro gain +0.156
+
+#### (b) decision-critical evidence
+  A +S4 over Original (Verified 92): units 148
+    correct n= 71 decision-critical   8 (11%); among critical: base leader correct 0.06, mean effect +0.542; corroborated 8, other-source 3
+    false   n= 44 decision-critical   4 (9%); among critical: base leader correct 0.79, mean effect -0.583; corroborated 3, other-source 2
+    mixed   n= 33 decision-critical   4 (12%); among critical: base leader correct 0.58, mean effect +0.167; corroborated 4, other-source 3
+    policies: M0 all 0.612 | M1 none 0.593 | M2 critical needs corroboration 0.614 | M3 critical needs other-source corroboration 0.602 | Oracle 0.614
+  B +EFCS B1 over Original+S4 (20): units 45
+    correct n= 13 decision-critical   0 (0%); among critical: base leader correct nan, mean effect +0.000; corroborated 0, other-source 0
+    false   n= 24 decision-critical   6 (25%); among critical: base leader correct 1.00, mean effect -0.833; corroborated 4, other-source 4
+    mixed   n=  8 decision-critical   1 (12%); among critical: base leader correct 0.25, mean effect -0.250; corroborated 1, other-source 1
+    policies: M0 all 0.604 | M1 none 0.667 | M2 critical needs corroboration 0.604 | M3 critical needs other-source corroboration 0.604 | Oracle 0.667
+  B +EFCS B2 over Original+S4 (20): units 16
+    correct n=  5 decision-critical   1 (20%); among critical: base leader correct 0.25, mean effect +0.083; corroborated 0, other-source 0
+    false   n=  8 decision-critical   4 (50%); among critical: base leader correct 1.00, mean effect -0.750; corroborated 3, other-source 3
+    mixed   n=  3 decision-critical   0 (0%); among critical: base leader correct nan, mean effect +0.000; corroborated 0, other-source 0
+    policies: M0 all 0.621 | M1 none 0.667 | M2 critical needs corroboration 0.617 | M3 critical needs other-source corroboration 0.617 | Oracle 0.671

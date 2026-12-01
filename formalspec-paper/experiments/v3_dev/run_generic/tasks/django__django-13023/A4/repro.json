@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/forms/fields.py", "django/core/exceptions.py", "django/db/models/fields/__init__.py", "django/db/models/base.py"], "style_test_file": "tests/forms_tests/field_tests/test_decimalfield.py"}, "symbol_locations": []}

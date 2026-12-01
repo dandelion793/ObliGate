@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 8 items
+
+test/units/utils/test_obligate_nogr_m4.py ....RRRF...                    [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_wrap_var_binary_type ___________________________
+test/units/utils/test_obligate_nogr_m4.py:80: in test_wrap_var_binary_type
+    assert isinstance(result, AnsibleUnsafeBytes)
+E   AssertionError: assert False
+E    +  where False = isinstance(b'hello world', AnsibleUnsafeBytes)
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/utils/test_obligate_nogr_m4.py::test_wrap_var_already_wrapped
+PASSED test/units/utils/test_obligate_nogr_m4.py::test_wrap_var_mapping
+PASSED test/units/utils/test_obligate_nogr_m4.py::test_wrap_var_mutable_sequence
+PASSED test/units/utils/test_obligate_nogr_m4.py::test_wrap_var_set
+PASSED test/units/utils/test_obligate_nogr_m4.py::test_wrap_var_text_type
+PASSED test/units/utils/test_obligate_nogr_m4.py::test_wrap_var_none
+PASSED test/units/utils/test_obligate_nogr_m4.py::test_wrap_var_unsafe_proxy_replacement
+FAILED test/units/utils/test_obligate_nogr_m4.py::test_wrap_var_binary_type
+===================== 1 failed, 7 passed, 3 rerun in 0.04s =====================

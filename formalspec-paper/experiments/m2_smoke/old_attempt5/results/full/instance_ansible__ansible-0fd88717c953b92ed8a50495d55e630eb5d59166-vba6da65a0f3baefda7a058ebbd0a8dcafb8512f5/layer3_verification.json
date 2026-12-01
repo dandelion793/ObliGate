@@ -1,0 +1,90 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 4,
+    "checks_total": 4,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(_parse_content)",
+        "passed": true,
+        "detail": "'_parse_content' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(password.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(password.py)",
+        "passed": true,
+        "detail": "-13 lines from 390 total (3%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['salt', 'ident'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(_parse_content)",
+        "passed": true,
+        "detail": "hunks [(195, 214)] overlap suspicious spans [(189, 195), (195, 202)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.913,
+    "issues": []
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 4,
+    "checks_total": 4,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(_parse_content)",
+        "passed": true,
+        "detail": "'_parse_content' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(password.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(password.py)",
+        "passed": true,
+        "detail": "-13 lines from 390 total (3%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['salt', 'ident'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(_parse_content)",
+        "passed": true,
+        "detail": "hunks [(195, 214)] overlap suspicious spans [(189, 195), (195, 202)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.913,
+    "issues": []
+  }
+]

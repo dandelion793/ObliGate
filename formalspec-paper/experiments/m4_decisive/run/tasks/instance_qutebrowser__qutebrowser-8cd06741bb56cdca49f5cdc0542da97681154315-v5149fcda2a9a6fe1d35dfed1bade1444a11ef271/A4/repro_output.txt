@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.4.3, pluggy-1.3.0
+benchmark: 4.0.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.7 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+backend: QtWebEngine 5.15.2, based on Chromium 83.0.4103.122 (from ELF)
+rootdir: /app
+configfile: pytest.ini
+plugins: mock-3.12.0, hypothesis-6.90.0, anyio-4.10.0, repeat-0.9.3, bdd-7.0.0, cov-4.1.0, instafail-0.5.0, xdist-3.5.0, xvfb-3.0.0, rerunfailures-13.0, benchmark-4.0.0, qt-4.2.0
+collected 6 items
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+_________ ERROR at setup of test_obligate_m4_O01_smart_simple_accepted _________
+tests/unit/browser/webengine/test_obligate_m4.py:24: in qt66_versions
+    webengine=utils.VersionNumber(6, 6, 0),
+qutebrowser/utils/utils.py:74: in __init__
+    raise ValueError(
+E   ValueError: Refusing to construct non-normalized version from (6, 6, 0) (normalized: (6, 6)).
+------------------------------ Captured log setup ------------------------------
+DEBUG    misc:elf.py:307 QtWebEngine .so found at /usr/local/lib/python3.11/site-packages/PyQt5/Qt5/lib/libQt5WebEngineCore.so.5
+DEBUG    misc:elf.py:313 Got versions from ELF: Versions(webengine='5.15.2', chromium='83.0.4103.122')
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+______ ERROR at setup of test_obligate_m4_O02_smart_vs_smart_simple_qt66 _______
+tests/unit/browser/webengine/test_obligate_m4.py:24: in qt66_versions
+    webengine=utils.VersionNumber(6, 6, 0),
+qutebrowser/utils/utils.py:74: in __init__
+    raise ValueError(
+E   ValueError: Refusing to construct non-normalized version from (6, 6, 0) (normalized: (6, 6)).
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+_ ERROR at setup of test_obligate_m4_O03_smart_simple_identical_to_smart_qt65 __
+tests/unit/browser/webengine/test_obligate_m4.py:33: in qt65_versions
+    webengine=utils.VersionNumber(6, 5, 0),
+qutebrowser/utils/utils.py:74: in __init__
+    raise ValueError(
+E   ValueError: Refusing to construct non-normalized version from (6, 5, 0) (normalized: (6, 5)).
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+____ ERROR at setup of test_obligate_m4_O04_variant_detection_includes_qt66 ____
+tests/unit/browser/webengine/test_obligate_m4.py:24: in qt66_versions
+    webengine=utils.VersionNumber(6, 6, 0),
+qutebrowser/utils/utils.py:74: in __init__
+    raise ValueError(
+E   ValueError: Refusing to construct non-normalized version from (6, 6, 0) (normalized: (6, 6)).
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRE
+
+____ ERROR at setup of test_obligate_m4_O05_existing_values_unchanged_qt66 _____
+tests/unit/browser/webengine/test_obligate_m4.py:24: in qt66_versions
+    webengine=utils.VersionNumber(6, 6, 0),
+qutebrowser/utils/utils.py:74: in __init__
+    raise ValueError(
+E   ValueError: Refusing to construct non-normalized version from (6, 6, 0) (normalized: (6, 6)).
+
+tests/unit/browser/webengine/test_obligate_m4.py .                       [100%]
+
+==================================== PASSES ====================================
+____________ test_obligate_m4_O05_existing_values_unchanged_qt5153 _____________
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.policy.images = always
+DEBUG    init:darkmode.py:378 Darkmode variant: qt_515_3
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.policy.images = never
+DEBUG    init:darkmode.py:378 Darkmode variant: qt_515_3
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.policy.images = smart
+DEBUG    init:darkmode.py:378 Darkmode variant: qt_515_3
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED tests/unit/browser/webengine/test_obligate_m4.py::test_obligate_m4_O05_existing_values_unchanged_qt5153
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::test_obligate_m4_O01_smart_simple_accepted
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::test_obligate_m4_O02_smart_vs_smart_simple_qt66
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::test_obligate_m4_O03_smart_simple_identical_to_smart_qt65
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::test_obligate_m4_O04_variant_detection_includes_qt66
+ERROR tests/unit/browser/webengine/test_obligate_m4.py::test_obligate_m4_O05_existing_values_unchanged_qt66
+==================== 1 passed, 5 errors, 15 rerun in 12.13s ====================
+Unable to find image 'jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef' locally
+qutebrowser.qutebrowser-qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+91e6593878cc: Already exists
+c229bae17638: Already exists
+befce1679853: Already exists
+ec7ec98eb2d1: Already exists
+4f4fb700ef54: Already exists
+7ecba7bcb102: Already exists
+fb251038a586: Already exists
+2e01a5b5313e: Already exists
+764ca59ae2d2: Pulling fs layer
+093f1d5e730b: Pulling fs layer
+29e8ad2db499: Pulling fs layer
+dd352d87c1e5: Pulling fs layer
+04af168052eb: Pulling fs layer
+f54d3adfe07c: Pulling fs layer
+dd352d87c1e5: Waiting
+04af168052eb: Waiting
+f54d3adfe07c: Waiting
+764ca59ae2d2: Download complete
+093f1d5e730b: Verifying Checksum
+093f1d5e730b: Download complete
+29e8ad2db499: Verifying Checksum
+29e8ad2db499: Download complete
+04af168052eb: Verifying Checksum
+04af168052eb: Download complete
+dd352d87c1e5: Verifying Checksum
+dd352d87c1e5: Download complete
+764ca59ae2d2: Pull complete
+f54d3adfe07c: Verifying Checksum
+f54d3adfe07c: Download complete
+093f1d5e730b: Pull complete
+29e8ad2db499: Pull complete
+dd352d87c1e5: Pull complete
+04af168052eb: Pull complete
+f54d3adfe07c: Pull complete
+Digest: sha256:1071bf9ea446c5c1fb875292beb46d4f5875f63c7f28b08de6a269d4b95a2ba2
+Status: Downloaded newer image for jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef

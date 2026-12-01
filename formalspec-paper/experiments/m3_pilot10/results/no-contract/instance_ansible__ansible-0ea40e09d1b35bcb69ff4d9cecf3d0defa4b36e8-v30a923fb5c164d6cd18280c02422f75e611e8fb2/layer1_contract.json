@@ -1,0 +1,15 @@
+{
+  "change_type": "?",
+  "semantic_intent": "",
+  "root_files": [
+    "lib/ansible/utils/vars.py",
+    "lib/ansible/vars/manager.py",
+    "lib/ansible/vars/plugins.py",
+    "lib/ansible/inventory/helpers.py",
+    "lib/ansible/inventory/host.py"
+  ],
+  "target_edits": [],
+  "parameters": [],
+  "consistency_rules": [],
+  "n_target_edits": 0
+}

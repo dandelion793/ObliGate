@@ -1,0 +1,92 @@
+{
+  "instance_id": "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "elapsed_s": 827.6,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/plugins/lookup/password.py",
+      "lib/ansible/utils/encrypt.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/parsing/splitter.py",
+      "lib/ansible/utils/path.py",
+      "lib/ansible/parsing/yaml/objects.py",
+      "lib/ansible/utils/display.py",
+      "lib/ansible/module_utils/six/__init__.py",
+      "lib/ansible/utils/color.py",
+      "lib/ansible/errors/yaml_strings.py",
+      "lib/ansible/plugins/lookup/__init__.py",
+      "lib/ansible/module_utils/distro/_distro.py",
+      "lib/ansible/parsing/quoting.py",
+      "lib/ansible/config/manager.py",
+      "lib/ansible/module_utils/common/yaml.py",
+      "lib/ansible/utils/unsafe_proxy.py",
+      "lib/ansible/module_utils/parsing/convert_bool.py",
+      "lib/ansible/module_utils/common/text/converters.py",
+      "lib/ansible/utils/singleton.py",
+      "lib/ansible/utils/__init__.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/plugins/lookup/password.py",
+        "lib/ansible/utils/encrypt.py",
+        "lib/ansible/errors/__init__.py"
+      ],
+      "1": [
+        "lib/ansible/plugins/lookup/password.py",
+        "lib/ansible/utils/encrypt.py",
+        "lib/ansible/errors/__init__.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py\n--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -370,20 +370,23 @@\n                     ident = BaseHash.algorithms[encrypt].implicit_ident\n                 except KeyError:\n                     ident = None\n-                if ident:\n-                    changed = True\n \n             if changed and b_path != to_bytes('/dev/null'):\n-                content = _format_content(plaintext_password, salt, encrypt=encrypt, ident=ident)\n+                content = _format_content(plaintext_password, salt, encrypt, ident)\n                 _write_password_file(b_path, content)\n \n+            # Release the lock\n             if first_process:\n-                # let other processes continue\n                 _release_lock(lockfile)\n \n+            # Encrypt the password for return if requested\n             if encrypt:\n-                password = do_encrypt(plaintext_password, encrypt, salt=salt, ident=ident)\n-                ret.append(password)\n+                try:\n+                    # Try to encrypt with the specified algorithm\n+                    encrypted_password = do_encrypt(plaintext_password, encrypt, salt=salt, ident=ident)\n+                except Exception as e:\n+                    raise AnsibleError('Failed to encrypt password: %s' % to_native(e))\n+                ret.append(encrypted_password)\n             else:\n                 ret.append(plaintext_password)\n \n\ndiff --git a/lib/ansible/utils/encrypt.py b/lib/ansible/utils/encrypt.py\n--- a/lib/ansible/utils/encrypt.py\n+++ b/lib/ansible/utils/encrypt.py\n@@ -81,6 +81,7 @@\n         'bcrypt': algo(crypt_id='2b', salt_size=22, implicit_rounds=12, salt_exact=True, implicit_ident='2b'),\n         'sha256_crypt': algo(crypt_id='5', salt_size=16, implicit_rounds=535000, salt_exact=False, implicit_ident=None),\n         'sha512_crypt': algo(crypt_id='6', salt_size=16, implicit_rounds=656000, salt_exact=False, implicit_ident=None),\n+        'argon2': algo(crypt_id=None, salt_size=16, implicit_rounds=16, salt_exact=False, implicit_ident=None),\n     }\n \n     def __init__(self, algorithm):\n\ndiff --git a/lib/ansible/errors/__init__.py b/lib/ansible/errors/__init__.py\n--- a/lib/ansible/errors/__init__.py\n+++ b/lib/ansible/errors/__init__.py\n@@ -194,8 +194,8 @@\n                             if (len(middle) > 0 and\n                                     middle[0] in ['\"', \"'\"] and\n                                     middle[-1] in ['\"', \"'\"] and\n-                                    target_line.count(\"'\") > 2 or\n-                                    target_line.count('\"') > 2):\n+                                    (target_line.count(\"'\") > 2 or\n+                                     target_line.count('\"') > 2)):\n                                 unbalanced = True\n \n                             if match:\n",
+    "combined_score": 0.815,
+    "ftp_score": 0.765,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 26,
+    "fail_to_pass_total": 34,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 44038,
+    "completion_tokens": 32976,
+    "total_tokens": 77014
+  },
+  "elapsed_seconds": 827.6
+}

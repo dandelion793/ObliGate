@@ -1,0 +1,114 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-6.2.4, py-1.10.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.6.1, forked-1.3.0, xdist-2.3.0, rerunfailures-10.0
+collected 12 items
+
+test/units/playbook/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRF....RRRFRRRF [ 91%]
+.                                                                        [100%]
+
+=================================== FAILURES ===================================
+______________ TestObligateM4.test_hosts_none_raises_parser_error ______________
+test/units/playbook/test_obligate_m4.py:38: in test_hosts_none_raises_parser_error
+    Play.load(play_data)
+lib/ansible/playbook/play.py:108: in load
+    raise AnsibleParserError("Hosts list cannot be empty - please check your playbook")
+E   ansible.errors.AnsibleParserError: Hosts list cannot be empty - please check your playbook
+
+During handling of the above exception, another exception occurred:
+test/units/playbook/test_obligate_m4.py:38: in test_hosts_none_raises_parser_error
+    Play.load(play_data)
+E   AssertionError: Regex pattern 'Hosts list cannot be empty. Please check your playbook' does not match 'Hosts list cannot be empty - please check your playbook'.
+___________ TestObligateM4.test_hosts_empty_list_raises_parser_error ___________
+test/units/playbook/test_obligate_m4.py:44: in test_hosts_empty_list_raises_parser_error
+    Play.load(play_data)
+lib/ansible/playbook/play.py:108: in load
+    raise AnsibleParserError("Hosts list cannot be empty - please check your playbook")
+E   ansible.errors.AnsibleParserError: Hosts list cannot be empty - please check your playbook
+
+During handling of the above exception, another exception occurred:
+test/units/playbook/test_obligate_m4.py:44: in test_hosts_empty_list_raises_parser_error
+    Play.load(play_data)
+E   AssertionError: Regex pattern 'Hosts list cannot be empty. Please check your playbook' does not match 'Hosts list cannot be empty - please check your playbook'.
+_____ TestObligateM4.test_hosts_list_with_none_element_raises_parser_error _____
+test/units/playbook/test_obligate_m4.py:50: in test_hosts_list_with_none_element_raises_parser_error
+    Play.load(play_data)
+lib/ansible/playbook/play.py:110: in load
+    data['name'] = ','.join(data['hosts'])
+E   TypeError: sequence item 1: expected str instance, NoneType found
+__ TestObligateM4.test_hosts_list_with_non_string_element_raises_parser_error __
+test/units/playbook/test_obligate_m4.py:57: in test_hosts_list_with_non_string_element_raises_parser_error
+    Play.load(play_data)
+lib/ansible/playbook/play.py:110: in load
+    data['name'] = ','.join(data['hosts'])
+E   TypeError: sequence item 1: expected str instance, dict found
+__________ TestObligateM4.test_hosts_invalid_type_raises_parser_error __________
+test/units/playbook/test_obligate_m4.py:64: in test_hosts_invalid_type_raises_parser_error
+    Play.load(play_data)
+lib/ansible/playbook/play.py:107: in load
+    if data['hosts'] is None or all(host is None for host in data['hosts']):
+E   TypeError: 'int' object is not iterable
+_______ TestObligateM4.test_hosts_list_with_mixed_valid_invalid_elements _______
+test/units/playbook/test_obligate_m4.py:105: in test_hosts_list_with_mixed_valid_invalid_elements
+    Play.load(play_data)
+lib/ansible/playbook/play.py:110: in load
+    data['name'] = ','.join(data['hosts'])
+E   TypeError: sequence item 1: expected str instance, NoneType found
+______________ TestObligateM4.test_hosts_list_with_binary_string _______________
+test/units/playbook/test_obligate_m4.py:113: in test_hosts_list_with_binary_string
+    play = Play.load(play_data)
+lib/ansible/playbook/play.py:110: in load
+    data['name'] = ','.join(data['hosts'])
+E   TypeError: sequence item 0: expected str instance, bytes found
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_not_present_no_validation
+PASSED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_string_returns_as_name
+PASSED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_sequence_joins_with_comma
+PASSED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_none_returns_empty_string
+PASSED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_unicode_string
+FAILED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_none_raises_parser_error
+FAILED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_empty_list_raises_parser_error
+FAILED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_none_element_raises_parser_error
+FAILED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_non_string_element_raises_parser_error
+FAILED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_invalid_type_raises_parser_error
+FAILED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_mixed_valid_invalid_elements
+FAILED test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_binary_string
+==================== 7 failed, 5 passed, 21 rerun in 0.35s =====================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-cd473dfb2fdbc97acf3293c134b21cbbcfa89ec3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5' locally
+ansible.ansible-ansible__ansible-cd473dfb2fdbc97acf3293c134b21cbbcfa89ec3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5: Pulling from jefzda/sweap-images
+e573979f5081: Already exists
+e17d505d4cc0: Already exists
+4f4fb700ef54: Already exists
+c2035ac32571: Already exists
+01ac6d3e14df: Already exists
+a04297268f17: Already exists
+dbcd406425cc: Pulling fs layer
+b488b8ac8766: Pulling fs layer
+d137f1f0a653: Pulling fs layer
+f83f258a668f: Pulling fs layer
+89a70a0931bf: Pulling fs layer
+641e2886acf9: Pulling fs layer
+f83f258a668f: Waiting
+89a70a0931bf: Waiting
+641e2886acf9: Waiting
+b488b8ac8766: Verifying Checksum
+b488b8ac8766: Download complete
+dbcd406425cc: Verifying Checksum
+dbcd406425cc: Download complete
+d137f1f0a653: Verifying Checksum
+d137f1f0a653: Download complete
+dbcd406425cc: Pull complete
+f83f258a668f: Download complete
+89a70a0931bf: Verifying Checksum
+89a70a0931bf: Download complete
+641e2886acf9: Verifying Checksum
+641e2886acf9: Download complete
+b488b8ac8766: Pull complete
+d137f1f0a653: Pull complete
+f83f258a668f: Pull complete
+89a70a0931bf: Pull complete
+641e2886acf9: Pull complete
+Digest: sha256:8bfbdf8f5862d80ae43cc15efe8fb11a687927443d68644db88649ce8909ea24
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-cd473dfb2fdbc97acf3293c134b21cbbcfa89ec3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5

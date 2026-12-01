@@ -1,0 +1,1 @@
+BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-c289c2b2-b198-94f3-8f7e-3838fc7fc6b0', 'request_id': 'c289c2b2-b198-94f3-8f7e-3838fc7fc6b0'}

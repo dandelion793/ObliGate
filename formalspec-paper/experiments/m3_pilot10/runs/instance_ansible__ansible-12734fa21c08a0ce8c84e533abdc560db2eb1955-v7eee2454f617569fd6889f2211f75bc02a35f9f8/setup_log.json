@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard de01db08d00c8d2438e1ba5989c313ba16a145b0",
+    "returncode": 0,
+    "stdout": "HEAD is now at de01db08d0 pip - Use pip from the current Python interpreter. (#75634)\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q de01db08d00c8d2438e1ba5989c313ba16a145b0",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:43: trailing whitespace.\n        \n/output/repro.patch:47: trailing whitespace.\n        \n/output/repro.patch:55: trailing whitespace.\n        \n/output/repro.patch:65: trailing whitespace.\n        \n/output/repro.patch:76: trailing whitespace.\n        \nwarning: squelched 8 whitespace errors\nwarning: 13 lines add whitespace errors.\n"
+  }
+]

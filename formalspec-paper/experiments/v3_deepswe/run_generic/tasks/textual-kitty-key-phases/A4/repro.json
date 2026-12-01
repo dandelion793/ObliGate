@@ -1,0 +1,1 @@
+{"context": {"source_files": ["textual/events.py", "textual/_keyboard.py", "textual/_kitty_keyboard.py", "textual/widgets/rich_log.py"], "style_test_file": "tests/snapshot_tests/snapshot_apps/richlog_max_lines.py"}, "symbol_locations": []}

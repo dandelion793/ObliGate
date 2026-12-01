@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/matrices/matrices.py", "sympy/matrices/expressions/determinant.py", "sympy/polys/polytools.py", "sympy/core/exprtools.py"], "style_test_file": "sympy/assumptions/tests/test_matrices.py"}, "symbol_locations": []}

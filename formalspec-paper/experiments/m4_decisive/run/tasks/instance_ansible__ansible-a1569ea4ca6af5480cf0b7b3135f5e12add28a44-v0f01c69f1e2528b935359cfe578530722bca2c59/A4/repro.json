@@ -1,0 +1,110 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/modules/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/iptables.py"
+    ],
+    "style_test_file": "test/units/modules/test_iptables.py"
+  },
+  "symbol_locations": [
+    "absent: lib/ansible/modules/lineinfile.py:509",
+    "append: lib/ansible/module_utils/errors.py:53",
+    "comment: lib/ansible/plugins/filter/core.py:368",
+    "present: lib/ansible/modules/lineinfile.py:296"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- When `state: present`, `chain_management: true`, and no rule arguments are provided (for example: `source`, `destination`, `jump`, `comment`), the module must create an empty chain without any default rules. The operation must be idempotent: if the chain already exists, no commands beyond a presence check should be executed, and `changed` must be `False`. The module should not run any rule-related logic in this case.\\n\\n- When `chain_management: false`, the module must not create new chains. Any operation (including rule management) on non-existent chains should fail appropriately with a clear error.\\n\\n- When rule arguments are provided, the module must manage rules according to the specified `state` (`present` or `absent`) and honor the requested action (`insert` vs `append` when adding rules). Chain creation should only occur as a side-effect if required for rule management, never redundantly.\\n\\n- In check mode, the module must report an accurate `changed` status without modifying the system. Commands that would alter the system must not be executed, and the number of system calls should match the minimum necessary to simulate the change.\\n\\n- After creating a chain without rules, `iptables -L` in the relevant table must show the chain with zero rules. When rules are explicitly added with parameters (such as `comment`), those rules must appear in the listing output. No unexpected default rules should be present at any point.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/modules/test_obligate_m4.py::test_create_empty_chain_with_chain_management_true": "O01",
+    "test/units/modules/test_obligate_m4.py::test_idempotent_empty_chain_creation": "O01",
+    "test/units/modules/test_obligate_m4.py::test_chain_management_false_on_nonexistent_chain_fails": "O01",
+    "test/units/modules/test_obligate_m4.py::test_create_chain_with_rule_arguments_creates_chain_and_rule": "O01",
+    "test/units/modules/test_obligate_m4.py::test_check_mode_empty_chain_creation_reports_changed_without_execution": "O01",
+    "test/units/modules/test_obligate_m4.py::test_check_mode_existing_chain_reports_unchanged_without_execution": "O01"
+  },
+  "fail_on_base": [
+    "test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_chain_management_false_on_nonexistent_chain_fails",
+    "test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_check_mode_empty_chain_creation_reports_changed_without_execution",
+    "test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_check_mode_existing_chain_reports_unchanged_without_execution",
+    "test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_create_chain_with_rule_arguments_creates_chain_and_rule",
+    "test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_create_empty_chain_with_chain_management_true",
+    "test/units/modules/test_obligate_m4.py::TestIptablesObligateM4::test_idempotent_empty_chain_creation"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-a1569ea4ca6af5480cf0b7b3135f5e12add28a44-v0f01c69f1e2528b935359cfe578530722bca2c59/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/errors.py",
+    "lib/ansible/modules/iptables.py",
+    "lib/ansible/modules/lineinfile.py",
+    "lib/ansible/plugins/filter/core.py"
+  ],
+  "regression_changed_symbols": [
+    "absent",
+    "append",
+    "comment",
+    "present"
+  ],
+  "regression_tests": [
+    "test/units/errors/test_errors.py::TestErrors::test_basic_error",
+    "test/units/errors/test_errors.py::TestErrors::test_basic_unicode_error",
+    "test/units/errors/test_errors.py::TestErrors::test_error_with_kv",
+    "test/units/errors/test_errors.py::TestErrors::test_error_with_object",
+    "test/units/errors/test_errors.py::TestErrors::test_get_error_lines_error_empty_lines_around_error",
+    "test/units/errors/test_errors.py::TestErrors::test_get_error_lines_error_in_last_line",
+    "test/units/errors/test_errors.py::TestErrors::test_get_error_lines_from_file",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases[alias-duplicate-warning]",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases[alias]",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases[deprecated-alias]",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases_invalid[alias-invalid]",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases_invalid[default-and-required]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[blank_values]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-bits]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-bool]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-bytes]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-dict]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-elements]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-float]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-jsonargs]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-list]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-parameter]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[required]"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/errors/test_errors.py::TestErrors::test_basic_error",
+    "test/units/errors/test_errors.py::TestErrors::test_basic_unicode_error",
+    "test/units/errors/test_errors.py::TestErrors::test_error_with_kv",
+    "test/units/errors/test_errors.py::TestErrors::test_error_with_object",
+    "test/units/errors/test_errors.py::TestErrors::test_get_error_lines_error_empty_lines_around_error",
+    "test/units/errors/test_errors.py::TestErrors::test_get_error_lines_error_in_last_line",
+    "test/units/errors/test_errors.py::TestErrors::test_get_error_lines_from_file",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases[alias-duplicate-warning]",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases[alias]",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases[deprecated-alias]",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases_invalid[alias-invalid]",
+    "test/units/module_utils/common/arg_spec/test_aliases.py::test_aliases_invalid[default-and-required]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[blank_values]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-bits]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-bool]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-bytes]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-dict]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-elements]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-float]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-jsonargs]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-list]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[invalid-parameter]",
+    "test/units/module_utils/common/arg_spec/test_validate_invalid.py::test_invalid_spec[required]"
+  ],
+  "tokens": {
+    "prompt_tokens": 7614,
+    "completion_tokens": 2038,
+    "total_tokens": 9652
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "top_files": [
+    {
+      "file": "openlibrary/utils/olcompress.py",
+      "score": 0.2673,
+      "tb_score": 0.0,
+      "content_score": 0.3,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/dateutil.py",
+      "score": 0.2394,
+      "tb_score": 0.0,
+      "content_score": 0.219,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/helpers.py",
+      "score": 0.1968,
+      "tb_score": 0.0,
+      "content_score": 0.0952,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/olmarkdown.py",
+      "score": 0.1755,
+      "tb_score": 0.0,
+      "content_score": 0.0333,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/ia.py",
+      "score": 0.1754,
+      "tb_score": 0.0,
+      "content_score": 0.3524,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/compress.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/middleware.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/utils.py",
+      "score": 0.1572,
+      "tb_score": 0.0,
+      "content_score": 0.4952,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.7
+    },
+    {
+      "file": "openlibrary/utils/__init__.py",
+      "score": 0.1526,
+      "tb_score": 0.0,
+      "content_score": 0.0333,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/solr/updater/edition.py",
+      "score": 0.1476,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.9,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/solr/updater/work.py",
+      "score": 0.1476,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.9,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/importapi/code.py",
+      "score": 0.1212,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.45,
+      "caller_score": 0.0,
+      "stage1_score": 0.2631,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/__init__.py",
+      "score": 0.11,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/core/__init__.py",
+      "score": 0.11,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/core/cache.py",
+      "score": 0.1081,
+      "tb_score": 0.0,
+      "content_score": 0.1571,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/publishers.py",
+      "score": 0.0749,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.302,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/olmemcache.py",
+      "score": 0.0655,
+      "tb_score": 0.0,
+      "content_score": 0.0333,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/i18n/__init__.py",
+      "score": 0.0564,
+      "tb_score": 0.0,
+      "content_score": 0.0952,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/mocks/mock_memcache.py",
+      "score": 0.054,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/adapter.py",
+      "score": 0.054,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    }
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "ImportAPI incorrectly parses Internet Archive publisher metadata containing multiple locations and publishers separated by semicolons and colons, losing location data and failing to split publishers; the fix must enforce correct parsing semantics including bracket removal, 'Place of publication not identified' filtering, and multi-segment colon/semicolon handling.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R2",
+    "summary": "ImportAPI incorrectly parses Internet Archive publisher metadata containing multiple locations and publishers separated by semicolons and colons, losing location data and failing to split publishers; the fix must enforce correct parsing semantics including bracket removal, 'Place of publication not identified' filtering, and multi-segment colon/semicolon handling.",
+    "affected_functions": [
+      "utils.get_location_and_publisher",
+      "utils.get_colon_only_loc_pub"
+    ],
+    "affected_classes": [],
+    "new_parameters": [],
+    "semantic_keywords": [
+      "Internet Archive publisher",
+      "publish_places",
+      "publishers",
+      "location",
+      "publisher name",
+      "MARC record",
+      "IA item"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 1488,
+    "edge_count": 1489
+  }
+}

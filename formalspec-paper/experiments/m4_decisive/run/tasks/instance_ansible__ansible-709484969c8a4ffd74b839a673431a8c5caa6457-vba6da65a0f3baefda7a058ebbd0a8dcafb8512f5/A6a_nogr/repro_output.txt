@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-6.1.0, py-1.9.0, pluggy-0.13.1
+rootdir: /app
+plugins: forked-1.3.0, xdist-2.1.0, rerunfailures-9.1.1, mock-3.3.1
+collected 8 items
+
+test/units/plugins/action/test_obligate_nogr_m4.py RRRERRRE.RRRFRRRF.RRR [ 87%]
+ER                                                                       [100%]R [100%]R [100%]E [100%]
+
+==================================== ERRORS ====================================
+_ ERROR at setup of TestUptimeSecondsBSDFacts.test_freebsd_get_uptime_facts_not_implemented _
+test/units/plugins/action/test_obligate_nogr_m4.py:24: in mock_freebsd_hardware
+    hardware = FreeBSDHardware()
+E   TypeError: __init__() missing 1 required positional argument: 'module'
+_ ERROR at setup of TestUptimeSecondsBSDFacts.test_openbsd_get_uptime_facts_returns_uptime_seconds _
+test/units/plugins/action/test_obligate_nogr_m4.py:31: in mock_openbsd_hardware
+    hardware = OpenBSDHardware()
+E   TypeError: __init__() missing 1 required positional argument: 'module'
+_ ERROR at setup of TestUptimeSecondsBSDFacts.test_freebsd_hardware_populate_includes_uptime_seconds _
+test/units/plugins/action/test_obligate_nogr_m4.py:24: in mock_freebsd_hardware
+    hardware = FreeBSDHardware()
+E   TypeError: __init__() missing 1 required positional argument: 'module'
+_ ERROR at setup of TestUptimeSecondsBSDFacts.test_openbsd_hardware_populate_includes_uptime_facts _
+test/units/plugins/action/test_obligate_nogr_m4.py:31: in mock_openbsd_hardware
+    hardware = OpenBSDHardware()
+E   TypeError: __init__() missing 1 required positional argument: 'module'
+=================================== FAILURES ===================================
+____ TestUptimeSecondsBSDFacts.test_sysctl_parsing_handles_multiline_values ____
+test/units/plugins/action/test_obligate_nogr_m4.py:77: in test_sysctl_parsing_handles_multiline_values
+    result = get_sysctl(mock_module, ['kern'])
+lib/ansible/module_utils/facts/sysctl.py:35: in get_sysctl
+    (key, value) = re.split(r'\s?=\s?|: ', line, maxsplit=1)
+E   ValueError: not enough values to unpack (expected 2, got 1)
+_ TestUptimeSecondsBSDFacts.test_sysctl_parsing_logs_warning_for_invalid_lines _
+test/units/plugins/action/test_obligate_nogr_m4.py:90: in test_sysctl_parsing_logs_warning_for_invalid_lines
+    result = get_sysctl(mock_module, ['kern'])
+lib/ansible/module_utils/facts/sysctl.py:35: in get_sysctl
+    (key, value) = re.split(r'\s?=\s?|: ', line, maxsplit=1)
+E   ValueError: not enough values to unpack (expected 2, got 1)
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/plugins/action/test_obligate_nogr_m4.py::TestUptimeSecondsBSDFacts::test_sysctl_parsing_handles_multiple_delimiters
+PASSED test/units/plugins/action/test_obligate_nogr_m4.py::TestUptimeSecondsBSDFacts::test_sysctl_failure_handling_logs_warning
+ERROR test/units/plugins/action/test_obligate_nogr_m4.py::TestUptimeSecondsBSDFacts::test_freebsd_get_uptime_facts_not_implemented
+ERROR test/units/plugins/action/test_obligate_nogr_m4.py::TestUptimeSecondsBSDFacts::test_openbsd_get_uptime_facts_returns_uptime_seconds
+ERROR test/units/plugins/action/test_obligate_nogr_m4.py::TestUptimeSecondsBSDFacts::test_freebsd_hardware_populate_includes_uptime_seconds
+ERROR test/units/plugins/action/test_obligate_nogr_m4.py::TestUptimeSecondsBSDFacts::test_openbsd_hardware_populate_includes_uptime_facts
+FAILED test/units/plugins/action/test_obligate_nogr_m4.py::TestUptimeSecondsBSDFacts::test_sysctl_parsing_handles_multiline_values
+FAILED test/units/plugins/action/test_obligate_nogr_m4.py::TestUptimeSecondsBSDFacts::test_sysctl_parsing_logs_warning_for_invalid_lines
+=============== 2 failed, 2 passed, 4 errors, 18 rerun in 0.12s ================

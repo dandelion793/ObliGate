@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 8 items
+
+test/units/utils/test_obligate_m4.py ...RRRFRRRF..RRRF                   [100%]
+
+=================================== FAILURES ===================================
+___________________ test_O01_wrap_var_recursively_wraps_set ____________________
+test/units/utils/test_obligate_m4.py:67: in test_O01_wrap_var_recursively_wraps_set
+    assert isinstance(item[0], AnsibleUnsafeText)
+E   AssertionError: assert False
+E    +  where False = isinstance('tuple', AnsibleUnsafeText)
+______________ test_O01_wrap_var_bytes_returns_AnsibleUnsafeBytes ______________
+test/units/utils/test_obligate_m4.py:75: in test_O01_wrap_var_bytes_returns_AnsibleUnsafeBytes
+    assert isinstance(result, AnsibleUnsafeBytes)
+E   AssertionError: assert False
+E    +  where False = isinstance(b'hello world', AnsibleUnsafeBytes)
+________________ test_O01_wrap_var_no_UnsafeProxy_in_public_api ________________
+test/units/utils/test_obligate_m4.py:105: in test_O01_wrap_var_no_UnsafeProxy_in_public_api
+    assert 'UnsafeProxy' not in unsafe_proxy_all
+E   AssertionError: assert 'UnsafeProxy' not in ['UnsafeProxy', 'AnsibleUnsafe', 'wrap_var']
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/utils/test_obligate_m4.py::test_O01_wrap_var_returns_unchanged_for_already_unsafe
+PASSED test/units/utils/test_obligate_m4.py::test_O01_wrap_var_recursively_wraps_mapping
+PASSED test/units/utils/test_obligate_m4.py::test_O01_wrap_var_recursively_wraps_mutable_sequence
+PASSED test/units/utils/test_obligate_m4.py::test_O01_wrap_var_text_returns_AnsibleUnsafeText
+PASSED test/units/utils/test_obligate_m4.py::test_O01_wrap_var_None_returns_None
+FAILED test/units/utils/test_obligate_m4.py::test_O01_wrap_var_recursively_wraps_set
+FAILED test/units/utils/test_obligate_m4.py::test_O01_wrap_var_bytes_returns_AnsibleUnsafeBytes
+FAILED test/units/utils/test_obligate_m4.py::test_O01_wrap_var_no_UnsafeProxy_in_public_api
+===================== 3 failed, 5 passed, 9 rerun in 0.26s =====================

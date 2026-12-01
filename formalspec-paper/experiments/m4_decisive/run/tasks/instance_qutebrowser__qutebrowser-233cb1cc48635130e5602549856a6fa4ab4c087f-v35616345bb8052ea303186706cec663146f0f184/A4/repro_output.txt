@@ -1,0 +1,237 @@
+E   [32m15:41:53.646[0m [37mDEBUG   [0m [36minit       app:_init_modules:393[0m [37mInitializing save manager...[0m
+E   [32m15:41:53.649[0m [37mDEBUG   [0m [36minit       app:_init_modules:399[0m [37mChecking backend requirements...[0m
+E   INVALID: <b>Failed to start with the QtWebKit backend!</b><p>qutebrowser tried to start with the QtWebKit backend but failed because QtWebKit could not be imported.</p><p><b>The error encountered was:</b><br/>cannot import name &#x27;QtWebKit&#x27; from &#x27;PyQt5&#x27; (/usr/local/lib/python3.9/site-packages/PyQt5/__init__.py)</p><p><b>Forcing the QtWebEngine backend</b></p><p>This forces usage of the QtWebEngine backend by setting the <i>backend = 'webengine'</i> option (if you have a <i>config.py</i> file, you'll need to set this manually). </p>
+E   [32m15:41:53.650[0m [37mDEBUG   [0m [36mdestroy    objreg:on_destroyed:125[0m [37mschedule removal: crash-handler[0m
+E   [32m15:41:53.650[0m [37mDEBUG   [0m [36mdestroy    objreg:on_destroyed:125[0m [37mschedule removal: save-manager[0m
+
+tests/end2end/features/test_obligate_m4.py RRRE
+
+________ ERROR at setup of test_scrollpage_on_a_page_without_scrolling _________
+tests/end2end/fixtures/quteprocess.py:997: in quteproc_process
+    proc.start()
+tests/end2end/fixtures/quteprocess.py:709: in start
+    super().start(*args, **kwargs)
+tests/end2end/fixtures/testprocess.py:243: in start
+    raise ProcessExited('\n' + _render_log(self.captured_log,
+E   end2end.fixtures.testprocess.ProcessExited: 
+E   [32m15:41:56.266[0m [37mDEBUG   [0m [36minit       earlyinit:init_log:276[0m [37mLog initialized.[0m
+E   [32m15:41:56.437[0m [37mDEBUG   [0m [36minit       app:run:83[0m [37mInitializing directories...[0m
+E   [32m15:41:56.437[0m [37mDEBUG   [0m [36minit       standarddir:init:339[0m [37mBase directory: /tmp/qutebrowser-basedir-i8qwjim5[0m
+E   [32m15:41:56.439[0m [37mDEBUG   [0m [36minit       app:run:87[0m [37mInitializing config...[0m
+E   [32m15:41:56.598[0m [37mDEBUG   [0m [36minit       app:run:90[0m [37mInitializing application...[0m
+E   [32m15:41:56.598[0m [37mDEBUG   [0m [36minit       app:__init__:488[0m [37mCommandline args: ['--debug', '--no-err-windows', '--temp-basedir', '--json-logging', '--loglevel', 'vdebug', '--backend', 'webkit', '--debug-flag', 'no-sql-history', '--debug-flag', 'werror', 'about:blank'][0m
+E   [32m15:41:56.598[0m [37mDEBUG   [0m [36minit       app:__init__:489[0m [37mParsed: Namespace(basedir='/tmp/qutebrowser-basedir-i8qwjim5', config_py=None, version=False, temp_settings=[], session=None, override_restore=False, target=None, backend='webkit', enable_webengine_inspector=False, json_args=None, temp_basedir_restarted=None, loglevel='vdebug', logfilter=None, loglines=2000, debug=True, json_logging=True, color=True, force_color=False, nowindow=False, temp_basedir=True, no_err_windows=True, qt_arg=None, qt_flag=None, debug_flags=['no-sql-history', 'werror'], command=['about:blank'], url=[])[0m
+E   [32m15:41:56.598[0m [37mDEBUG   [0m [36minit       app:__init__:490[0m [37mQt arguments: [][0m
+E   [32m15:41:56.600[0m [37mWARNING (expected)[0m [36mqt         Unknown module:none:0[0m [37mQStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'[0m
+E   [32m15:41:56.628[0m [37mDEBUG   [0m [36minit       app:__init__:495[0m [37mInitializing application...[0m
+E   [32m15:41:56.629[0m [37mDEBUG   [0m [36mipc        ipc:send_to_running_instance:448[0m [37mConnecting to /tmp/qutebrowser-basedir-i8qwjim5/runtime/ipc-495bc506963dda0aabfd3111943c5d6a[0m
+E   [32m15:41:56.629[0m [37mDEBUG   [0m [36mipc        ipc:send_to_running_instance:478[0m [37mNo existing instance present (error 2)[0m
+E   [32m15:41:56.629[0m [37mDEBUG   [0m [36minit       ipc:send_or_listen:509[0m [37mStarting IPC server...[0m
+E   [32m15:41:56.629[0m [37mDEBUG   [0m [36mipc        ipc:__init__:192[0m [37mNot calling setSocketOptions[0m
+E   [32m15:41:56.629[0m [37mDEBUG   [0m [36mipc        ipc:listen:203[0m [37mListening as /tmp/qutebrowser-basedir-i8qwjim5/runtime/ipc-495bc506963dda0aabfd3111943c5d6a[0m
+E   [32m15:41:56.629[0m [37mDEBUG   [0m [36minit       app:init:139[0m [37mStarting init...[0m
+E   [32m15:41:56.637[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.adblock[0m
+E   [32m15:41:56.638[0m [37mDEBUG   [0m [36mextensions loader:_load_component:160[0m [37mRunning init hook 'init'[0m
+E   [32m15:41:56.638[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.caretcommands[0m
+E   [32m15:41:56.642[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.misccommands[0m
+E   [32m15:41:56.645[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.readlinecommands[0m
+E   [32m15:41:56.647[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.scrollcommands[0m
+E   [32m15:41:56.648[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.zoomcommands[0m
+E   [32m15:41:56.649[0m [37mDEBUG   [0m [36minit       app:_init_modules:389[0m [37mInitializing logging from config...[0m
+E   [32m15:41:56.649[0m [37mDEBUG   [0m [36minit       log:init_from_config:536[0m [37m--debug flag overrides log configs[0m
+E   [32m15:41:56.649[0m [37mDEBUG   [0m [36minit       app:_init_modules:393[0m [37mInitializing save manager...[0m
+E   [32m15:41:56.652[0m [37mDEBUG   [0m [36minit       app:_init_modules:399[0m [37mChecking backend requirements...[0m
+E   INVALID: <b>Failed to start with the QtWebKit backend!</b><p>qutebrowser tried to start with the QtWebKit backend but failed because QtWebKit could not be imported.</p><p><b>The error encountered was:</b><br/>cannot import name &#x27;QtWebKit&#x27; from &#x27;PyQt5&#x27; (/usr/local/lib/python3.9/site-packages/PyQt5/__init__.py)</p><p><b>Forcing the QtWebEngine backend</b></p><p>This forces usage of the QtWebEngine backend by setting the <i>backend = 'webengine'</i> option (if you have a <i>config.py</i> file, you'll need to set this manually). </p>
+E   [32m15:41:56.653[0m [37mDEBUG   [0m [36mdestroy    objreg:on_destroyed:125[0m [37mschedule removal: crash-handler[0m
+E   [32m15:41:56.653[0m [37mDEBUG   [0m [36mdestroy    objreg:on_destroyed:125[0m [37mschedule removal: save-manager[0m
+
+tests/end2end/features/test_obligate_m4.py RRRE
+
+_ ERROR at setup of test_relative_scroll_position_with_a_positionabsolute_page _
+tests/end2end/fixtures/quteprocess.py:997: in quteproc_process
+    proc.start()
+tests/end2end/fixtures/quteprocess.py:709: in start
+    super().start(*args, **kwargs)
+tests/end2end/fixtures/testprocess.py:243: in start
+    raise ProcessExited('\n' + _render_log(self.captured_log,
+E   end2end.fixtures.testprocess.ProcessExited: 
+E   [32m15:41:59.249[0m [37mDEBUG   [0m [36minit       earlyinit:init_log:276[0m [37mLog initialized.[0m
+E   [32m15:41:59.540[0m [37mDEBUG   [0m [36minit       app:run:83[0m [37mInitializing directories...[0m
+E   [32m15:41:59.540[0m [37mDEBUG   [0m [36minit       standarddir:init:339[0m [37mBase directory: /tmp/qutebrowser-basedir-egdgescy[0m
+E   [32m15:41:59.542[0m [37mDEBUG   [0m [36minit       app:run:87[0m [37mInitializing config...[0m
+E   [32m15:41:59.695[0m [37mDEBUG   [0m [36minit       app:run:90[0m [37mInitializing application...[0m
+E   [32m15:41:59.695[0m [37mDEBUG   [0m [36minit       app:__init__:488[0m [37mCommandline args: ['--debug', '--no-err-windows', '--temp-basedir', '--json-logging', '--loglevel', 'vdebug', '--backend', 'webkit', '--debug-flag', 'no-sql-history', '--debug-flag', 'werror', 'about:blank'][0m
+E   [32m15:41:59.695[0m [37mDEBUG   [0m [36minit       app:__init__:489[0m [37mParsed: Namespace(basedir='/tmp/qutebrowser-basedir-egdgescy', config_py=None, version=False, temp_settings=[], session=None, override_restore=False, target=None, backend='webkit', enable_webengine_inspector=False, json_args=None, temp_basedir_restarted=None, loglevel='vdebug', logfilter=None, loglines=2000, debug=True, json_logging=True, color=True, force_color=False, nowindow=False, temp_basedir=True, no_err_windows=True, qt_arg=None, qt_flag=None, debug_flags=['no-sql-history', 'werror'], command=['about:blank'], url=[])[0m
+E   [32m15:41:59.695[0m [37mDEBUG   [0m [36minit       app:__init__:490[0m [37mQt arguments: [][0m
+E   [32m15:41:59.696[0m [37mWARNING (expected)[0m [36mqt         Unknown module:none:0[0m [37mQStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'[0m
+E   [32m15:41:59.724[0m [37mDEBUG   [0m [36minit       app:__init__:495[0m [37mInitializing application...[0m
+E   [32m15:41:59.725[0m [37mDEBUG   [0m [36mipc        ipc:send_to_running_instance:448[0m [37mConnecting to /tmp/qutebrowser-basedir-egdgescy/runtime/ipc-ec6801bd63e4f0c81857fbb8f326efef[0m
+E   [32m15:41:59.725[0m [37mDEBUG   [0m [36mipc        ipc:send_to_running_instance:478[0m [37mNo existing instance present (error 2)[0m
+E   [32m15:41:59.725[0m [37mDEBUG   [0m [36minit       ipc:send_or_listen:509[0m [37mStarting IPC server...[0m
+E   [32m15:41:59.725[0m [37mDEBUG   [0m [36mipc        ipc:__init__:192[0m [37mNot calling setSocketOptions[0m
+E   [32m15:41:59.725[0m [37mDEBUG   [0m [36mipc        ipc:listen:203[0m [37mListening as /tmp/qutebrowser-basedir-egdgescy/runtime/ipc-ec6801bd63e4f0c81857fbb8f326efef[0m
+E   [32m15:41:59.728[0m [37mDEBUG   [0m [36minit       app:init:139[0m [37mStarting init...[0m
+E   [32m15:41:59.736[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.adblock[0m
+E   [32m15:41:59.737[0m [37mDEBUG   [0m [36mextensions loader:_load_component:160[0m [37mRunning init hook 'init'[0m
+E   [32m15:41:59.737[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.caretcommands[0m
+E   [32m15:41:59.741[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.misccommands[0m
+E   [32m15:41:59.744[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.readlinecommands[0m
+E   [32m15:41:59.746[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.scrollcommands[0m
+E   [32m15:41:59.748[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.zoomcommands[0m
+E   [32m15:41:59.748[0m [37mDEBUG   [0m [36minit       app:_init_modules:389[0m [37mInitializing logging from config...[0m
+E   [32m15:41:59.749[0m [37mDEBUG   [0m [36minit       log:init_from_config:536[0m [37m--debug flag overrides log configs[0m
+E   [32m15:41:59.749[0m [37mDEBUG   [0m [36minit       app:_init_modules:393[0m [37mInitializing save manager...[0m
+E   [32m15:41:59.752[0m [37mDEBUG   [0m [36minit       app:_init_modules:399[0m [37mChecking backend requirements...[0m
+E   INVALID: <b>Failed to start with the QtWebKit backend!</b><p>qutebrowser tried to start with the QtWebKit backend but failed because QtWebKit could not be imported.</p><p><b>The error encountered was:</b><br/>cannot import name &#x27;QtWebKit&#x27; from &#x27;PyQt5&#x27; (/usr/local/lib/python3.9/site-packages/PyQt5/__init__.py)</p><p><b>Forcing the QtWebEngine backend</b></p><p>This forces usage of the QtWebEngine backend by setting the <i>backend = 'webengine'</i> option (if you have a <i>config.py</i> file, you'll need to set this manually). </p>
+E   [32m15:41:59.753[0m [37mDEBUG   [0m [36mdestroy    objreg:on_destroyed:125[0m [37mschedule removal: crash-handler[0m
+E   [32m15:41:59.753[0m [37mDEBUG   [0m [36mdestroy    objreg:on_destroyed:125[0m [37mschedule removal: save-manager[0m
+
+tests/end2end/features/test_obligate_m4.py R                             [100%]R [100%]R [100%]E
+
+_________ ERROR at setup of test_scrolling_to_anchor_in_background_tab _________
+tests/end2end/fixtures/quteprocess.py:997: in quteproc_process
+    proc.start()
+tests/end2end/fixtures/quteprocess.py:709: in start
+    super().start(*args, **kwargs)
+tests/end2end/fixtures/testprocess.py:243: in start
+    raise ProcessExited('\n' + _render_log(self.captured_log,
+E   end2end.fixtures.testprocess.ProcessExited: 
+E   [32m15:42:03.113[0m [37mDEBUG   [0m [36minit       earlyinit:init_log:276[0m [37mLog initialized.[0m
+E   [32m15:42:03.277[0m [37mDEBUG   [0m [36minit       app:run:83[0m [37mInitializing directories...[0m
+E   [32m15:42:03.277[0m [37mDEBUG   [0m [36minit       standarddir:init:339[0m [37mBase directory: /tmp/qutebrowser-basedir-fe02f_gf[0m
+E   [32m15:42:03.279[0m [37mDEBUG   [0m [36minit       app:run:87[0m [37mInitializing config...[0m
+E   [32m15:42:03.433[0m [37mDEBUG   [0m [36minit       app:run:90[0m [37mInitializing application...[0m
+E   [32m15:42:03.433[0m [37mDEBUG   [0m [36minit       app:__init__:488[0m [37mCommandline args: ['--debug', '--no-err-windows', '--temp-basedir', '--json-logging', '--loglevel', 'vdebug', '--backend', 'webkit', '--debug-flag', 'no-sql-history', '--debug-flag', 'werror', 'about:blank'][0m
+E   [32m15:42:03.433[0m [37mDEBUG   [0m [36minit       app:__init__:489[0m [37mParsed: Namespace(basedir='/tmp/qutebrowser-basedir-fe02f_gf', config_py=None, version=False, temp_settings=[], session=None, override_restore=False, target=None, backend='webkit', enable_webengine_inspector=False, json_args=None, temp_basedir_restarted=None, loglevel='vdebug', logfilter=None, loglines=2000, debug=True, json_logging=True, color=True, force_color=False, nowindow=False, temp_basedir=True, no_err_windows=True, qt_arg=None, qt_flag=None, debug_flags=['no-sql-history', 'werror'], command=['about:blank'], url=[])[0m
+E   [32m15:42:03.433[0m [37mDEBUG   [0m [36minit       app:__init__:490[0m [37mQt arguments: [][0m
+E   [32m15:42:03.434[0m [37mWARNING (expected)[0m [36mqt         Unknown module:none:0[0m [37mQStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'[0m
+E   [32m15:42:03.465[0m [37mDEBUG   [0m [36minit       app:__init__:495[0m [37mInitializing application...[0m
+E   [32m15:42:03.466[0m [37mDEBUG   [0m [36mipc        ipc:send_to_running_instance:448[0m [37mConnecting to /tmp/qutebrowser-basedir-fe02f_gf/runtime/ipc-cb5f623df71bbf10ce710f7f936def8c[0m
+E   [32m15:42:03.466[0m [37mDEBUG   [0m [36mipc        ipc:send_to_running_instance:478[0m [37mNo existing instance present (error 2)[0m
+E   [32m15:42:03.466[0m [37mDEBUG   [0m [36minit       ipc:send_or_listen:509[0m [37mStarting IPC server...[0m
+E   [32m15:42:03.466[0m [37mDEBUG   [0m [36mipc        ipc:__init__:192[0m [37mNot calling setSocketOptions[0m
+E   [32m15:42:03.466[0m [37mDEBUG   [0m [36mipc        ipc:listen:203[0m [37mListening as /tmp/qutebrowser-basedir-fe02f_gf/runtime/ipc-cb5f623df71bbf10ce710f7f936def8c[0m
+E   [32m15:42:03.467[0m [37mDEBUG   [0m [36minit       app:init:139[0m [37mStarting init...[0m
+E   [32m15:42:03.474[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.adblock[0m
+E   [32m15:42:03.476[0m [37mDEBUG   [0m [36mextensions loader:_load_component:160[0m [37mRunning init hook 'init'[0m
+E   [32m15:42:03.476[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.caretcommands[0m
+E   [32m15:42:03.480[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.misccommands[0m
+E   [32m15:42:03.483[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.readlinecommands[0m
+E   [32m15:42:03.485[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.scrollcommands[0m
+E   [32m15:42:03.486[0m [37mDEBUG   [0m [36mextensions loader:_load_component:152[0m [37mImporting qutebrowser.components.zoomcommands[0m
+E   [32m15:42:03.487[0m [37mDEBUG   [0m [36minit       app:_init_modules:389[0m [37mInitializing logging from config...[0m
+E   [32m15:42:03.487[0m [37mDEBUG   [0m [36minit       log:init_from_config:536[0m [37m--debug flag overrides log configs[0m
+E   [32m15:42:03.487[0m [37mDEBUG   [0m [36minit       app:_init_modules:393[0m [37mInitializing save manager...[0m
+E   [32m15:42:03.491[0m [37mDEBUG   [0m [36minit       app:_init_modules:399[0m [37mChecking backend requirements...[0m
+E   INVALID: <b>Failed to start with the QtWebKit backend!</b><p>qutebrowser tried to start with the QtWebKit backend but failed because QtWebKit could not be imported.</p><p><b>The error encountered was:</b><br/>cannot import name &#x27;QtWebKit&#x27; from &#x27;PyQt5&#x27; (/usr/local/lib/python3.9/site-packages/PyQt5/__init__.py)</p><p><b>Forcing the QtWebEngine backend</b></p><p>This forces usage of the QtWebEngine backend by setting the <i>backend = 'webengine'</i> option (if you have a <i>config.py</i> file, you'll need to set this manually). </p>
+E   [32m15:42:03.492[0m [37mDEBUG   [0m [36mdestroy    objreg:on_destroyed:125[0m [37mschedule removal: crash-handler[0m
+E   [32m15:42:03.492[0m [37mDEBUG   [0m [36mdestroy    objreg:on_destroyed:125[0m [37mschedule removal: save-manager[0m
+                                                                         [100%]
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] ../usr/local/lib/python3.9/site-packages/pytest_bdd/scenario.py:198: unconditional skip
+ERROR tests/end2end/features/test_obligate_m4.py::test_overlay_option_accepted
+ERROR tests/end2end/features/test_obligate_m4.py::test_overlay_activates_flag_on_qtwebengine_non_mac
+ERROR tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_always_never_when_searching
+ERROR tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_macos
+ERROR tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_qt_less_than_5_11
+ERROR tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_non_qtwebengine
+ERROR tests/end2end/features/test_obligate_m4.py::test_legacy_boolean_migration_true_to_always
+ERROR tests/end2end/features/test_obligate_m4.py::test_legacy_boolean_migration_false_to_overlay
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_pixelwise_vertically
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_pixelwise_horizontally
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_down_and_up
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_right_and_left
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_down_and_up_with_count
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_left_and_right_with_count
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpx_with_a_very_big_value
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpx_on_a_page_without_scrolling
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpx_with_floats
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_down - end2e...
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_right - end2...
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_down_with_count_10
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_with_page_down
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_with_page_down_and_page_up
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_bottom - ...
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_bottom_and_to_top
+ERROR tests/end2end/features/test_obligate_m4.py::test_scroll_with_invalid_argument
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_right_and_left_with_count
+ERROR tests/end2end/features/test_obligate_m4.py::test_scroll_on_a_page_without_scrolling
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_bottom_with_scrolltoperc
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_bottom_and_to_top_with_scrolltoperc
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_with_scrolltoperc
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_with_scrolltoperc_float
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_and_to_top_with_scrolltoperc
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_right_with_scrolltoperc
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_right_and_to_left_with_scrolltoperc
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_horizontally_with_scrolltoperc
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_and_to_left_with_scrolltoperc
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_without_argument
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_without_argument_and_horizontal
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_with_count
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_with_a_very_big_value
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_on_a_page_without_scrolling
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_with_count_and_argument
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_without_doctype
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_down_with_scrollpage
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_down_with_scrollpage_float
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_down_and_up_with_scrollpage
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_right_with_scrollpage
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_right_with_scrollpage_float
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_right_and_left_with_scrollpage
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_right_and_left_with_scrollpage_and_count
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_bottomnavigate
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_bottomnavigate_and_zoom
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_bottomnavigate_when_not_at_the_bottom
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_topnavigate
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_a_very_big_value
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrollpage_on_a_page_without_scrolling
+ERROR tests/end2end/features/test_obligate_m4.py::test_relative_scroll_position_with_a_positionabsolute_page
+ERROR tests/end2end/features/test_obligate_m4.py::test_scrolling_to_anchor_in_background_tab
+======= 1 skipped, 1 warning, 58 errors, 166 rerun in 182.88s (0:03:02) ========
+XIO:  fatal IO error 0 (Success) on X server ":1001"
+      after 32 requests (32 known processed) with 0 events remaining.
+Unable to find image 'jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f' locally
+qutebrowser.qutebrowser-qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+b73a592742ab: Already exists
+710d06b8662f: Already exists
+3a36dc9f4d24: Already exists
+874cc6d9998e: Already exists
+4f4fb700ef54: Already exists
+85c682c1a39f: Already exists
+9c4bc10456ba: Already exists
+db1735cc9b03: Already exists
+d23b4f85dd38: Pulling fs layer
+a2b2f5201bbd: Pulling fs layer
+148f39940a60: Pulling fs layer
+e795deeb71cc: Pulling fs layer
+8e8a568f655c: Pulling fs layer
+3e2e4f3cecd1: Pulling fs layer
+3e2e4f3cecd1: Waiting
+8e8a568f655c: Waiting
+e795deeb71cc: Waiting
+d23b4f85dd38: Verifying Checksum
+d23b4f85dd38: Download complete
+148f39940a60: Verifying Checksum
+148f39940a60: Download complete
+8e8a568f655c: Download complete
+e795deeb71cc: Verifying Checksum
+e795deeb71cc: Download complete
+d23b4f85dd38: Pull complete
+3e2e4f3cecd1: Verifying Checksum
+3e2e4f3cecd1: Download complete
+a2b2f5201bbd: Pull complete
+148f39940a60: Pull complete
+e795deeb71cc: Pull complete
+8e8a568f655c: Pull complete
+3e2e4f3cecd1: Pull complete
+Digest: sha256:ca0f7ee0e95433c7fed5ea946266e0fea6fcc18dde539e9ae39d83480664617a
+Status: Downloaded newer image for jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f

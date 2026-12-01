@@ -1,0 +1,19 @@
+{
+  "change_type": "R2",
+  "summary": "TOC entry round-trip serialization is lossy and unstable due to inconsistent whitespace and omission of optional metadata; the fix enforces strict pipe-delimited layout and JSON-encoded metadata preservation.",
+  "affected_functions": [
+    "TocEntry.to_markdown",
+    "TocEntry.from_markdown"
+  ],
+  "affected_classes": [
+    "InfogamiThingEncoder",
+    "TocEntry"
+  ],
+  "new_parameters": [],
+  "semantic_keywords": [
+    "toc-entry",
+    "level-and-label-segment",
+    "pipe-delimited",
+    "json-metadata-column"
+  ]
+}

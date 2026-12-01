@@ -1,0 +1,1753 @@
+{
+ "eligible": 59,
+ "tasks": {
+  "sympy__sympy-18211": [
+   {
+    "set": "generic",
+    "probe": "probe_17_as_set_conditionset_args",
+    "out": "RET [\"n\", \"Eq(n*cos(n) - 3*sin(n), 0)\", \"Reals\"]",
+    "reached": {
+     "c0": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:399"
+     ],
+     "c1": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:400"
+     ],
+     "c2": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:399"
+     ],
+     "w0": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:400"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_06_as_set_uses_solveset",
+    "out": "RET [\"ConditionSet\", \"ConditionSet\"]",
+    "reached": {
+     "c0": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:399"
+     ],
+     "c1": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:400"
+     ],
+     "c2": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:399"
+     ],
+     "w0": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:400"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_16_as_set_returns_conditionset",
+    "out": "RET \"ConditionSet\"",
+    "reached": {
+     "c0": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:399"
+     ],
+     "c1": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:400"
+     ],
+     "c2": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:399"
+     ],
+     "w0": [
+      "sympy/core/relational.py:392",
+      "sympy/core/relational.py:395",
+      "sympy/core/relational.py:396",
+      "sympy/core/relational.py:397",
+      "sympy/core/relational.py:398",
+      "sympy/core/relational.py:400"
+     ]
+    }
+   }
+  ],
+  "astropy__astropy-14598": [
+   {
+    "set": "diff",
+    "probe": "probe_19_continue_card_behavior",
+    "out": "RET [\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", true]",
+    "reached": {
+     "c0": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w0": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w1": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w2": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_01_double_quote_literal_roundtrip",
+    "out": "RET [\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''\", true]",
+    "reached": {
+     "c0": [
+      "astropy/io/fits/card.py:67",
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w0": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w1": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w2": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_03_double_quote_literal_with_suffix",
+    "out": "RET [\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx\", true]",
+    "reached": {
+     "c0": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w0": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w1": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ],
+     "w2": [
+      "astropy/io/fits/card.py:861",
+      "astropy/io/fits/card.py:862"
+     ]
+    }
+   }
+  ],
+  "django__django-16560": [
+   {
+    "set": "diff",
+    "probe": "probe_18_repr_no_code",
+    "out": "RET true",
+    "reached": {
+     "c0": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:40"
+     ],
+     "c1": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:38"
+     ],
+     "w0": [
+      "django/db/models/constraints.py:28",
+      "django/db/models/constraints.py:42"
+     ],
+     "w1": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:40"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_15_baseconstraint_equality_checks_violation_error_code",
+    "out": "RET {\"c1_eq_c2\": false, \"c1_eq_c3\": false, \"c2_eq_c3\": false}",
+    "reached": {
+     "c0": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:40",
+      "django/db/models/constraints.py:41"
+     ],
+     "c1": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:38"
+     ],
+     "w0": [
+      "django/db/models/constraints.py:28",
+      "django/db/models/constraints.py:42",
+      "django/db/models/constraints.py:43"
+     ],
+     "w1": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:40"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_04_check_constraint_validation",
+    "out": "RET \"other_exception: ImproperlyConfigured\"",
+    "reached": {
+     "c0": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:40",
+      "django/db/models/constraints.py:41",
+      "django/db/models/constraints.py:92",
+      "django/db/models/constraints.py:100",
+      "django/db/models/constraints.py:101",
+      "django/db/models/constraints.py:102",
+      "django/db/models/constraints.py:103",
+      "django/db/models/constraints.py:127"
+     ],
+     "c1": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:38",
+      "django/db/models/constraints.py:89",
+      "django/db/models/constraints.py:95",
+      "django/db/models/constraints.py:118"
+     ],
+     "w0": [
+      "django/db/models/constraints.py:28",
+      "django/db/models/constraints.py:42",
+      "django/db/models/constraints.py:43",
+      "django/db/models/constraints.py:94",
+      "django/db/models/constraints.py:102",
+      "django/db/models/constraints.py:103",
+      "django/db/models/constraints.py:104",
+      "django/db/models/constraints.py:105",
+      "django/db/models/constraints.py:129"
+     ],
+     "w1": [
+      "django/db/models/constraints.py:26",
+      "django/db/models/constraints.py:40",
+      "django/db/models/constraints.py:91",
+      "django/db/models/constraints.py:99",
+      "django/db/models/constraints.py:100",
+      "django/db/models/constraints.py:101",
+      "django/db/models/constraints.py:102",
+      "django/db/models/constraints.py:126"
+     ]
+    }
+   }
+  ],
+  "psf__requests-1921": [
+   {
+    "set": "diff",
+    "probe": "probe_01_merge_session_none_removes_key",
+    "out": "RET [false, true]",
+    "reached": {
+     "c0": [
+      "requests/sessions.py:55",
+      "requests/sessions.py:58"
+     ],
+     "c1": [
+      "requests/sessions.py:59",
+      "requests/sessions.py:60",
+      "requests/sessions.py:61"
+     ],
+     "c2": [
+      "requests/sessions.py:60",
+      "requests/sessions.py:61",
+      "requests/sessions.py:62"
+     ],
+     "w0": [
+      "requests/sessions.py:59",
+      "requests/sessions.py:60",
+      "requests/sessions.py:61"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_05_session_headers_none_prevents_sending",
+    "out": "RET {\"has_accept_encoding\": false, \"headers_keys\": [\"User-Agent\", \"Accept\"]}",
+    "reached": {
+     "c0": [
+      "requests/models.py:393",
+      "requests/models.py:394",
+      "requests/sessions.py:55",
+      "requests/sessions.py:58"
+     ],
+     "c1": [
+      "requests/sessions.py:59",
+      "requests/sessions.py:60",
+      "requests/sessions.py:61"
+     ],
+     "c2": [
+      "requests/sessions.py:60",
+      "requests/sessions.py:61",
+      "requests/sessions.py:62"
+     ],
+     "w0": [
+      "requests/sessions.py:59",
+      "requests/sessions.py:60",
+      "requests/sessions.py:61"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_13_merge_setting_case_insensitive_none_removal",
+    "out": "RET {\"content_type\": \"text/plain\", \"has_accept_encoding\": true, \"user_agent\": \"test\"}",
+    "reached": {
+     "c0": [
+      "requests/sessions.py:55",
+      "requests/sessions.py:58",
+      "requests/sessions.py:59",
+      "requests/sessions.py:64"
+     ],
+     "c1": [
+      "requests/sessions.py:59",
+      "requests/sessions.py:60"
+     ],
+     "c2": [
+      "requests/sessions.py:60",
+      "requests/sessions.py:61"
+     ],
+     "w0": [
+      "requests/sessions.py:59",
+      "requests/sessions.py:60"
+     ]
+    }
+   }
+  ],
+  "django__django-14534": [
+   {
+    "set": "diff",
+    "probe": "probe_17_id_for_label_with_complex_name",
+    "out": "RET \"dashed-id-42\"",
+    "reached": {
+     "c0": [
+      "django/forms/boundfield.py:280"
+     ],
+     "c1": [
+      "django/forms/boundfield.py:280"
+     ],
+     "c2": [
+      "django/forms/boundfield.py:280"
+     ],
+     "w0": [
+      "django/forms/boundfield.py:280"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_07_id_from_attrs_empty_string",
+    "out": "RET \"\"",
+    "reached": {
+     "c0": [
+      "django/forms/boundfield.py:280"
+     ],
+     "c1": [
+      "django/forms/boundfield.py:280"
+     ],
+     "c2": [
+      "django/forms/boundfield.py:280"
+     ],
+     "w0": [
+      "django/forms/boundfield.py:280"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_09_id_fallback_with_missing_attrs_key",
+    "out": "EXC KeyError: 'attrs'",
+    "reached": {
+     "c0": [
+      "django/forms/boundfield.py:280"
+     ],
+     "c1": [
+      "django/forms/boundfield.py:280"
+     ],
+     "c2": [
+      "django/forms/boundfield.py:280"
+     ],
+     "w0": [
+      "django/forms/boundfield.py:280"
+     ]
+    }
+   }
+  ],
+  "sympy__sympy-23950": [
+   {
+    "set": "generic",
+    "probe": "probe_20_contains_as_relational_call",
+    "out": "RET \"And\"",
+    "reached": {
+     "c0": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:59"
+     ],
+     "c1": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:62"
+     ],
+     "w0": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:48"
+     ],
+     "w1": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:48"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_09_piecewise_integration",
+    "out": "RET {\"is_set\": true, \"set_type\": \"Reals\", \"success\": true}",
+    "reached": {
+     "c0": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:59"
+     ],
+     "c1": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:62"
+     ],
+     "w0": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:48"
+     ],
+     "w1": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:48"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_11_nested_contains",
+    "out": "RET {\"is_set\": true, \"type\": \"Interval\", \"works\": true}",
+    "reached": {
+     "c0": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:59"
+     ],
+     "c1": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:62"
+     ],
+     "w0": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:48"
+     ],
+     "w1": [
+      "sympy/sets/contains.py:47",
+      "sympy/sets/contains.py:48"
+     ]
+    }
+   }
+  ],
+  "sympy__sympy-14248": [
+   {
+    "set": "generic",
+    "probe": "probe_11_latex_matrix_subtraction",
+    "out": "RET \"-B + A\"",
+    "reached": {
+     "c0": [
+      "sympy/core/function.py:93",
+      "sympy/printing/latex.py:1480",
+      "sympy/printing/latex.py:1481",
+      "sympy/printing/latex.py:1482",
+      "sympy/printing/latex.py:1483",
+      "sympy/printing/latex.py:1484",
+      "sympy/printing/latex.py:1485",
+      "sympy/printing/latex.py:1486",
+      "sympy/printing/latex.py:1499",
+      "sympy/printing/latex.py:1500",
+      "sympy/printing/latex.py:1501",
+      "sympy/printing/latex.py:1503",
+      "sympy/printing/latex.py:1510",
+      "sympy/printing/latex.py:1512",
+      "sympy/printing/latex.py:1513",
+      "sympy/printing/latex.py:1514",
+      "sympy/printing/latex.py:1515"
+     ],
+     "c1": [
+      "sympy/printing/latex.py:1479",
+      "sympy/printing/latex.py:1480",
+      "sympy/printing/latex.py:1481",
+      "sympy/printing/latex.py:1482",
+      "sympy/printing/latex.py:1483",
+      "sympy/printing/latex.py:1484",
+      "sympy/printing/latex.py:1485",
+      "sympy/printing/latex.py:1487",
+      "sympy/printing/latex.py:1488",
+      "sympy/printing/latex.py:1489",
+      "sympy/printing/latex.py:1490",
+      "sympy/printing/latex.py:1492",
+      "sympy/printing/latex.py:1494",
+      "sympy/printing/latex.py:1495",
+      "sympy/printing/latex.py:1496",
+      "sympy/printing/latex.py:1499",
+      "sympy/printing/latex.py:1500",
+      "sympy/printing/latex.py:1504",
+      "sympy/printing/latex.py:1505",
+      "sympy/printing/latex.py:1506",
+      "sympy/printing/latex.py:1514",
+      "sympy/printing/latex.py:1516"
+     ],
+     "w0": [
+      "sympy/printing/latex.py:1479",
+      "sympy/printing/latex.py:1480",
+      "sympy/printing/latex.py:1481",
+      "sympy/printing/latex.py:1483",
+      "sympy/printing/latex.py:1484",
+      "sympy/printing/latex.py:1485",
+      "sympy/printing/latex.py:1486",
+      "sympy/printing/latex.py:1487",
+      "sympy/printing/latex.py:1488",
+      "sympy/printing/latex.py:1489",
+      "sympy/printing/latex.py:1490",
+      "sympy/printing/latex.py:1504",
+      "sympy/printing/latex.py:1516",
+      "sympy/printing/latex.py:1517",
+      "sympy/printing/latex.py:1519",
+      "sympy/printing/latex.py:1521",
+      "sympy/printing/latex.py:1522",
+      "sympy/printing/latex.py:1523",
+      "sympy/printing/latex.py:1525"
+     ],
+     "w1": [
+      "sympy/printing/latex.py:1480",
+      "sympy/printing/latex.py:1481",
+      "sympy/printing/latex.py:1482",
+      "sympy/printing/latex.py:1483",
+      "sympy/printing/latex.py:1484",
+      "sympy/printing/latex.py:1485",
+      "sympy/printing/latex.py:1486",
+      "sympy/printing/latex.py:1488",
+      "sympy/printing/latex.py:1489",
+      "sympy/printing/latex.py:1490",
+      "sympy/printing/latex.py:1491",
+      "sympy/printing/latex.py:1493",
+      "sympy/printing/latex.py:1501",
+      "sympy/printing/latex.py:1503",
+      "sympy/printing/latex.py:1505",
+      "sympy/printing/latex.py:1506"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_02_str_matrix_complex_subtraction",
+    "out": "RET \"-B - A*B + A\"",
+    "reached": {
+     "c0": [
+      "sympy/printing/str.py:306",
+      "sympy/printing/str.py:307",
+      "sympy/printing/str.py:309",
+      "sympy/printing/str.py:310",
+      "sympy/printing/str.py:311",
+      "sympy/printing/str.py:312",
+      "sympy/printing/str.py:313",
+      "sympy/printing/str.py:314",
+      "sympy/printing/str.py:316",
+      "sympy/printing/str.py:317",
+      "sympy/printing/str.py:321",
+      "sympy/printing/str.py:322",
+      "sympy/printing/str.py:328",
+      "sympy/printing/str.py:329",
+      "sympy/printing/str.py:330",
+      "sympy/printing/str.py:331",
+      "sympy/printing/str.py:332",
+      "sympy/printing/str.py:333",
+      "sympy/printing/str.py:334",
+      "sympy/printing/str.py:335",
+      "sympy/printing/str.py:336",
+      "sympy/printing/str.py:338",
+      "sympy/printing/str.py:339",
+      "sympy/printing/str.py:342",
+      "sympy/printing/str.py:343",
+      "sympy/printing/str.py:344",
+      "sympy/printing/str.py:346"
+     ],
+     "c1": [
+      "sympy/printing/str.py:306",
+      "sympy/printing/str.py:307",
+      "sympy/printing/str.py:308",
+      "sympy/printing/str.py:310",
+      "sympy/printing/str.py:311",
+      "sympy/printing/str.py:313",
+      "sympy/printing/str.py:314",
+      "sympy/printing/str.py:315",
+      "sympy/printing/str.py:317",
+      "sympy/printing/str.py:318",
+      "sympy/printing/str.py:331",
+      "sympy/printing/str.py:332",
+      "sympy/printing/str.py:338",
+      "sympy/printing/str.py:339",
+      "sympy/printing/str.py:340",
+      "sympy/printing/str.py:341",
+      "sympy/printing/str.py:342",
+      "sympy/printing/str.py:343",
+      "sympy/printing/str.py:344",
+      "sympy/printing/str.py:346",
+      "sympy/printing/str.py:347",
+      "sympy/printing/str.py:348",
+      "sympy/printing/str.py:349",
+      "sympy/printing/str.py:351"
+     ],
+     "w0": [
+      "sympy/printing/str.py:314",
+      "sympy/printing/str.py:315",
+      "sympy/printing/str.py:316",
+      "sympy/printing/str.py:318",
+      "sympy/printing/str.py:319",
+      "sympy/printing/str.py:320",
+      "sympy/printing/str.py:321",
+      "sympy/printing/str.py:322",
+      "sympy/printing/str.py:323",
+      "sympy/printing/str.py:324",
+      "sympy/printing/str.py:325",
+      "sympy/printing/str.py:332",
+      "sympy/printing/str.py:336",
+      "sympy/printing/str.py:337",
+      "sympy/printing/str.py:339",
+      "sympy/printing/str.py:342",
+      "sympy/printing/str.py:343",
+      "sympy/printing/str.py:345",
+      "sympy/printing/str.py:346",
+      "sympy/printing/str.py:348"
+     ],
+     "w1": [
+      "sympy/printing/str.py:306",
+      "sympy/printing/str.py:307",
+      "sympy/printing/str.py:309",
+      "sympy/printing/str.py:310",
+      "sympy/printing/str.py:311",
+      "sympy/printing/str.py:312",
+      "sympy/printing/str.py:313",
+      "sympy/printing/str.py:314",
+      "sympy/printing/str.py:320",
+      "sympy/printing/str.py:321",
+      "sympy/printing/str.py:325",
+      "sympy/printing/str.py:326",
+      "sympy/printing/str.py:332",
+      "sympy/printing/str.py:333",
+      "sympy/printing/str.py:334",
+      "sympy/printing/str.py:335",
+      "sympy/printing/str.py:336",
+      "sympy/printing/str.py:337",
+      "sympy/printing/str.py:338",
+      "sympy/printing/str.py:339",
+      "sympy/printing/str.py:340",
+      "sympy/printing/str.py:342",
+      "sympy/printing/str.py:343",
+      "sympy/printing/str.py:346",
+      "sympy/printing/str.py:347",
+      "sympy/printing/str.py:348",
+      "sympy/printing/str.py:350"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_13_latex_matrix_single_term",
+    "out": "RET \"A\"",
+    "reached": {
+     "c0": [
+      "sympy/printing/latex.py:1480",
+      "sympy/printing/latex.py:1481",
+      "sympy/printing/latex.py:1482",
+      "sympy/printing/latex.py:1483",
+      "sympy/printing/latex.py:1484",
+      "sympy/printing/latex.py:1485",
+      "sympy/printing/latex.py:1500",
+      "sympy/printing/latex.py:1501",
+      "sympy/printing/latex.py:1503"
+     ],
+     "c1": [
+      "sympy/printing/latex.py:1479",
+      "sympy/printing/latex.py:1480",
+      "sympy/printing/latex.py:1481",
+      "sympy/printing/latex.py:1482",
+      "sympy/printing/latex.py:1483",
+      "sympy/printing/latex.py:1487",
+      "sympy/printing/latex.py:1488",
+      "sympy/printing/latex.py:1489",
+      "sympy/printing/latex.py:1490",
+      "sympy/printing/latex.py:1491",
+      "sympy/printing/latex.py:1492"
+     ],
+     "w0": [
+      "sympy/printing/latex.py:1479",
+      "sympy/printing/latex.py:1480",
+      "sympy/printing/latex.py:1481",
+      "sympy/printing/latex.py:1483",
+      "sympy/printing/latex.py:1484",
+      "sympy/printing/latex.py:1485",
+      "sympy/printing/latex.py:1504",
+      "sympy/printing/latex.py:1516",
+      "sympy/printing/latex.py:1519",
+      "sympy/printing/latex.py:1521",
+      "sympy/printing/latex.py:1522",
+      "sympy/printing/latex.py:1523",
+      "sympy/printing/latex.py:1525"
+     ],
+     "w1": [
+      "sympy/printing/latex.py:1480",
+      "sympy/printing/latex.py:1481",
+      "sympy/printing/latex.py:1482",
+      "sympy/printing/latex.py:1483",
+      "sympy/printing/latex.py:1484",
+      "sympy/printing/latex.py:1488",
+      "sympy/printing/latex.py:1489",
+      "sympy/printing/latex.py:1490",
+      "sympy/printing/latex.py:1491",
+      "sympy/printing/latex.py:1492",
+      "sympy/printing/latex.py:1493"
+     ]
+    }
+   }
+  ],
+  "astropy__astropy-8872": [
+   {
+    "set": "generic",
+    "probe": "probe_13_float16_negative_value",
+    "out": "RET \"float16\"",
+    "reached": {
+     "c0": [
+      "astropy/units/quantity.py:379"
+     ],
+     "w0": [
+      "astropy/units/quantity.py:380"
+     ],
+     "w1": [
+      "astropy/units/quantity.py:380"
+     ],
+     "w2": [
+      "astropy/units/quantity.py:380"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_06_float__dtype",
+    "out": "RET \"float64\"",
+    "reached": {
+     "c0": [
+      "astropy/units/quantity.py:379"
+     ],
+     "w0": [
+      "astropy/units/quantity.py:380"
+     ],
+     "w1": [
+      "astropy/units/quantity.py:380"
+     ],
+     "w2": [
+      "astropy/units/quantity.py:380"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_12_float16_scalar_from_array",
+    "out": "RET \"Float16DType:dtype('float16')\"",
+    "reached": {
+     "c0": [
+      "astropy/units/quantity.py:379"
+     ],
+     "w0": [
+      "astropy/units/quantity.py:380"
+     ],
+     "w1": [
+      "astropy/units/quantity.py:380"
+     ],
+     "w2": [
+      "astropy/units/quantity.py:380"
+     ]
+    }
+   }
+  ],
+  "django__django-13023": [
+   {
+    "set": "generic",
+    "probe": "probe_03_string_valid_input",
+    "out": "RET \"123.45\"",
+    "reached": {
+     "c0": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "c1": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "c2": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "w0": [
+      "django/db/models/fields/__init__.py:1503"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_04_int_valid_input",
+    "out": "RET \"123\"",
+    "reached": {
+     "c0": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "c1": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "c2": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "w0": [
+      "django/db/models/fields/__init__.py:1503"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_03_valid_decimal_string",
+    "out": "RET {\"type\": \"Decimal\", \"value\": \"1.23\"}",
+    "reached": {
+     "c0": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "c1": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "c2": [
+      "django/db/models/fields/__init__.py:1503"
+     ],
+     "w0": [
+      "django/db/models/fields/__init__.py:1503"
+     ]
+    }
+   }
+  ],
+  "sphinx-doc__sphinx-9258": [
+   {
+    "set": "generic",
+    "probe": "probe_01_union_two_builtin_types",
+    "out": "RET \"<pending_xref py:class=\\\"True\\\" py:module=\\\"True\\\" refdomain=\\\"py\\\" reftarget=\\\"bytes | str\\\" reftype=\\\"class\\\">bytes | str</pending_xref>\"",
+    "reached": {
+     "c0": [
+      "sphinx/domains/python.py:306"
+     ],
+     "c1": [
+      "sphinx/domains/python.py:306"
+     ],
+     "c2": [
+      "sphinx/domains/python.py:306"
+     ],
+     "w0": [
+      "sphinx/util/docfields.py:77"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_01_union_type_basic",
+    "out": "RET {\"children_text\": [\"bytes | str\", \"bytes | str\"], \"has_pipe\": true}",
+    "reached": {
+     "c0": [
+      "sphinx/domains/python.py:306"
+     ],
+     "c1": [
+      "sphinx/domains/python.py:306"
+     ],
+     "c2": [
+      "sphinx/domains/python.py:306"
+     ],
+     "w0": [
+      "sphinx/util/docfields.py:77"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_08_union_in_docstring_field",
+    "out": "RET {\"error\": \"'MockEnv' object has no attribute 'get_domain'\", \"type\": \"AttributeError\"}",
+    "reached": {
+     "c0": [
+      "sphinx/domains/python.py:307"
+     ],
+     "c1": [
+      "sphinx/domains/python.py:307"
+     ],
+     "c2": [
+      "sphinx/domains/python.py:307"
+     ]
+    }
+   }
+  ],
+  "sympy__sympy-13031": [
+   {
+    "set": "diff",
+    "probe": "probe_13_row_join_sparse_vs_dense",
+    "out": "RET [3, 1]",
+    "reached": {
+     "c0": [
+      "sympy/matrices/sparse.py:1197",
+      "sympy/matrices/sparse.py:1198"
+     ],
+     "c1": [
+      "sympy/matrices/sparse.py:1197",
+      "sympy/matrices/sparse.py:1198"
+     ],
+     "c2": [
+      "sympy/matrices/sparse.py:1197",
+      "sympy/matrices/sparse.py:1198"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_14_col_join_sparse_vs_dense",
+    "out": "RET [1, 3]",
+    "reached": {
+     "c0": [
+      "sympy/matrices/sparse.py:989",
+      "sympy/matrices/sparse.py:990"
+     ],
+     "c1": [
+      "sympy/matrices/sparse.py:989",
+      "sympy/matrices/sparse.py:990"
+     ],
+     "c2": [
+      "sympy/matrices/sparse.py:989",
+      "sympy/matrices/sparse.py:990"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_09_hstack_single_matrix",
+    "out": "RET [2, 2]",
+    "reached": {
+     "w0": [
+      "sympy/matrices/common.py:380",
+      "sympy/matrices/common.py:381",
+      "sympy/matrices/common.py:383"
+     ]
+    }
+   }
+  ],
+  "astropy__astropy-14539": [
+   {
+    "set": "diff",
+    "probe": "probe_14_two_different_vla_files_report",
+    "out": "RET true",
+    "reached": {
+     "c0": [
+      "astropy/io/fits/diff.py:1452"
+     ],
+     "c1": [
+      "astropy/io/fits/diff.py:1452",
+      "astropy/io/fits/diff.py:1456",
+      "astropy/io/fits/diff.py:1457"
+     ],
+     "c2": [
+      "astropy/io/fits/diff.py:1452"
+     ],
+     "w0": [
+      "astropy/io/fits/diff.py:1452"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_13_vla_with_null_values",
+    "out": "RET false",
+    "reached": {
+     "c0": [
+      "astropy/io/fits/diff.py:1452"
+     ],
+     "c1": [
+      "astropy/io/fits/diff.py:1452",
+      "astropy/io/fits/diff.py:1456",
+      "astropy/io/fits/diff.py:1457"
+     ],
+     "c2": [
+      "astropy/io/fits/diff.py:1452"
+     ],
+     "w0": [
+      "astropy/io/fits/diff.py:1452"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_05_mixed_vla_nonvla_self_compare",
+    "out": "RET true",
+    "reached": {
+     "c0": [
+      "astropy/io/fits/diff.py:1451",
+      "astropy/io/fits/diff.py:1452"
+     ],
+     "c1": [
+      "astropy/io/fits/diff.py:1451",
+      "astropy/io/fits/diff.py:1452",
+      "astropy/io/fits/diff.py:1456",
+      "astropy/io/fits/diff.py:1457"
+     ],
+     "c2": [
+      "astropy/io/fits/diff.py:1451",
+      "astropy/io/fits/diff.py:1452"
+     ],
+     "w0": [
+      "astropy/io/fits/diff.py:1451",
+      "astropy/io/fits/diff.py:1452"
+     ]
+    }
+   }
+  ],
+  "pylint-dev__pylint-7080": [
+   {
+    "set": "diff",
+    "probe": "probe_08_ignore_paths_absolute_vs_relative",
+    "out": "RET {\"absolute\": false, \"relative\": true}",
+    "reached": {
+     "c0": [
+      "pylint/lint/expand_modules.py:58",
+      "pylint/lint/expand_modules.py:61",
+      "pylint/lint/expand_modules.py:62"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_05_ignore_paths_complex_pattern",
+    "out": "RET {\"other/gen/about.py\": false, \"src/gen/about.py\": true, \"src/gen/design.py\": true, \"src/gen/subdir/file.py\": true, \"src/generator/about.py\": false}",
+    "reached": {
+     "c0": [
+      "pylint/lint/expand_modules.py:58",
+      "pylint/lint/expand_modules.py:61",
+      "pylint/lint/expand_modules.py:62"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_09_ignore_paths_multiple_patterns",
+    "out": "RET {\"build/output.py\": true, \"docs/readme.md\": false, \"src/gen/about.py\": true, \"src/regular.py\": false, \"tests/test_file.py\": true}",
+    "reached": {
+     "c0": [
+      "pylint/lint/expand_modules.py:58",
+      "pylint/lint/expand_modules.py:61",
+      "pylint/lint/expand_modules.py:62"
+     ]
+    }
+   }
+  ],
+  "astropy__astropy-14182": [
+   {
+    "set": "diff",
+    "probe": "probe_08_write_with_header_rows_unit_only",
+    "out": "RET \"===== ===\\n   nm  ct\\n===== ===\\n350.0 0.7\\n950.0 1.2\\n===== ===\"",
+    "reached": {
+     "c0": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:65",
+      "astropy/io/ascii/rst.py:68",
+      "astropy/io/ascii/rst.py:72",
+      "astropy/io/ascii/rst.py:73",
+      "astropy/io/ascii/rst.py:74",
+      "astropy/io/ascii/rst.py:75",
+      "astropy/io/ascii/rst.py:76"
+     ],
+     "w0": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:64",
+      "astropy/io/ascii/rst.py:68",
+      "astropy/io/ascii/rst.py:69"
+     ],
+     "w1": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:64",
+      "astropy/io/ascii/rst.py:65",
+      "astropy/io/ascii/rst.py:66"
+     ],
+     "w2": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:64",
+      "astropy/io/ascii/rst.py:66",
+      "astropy/io/ascii/rst.py:68",
+      "astropy/io/ascii/rst.py:69"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_02_rst_init_passes_header_rows_to_parent",
+    "out": "RET false",
+    "reached": {
+     "c0": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:65"
+     ],
+     "w0": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61"
+     ],
+     "w1": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61"
+     ],
+     "w2": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_09_write_with_empty_header_rows",
+    "out": "RET \"===== ===\\n===== ===\\n350.0 0.7\\n950.0 1.2\\n===== ===\"",
+    "reached": {
+     "c0": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:65",
+      "astropy/io/ascii/rst.py:68",
+      "astropy/io/ascii/rst.py:72",
+      "astropy/io/ascii/rst.py:73",
+      "astropy/io/ascii/rst.py:74",
+      "astropy/io/ascii/rst.py:75",
+      "astropy/io/ascii/rst.py:76"
+     ],
+     "w0": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:64",
+      "astropy/io/ascii/rst.py:68",
+      "astropy/io/ascii/rst.py:69"
+     ],
+     "w1": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:64",
+      "astropy/io/ascii/rst.py:65",
+      "astropy/io/ascii/rst.py:66"
+     ],
+     "w2": [
+      "astropy/io/ascii/rst.py:60",
+      "astropy/io/ascii/rst.py:61",
+      "astropy/io/ascii/rst.py:64",
+      "astropy/io/ascii/rst.py:66",
+      "astropy/io/ascii/rst.py:68",
+      "astropy/io/ascii/rst.py:69"
+     ]
+    }
+   }
+  ],
+  "django__django-12663": [
+   {
+    "set": "generic",
+    "probe": "probe_09_integerfield_get_prep_value_regular_string",
+    "out": "RET 1000",
+    "reached": {
+     "c0": [
+      "django/db/models/fields/__init__.py:807",
+      "django/db/models/fields/__init__.py:813"
+     ],
+     "c1": [
+      "django/db/models/fields/__init__.py:807",
+      "django/db/models/fields/__init__.py:1772",
+      "django/db/models/fields/__init__.py:1778"
+     ],
+     "c2": [
+      "django/db/models/fields/__init__.py:807"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_08_integerfield_get_prep_value_regular_int",
+    "out": "RET 999",
+    "reached": {
+     "c0": [
+      "django/db/models/fields/__init__.py:807",
+      "django/db/models/fields/__init__.py:813"
+     ],
+     "c1": [
+      "django/db/models/fields/__init__.py:807",
+      "django/db/models/fields/__init__.py:1772",
+      "django/db/models/fields/__init__.py:1778"
+     ],
+     "c2": [
+      "django/db/models/fields/__init__.py:807"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_06_integerfield_get_prep_value_regular_int",
+    "out": "RET 42",
+    "reached": {
+     "c0": [
+      "django/db/models/fields/__init__.py:807",
+      "django/db/models/fields/__init__.py:813"
+     ],
+     "c1": [
+      "django/db/models/fields/__init__.py:807",
+      "django/db/models/fields/__init__.py:1772",
+      "django/db/models/fields/__init__.py:1778"
+     ],
+     "c2": [
+      "django/db/models/fields/__init__.py:807"
+     ]
+    }
+   }
+  ],
+  "django__django-14053": [
+   {
+    "set": "generic",
+    "probe": "probe_06_dry_run_false_yields",
+    "out": "RET {\"non_dry_run_yields\": false, \"non_dry_run_yields_count\": 0}",
+    "reached": {
+     "c0": [
+      "django/contrib/staticfiles/storage.py:232",
+      "django/contrib/staticfiles/storage.py:236"
+     ],
+     "c1": [
+      "django/contrib/staticfiles/storage.py:231",
+      "django/contrib/staticfiles/storage.py:235"
+     ],
+     "w0": [
+      "django/contrib/staticfiles/storage.py:232"
+     ],
+     "w1": [
+      "django/contrib/staticfiles/storage.py:232",
+      "django/contrib/staticfiles/storage.py:236"
+     ]
+    }
+   }
+  ],
+  "pylint-dev__pylint-8898": [
+   {
+    "set": "diff",
+    "probe": "probe_13_single_pattern_no_comma",
+    "out": "RET 1",
+    "reached": {
+     "c0": [
+      "pylint/config/argument.py:106",
+      "pylint/config/argument.py:114",
+      "pylint/config/argument.py:115",
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:117",
+      "pylint/config/argument.py:118",
+      "pylint/config/argument.py:119",
+      "pylint/config/argument.py:121",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:125",
+      "pylint/config/argument.py:136",
+      "pylint/config/argument.py:137",
+      "pylint/config/argument.py:138",
+      "pylint/config/argument.py:139",
+      "pylint/config/argument.py:140",
+      "pylint/config/argument.py:141",
+      "pylint/config/argument.py:143",
+      "pylint/config/argument.py:144",
+      "pylint/config/argument.py:145",
+      "pylint/config/argument.py:146",
+      "pylint/config/argument.py:147",
+      "pylint/config/argument.py:149",
+      "pylint/config/argument.py:155",
+      "pylint/config/argument.py:161",
+      "pylint/config/argument.py:170",
+      "pylint/config/argument.py:171",
+      "pylint/config/argument.py:174",
+      "pylint/config/argument.py:175",
+      "pylint/config/argument.py:176",
+      "pylint/config/argument.py:178",
+      "pylint/config/argument.py:191",
+      "pylint/config/argument.py:192"
+     ],
+     "w0": [
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:121",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:123"
+     ],
+     "w1": [
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:124",
+      "pylint/config/argument.py:125",
+      "pylint/config/argument.py:126",
+      "pylint/config/argument.py:127",
+      "pylint/config/argument.py:128",
+      "pylint/config/argument.py:129"
+     ],
+     "w2": [
+      "pylint/utils/utils.py:241",
+      "pylint/utils/utils.py:242",
+      "pylint/utils/utils.py:243",
+      "pylint/utils/utils.py:244",
+      "pylint/utils/utils.py:245",
+      "pylint/utils/utils.py:246",
+      "pylint/utils/utils.py:247",
+      "pylint/utils/utils.py:248"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_15_leading_comma",
+    "out": "RET 2",
+    "reached": {
+     "c0": [
+      "pylint/config/argument.py:106",
+      "pylint/config/argument.py:114",
+      "pylint/config/argument.py:115",
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:117",
+      "pylint/config/argument.py:118",
+      "pylint/config/argument.py:119",
+      "pylint/config/argument.py:121",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:125",
+      "pylint/config/argument.py:136",
+      "pylint/config/argument.py:143",
+      "pylint/config/argument.py:149",
+      "pylint/config/argument.py:155",
+      "pylint/config/argument.py:161",
+      "pylint/config/argument.py:163",
+      "pylint/config/argument.py:164",
+      "pylint/config/argument.py:165",
+      "pylint/config/argument.py:166",
+      "pylint/config/argument.py:167",
+      "pylint/config/argument.py:168",
+      "pylint/config/argument.py:170",
+      "pylint/config/argument.py:171",
+      "pylint/config/argument.py:174",
+      "pylint/config/argument.py:175",
+      "pylint/config/argument.py:176",
+      "pylint/config/argument.py:178",
+      "pylint/config/argument.py:191",
+      "pylint/config/argument.py:192"
+     ],
+     "w0": [
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:121",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:123"
+     ],
+     "w1": [
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:124",
+      "pylint/config/argument.py:125",
+      "pylint/config/argument.py:126",
+      "pylint/config/argument.py:127",
+      "pylint/config/argument.py:128",
+      "pylint/config/argument.py:129"
+     ],
+     "w2": [
+      "pylint/utils/utils.py:241",
+      "pylint/utils/utils.py:242",
+      "pylint/utils/utils.py:243",
+      "pylint/utils/utils.py:244",
+      "pylint/utils/utils.py:245",
+      "pylint/utils/utils.py:246",
+      "pylint/utils/utils.py:247",
+      "pylint/utils/utils.py:248"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_10_backslash_comma",
+    "out": "RET {\"count\": 1, \"patterns\": [\"\\\\\\\\\"], \"success\": true}",
+    "reached": {
+     "c0": [
+      "pylint/config/argument.py:106",
+      "pylint/config/argument.py:114",
+      "pylint/config/argument.py:115",
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:117",
+      "pylint/config/argument.py:118",
+      "pylint/config/argument.py:119",
+      "pylint/config/argument.py:121",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:125",
+      "pylint/config/argument.py:126",
+      "pylint/config/argument.py:127",
+      "pylint/config/argument.py:129",
+      "pylint/config/argument.py:131",
+      "pylint/config/argument.py:133",
+      "pylint/config/argument.py:134",
+      "pylint/config/argument.py:136",
+      "pylint/config/argument.py:143",
+      "pylint/config/argument.py:149",
+      "pylint/config/argument.py:155",
+      "pylint/config/argument.py:161",
+      "pylint/config/argument.py:163",
+      "pylint/config/argument.py:164",
+      "pylint/config/argument.py:165",
+      "pylint/config/argument.py:166",
+      "pylint/config/argument.py:167",
+      "pylint/config/argument.py:168",
+      "pylint/config/argument.py:174",
+      "pylint/config/argument.py:175",
+      "pylint/config/argument.py:178",
+      "pylint/config/argument.py:191",
+      "pylint/config/argument.py:192"
+     ],
+     "w0": [
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:121",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:123"
+     ],
+     "w1": [
+      "pylint/config/argument.py:116",
+      "pylint/config/argument.py:122",
+      "pylint/config/argument.py:124",
+      "pylint/config/argument.py:125",
+      "pylint/config/argument.py:126",
+      "pylint/config/argument.py:127",
+      "pylint/config/argument.py:128",
+      "pylint/config/argument.py:129"
+     ],
+     "w2": [
+      "pylint/utils/utils.py:241",
+      "pylint/utils/utils.py:242",
+      "pylint/utils/utils.py:243",
+      "pylint/utils/utils.py:244",
+      "pylint/utils/utils.py:245",
+      "pylint/utils/utils.py:246",
+      "pylint/utils/utils.py:247",
+      "pylint/utils/utils.py:248"
+     ]
+    }
+   }
+  ],
+  "sympy__sympy-15017": [
+   {
+    "set": "diff",
+    "probe": "probe_15_immutable_rank2_len",
+    "out": "RET 4",
+    "reached": {
+     "c0": [
+      "sympy/tensor/array/dense_ndim_array.py:151",
+      "sympy/tensor/array/dense_ndim_array.py:152"
+     ],
+     "c1": [
+      "sympy/tensor/array/dense_ndim_array.py:151",
+      "sympy/tensor/array/dense_ndim_array.py:152"
+     ],
+     "c2": [
+      "sympy/tensor/array/dense_ndim_array.py:151",
+      "sympy/tensor/array/dense_ndim_array.py:152"
+     ],
+     "w0": [
+      "sympy/tensor/array/dense_ndim_array.py:151",
+      "sympy/tensor/array/dense_ndim_array.py:152"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_14_mutable_dense_rank0_len",
+    "out": "RET 1",
+    "reached": {
+     "c0": [
+      "sympy/tensor/array/dense_ndim_array.py:176",
+      "sympy/tensor/array/dense_ndim_array.py:177"
+     ],
+     "c1": [
+      "sympy/tensor/array/dense_ndim_array.py:176",
+      "sympy/tensor/array/dense_ndim_array.py:177",
+      "sympy/tensor/array/ndim_array.py:149"
+     ],
+     "c2": [
+      "sympy/tensor/array/dense_ndim_array.py:176",
+      "sympy/tensor/array/dense_ndim_array.py:177"
+     ],
+     "w0": [
+      "sympy/tensor/array/dense_ndim_array.py:176",
+      "sympy/tensor/array/dense_ndim_array.py:177"
+     ]
+    }
+   },
+   {
+    "set": "generic",
+    "probe": "probe_10_rank0_iterable_consistency",
+    "out": "RET [1, [\"Integer:99\"]]",
+    "reached": {
+     "c0": [
+      "sympy/tensor/array/dense_ndim_array.py:151",
+      "sympy/tensor/array/dense_ndim_array.py:152"
+     ],
+     "c1": [
+      "sympy/tensor/array/dense_ndim_array.py:151",
+      "sympy/tensor/array/dense_ndim_array.py:152",
+      "sympy/tensor/array/ndim_array.py:149"
+     ],
+     "c2": [
+      "sympy/tensor/array/dense_ndim_array.py:151",
+      "sympy/tensor/array/dense_ndim_array.py:152"
+     ],
+     "w0": [
+      "sympy/tensor/array/dense_ndim_array.py:151",
+      "sympy/tensor/array/dense_ndim_array.py:152"
+     ]
+    }
+   }
+  ],
+  "matplotlib__matplotlib-25775": [
+   {
+    "set": "diff",
+    "probe": "probe_07_fallback_to_rcparams_when_not_set",
+    "out": "RET true",
+    "reached": {
+     "c0": [
+      "lib/matplotlib/text.py:140",
+      "lib/matplotlib/text.py:155",
+      "lib/matplotlib/text.py:195",
+      "lib/matplotlib/text.py:196",
+      "lib/matplotlib/text.py:892",
+      "lib/matplotlib/text.py:894",
+      "lib/matplotlib/text.py:896",
+      "lib/matplotlib/text.py:904",
+      "lib/matplotlib/text.py:905",
+      "lib/matplotlib/text.py:906"
+     ],
+     "c1": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:783",
+      "lib/matplotlib/text.py:785",
+      "lib/matplotlib/text.py:975",
+      "lib/matplotlib/text.py:984",
+      "lib/matplotlib/text.py:985",
+      "lib/matplotlib/text.py:986",
+      "lib/matplotlib/text.py:987"
+     ],
+     "c2": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:1327",
+      "lib/matplotlib/text.py:1341",
+      "lib/matplotlib/text.py:1342",
+      "lib/matplotlib/text.py:1345",
+      "lib/matplotlib/text.py:1347",
+      "lib/matplotlib/text.py:1349"
+     ],
+     "w0": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:1343",
+      "lib/matplotlib/text.py:1353",
+      "lib/matplotlib/text.py:1354",
+      "lib/matplotlib/text.py:1356",
+      "lib/matplotlib/text.py:1358",
+      "lib/matplotlib/text.py:1359"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_04_agg_backend_uses_get_antialiased",
+    "out": "RET true",
+    "reached": {
+     "c0": [
+      "lib/matplotlib/text.py:140",
+      "lib/matplotlib/text.py:155",
+      "lib/matplotlib/text.py:195",
+      "lib/matplotlib/text.py:196",
+      "lib/matplotlib/text.py:892",
+      "lib/matplotlib/text.py:894",
+      "lib/matplotlib/text.py:896",
+      "lib/matplotlib/text.py:904",
+      "lib/matplotlib/text.py:905",
+      "lib/matplotlib/text.py:906"
+     ],
+     "c1": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:783",
+      "lib/matplotlib/text.py:785",
+      "lib/matplotlib/text.py:975",
+      "lib/matplotlib/text.py:984",
+      "lib/matplotlib/text.py:985",
+      "lib/matplotlib/text.py:986",
+      "lib/matplotlib/text.py:987"
+     ],
+     "c2": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:1327",
+      "lib/matplotlib/text.py:1341",
+      "lib/matplotlib/text.py:1342",
+      "lib/matplotlib/text.py:1344",
+      "lib/matplotlib/text.py:1345",
+      "lib/matplotlib/text.py:1347",
+      "lib/matplotlib/text.py:1349"
+     ],
+     "w0": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:1343",
+      "lib/matplotlib/text.py:1353",
+      "lib/matplotlib/text.py:1354",
+      "lib/matplotlib/text.py:1356",
+      "lib/matplotlib/text.py:1358",
+      "lib/matplotlib/text.py:1360"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_12_text_init_accepts_antialiased_kwarg",
+    "out": "RET true",
+    "reached": {
+     "c0": [
+      "lib/matplotlib/text.py:140",
+      "lib/matplotlib/text.py:155",
+      "lib/matplotlib/text.py:195",
+      "lib/matplotlib/text.py:892",
+      "lib/matplotlib/text.py:894",
+      "lib/matplotlib/text.py:896",
+      "lib/matplotlib/text.py:904",
+      "lib/matplotlib/text.py:905",
+      "lib/matplotlib/text.py:906"
+     ],
+     "c1": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:783",
+      "lib/matplotlib/text.py:785",
+      "lib/matplotlib/text.py:975",
+      "lib/matplotlib/text.py:984",
+      "lib/matplotlib/text.py:986",
+      "lib/matplotlib/text.py:987"
+     ],
+     "c2": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:1327",
+      "lib/matplotlib/text.py:1341",
+      "lib/matplotlib/text.py:1344",
+      "lib/matplotlib/text.py:1345",
+      "lib/matplotlib/text.py:1347",
+      "lib/matplotlib/text.py:1349"
+     ],
+     "w0": [
+      "lib/matplotlib/text.py:154",
+      "lib/matplotlib/text.py:194",
+      "lib/matplotlib/text.py:1343",
+      "lib/matplotlib/text.py:1353",
+      "lib/matplotlib/text.py:1354",
+      "lib/matplotlib/text.py:1356",
+      "lib/matplotlib/text.py:1358",
+      "lib/matplotlib/text.py:1360"
+     ]
+    }
+   }
+  ],
+  "sympy__sympy-20916": [
+   {
+    "set": "diff",
+    "probe": "probe_18_rho_subscript_3",
+    "out": "RET \"\\u03c1\\u2083\"",
+    "reached": {
+     "w2": [
+      "sympy/printing/pretty/pretty_symbology.py:542",
+      "sympy/printing/pretty/pretty_symbology.py:543",
+      "sympy/printing/pretty/pretty_symbology.py:544",
+      "sympy/printing/pretty/pretty_symbology.py:545"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_02_latin_subscript",
+    "out": "RET \"t\\u2080\"",
+    "reached": {
+     "w2": [
+      "sympy/printing/pretty/pretty_symbology.py:542",
+      "sympy/printing/pretty/pretty_symbology.py:543",
+      "sympy/printing/pretty/pretty_symbology.py:544",
+      "sympy/printing/pretty/pretty_symbology.py:545"
+     ]
+    }
+   },
+   {
+    "set": "diff",
+    "probe": "probe_15_alpha_with_digits_no_underscore",
+    "out": "RET \"\\u03b1\\u2080\"",
+    "reached": {
+     "w2": [
+      "sympy/printing/pretty/pretty_symbology.py:542",
+      "sympy/printing/pretty/pretty_symbology.py:543",
+      "sympy/printing/pretty/pretty_symbology.py:544",
+      "sympy/printing/pretty/pretty_symbology.py:545"
+     ]
+    }
+   }
+  ]
+ }
+}

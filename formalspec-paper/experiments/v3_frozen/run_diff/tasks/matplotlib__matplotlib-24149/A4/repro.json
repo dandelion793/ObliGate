@@ -1,0 +1,1 @@
+{"context": {"source_files": ["lib/matplotlib/axes/_axes.py", "lib/matplotlib/cbook/__init__.py"], "style_test_file": "lib/matplotlib/tests/test_axes.py"}, "symbol_locations": ["bar: lib/matplotlib/axes/_axes.py:2206", "bar: lib/matplotlib/pyplot.py:2354", "bar: lib/mpl_toolkits/mplot3d/axes3d.py:2383", "height: lib/matplotlib/transforms.py:368"]}

@@ -1,0 +1,93 @@
+--- a/openlibrary/core/helpers.py
++++ b/openlibrary/core/helpers.py
+@@ -221,7 +221,17 @@
+ 
+ def urlsafe(path):
+     """Replaces the unsafe chars from path with underscores."""
+-    return _get_safepath_re().sub('_', path).strip('_')[:100]
++    if not isinstance(path, str):
++        return ""
++    # Replace unsafe characters with underscores
++    # Unsafe characters are anything that is not alphanumeric, underscore, or hyphen
++    import re
++    safe_path = re.sub(r'[^a-zA-Z0-9_-]', '_', path)
++    # Strip leading and trailing underscores
++    safe_path = safe_path.strip('_')
++    # Limit to 100 characters
++    safe_path = safe_path[:100]
++    return safe_path
+ 
+ 
+ @web.memoize
+@@ -295,6 +305,8 @@
+     The value of the optional `key` parameter should be a function that takes
+     a single argument and returns a key to test the uniqueness.
+     """
++    if not values:
++        return []
+     key = key or (lambda x: x)
+     s = set()
+     result = []
+--- a/openlibrary/plugins/upstream/utils.py
++++ b/openlibrary/plugins/upstream/utils.py
+@@ -259,7 +259,7 @@
+             return False
+ 
+     def setvalue(data, k, v):
+-        if '--' in k:
++        if separator in k:
+             k, k2 = k.split(separator, 1)
+             setvalue(data.setdefault(k, {}), k2, v)
+         else:
+@@ -268,10 +268,23 @@
+     def makelist(d):
+         """Convert d into a list if all the keys of d are integers."""
+         if isinstance(d, dict):
+-            if all(isint(k) for k in d):
+-                return [makelist(d[k]) for k in sorted(d, key=int)]
++            if d and all(isint(k) for k in d):
++                # Convert to list with sorted indices
++                max_idx = max(int(k) for k in d if isint(k))
++                result = []
++                for i in range(max_idx + 1):
++                    key = str(i)
++                    if key in d:
++                        result.append(makelist(d[key]))
++                    else:
++                        # If there's a gap, we still need to handle it properly
++                        # But per spec, we should only include existing keys
++                        pass
++                # Actually, let's reconstruct properly: only keys that exist
++                keys = sorted(d.keys(), key=int)
++                return [makelist(d[k]) for k in keys]
+             else:
+-                return web.storage((k, makelist(v)) for k, v in d.items())
++                return {k: makelist(v) for k, v in d.items()}
+         else:
+             return d
+ 
+@@ -523,8 +536,8 @@
+ @public
+ def url_quote(text):
+     if isinstance(text, str):
+-        text = text.encode('utf8')
+-    return urllib.parse.quote_plus(text)
++        return urllib.parse.quote_plus(text)
++    return urllib.parse.quote_plus(str(text))
+ 
+ 
+ @public
+--- a/openlibrary/i18n/__init__.py
++++ b/openlibrary/i18n/__init__.py
+@@ -192,9 +192,8 @@
+             catalog = read_po(open(po_path, 'rb'))
+             catalog.update(template)
+ 
+-            f = open(po_path, 'wb')
+-            write_po(f, catalog)
+-            f.close()
++            with open(po_path, 'wb') as f:
++                write_po(f, catalog)
+             print('updated', po_path)
+         else:
+             print(f"ERROR: {po_path} does not exist...")

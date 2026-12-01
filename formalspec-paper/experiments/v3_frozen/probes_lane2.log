@@ -1,0 +1,47 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[task] django__django-12325 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] django__django-12325 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13121 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13121 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13401 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13401 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15280 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15280 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] matplotlib__matplotlib-24570 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] matplotlib__matplotlib-24570 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] pytest-dev__pytest-6197 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pytest-dev__pytest-6197 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] scikit-learn__scikit-learn-13124 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] scikit-learn__scikit-learn-13124 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] sphinx-doc__sphinx-9229 generic
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-9229 diff
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 16}]
+[task] sympy__sympy-13877 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-13877 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] sympy__sympy-23413 generic
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-23413 diff
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 18}]

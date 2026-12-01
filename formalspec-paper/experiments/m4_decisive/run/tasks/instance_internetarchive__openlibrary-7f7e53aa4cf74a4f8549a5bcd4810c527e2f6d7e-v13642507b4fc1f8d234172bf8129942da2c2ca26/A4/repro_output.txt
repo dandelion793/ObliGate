@@ -1,0 +1,82 @@
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.3.4, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.25.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collected 7 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFR [ 71%]
+RRFRRRFRRRF                                                              [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_obligation_o01_iso639_1_to_marc _____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:9: in test_obligation_o01_iso639_1_to_marc
+    result = format_languages(["es"])
+openlibrary/catalog/utils/__init__.py:459: in format_languages
+    if web.ctx.site.get(f"/languages/{language.lower()}") is None:
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+___________________ test_obligation_o02_full_language_names ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:17: in test_obligation_o02_full_language_names
+    result_german = format_languages(["German"])
+openlibrary/catalog/utils/__init__.py:459: in format_languages
+    if web.ctx.site.get(f"/languages/{language.lower()}") is None:
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+______________ test_obligation_o03_deduplication_preserves_order _______________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:29: in test_obligation_o03_deduplication_preserves_order
+    result = format_languages(["eng", "eng"])
+openlibrary/catalog/utils/__init__.py:459: in format_languages
+    if web.ctx.site.get(f"/languages/{language.lower()}") is None:
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+_____________________ test_obligation_o01_o02_o03_combined _____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:38: in test_obligation_o01_o02_o03_combined
+    result = format_languages(["German", "Deutsch", "de"])
+openlibrary/catalog/utils/__init__.py:459: in format_languages
+    if web.ctx.site.get(f"/languages/{language.lower()}") is None:
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+________________ test_obligation_o01_case_insensitive_iso639_1 _________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:46: in test_obligation_o01_case_insensitive_iso639_1
+    result_upper = format_languages(["ES"])
+openlibrary/catalog/utils/__init__.py:459: in format_languages
+    if web.ctx.site.get(f"/languages/{language.lower()}") is None:
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+________________ test_obligation_o02_mixed_case_language_names _________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:58: in test_obligation_o02_mixed_case_language_names
+    result_german = format_languages(["GERMAN", "german", "German"])
+openlibrary/catalog/utils/__init__.py:459: in format_languages
+    if web.ctx.site.get(f"/languages/{language.lower()}") is None:
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+___________________ test_obligation_o01_o02_unknown_language ___________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:71: in test_obligation_o01_o02_unknown_language
+    format_languages(["xyz"])
+openlibrary/catalog/utils/__init__.py:459: in format_languages
+    if web.ctx.site.get(f"/languages/{language.lower()}") is None:
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_iso639_1_to_marc
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_full_language_names
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_deduplication_preserves_order
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_o02_o03_combined
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_case_insensitive_iso639_1
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_mixed_case_language_names
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_o02_unknown_language
+=================== 7 failed, 3 warnings, 21 rerun in 0.25s ====================

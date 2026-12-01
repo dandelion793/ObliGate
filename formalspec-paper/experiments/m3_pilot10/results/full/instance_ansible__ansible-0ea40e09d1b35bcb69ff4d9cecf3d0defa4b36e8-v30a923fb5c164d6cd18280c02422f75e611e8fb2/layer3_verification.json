@@ -1,0 +1,134 @@
+[
+  {
+    "score": 0.857,
+    "checks_passed": 6,
+    "checks_total": 7,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(combine_vars)",
+        "passed": true,
+        "detail": "'combine_vars' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(Display.v)",
+        "passed": true,
+        "detail": "'Display.v' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(vars.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(display.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(vars.py)",
+        "passed": true,
+        "detail": "-0 lines from 275 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(display.py)",
+        "passed": true,
+        "detail": "-0 lines from 802 total (0%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": false,
+        "detail": "matched keywords=['instance'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(combine_vars)",
+        "passed": true,
+        "detail": "hunks [(88, 93)] overlap suspicious spans [(78, 84), (83, 89)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(Display.v)",
+        "passed": true,
+        "detail": "hunks [(426, 431)] overlap suspicious spans [(425, 431)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.996,
+    "issues": [
+      "Repair obligation 1 not clearly reflected in patch"
+    ]
+  },
+  {
+    "score": 0.857,
+    "checks_passed": 6,
+    "checks_total": 7,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(combine_vars)",
+        "passed": true,
+        "detail": "'combine_vars' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(Display.v)",
+        "passed": true,
+        "detail": "'Display.v' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(vars.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(display.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(vars.py)",
+        "passed": true,
+        "detail": "-0 lines from 275 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(display.py)",
+        "passed": true,
+        "detail": "-0 lines from 802 total (0%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": false,
+        "detail": "matched keywords=['instance'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(combine_vars)",
+        "passed": true,
+        "detail": "hunks [(88, 93)] overlap suspicious spans [(78, 84), (83, 89)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(Display.v)",
+        "passed": true,
+        "detail": "hunks [(426, 431)] overlap suspicious spans [(425, 431)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.996,
+    "issues": [
+      "Repair obligation 1 not clearly reflected in patch"
+    ]
+  }
+]

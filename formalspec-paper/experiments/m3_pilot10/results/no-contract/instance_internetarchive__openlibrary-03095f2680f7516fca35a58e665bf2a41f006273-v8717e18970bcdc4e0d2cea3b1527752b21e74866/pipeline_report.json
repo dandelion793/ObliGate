@@ -1,0 +1,90 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-03095f2680f7516fca35a58e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+  "elapsed_s": 498.9,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/mocks/mock_infobase.py",
+      "openlibrary/olbase/events.py",
+      "openlibrary/utils/__init__.py",
+      "openlibrary/plugins/ol_infobase.py",
+      "openlibrary/i18n/validators.py",
+      "scripts/solr_updater/solr_updater.py",
+      "openlibrary/core/cache.py",
+      "openlibrary/core/ia.py",
+      "openlibrary/core/helpers.py",
+      "openlibrary/core/schema.py",
+      "openlibrary/utils/compress.py",
+      "openlibrary/utils/olmemcache.py",
+      "openlibrary/utils/dateutil.py",
+      "openlibrary/catalog/marc/fast_parse.py",
+      "openlibrary/utils/olcompress.py",
+      "openlibrary/catalog/amazon/other_editions.py",
+      "openlibrary/catalog/amazon/parse.py",
+      "openlibrary/i18n/__init__.py",
+      "openlibrary/catalog/importer/db_read.py",
+      "openlibrary/catalog/marc/build_record.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "openlibrary/olbase/events.py",
+        "openlibrary/utils/__init__.py"
+      ],
+      "1": [
+        "openlibrary/olbase/events.py",
+        "openlibrary/utils/__init__.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/openlibrary/olbase/events.py b/openlibrary/olbase/events.py\n--- a/openlibrary/olbase/events.py\n+++ b/openlibrary/olbase/events.py\n@@ -122,6 +122,8 @@\n             return seed['key']\n         elif seed.startswith(\"subject:\"):\n             return \"/subjects/\" + seed[len(\"subject:\") :]\n+        elif seed.startswith(\"place:\") or seed.startswith(\"person:\") or seed.startswith(\"time:\") or seed.startswith(\"organization:\"):\n+            return \"/subjects/\" + seed\n         else:\n             return \"/subjects/\" + seed\n \n\ndiff --git a/openlibrary/utils/__init__.py b/openlibrary/utils/__init__.py\n--- a/openlibrary/utils/__init__.py\n+++ b/openlibrary/utils/__init__.py\n@@ -181,4 +181,8 @@\n \n def get_software_version():  # -> str:\n     cmd = \"git rev-parse --short HEAD --\".split()\n-    return str(Popen(cmd, stdout=PIPE, stderr=STDOUT).stdout.read().decode().strip())\n+    try:\n+        result = Popen(cmd, stdout=PIPE, stderr=STDOUT).stdout.read().decode().strip()\n+        return str(result)\n+    except Exception:\n+        return \"unknown\"\n",
+    "combined_score": 0.887,
+    "ftp_score": 0.875,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 7,
+    "fail_to_pass_total": 8,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 21724,
+    "completion_tokens": 18346,
+    "total_tokens": 40070
+  },
+  "elapsed_seconds": 498.9
+}

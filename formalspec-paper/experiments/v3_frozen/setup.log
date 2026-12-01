@@ -1,0 +1,39 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[ctx] django__django-11138 ['django/db/backends/mysql/operations.py', 'django/db/backends/mysql/base.py', 'django/db/backends/mysql/compiler.py', 'django/db/backends/mysql/features.py']
+[ctx] django__django-11728 ['django/urls/resolvers.py', 'django/urls/utils.py', 'django/urls/converters.py', 'django/urls/__init__.py']
+[ctx] django__django-12325 ['django/db/models/fields/related.py', 'django/db/models/base.py', 'django/db/models/options.py', 'django/core/exceptions.py']
+[ctx] django__django-12741 ['django/db/backends/base/operations.py', 'django/db/backends/postgresql/operations.py', 'django/db/backends/sqlite3/operations.py', 'django/core/management/commands/flush.py']
+[ctx] django__django-12965 ['django/db/backends/mysql/compiler.py', 'django/db/backends/mysql/features.py', 'django/db/backends/mysql/operations.py', 'django/db/backends/mysql/base.py']
+[ctx] django__django-13121 ['django/db/backends/mysql/operations.py', 'django/db/backends/sqlite3/operations.py', 'django/db/models/expressions.py', 'django/db/backends/base/operations.py']
+[ctx] django__django-13158 ['tests/model_fields/test_manytomanyfield.py', 'tests/modeladmin/tests.py', 'tests/queryset_pickle/tests.py', 'tests/expressions/test_queryset_values.py']
+[ctx] django__django-13346 ['django/db/backends/mysql/operations.py', 'django/db/backends/oracle/operations.py', 'django/db/backends/sqlite3/operations.py', 'django/db/models/fields/json.py']
+[ctx] django__django-13401 ['django/db/models/fields/__init__.py', 'django/db/models/options.py', 'django/db/models/base.py']
+[ctx] django__django-13551 ['django/contrib/auth/tokens.py', 'django/contrib/auth/models.py', 'django/contrib/auth/views.py', 'django/contrib/auth/tests.py']
+[ctx] django__django-13568 ['django/contrib/auth/checks.py', 'django/contrib/auth/models.py', 'django/db/models/options.py', 'django/db/models/constraints.py']
+[ctx] django__django-15280 ['django/db/models/query.py', 'django/db/models/sql/compiler.py', 'django/db/models/fields/related_descriptors.py', 'django/db/models/prefetch.py']
+[ctx] matplotlib__matplotlib-22871 ['lib/matplotlib/dates.py']
+[ctx] matplotlib__matplotlib-24149 ['lib/matplotlib/axes/_axes.py', 'lib/matplotlib/cbook/__init__.py']
+[ctx] matplotlib__matplotlib-24570 ['lib/matplotlib/offsetbox.py', 'lib/matplotlib/offsetbox.py', 'lib/matplotlib/offsetbox.py', 'lib/matplotlib/offsetbox.py']
+[ctx] psf__requests-1766 ['requests/auth.py', 'requests/models.py', 'requests/sessions.py', 'requests/utils.py']
+[ctx] pydata__xarray-6721 ['xarray/core/dataset.py', 'xarray/core/variable.py', 'xarray/backends/zarr.py', 'xarray/core/common.py']
+[ctx] pytest-dev__pytest-6197 ['src/_pytest/config/__init__.py', 'src/_pytest/_code/__init__.py', 'src/_pytest/assertion/__init__.py', 'src/_pytest/__init__.py']
+[ctx] pytest-dev__pytest-7490 ['src/_pytest/outcomes.py', 'testing/example_scripts/fixtures/test_fixture_named_request.py']
+[ctx] scikit-learn__scikit-learn-12973 ['sklearn/linear_model/least_angle.py']
+[ctx] scikit-learn__scikit-learn-13124 ['sklearn/model_selection/_split.py']
+[ctx] scikit-learn__scikit-learn-14629 ['sklearn/multioutput.py', 'sklearn/model_selection/_validation.py', 'sklearn/discriminant_analysis.py', 'sklearn/model_selection/tests/test_validation.py']
+[ctx] scikit-learn__scikit-learn-14983 ['sklearn/model_selection/_split.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9229 ['sphinx/ext/autodoc/__init__.py', 'sphinx/domains/python.py', 'sphinx/util/docstrings.py', 'sphinx/ext/autodoc/type_aliases.py']
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[ctx] sphinx-doc__sphinx-9658 ['sphinx/ext/autodoc.py', 'sphinx/util/docutils.py', 'sphinx/ext/intersphinx.py', 'sphinx/builders/html/__init__.py']
+[ctx] sympy__sympy-13091 ['sympy/core/basic.py', 'sympy/core/expr.py', 'sympy/calculus/util.py', 'sympy/combinatorics/free_groups.py']
+[ctx] sympy__sympy-13877 ['sympy/matrices/matrices.py', 'sympy/matrices/expressions/determinant.py', 'sympy/polys/polytools.py', 'sympy/core/exprtools.py']
+[ctx] sympy__sympy-15875 ['sympy/core/exprtools.py', 'sympy/geometry/point.py', 'sympy/matrices/common.py', 'sympy/assumptions/handlers/calculus.py']
+[ctx] sympy__sympy-20801 ['sympy/core/sympify.py', 'sympy/core/numbers.py', 'sympy/logic/boolalg.py', 'sympy/core/expr.py']
+[ctx] sympy__sympy-23413 ['sympy/matrices/normalforms.py', 'sympy/matrices/common.py', 'sympy/matrices/dense.py', 'sympy/matrices/matrices.py']

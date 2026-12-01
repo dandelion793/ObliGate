@@ -1,0 +1,67 @@
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -197,18 +197,54 @@
+     '''
+     password = content
+     salt = None
+-
++    ident = None
++
++    # Handle empty content
++    if not content:
++        return '', None, None
++
++    # Look for ' salt=' marker first (left-to-right order requirement)
+     salt_slug = u' salt='
+-    try:
+-        sep = content.rindex(salt_slug)
+-    except ValueError:
+-        # No salt
+-        pass
++    salt_pos = content.find(salt_slug)
++    if salt_pos != -1:
++        salt = content[salt_pos + len(salt_slug):]
++        # Extract everything after salt= as potential salt+ident
++        after_salt = content[salt_pos + len(salt_slug):]
++
++        # Look for ' ident=' in the part after salt=
++        ident_slug = u' ident='
++        ident_pos = after_salt.find(ident_slug)
++        if ident_pos != -1:
++            # Extract salt as everything between ' salt=' and ' ident='
++            salt = after_salt[:ident_pos]
++            # Extract ident as everything after ' ident='
++            ident = after_salt[ident_pos + len(ident_slug):]
++        else:
++            # No ident= found, so entire after_salt is the salt
++            salt = after_salt
++        # Password is everything before ' salt='
++        password = content[:salt_pos]
+     else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++        # No salt= found, check for ident= in the original content
++        ident_slug = u' ident='
++        ident_pos = content.find(ident_slug)
++        if ident_pos != -1:
++            # According to spec, ident= should only appear after salt=, but handle it anyway
++            # Since no salt= found, the part before ident= is password, after is ident
++            password = content[:ident_pos]
++            ident = content[ident_pos + len(ident_slug):]
++        else:
++            # Neither salt= nor ident= found
++            password = content
++
++    # Strip whitespace from password, salt, and ident
++    password = password.strip()
++    if salt is not None:
++        salt = salt.strip()
++    if ident is not None:
++        ident = ident.strip()
++
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

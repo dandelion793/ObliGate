@@ -1,0 +1,18 @@
+{
+  "change_type": "R2",
+  "summary": "Source works are not reindexed in Solr when editions are moved, causing stale edition references; the fix must ensure reindexing includes both current and previously referenced document keys to remove stale associations.",
+  "affected_functions": [
+    "find_keys",
+    "parse_log"
+  ],
+  "affected_classes": [],
+  "new_parameters": [],
+  "semantic_keywords": [
+    "Solr",
+    "edition",
+    "work",
+    "reindex",
+    "document key",
+    "source work"
+  ]
+}

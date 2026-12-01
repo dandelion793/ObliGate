@@ -1,0 +1,38 @@
+{"instance_id": "sympy__sympy-13551", "probe": "probe_01_n_plus_halfk_doit_result", "tag": "O01", "samples": [], "checker_ok": ["RET \"Product(n + 2**(-k), (k, 0, n - 1))\"", "RET \"n**n*q_pochhammer(-1/n, 1/2, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_07_general_c_plus_d_bk_case", "tag": "O05", "samples": [], "checker_ok": ["RET \"Product(b**k*d + c, (k, 0, n - 1))\"", "RET \"c**n*q_pochhammer(-d/c, b, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_08_general_c_plus_d_b_minus_k_case", "tag": "O05", "samples": [], "checker_ok": ["RET \"Product(c + b**(-k)*d, (k, 0, n - 1))\"", "RET \"c**n*q_pochhammer(-d/c, 1/b, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_09_specific_n_plus_2_power_minus_k", "tag": "O01/O05", "samples": [], "checker_ok": ["RET \"Product(n + 2**(-k), (k, 0, n - 1))\"", "RET \"n**n*q_pochhammer(-1/n, 1/2, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_15_q_pochhammer_presence", "tag": "O01", "samples": [], "checker_ok": ["RET {\"has_q_pochhammer\": true}"]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_16_simplify_after_doit", "tag": "O01", "samples": [], "checker_ok": ["RET \"Product(n + 2**(-k), (k, 0, n - 1))\"", "RET \"n**n*q_pochhammer(-1/n, 1/2, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_18_complex_base_case", "tag": "O05", "samples": [], "checker_ok": ["RET \"Product(n + 3**(-k), (k, 0, n - 1))\"", "RET \"n**n*q_pochhammer(-1/n, 1/3, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_19_fractional_coefficient_case", "tag": "O05", "samples": [], "checker_ok": ["RET \"Product(n + 3**(-k), (k, 0, n - 1))\"", "RET \"n**n*q_pochhammer(-1/n, 1/3, n)\""]}
+{"instance_id": "sympy__sympy-15875", "probe": "probe_01_complex_add_zero_uncertain", "tag": "O01", "samples": [], "checker_ok": ["RET null", "RET true"]}
+{"instance_id": "sympy__sympy-15875", "probe": "probe_11_complex_add_zero_nested", "tag": "O04", "samples": [], "checker_ok": ["RET null", "RET true"]}
+{"instance_id": "sympy__sympy-15875", "probe": "probe_18_complex_add_uncertain_large", "tag": "O01", "samples": [], "checker_ok": ["RET null", "RET true"]}
+{"instance_id": "pylint-dev__pylint-7277", "probe": "probe_18_empty_sys_path", "tag": "Edge case", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_01_bytes_input_returns_unchanged", "tag": "O01", "samples": [], "checker_ok": ["RET \"bytes:b'hello world'\""]}
+{"instance_id": "psf__requests-2931", "probe": "probe_12_binary_payload_with_unicode_chars", "tag": "O05", "samples": [], "checker_ok": ["RET [true, \"bytes\"]"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_13_bytes_subclass_still_returns_unchanged", "tag": "O01", "samples": [], "checker_ok": ["RET [true, \"MyBytes\"]"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_15_bytes_with_null_bytes", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_16_bytes_with_control_chars", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_19_bytes_input_preserves_identity", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-14771", "probe": "probe_03_xoptions_missing_graceful", "tag": "O03", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_01_float_eq_false_symmetric", "tag": "O01", "samples": [], "checker_ok": ["RET false"]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_02_booleanfalse_eq_float_symmetric", "tag": "O02", "samples": [], "checker_ok": ["RET false"]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_10_float_zero_vs_false_ordering", "tag": "O01, O02", "samples": [], "checker_ok": ["RET [false, false]"]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_12_float_zero_vs_false_with_explicit_float", "tag": "O01, O02", "samples": [], "checker_ok": ["RET [false, false]"]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_18_float_zero_creation_method", "tag": "O01, O02", "samples": [], "checker_ok": ["RET [false, false, false, false, false, false]"]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_20_booleanfalse_eq_float_method_direct", "tag": "O02", "samples": [], "checker_ok": ["RET false"]}
+{"instance_id": "django__django-12741", "probe": "probe_01_signature_base_operations", "tag": "O01", "samples": [], "checker_ok": ["RET \"(self, sql_list)\""]}
+{"instance_id": "django__django-12741", "probe": "probe_03_signature_sqlite_operations", "tag": "O01", "samples": [], "checker_ok": ["RET \"(self, sql_list)\""]}
+{"instance_id": "django__django-12741", "probe": "probe_12_empty_sql_list_handling", "tag": "O03", "samples": [], "checker_ok": ["RET [\"sql_list\"]"]}
+{"instance_id": "django__django-12741", "probe": "probe_17_transaction_atomic_line_405", "tag": "O02", "samples": [], "checker_ok": ["RET \"line_2: with transaction.atomic(using=self.connection.alias, savepoint=self.connection.features.can_rollback_ddl):\"", "RET \"near_line_4: using = self.connection.alias\""]}
+{"instance_id": "django__django-12741", "probe": "probe_18_sql_list_parameter_name", "tag": "O01", "samples": [], "checker_ok": ["RET \"sql_list\""]}
+{"instance_id": "django__django-12741", "probe": "probe_19_using_parameter_absence", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_02_subclass_property_missing_attr", "tag": "O02", "samples": [], "checker_ok": ["RET \"'custom_coord' object has no attribute 'random_attr'\""]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_07_subclass_property_raises_correct_attr_error", "tag": "O02", "samples": [], "checker_ok": ["RET \"'custom_coord' object has no attribute 'nonexistent_attribute'\""]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_08_subclass_property_with_multiple_levels", "tag": "O02", "samples": [], "checker_ok": ["RET \"'ICRS' object has no attribute 'nonexistent_attr'\""]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_12_subclass_property_error_message_format", "tag": "O04", "samples": [], "checker_ok": ["RET {\"has_attr_name\": true, \"has_class_name\": true, \"message\": \"'custom_coord' object has no attribute 'missing_attr'\", \"pattern_match\": true}"]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_13_subclass_property_with_nested_missing", "tag": "O02", "samples": [], "checker_ok": ["RET \"'UnitSphericalRepresentation' object has no attribute 'nonexistent'\""]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_14_subclass_property_with_valid_and_invalid", "tag": "O01/O02", "samples": [], "checker_ok": ["RET {\"invalid_error\": \"'custom_coord' object has no attribute 'nonexistent_attr'\", \"valid\": 10.624999999999998}"]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_18_subclass_property_error_message_consistency", "tag": "O04", "samples": [], "checker_ok": ["RET {\"both_have_attr\": true, \"both_have_class\": true, \"direct_error\": \"'SkyCoord' object has no attribute 'nonexistent_direct'\", \"prop_error\": \"'custom_coord' object has no attribute 'nonexistent_in_prop'\"}"]}

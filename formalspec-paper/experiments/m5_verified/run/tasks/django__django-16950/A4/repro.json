@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/contrib/admin/options.py", "django/db/models/fields/__init__.py", "django/db/models/base.py", "django/contrib/admin/inlines.py"], "style_test_file": "tests/modeladmin/tests.py"}, "symbol_locations": []}

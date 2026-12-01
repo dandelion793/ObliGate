@@ -1,0 +1,1 @@
+{"context": {"source_files": ["textual/widgets/log.py", "textual/widgets/rich_log.py", "textual/messages.py", "textual/_types.py"], "style_test_file": "tests/snapshot_tests/snapshot_apps/richlog_scroll.py"}, "symbol_locations": []}

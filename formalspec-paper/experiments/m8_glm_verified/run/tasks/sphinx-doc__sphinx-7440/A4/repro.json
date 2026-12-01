@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/domains/std.py", "sphinx/domains/__init__.py"], "style_test_file": "tests/test_ext_intersphinx.py"}, "symbol_locations": ["make_glossary_term: sphinx/domains/std.py:276", "note_object: sphinx/domains/c.py:3283", "note_object: sphinx/domains/javascript.py:353", "note_object: sphinx/domains/python.py:1130"]}

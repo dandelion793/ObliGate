@@ -1,0 +1,15 @@
+{
+  "change_type": "?",
+  "semantic_intent": "",
+  "root_files": [
+    "lib/ansible/plugins/lookup/password.py",
+    "lib/ansible/utils/encrypt.py",
+    "lib/ansible/errors/__init__.py",
+    "lib/ansible/parsing/splitter.py",
+    "lib/ansible/utils/path.py"
+  ],
+  "target_edits": [],
+  "parameters": [],
+  "consistency_rules": [],
+  "n_target_edits": 0
+}

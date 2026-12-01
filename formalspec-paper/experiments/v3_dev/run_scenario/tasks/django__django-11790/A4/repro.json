@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/contrib/auth/forms.py", "django/contrib/auth/views.py", "django/forms/widgets.py", "django/forms/fields.py"], "style_test_file": "tests/auth_tests/test_forms.py"}, "symbol_locations": []}

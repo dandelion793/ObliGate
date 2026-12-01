@@ -1,0 +1,58 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/misc/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/misc/guiprocess.py"
+    ],
+    "style_test_file": "tests/unit/misc/test_guiprocess.py"
+  },
+  "symbol_locations": [
+    "GUIProcess: qutebrowser/misc/guiprocess.py:135"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `GUIProcess` should ensure that the outcome can be either successful, unsuccessful, or terminated with SIGTERM when showing a message after the process finishes."
+    },
+    {
+      "id": "O02",
+      "text": "The `GUIProcess` should display a message with the structure `\"{self.outcome} See :process {self.pid} for details.\"` when the verbose flag is enabled, explicitly including the process outcome (such as exited successfully, exited with status, crashed with signal, or terminated with SIGTERM) along with the process id."
+    },
+    {
+      "id": "O03",
+      "text": "The `GUIProcess` should set the process state to `\"terminated\"` when the process finishes with SIGTERM."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/misc/test_obligate_m4.py::test_was_sigterm_method_exists": "O01",
+    "tests/unit/misc/test_obligate_m4.py::test_was_sigterm_returns_false_for_normal_exit": "O01",
+    "tests/unit/misc/test_obligate_m4.py::test_was_sigterm_returns_false_for_crash_exit_with_non_sigterm": "O01",
+    "tests/unit/misc/test_obligate_m4.py::test_was_sigterm_returns_true_for_crash_exit_with_sigterm": "O01",
+    "tests/unit/misc/test_obligate_m4.py::test_verbose_message_structure_on_success": "O02",
+    "tests/unit/misc/test_obligate_m4.py::test_verbose_message_structure_on_failure": "O02",
+    "tests/unit/misc/test_obligate_m4.py::test_verbose_message_structure_on_sigterm": "O02",
+    "tests/unit/misc/test_obligate_m4.py::test_process_state_set_to_terminated_on_sigterm": "O03",
+    "tests/unit/misc/test_obligate_m4.py::test_no_error_message_on_sigterm_without_verbose": "O02",
+    "tests/unit/misc/test_obligate_m4.py::test_sigterm_outcome_includes_signal_name": "O02"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 0,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-e70f5b03187bdd40e8bf70f5f3ead840f52d1f42-v02ad04386d5238fe2d1a1be450df257370de4b6a/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/misc/guiprocess.py"
+  ],
+  "regression_changed_symbols": [
+    "GUIProcess"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 10397,
+    "completion_tokens": 5954,
+    "total_tokens": 16351
+  }
+}

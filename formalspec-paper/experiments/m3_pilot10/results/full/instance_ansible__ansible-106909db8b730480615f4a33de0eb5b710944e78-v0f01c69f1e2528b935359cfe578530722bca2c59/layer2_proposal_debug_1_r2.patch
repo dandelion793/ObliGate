@@ -1,0 +1,53 @@
+--- a/lib/ansible/module_utils/urls.py
++++ b/lib/ansible/module_utils/urls.py
+@@ -1066,9 +1066,15 @@
+                 part = email.mime.application.MIMEApplication(f.read())
+                 del part['Content-Type']
+                 part.add_header('Content-Type', '%s/%s' % (main_type, sub_type))
++
++                # Apply multipart_encoding if specified, otherwise default to base64
++                multipart_encoding = value.get('multipart_encoding', 'base64')
++                encoder = set_multipart_encoding(multipart_encoding)
++                encoder(part)
+         else:
+             part = email.mime.nonmultipart.MIMENonMultipart(main_type, sub_type)
+             part.set_payload(to_bytes(content))
++            # Content parts (supplied via 'content') are never encoded - no CTE header added
+ 
+         part.add_header('Content-Disposition', 'form-data')
+         del part['MIME-Version']
+@@ -1100,6 +1106,34 @@
+         parser(headers)['content-type'],  # Message converts to native strings
+         b_content
+     )
++
++
++def set_multipart_encoding(encoding_type):
++    """Return an encoder function for the given encoding type."""
++    if encoding_type == 'base64':
++        def base64_encoder(msg):
++            msg['Content-Transfer-Encoding'] = 'base64'
++            payload = msg.get_payload()
++            if isinstance(payload, str):
++                payload = payload.encode('utf-8')
++            encoded_payload = base64.b64encode(payload).decode('ascii')
++            msg.set_payload(encoded_payload)
++        return base64_encoder
++    elif encoding_type == '7or8bit':
++        def _7or8bit_encoder(msg):
++            payload = msg.get_payload()
++            if isinstance(payload, str):
++                payload = payload.encode('utf-8')
++
++            # Check if payload is pure ASCII
++            try:
++                payload.decode('ascii')
++                msg['Content-Transfer-Encoding'] = '7bit'
++            except UnicodeDecodeError:
++                msg['Content-Transfer-Encoding'] = '8bit'
++        return _7or8bit_encoder
++    else:
++        raise ValueError("Unsupported multipart_encoding: %s" % encoding_type)
+ 
+ 
+ #

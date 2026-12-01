@@ -1,0 +1,44 @@
+tasks analysed 34 / 34 (missing 0)
+  ansible-164881d871964aa64e0f911d03ae270a probes 20 stable 20 varying  8 strict  6 {'O': 6} w_caught 1.00 pair_cov 1.00 base_ok True applyfail 0 noout 0
+  ansible-1bd7dcf339dd8b6c50bc16670be2448a probes 20 stable 20 varying  7 strict  7 {'O': 6, 'PRESERVE': 1} w_caught 0.88 pair_cov 0.88 base_ok True applyfail 0 noout 0
+  ansible-1c06c46cc14324df35ac4f39a45fb3cc probes 20 stable 20 varying  5 strict  1 {'O': 1} w_caught 0.25 pair_cov 0.75 base_ok True applyfail 0 noout 0
+  ansible-34db57a47f875d11c4068567b9ec7ace probes 20 stable 20 varying  5 strict  3 {'O': 3} w_caught 0.38 pair_cov 0.95 base_ok True applyfail 0 noout 0
+  ansible-3889ddeb4b780ab4bac9ca2e75f8c199 probes 20 stable 20 varying  2 strict  2 {'O': 2} w_caught 0.88 pair_cov 0.88 base_ok True applyfail 0 noout 0
+  ansible-395e5e20fab9cad517243372fa3c3c5d probes 20 stable 20 varying 20 strict  9 {'O': 3, 'PRESERVE': 6} w_caught 0.62 pair_cov 0.95 base_ok True applyfail 0 noout 0
+  ansible-3b823d908e8a5d17674f8c26d337d311 probes 20 stable 20 varying 17 strict 16 {'O': 13, 'PRESERVE': 3} w_caught 0.88 pair_cov 0.89 base_ok True applyfail 0 noout 0
+  ansible-40ade1f84b8bb10a63576b0ac320c13f probes 20 stable 20 varying 11 strict 11 {'O': 11} w_caught 1.00 pair_cov 1.00 base_ok True applyfail 0 noout 0
+  ansible-42355d181a11b51ebfc56f6f4b3d9c74 probes 20 stable 20 varying  9 strict  0 {} w_caught 0.00 pair_cov 0.95 base_ok True applyfail 0 noout 0
+  ansible-5640093f1ca63fd6af231cc8a7fb7d40 probes 20 stable 20 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 1
+  ansible-5d253a13807e884b7ce0b6b57a963a45 probes 20 stable 20 varying 20 strict  0 {} w_caught 0.00 pair_cov 0.34 base_ok True applyfail 0 noout 2
+  ansible-5e369604e1930b1a2e071fecd7ec5276 probes 20 stable 20 varying  6 strict  6 {'O': 5, 'PRESERVE': 1} w_caught 0.88 pair_cov 0.88 base_ok True applyfail 0 noout 0
+  ansible-5f4e332e3762999d94af27746db29ff1 probes 20 stable 20 varying 18 strict  7 {'O': 3, 'PRESERVE': 4} w_caught 0.25 pair_cov 0.72 base_ok True applyfail 0 noout 0
+  ansible-622a493ae03bd5e5cf517d336fc426e9 probes 20 stable 20 varying 17 strict 12 {'O': 8, 'PRESERVE': 4} w_caught 0.62 pair_cov 0.92 base_ok True applyfail 0 noout 0
+  ansible-709484969c8a4ffd74b839a673431a8c probes 20 stable 20 varying  8 strict  5 {'O': 4, 'PRESERVE': 1} w_caught 1.00 pair_cov 1.00 base_ok True applyfail 0 noout 0
+  ansible-748f534312f2073a25a87871f5bd0588 probes 20 stable 20 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 0
+  ansible-7e1a347695c7987ae56ef1b6919156d9 probes 25 stable 25 varying  9 strict  9 {'O': 9} w_caught 1.00 pair_cov 1.00 base_ok True applyfail 0 noout 0
+  ansible-811093f0225caa4dd33890933150a81c probes 20 stable 20 varying  9 strict  9 {'O': 9} w_caught 0.88 pair_cov 0.88 base_ok True applyfail 0 noout 0
+  ansible-83fb24b923064d3576d473747ebbe62e probes 20 stable 20 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 0
+  ansible-9759e0ca494de1fd5fc2df2c5d11c57a probes 20 stable 20 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 0
+  ansible-9a21e247786ebd294dafafca1105fcd7 probes 20 stable 20 varying  6 strict  0 {} w_caught 0.00 pair_cov 1.00 base_ok True applyfail 0 noout 0
+  ansible-a02e22e902a69aeb465f16bf03f7f5a9 probes 20 stable 20 varying  8 strict  3 {'O': 3} w_caught 0.25 pair_cov 0.88 base_ok True applyfail 0 noout 0
+  ansible-a1569ea4ca6af5480cf0b7b3135f5e12 probes 18 stable 18 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 0
+  ansible-b5e0293645570f3f404ad1dbbe5f0069 probes 16 stable 16 varying  8 strict  1 {'O': 1} w_caught 0.62 pair_cov 0.97 base_ok True applyfail 0 noout 0
+  ansible-d2f80991180337e2be23d6883064a67d probes 20 stable 20 varying  4 strict  3 {'O': 2, 'PRESERVE': 1} w_caught 0.38 pair_cov 0.45 base_ok True applyfail 0 noout 0
+  ansible-d58e69c82d7edd0583dd8e78d76b075c probes 21 stable 21 varying 14 strict 11 {'O': 11} w_caught 0.88 pair_cov 1.00 base_ok True applyfail 0 noout 0
+  ansible-d72025be751c894673ba85caa063d835 probes 20 stable 20 varying 19 strict 19 {'O': 16, 'PRESERVE': 3} w_caught 0.75 pair_cov 0.75 base_ok True applyfail 0 noout 0
+  ansible-deb54e4c5b32a346f1f0b0a14f1c713d probes 20 stable 20 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 0
+  ansible-e22e103cdf8edc56ff7d9b848a58f94f probes 20 stable 20 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 0
+  ansible-ecea15c508f0e081525be036cf76bbb5 probes 20 stable 20 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 0
+  ansible-eea46a0d1b99a6dadedbb6a3502d5992 probes 20 stable 20 varying  0 strict  0 {} w_caught 0.00 pair_cov 0.00 base_ok True applyfail 0 noout 0
+  ansible-f86c58e2d235d8b96029d102c71ee2df probes 20 stable 20 varying 12 strict 11 {'O': 11} w_caught 0.75 pair_cov 0.92 base_ok True applyfail 0 noout 0
+  openlibrary-0dc5b20fa186f9714f8a83817859 probes 20 stable 20 varying  8 strict  3 {'O': 3} w_caught 0.38 pair_cov 1.00 base_ok True applyfail 0 noout 0
+  openlibrary-11838fad1028672eb975c79d8984 probes 20 stable 20 varying  1 strict  1 {'O': 1} w_caught 0.12 pair_cov 0.12 base_ok True applyfail 0 noout 0
+
+GATE A  strict-separable tasks: 22/34 = 65%  (threshold 40%)  -> PASS
+mean share of incorrect candidates caught by strict probes 0.43
+mean pair coverage 0.62; tasks with any varying probe 25/34
+  auc_ideal      0.715 [0.651, 0.781]
+  auc_consensus  0.583 [0.515, 0.654]
+  b4_ideal       0.202 [0.170, 0.237]
+  b4_consensus   0.137 [0.099, 0.178]
+  b4_random      0.110 [0.101, 0.118]

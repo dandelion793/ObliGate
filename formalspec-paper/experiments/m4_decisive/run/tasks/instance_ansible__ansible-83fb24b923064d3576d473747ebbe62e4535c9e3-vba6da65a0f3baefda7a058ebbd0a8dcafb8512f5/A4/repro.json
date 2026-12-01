@@ -1,0 +1,100 @@
+{
+  "attempt": 1,
+  "test_path": "test/integration/targets/ansible-doc/library/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/iptables.py"
+    ],
+    "style_test_file": "test/integration/targets/ansible-doc/library/test_docs.py"
+  },
+  "symbol_locations": [
+    "append_csv: lib/ansible/modules/iptables.py:514",
+    "append_match: lib/ansible/modules/iptables.py:519"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Add a 'destination_ports' parameter to the iptables module that accepts a list of ports or port ranges, allowing a single rule to target multiple destination ports. The parameter must have a default value of an empty list.\\n\\n- The functionality must use the iptables multiport module through the `append_match` and `append_csv` functions.\\n\\n- The parameter must be compatible only with the tcp, udp, udplite, dccp, and sctp protocols\""
+    }
+  ],
+  "test_obligations": {
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_parameter_exists": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_compatibility_with_protocols": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_uses_multiport_module_functions": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_accepts_list_of_ports_and_ranges": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_default_value_is_empty_list": "O01",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_protocol_restriction_documentation": "O01"
+  },
+  "fail_on_base": [
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_accepts_list_of_ports_and_ranges",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_compatibility_with_protocols",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_default_value_is_empty_list",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_parameter_exists",
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_protocol_restriction_documentation"
+  ],
+  "pass_on_base": [
+    "test/integration/targets/ansible-doc/library/test_obligate_m4.py::test_destination_ports_uses_multiport_module_functions"
+  ],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-83fb24b923064d3576d473747ebbe62e4535c9e3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/modules/iptables.py"
+  ],
+  "regression_changed_symbols": [
+    "append_csv",
+    "append_match"
+  ],
+  "regression_tests": [
+    "test/units/modules/test_iptables.py::TestIptables::test_append_rule",
+    "test/units/modules/test_iptables.py::TestIptables::test_append_rule_check_mode",
+    "test/units/modules/test_iptables.py::TestIptables::test_comment_position_at_end",
+    "test/units/modules/test_iptables.py::TestIptables::test_flush_table_check_true",
+    "test/units/modules/test_iptables.py::TestIptables::test_flush_table_without_chain",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_jump_reject_with_reject",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_rule",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_rule_change_false",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_rule_with_wait",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_with_reject",
+    "test/units/modules/test_iptables.py::TestIptables::test_iprange",
+    "test/units/modules/test_iptables.py::TestIptables::test_jump_tee_gateway",
+    "test/units/modules/test_iptables.py::TestIptables::test_jump_tee_gateway_negative",
+    "test/units/modules/test_iptables.py::TestIptables::test_log_level",
+    "test/units/modules/test_iptables.py::TestIptables::test_policy_table",
+    "test/units/modules/test_iptables.py::TestIptables::test_policy_table_changed_false",
+    "test/units/modules/test_iptables.py::TestIptables::test_policy_table_no_change",
+    "test/units/modules/test_iptables.py::TestIptables::test_remove_rule",
+    "test/units/modules/test_iptables.py::TestIptables::test_remove_rule_check_mode",
+    "test/units/modules/test_iptables.py::TestIptables::test_tcp_flags",
+    "test/units/modules/test_iptables.py::TestIptables::test_without_required_parameters"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/modules/test_iptables.py::TestIptables::test_append_rule",
+    "test/units/modules/test_iptables.py::TestIptables::test_append_rule_check_mode",
+    "test/units/modules/test_iptables.py::TestIptables::test_comment_position_at_end",
+    "test/units/modules/test_iptables.py::TestIptables::test_flush_table_check_true",
+    "test/units/modules/test_iptables.py::TestIptables::test_flush_table_without_chain",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_jump_reject_with_reject",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_rule",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_rule_change_false",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_rule_with_wait",
+    "test/units/modules/test_iptables.py::TestIptables::test_insert_with_reject",
+    "test/units/modules/test_iptables.py::TestIptables::test_iprange",
+    "test/units/modules/test_iptables.py::TestIptables::test_jump_tee_gateway",
+    "test/units/modules/test_iptables.py::TestIptables::test_jump_tee_gateway_negative",
+    "test/units/modules/test_iptables.py::TestIptables::test_log_level",
+    "test/units/modules/test_iptables.py::TestIptables::test_policy_table",
+    "test/units/modules/test_iptables.py::TestIptables::test_policy_table_changed_false",
+    "test/units/modules/test_iptables.py::TestIptables::test_policy_table_no_change",
+    "test/units/modules/test_iptables.py::TestIptables::test_remove_rule",
+    "test/units/modules/test_iptables.py::TestIptables::test_remove_rule_check_mode",
+    "test/units/modules/test_iptables.py::TestIptables::test_tcp_flags",
+    "test/units/modules/test_iptables.py::TestIptables::test_without_required_parameters"
+  ],
+  "tokens": {
+    "prompt_tokens": 5620,
+    "completion_tokens": 1293,
+    "total_tokens": 6913
+  }
+}

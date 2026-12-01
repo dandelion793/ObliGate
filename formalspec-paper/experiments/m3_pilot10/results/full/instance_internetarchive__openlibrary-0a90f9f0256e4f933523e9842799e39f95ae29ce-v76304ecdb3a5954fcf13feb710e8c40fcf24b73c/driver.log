@@ -1,0 +1,554 @@
+  [docker-runner] repo=internetarchive/openlibrary  tests=1  xvfb=False
+  [docker-runner] running before_repo_set_cmd...
+  [docker-runner] running openlibrary/plugins/upstream/tests/test_leakfree_repro.py::openlibrary.plugins.upstream.tests.test_leakfree_repro
+    outcome=failed  cov_files=70
+  [docker-runner] summary written  cov_files=70
+  [docker-runner] building import index...
+  [docker-runner] import index: 402 files
+{
+  "full_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c/trace_graph.full.json",
+  "hierarchical_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c/trace_graph.hierarchical.json",
+  "node_count": 1287,
+  "edge_count": 2502,
+  "hierarchical_node_count": 1488,
+  "hierarchical_edge_count": 1489
+}
+{
+  "output": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c/file_ranking_stage1.json",
+  "total_covered_files": 123,
+  "top_k": 20,
+  "has_passing_coverage": false,
+  "top_files": [
+    {
+      "rank": 1,
+      "file": "openlibrary/plugins/upstream/account.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 2,
+      "file": "openlibrary/plugins/upstream/addbook.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 3,
+      "file": "openlibrary/plugins/upstream/borrow.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 4,
+      "file": "openlibrary/plugins/upstream/checkins.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 5,
+      "file": "openlibrary/plugins/upstream/code.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 6,
+      "file": "openlibrary/plugins/upstream/covers.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 7,
+      "file": "openlibrary/plugins/upstream/data.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 8,
+      "file": "openlibrary/plugins/upstream/edits.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 9,
+      "file": "openlibrary/plugins/upstream/forms.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 10,
+      "file": "openlibrary/plugins/upstream/jsdef.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 11,
+      "file": "openlibrary/plugins/upstream/merge_authors.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 12,
+      "file": "openlibrary/plugins/upstream/models.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 13,
+      "file": "openlibrary/plugins/upstream/mybooks.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 14,
+      "file": "openlibrary/plugins/upstream/recentchanges.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 15,
+      "file": "openlibrary/plugins/upstream/spamcheck.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 16,
+      "file": "openlibrary/plugins/ol_infobase.py",
+      "composite_score": 0.217,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.6263,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.7368,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.7368,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 17,
+      "file": "openlibrary/plugins/openlibrary/api.py",
+      "composite_score": 0.217,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.6263,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.7368,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.7368,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 18,
+      "file": "openlibrary/plugins/openlibrary/authors.py",
+      "composite_score": 0.217,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.6263,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.7368,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.7368,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 19,
+      "file": "openlibrary/plugins/openlibrary/borrow_home.py",
+      "composite_score": 0.217,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.6263,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.7368,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.7368,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 20,
+      "file": "openlibrary/plugins/openlibrary/code.py",
+      "composite_score": 0.217,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.6263,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.7368,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.7368,
+        "structural_penalty": 1.0
+      }
+    }
+  ]
+}
+[localize] Extracting formal spec via LLM...
+  change_type:        R2
+  summary:            ImportAPI incorrectly parses Internet Archive publisher metadata containing multiple locations and p
+  affected_functions: ['utils.get_location_and_publisher', 'utils.get_colon_only_loc_pub']
+  new_parameters:     []
+  semantic_keywords:  ['Internet Archive publisher', 'publish_places', 'publishers', 'location', 'publisher name', 'MARC record', 'IA item']
+
+[Layer 1] Computing traceback scores...
+  [P0.2] loaded Stage1 signals for 123 files
+  [P1.1] SpecMatch re-scoring with 9 semantic tokens
+  [P1.1]  0.500  openlibrary/plugins/upstream/account.py
+  [P1.1]  0.500  openlibrary/plugins/upstream/addbook.py
+  [P1.1]  0.500  openlibrary/plugins/upstream/borrow.py
+  [P1.1]  0.500  openlibrary/plugins/upstream/checkins.py
+  [P1.1]  0.500  openlibrary/plugins/upstream/code.py
+
+[Layer 2] Content search in repo source (graph files)...
+  0.495  openlibrary/plugins/upstream/utils.py
+  0.352  openlibrary/core/ia.py
+  0.300  openlibrary/utils/olcompress.py
+  0.219  openlibrary/utils/dateutil.py
+  0.157  openlibrary/core/cache.py
+
+[Layer 2b] Repo-wide path-keyword search...
+  0.250  openlibrary/plugins/worksearch/publishers.py
+  0.214  openlibrary/solr/query_utils.py
+  0.200  openlibrary/utils/lcc.py
+  0.179  openlibrary/catalog/utils/edit.py
+  0.121  openlibrary/utils/bulkimport.py
+
+[Layer 2c] Symbol-based file search (git grep)...
+  0.900  openlibrary/solr/updater/edition.py
+  0.900  openlibrary/solr/updater/work.py
+  0.450  openlibrary/plugins/importapi/code.py
+  [weights] change_type=R2  tb=0.28 content=0.42 path=0.10 sym=0.20 caller=0.00
+
+[Layer 3] Import-graph expansion...
+  +0.550  openlibrary/utils/dateutil.py
+  +0.550  openlibrary/core/__init__.py
+  +0.550  openlibrary/utils/compress.py
+  +0.550  openlibrary/core/middleware.py
+  +0.550  openlibrary/utils/olcompress.py
+
+=================================================================
+TOP 20 FILES
+=================================================================
+   1. [0.267]  openlibrary/utils/olcompress.py
+       tb=0.000  content=0.300  expand=0.550  penalty=1.00
+   2. [0.239]  openlibrary/utils/dateutil.py
+       tb=0.000  content=0.219  expand=0.550  penalty=1.00
+   3. [0.197]  openlibrary/core/helpers.py
+       tb=0.000  content=0.095  expand=0.550  penalty=1.00
+   4. [0.175]  openlibrary/core/olmarkdown.py
+       tb=0.000  content=0.033  expand=0.550  penalty=1.00
+   5. [0.175]  openlibrary/core/ia.py
+       tb=0.000  content=0.352  expand=0.000  penalty=1.00
+   6. [0.164]  openlibrary/utils/compress.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+   7. [0.164]  openlibrary/core/middleware.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+   8. [0.157]  openlibrary/plugins/upstream/utils.py
+       tb=0.000  content=0.495  expand=0.000  penalty=0.70
+   9. [0.153]  openlibrary/utils/__init__.py
+       tb=0.000  content=0.033  expand=0.550  penalty=0.65
+  10. [0.148]  openlibrary/solr/updater/edition.py
+       tb=0.000  content=0.000  expand=0.000  penalty=1.00
+  11. [0.148]  openlibrary/solr/updater/work.py
+       tb=0.000  content=0.000  expand=0.000  penalty=1.00
+  12. [0.121]  openlibrary/plugins/importapi/code.py
+       tb=0.000  content=0.000  expand=0.000  penalty=1.00
+  13. [0.110]  openlibrary/plugins/upstream/__init__.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+  14. [0.110]  openlibrary/core/__init__.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+  15. [0.108]  openlibrary/core/cache.py
+       tb=0.000  content=0.157  expand=0.000  penalty=1.00
+  16. [0.075]  openlibrary/plugins/worksearch/publishers.py
+       tb=0.000  content=0.000  expand=0.000  penalty=1.00
+  17. [0.066]  openlibrary/utils/olmemcache.py
+       tb=0.000  content=0.033  expand=0.000  penalty=1.00
+  18. [0.056]  openlibrary/i18n/__init__.py
+       tb=0.000  content=0.095  expand=0.000  penalty=0.65
+  19. [0.054]  openlibrary/mocks/mock_memcache.py
+       tb=0.000  content=0.000  expand=0.000  penalty=1.00
+  20. [0.054]  openlibrary/plugins/upstream/adapter.py
+       tb=0.000  content=0.000  expand=0.000  penalty=1.00
+
+======================================================================
+INSTANCE: 842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c
+  GT files (0): []
+  Fail-to-pass tests: 1
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=1216, filtered=277):
+  100%  openlibrary/core/olmarkdown.py::AutolinkPreprocessor.run
+  100%  openlibrary/core/cache.py::Cache.add
+  100%  openlibrary/core/cache.py::Cache.delete
+  100%  openlibrary/core/cache.py::Cache.get
+  100%  openlibrary/core/cache.py::Cache.set
+
+[LAYER 1] Building patch contract from requirements + interface...
+  Change type: R2
+  Intent: Fix Internet Archive publisher metadata parsing to correctly split locations and
+  Root files: ['openlibrary/core/helpers.py', 'openlibrary/plugins/upstream/utils.py', 'openlibrary/i18n/__init__.py']
+  Target edits (6):
+    • openlibrary/core/helpers.py::uniq  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify uniq — executed in 100% of failing tes
+    • openlibrary/core/helpers.py::urlsafe  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify urlsafe — executed in 100% of failing 
+    • openlibrary/plugins/upstream/utils.py::unflatten  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify unflatten — executed in 100% of failin
+    • openlibrary/plugins/upstream/utils.py::url_quote  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify url_quote — executed in 100% of failin
+    • openlibrary/i18n/__init__.py::ungettext  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify ungettext — executed in 100% of failin
+    • openlibrary/i18n/__init__.py::update_translations  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify update_translations — executed in 100%
+  Parameters (0): []
+  Consistency rules (4):
+    • All calls to get_location_and_publisher must originate from openlibrary.plugins.upstream.u
+    • All calls to get_isbn_10_and_13 in importapi code must import from openlibrary.utils.isbn,
+    • Square brackets must never be stripped by get_colon_only_loc_pub — only STRIP_CHARS (',"\'
+    • Any segment containing more than one ':' must terminate parsing immediately; no values fro
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 4 candidate verifiers — validating...
+  [SPEC-VERIFIER] ✗ verify_1 discarded (passes on base)
+  [SPEC-VERIFIER] ✓ verify_2 discriminates
+  [SPEC-VERIFIER] ✓ verify_3 discriminates
+  [SPEC-VERIFIER] ✗ verify_4 discarded (passes on base)
+  2/4 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2-plan/joint] uniq: type=add_guard anchor='key = key or (lambda x: x)'
+  [L2-plan/joint] urlsafe: type=add_guard anchor="return _get_safepath_re().sub
+  [L2-plan/joint] unflatten: type=modify_logic anchor='def unflatten(d, separator="-
+  [L2-plan/joint] url_quote: type=modify_logic anchor='@public'
+  [L2-plan/joint] ungettext: type=modify_logic anchor='translations = load_translati
+  [L2-plan/joint] update_translations: type=modify_logic anchor='locales_to_update = locales o
+  [L2-caller] urlsafe: found caller context
+  [L2-caller] unflatten: found caller context
+  Generated: 2 proposals
+  Proposal 0: files_patched=['openlibrary/core/helpers.py', 'openlibrary/i18n/__init__.py'] failed=['openlibrary/plugins/upstream/utils.py']
+  Proposal 1: files_patched=['openlibrary/core/helpers.py', 'openlibrary/i18n/__init__.py'] failed=['openlibrary/plugins/upstream/utils.py']
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=0.643 (9/14 checks)  struct=1.00(5) issues=[Target function 'unflatten' not modified, Target function 'url_quote' not modified]
+  Proposal 1: score=0.643 (9/14 checks)  struct=1.00(5) issues=[Target function 'unflatten' not modified, Target function 'url_quote' not modified]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=5/6  sv=0/2
+    [fail] openlibrary.plugins.upstream.tests.test_leakfree_repro
+      platform linux -- Python 3.11.1, pytest-7.2.1, pluggy-1.6.0
+      rootdir: /app, configfile: pyproject.toml
+      plugins: rerunfailures-15.1, anyio-3.7.1, asyncio-0.20.3
+      asyncio: mode=Mode.STRICT
+      collected 1 item
+      
+      openlibrary/plugins/importapi/tests/test_code_ils.py .                   [100%]
+      
+      ============================== 1 passed in 0.14s ===============================
+      PASS:openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result
+  Proposal 1: apply=OK  FTP=5/6  sv=0/2
+    [fail] openlibrary.plugins.upstream.tests.test_leakfree_repro
+      platform linux -- Python 3.11.1, pytest-7.2.1, pluggy-1.6.0
+      rootdir: /app, configfile: pyproject.toml
+      plugins: rerunfailures-15.1, anyio-3.7.1, asyncio-0.20.3
+      asyncio: mode=Mode.STRICT
+      collected 1 item
+      
+      openlibrary/plugins/importapi/tests/test_code_ils.py .                   [100%]
+      
+      ============================== 1 passed in 0.13s ===============================
+      PASS:openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result
+
+[DEBUG ROUND 1/2] Best so far: FTP=5/6. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: openlibrary/plugins/upstream/tests/test_leakfree_repro.py::openlibr
+  Spec issues to fix: ["Target function 'unflatten' not modified", "Target function 'url_quote' not modified", 'Repair obligation 2 not clearly reflected in patch']
+    [debug] variant 0: files_patched=6 failed=0
+    [debug] variant 1: files_patched=6 failed=0
+  Debug variant debug_0: apply=OK  FTP=5/6  spec=0.688
+  Debug variant debug_1: apply=OK  FTP=5/6  spec=0.688
+  After debug round 1: best FTP=5/6
+
+[DEBUG ROUND 2/2] Best so far: FTP=5/6. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: openlibrary/plugins/upstream/tests/test_leakfree_repro.py::openlibr
+  Spec issues to fix: ["Target function 'uniq' not modified", "Target function 'unflatten' not modified", "Target function 'update_translations' not modified"]
+    [debug] ungettext: unchanged after forced retry — skipped
+    [debug] variant 0: files_patched=5 failed=1
+    [debug] ungettext: unchanged after forced retry — skipped
+    [debug] variant 1: files_patched=5 failed=1
+  Debug variant debug_0: apply=OK  FTP=5/6  spec=0.562
+  Debug variant debug_1: apply=OK  FTP=5/6  spec=0.625
+  After debug round 2: best FTP=5/6
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: R2 change, 6 target edits, 0 params, 4 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v2): FTP=5/6 spec=0.688 struct=1.000 min=0.500 combined=0.703
+  Resolved: NO ✗
+  Elapsed: 319.3s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/full/instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c
+======================================================================
+

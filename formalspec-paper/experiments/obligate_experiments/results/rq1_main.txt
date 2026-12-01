@@ -1,0 +1,49 @@
+== Pro (development; 1+3 subsets): 80/80 tasks; evidence generic 61, union 66
+   Random 0.250  J 0.350  E_generic 0.305  F(E_generic,J) 0.376  E_union 0.341  F(E_union,J) 0.392
+   F(E_union,J) - Random      +0.142 [+0.081, +0.205]
+   F(E_union,J) - J           +0.043 [-0.018, +0.105]
+   F(E_generic,J) - Random    +0.126 [+0.066, +0.187]
+   E_union - Random           +0.091 [+0.029, +0.156]
+   J - Random                 +0.100 [+0.054, +0.148]
+   F(E_union,J) - E_union     +0.052 [+0.009, +0.097]
+   NormLift F(E_union,J) +0.190; E_union +0.121
+   funnel generic probes 1602, base raised 18%, varying 610 (38.1%), informative 575 (helpful 335, harmful 201, 62%), tasks 61
+   funnel diff    probes 1581, base raised 27%, varying 645 (40.8%), informative 615 (helpful 352, harmful 223, 61%), tasks 60
+   TestGRAD reimpl 0.268 (n=80, m6_testgrad_pro/result.txt)
+== Verified dev (development; natural 4-pool): 92/92 tasks; evidence generic 29, union 42
+   Random 0.549  J 0.569  E_generic 0.572  F(E_generic,J) 0.593  E_union 0.589  F(E_union,J) 0.612
+   F(E_union,J) - Random      +0.063 [-0.030, +0.153]
+   F(E_union,J) - J           +0.043 [+0.000, +0.089]
+   F(E_generic,J) - Random    +0.044 [-0.049, +0.135]
+   E_union - Random           +0.040 [-0.021, +0.101]
+   J - Random                 +0.020 [-0.072, +0.109]
+   F(E_union,J) - E_union     +0.024 [-0.053, +0.100]
+   NormLift F(E_union,J) +0.141; E_union +0.088
+   funnel generic probes 1733, base raised 32%, varying 123 (7.1%), informative 118 (helpful 73, harmful 31, 70%), tasks 29
+   funnel diff    probes 1701, base raised 32%, varying 151 (8.9%), informative 148 (helpful 85, harmful 53, 62%), tasks 39
+   TestGRAD reimpl 0.581 (n=92, m6_testgrad_pro/verified_result.txt)
+== Verified fresh (independent; natural 4-pool): 68/68 tasks; evidence generic 28, union 38
+   Random 0.592  J 0.509  E_generic 0.623  F(E_generic,J) 0.564  E_union 0.631  F(E_union,J) 0.571
+   F(E_union,J) - Random      -0.021 [-0.123, +0.077]
+   F(E_union,J) - J           +0.062 [-0.002, +0.130]
+   F(E_generic,J) - Random    -0.028 [-0.126, +0.067]
+   E_union - Random           +0.039 [-0.039, +0.118]
+   J - Random                 -0.083 [-0.178, +0.009]
+   F(E_union,J) - E_union     -0.060 [-0.145, +0.023]
+   NormLift F(E_union,J) -0.051; E_union +0.096
+   funnel generic probes 1305, base raised 34%, varying 131 (10.0%), informative 127 (helpful 73, harmful 54, 57%), tasks 28
+   funnel diff    probes 1266, base raised 39%, varying 199 (15.7%), informative 190 (helpful 89, harmful 101, 47%), tasks 35
+   TestGRAD reimpl 0.595 (n=52, v3_frozen/pooled68_result_v2.txt)
+   reproduces frozen evaluation (v3_frozen/pooled68_result_v2.txt): True
+== DeepSWE (independent; 1+3 subsets): 33/33 tasks; evidence generic 25, union 32
+   Random 0.250  J 0.289  E_generic 0.279  F(E_generic,J) 0.295  E_union 0.341  F(E_union,J) 0.303
+   F(E_union,J) - Random      +0.053 [-0.018, +0.127]
+   F(E_union,J) - J           +0.014 [-0.051, +0.076]
+   F(E_generic,J) - Random    +0.045 [-0.013, +0.106]
+   E_union - Random           +0.091 [+0.009, +0.178]
+   J - Random                 +0.039 [-0.020, +0.101]
+   F(E_union,J) - E_union     -0.038 [-0.122, +0.038]
+   NormLift F(E_union,J) +0.071; E_union +0.121
+   funnel generic probes 688, base raised 14%, varying 214 (31.1%), informative 204 (helpful 142, harmful 59, 71%), tasks 25
+   funnel diff    probes 660, base raised 16%, varying 320 (48.5%), informative 277 (helpful 172, harmful 88, 66%), tasks 30
+   reproduces frozen evaluation (v3_deepswe/result.txt): True

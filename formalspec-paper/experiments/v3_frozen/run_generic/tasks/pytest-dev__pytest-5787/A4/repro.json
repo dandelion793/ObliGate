@@ -1,0 +1,1 @@
+{"context": {"source_files": ["pytest", "pytest_xdist", "pytest._code", "pytest._io"], "style_test_file": "testing/example_scripts/collect/package_infinite_recursion/tests/test_basic.py"}, "symbol_locations": []}

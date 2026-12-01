@@ -1,0 +1,34 @@
+[task] instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+       done {'instance_id': 'instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5', 'n_candidates': 15, 'n_nodes': 32, 'n_scripts': 2, 'gen_seconds': 623.5, 'total_seconds': 773.4, 'spend_usd': 0.0871}
+[task] instance_ansible__ansible-3889ddeb4b780ab4bac9ca2e75f8c1991bcabe83-v0f01c69f1e2528b935359cfe578530722bca2c59
+       done {'instance_id': 'instance_ansible__ansible-3889ddeb4b780ab4bac9ca2e75f8c1991bcabe83-v0f01c69f1e2528b935359cfe578530722bca2c59', 'n_candidates': 15, 'n_nodes': 48, 'n_scripts': 6, 'gen_seconds': 1654.2, 'total_seconds': 1847.9, 'spend_usd': 0.336}
+[task] instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf
+       done {'instance_id': 'instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf', 'n_candidates': 15, 'n_nodes': 16, 'n_scripts': 6, 'gen_seconds': 1913.2, 'total_seconds': 2123.9, 'spend_usd': 0.6353}
+[task] instance_ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86
+       done {'instance_id': 'instance_ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86', 'n_candidates': 22, 'n_nodes': 38, 'n_scripts': 2, 'gen_seconds': 783.2, 'total_seconds': 1114.3, 'spend_usd': 0.7126}
+[task] instance_ansible__ansible-622a493ae03bd5e5cf517d336fc426e9d12208c7-v906c969b551b346ef54a2c0b41e04f632b7b73c2
+       done {'instance_id': 'instance_ansible__ansible-622a493ae03bd5e5cf517d336fc426e9d12208c7-v906c969b551b346ef54a2c0b41e04f632b7b73c2', 'n_candidates': 22, 'n_nodes': 12, 'n_scripts': 6, 'gen_seconds': 1191.5, 'total_seconds': 1690.9, 'spend_usd': 0.8852}
+[task] instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a
+       done {'instance_id': 'instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a', 'n_candidates': 15, 'n_nodes': 46, 'n_scripts': 6, 'gen_seconds': 1175.8, 'total_seconds': 1415.1, 'spend_usd': 1.0733}
+[task] instance_ansible__ansible-9759e0ca494de1fd5fc2df2c5d11c57adbe6007c-v1055803c3a812189a1133297f7f5468579283f86
+       done {'instance_id': 'instance_ansible__ansible-9759e0ca494de1fd5fc2df2c5d11c57adbe6007c-v1055803c3a812189a1133297f7f5468579283f86', 'n_candidates': 22, 'n_nodes': 0, 'n_scripts': 2, 'gen_seconds': 664.6, 'total_seconds': 956.4, 'spend_usd': 1.1748}
+[task] instance_ansible__ansible-a1569ea4ca6af5480cf0b7b3135f5e12add28a44-v0f01c69f1e2528b935359cfe578530722bca2c59
+       done {'instance_id': 'instance_ansible__ansible-a1569ea4ca6af5480cf0b7b3135f5e12add28a44-v0f01c69f1e2528b935359cfe578530722bca2c59', 'n_candidates': 16, 'n_nodes': 35, 'n_scripts': 0, 'gen_seconds': 777.0, 'total_seconds': 1053.1, 'spend_usd': 1.2723}
+[task] instance_ansible__ansible-be2c376ab87e3e872ca21697508f12c6909cf85a-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+       ERROR TimeoutExpired: Command '['docker', 'run', '--rm', '--network', 'none', '--entrypoint', '', '-v', '/tmp/repro_slgur7wq:/repro', 'jefzda/sweap-images:ansible.ansible-ansible__ansible-be2c376ab87e3e872ca21697508f12c6909cf85a-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5', '/bin/bash', '-c', 'bash /repro/run.sh']' timed out after 600 seconds
+[task] instance_ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2
+       ERROR TimeoutExpired: Command '['docker', 'run', '--rm', '--network', 'none', '--entrypoint', '', '-v', '/tmp/repro_85vd12jd:/repro', 'jefzda/sweap-images:ansible.ansible-ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2', '/bin/bash', '-c', 'bash /repro/run.sh']' timed out after 600 seconds
+[task] instance_ansible__ansible-cd9c4eb5a6b2bfaf4a6709f001ce3d0c92c1eed2-v0f01c69f1e2528b935359cfe578530722bca2c59
+       ERROR TimeoutExpired: Command '['docker', 'run', '--rm', '--network', 'none', '--entrypoint', '', '-v', '/tmp/repro_a9v8hvf6:/repro', 'jefzda/sweap-images:ansible.ansible-ansible__ansible-cd9c4eb5a6b2bfaf4a6709f001ce3d0c92c1eed2-v0f01c69f1e2528b935359cfe578530722bca2c59', '/bin/bash', '-c', 'bash /repro/run.sh']' timed out after 600 seconds
+[task] instance_ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59
+       ERROR TimeoutExpired: Command '['docker', 'run', '--rm', '--network', 'none', '--entrypoint', '', '-v', '/tmp/repro_m6kz0wzn:/repro', 'jefzda/sweap-images:ansible.ansible-ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59', '/bin/bash', '-c', 'bash /repro/run.sh']' timed out after 600 seconds
+[task] instance_ansible__ansible-d6d2251929c84c3aa883bad7db0f19cc9ff0339e-v30a923fb5c164d6cd18280c02422f75e611e8fb2
+       ERROR TimeoutExpired: Command '['docker', 'run', '--rm', '--network', 'none', '--entrypoint', '', '-v', '/tmp/repro_9o1rfdb9:/repro', 'jefzda/sweap-images:ansible.ansible-ansible__ansible-d6d2251929c84c3aa883bad7db0f19cc9ff0339e-v30a923fb5c164d6cd18280c02422f75e611e8fb2', '/bin/bash', '-c', 'bash /repro/run.sh']' timed out after 600 seconds
+[task] instance_ansible__ansible-deb54e4c5b32a346f1f0b0a14f1c713d2cc2e961-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+       done {'instance_id': 'instance_ansible__ansible-deb54e4c5b32a346f1f0b0a14f1c713d2cc2e961-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5', 'n_candidates': 22, 'n_nodes': 39, 'n_scripts': 2, 'gen_seconds': 1845.2, 'total_seconds': 2237.9, 'spend_usd': 1.3737}
+[task] instance_ansible__ansible-eea46a0d1b99a6dadedbb6a3502d599235fa7ec3-v390e508d27db7a51eece36bb6d9698b63a5b638a
+       done {'instance_id': 'instance_ansible__ansible-eea46a0d1b99a6dadedbb6a3502d599235fa7ec3-v390e508d27db7a51eece36bb6d9698b63a5b638a', 'n_candidates': 15, 'n_nodes': 19, 'n_scripts': 2, 'gen_seconds': 881.5, 'total_seconds': 1375.4, 'spend_usd': 1.4376}
+[task] instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59
+       done {'instance_id': 'instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59', 'n_candidates': 22, 'n_nodes': 46, 'n_scripts': 2, 'gen_seconds': 1076.5, 'total_seconds': 1683.5, 'spend_usd': 1.5488}
+[task] instance_internetarchive__openlibrary-1be7de788a444f6255e89c10ef6aa608550604a8-v29f82c9cf21d57b242f8d8b0e541525d259e2d63

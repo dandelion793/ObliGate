@@ -1,0 +1,143 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 13 items
+
+test/units/modules/network/netscaler/test_obligate_m4.py RRRFRRRFRRRFRRR [ 30%]
+FRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRF                                    [100%]
+
+=================================== FAILURES ===================================
+__ TestEricEccliObligations.test_eric_eccli_command_module_exists_and_imports __
+test/units/modules/network/netscaler/test_obligate_m4.py:33: in test_eric_eccli_command_module_exists_and_imports
+    from ansible.modules.network.eric_eccli.eric_eccli_command import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:36: in test_eric_eccli_command_module_exists_and_imports
+    pytest.fail("eric_eccli_command module not found - O01 not implemented")
+E   Failed: eric_eccli_command module not found - O01 not implemented
+_________ TestEricEccliObligations.test_get_connection_function_exists _________
+test/units/modules/network/netscaler/test_obligate_m4.py:41: in test_get_connection_function_exists
+    from ansible.module_utils.network.eric_eccli.eric_eccli import get_connection
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:44: in test_get_connection_function_exists
+    pytest.fail("get_connection function not found - O07 not implemented")
+E   Failed: get_connection function not found - O07 not implemented
+________ TestEricEccliObligations.test_get_capabilities_function_exists ________
+test/units/modules/network/netscaler/test_obligate_m4.py:49: in test_get_capabilities_function_exists
+    from ansible.module_utils.network.eric_eccli.eric_eccli import get_capabilities
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:52: in test_get_capabilities_function_exists
+    pytest.fail("get_capabilities function not found - O09 not implemented")
+E   Failed: get_capabilities function not found - O09 not implemented
+__________ TestEricEccliObligations.test_run_commands_function_exists __________
+test/units/modules/network/netscaler/test_obligate_m4.py:57: in test_run_commands_function_exists
+    from ansible.module_utils.network.eric_eccli.eric_eccli import run_commands
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:60: in test_run_commands_function_exists
+    pytest.fail("run_commands function not found - O01 not implemented")
+E   Failed: run_commands function not found - O01 not implemented
+_____________ TestEricEccliObligations.test_cliconf_plugin_exists ______________
+test/units/modules/network/netscaler/test_obligate_m4.py:65: in test_cliconf_plugin_exists
+    from ansible.plugins.cliconf.eric_eccli import Cliconf
+E   ModuleNotFoundError: No module named 'ansible.plugins.cliconf.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:68: in test_cliconf_plugin_exists
+    pytest.fail("Cliconf class not found in eric_eccli.py - O09 not implemented")
+E   Failed: Cliconf class not found in eric_eccli.py - O09 not implemented
+_____________ TestEricEccliObligations.test_terminal_plugin_exists _____________
+test/units/modules/network/netscaler/test_obligate_m4.py:73: in test_terminal_plugin_exists
+    from ansible.plugins.terminal.eric_eccli import TerminalModule
+E   ModuleNotFoundError: No module named 'ansible.plugins.terminal.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:76: in test_terminal_plugin_exists
+    pytest.fail("TerminalModule class not found in eric_eccli.py - O08 not implemented")
+E   Failed: TerminalModule class not found in eric_eccli.py - O08 not implemented
+_____ TestEricEccliObligations.test_module_utils_network_eric_eccli_exists _____
+test/units/modules/network/netscaler/test_obligate_m4.py:81: in test_module_utils_network_eric_eccli_exists
+    import ansible.module_utils.network.eric_eccli.eric_eccli
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:87: in test_module_utils_network_eric_eccli_exists
+    pytest.fail("eric_eccli module_utils not found - core platform support missing")
+E   Failed: eric_eccli module_utils not found - core platform support missing
+___ TestEricEccliObligations.test_eric_eccli_command_main_function_signature ___
+test/units/modules/network/netscaler/test_obligate_m4.py:92: in test_eric_eccli_command_main_function_signature
+    from ansible.modules.network.eric_eccli.eric_eccli_command import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:108: in test_eric_eccli_command_main_function_signature
+    pytest.fail("eric_eccli_command main function not accessible - O01-O05 not implemented")
+E   Failed: eric_eccli_command main function not accessible - O01-O05 not implemented
+___________ TestEricEccliObligations.test_cliconf_get_method_exists ____________
+test/units/modules/network/netscaler/test_obligate_m4.py:113: in test_cliconf_get_method_exists
+    from ansible.plugins.cliconf.eric_eccli import Cliconf
+E   ModuleNotFoundError: No module named 'ansible.plugins.cliconf.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:118: in test_cliconf_get_method_exists
+    pytest.fail("Cliconf.get method not available - O09 not implemented")
+E   Failed: Cliconf.get method not available - O09 not implemented
+_______ TestEricEccliObligations.test_cliconf_run_commands_method_exists _______
+test/units/modules/network/netscaler/test_obligate_m4.py:123: in test_cliconf_run_commands_method_exists
+    from ansible.plugins.cliconf.eric_eccli import Cliconf
+E   ModuleNotFoundError: No module named 'ansible.plugins.cliconf.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:128: in test_cliconf_run_commands_method_exists
+    pytest.fail("Cliconf.run_commands method not available - O09 not implemented")
+E   Failed: Cliconf.run_commands method not available - O09 not implemented
+________ TestEricEccliObligations.test_terminal_module_prompt_handling _________
+test/units/modules/network/netscaler/test_obligate_m4.py:133: in test_terminal_module_prompt_handling
+    from ansible.plugins.terminal.eric_eccli import TerminalModule
+E   ModuleNotFoundError: No module named 'ansible.plugins.terminal.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:139: in test_terminal_module_prompt_handling
+    pytest.fail("TerminalModule prompt handling not implemented - O08 not implemented")
+E   Failed: TerminalModule prompt handling not implemented - O08 not implemented
+____ TestEricEccliObligations.test_get_connection_returns_cached_connection ____
+test/units/modules/network/netscaler/test_obligate_m4.py:144: in test_get_connection_returns_cached_connection
+    from ansible.module_utils.network.eric_eccli.eric_eccli import get_connection
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:153: in test_get_connection_returns_cached_connection
+    pytest.fail("get_connection function not implemented - O07 not implemented")
+E   Failed: get_connection function not implemented - O07 not implemented
+_ TestEricEccliObligations.test_module_utils_functions_handle_missing_capabilities _
+test/units/modules/network/netscaler/test_obligate_m4.py:158: in test_module_utils_functions_handle_missing_capabilities
+    from ansible.module_utils.network.eric_eccli.eric_eccli import get_capabilities
+E   ModuleNotFoundError: No module named 'ansible.module_utils.network.eric_eccli'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/network/netscaler/test_obligate_m4.py:166: in test_module_utils_functions_handle_missing_capabilities
+    pytest.fail("Error handling not implemented in module_utils - O06 not implemented")
+E   Failed: Error handling not implemented in module_utils - O06 not implemented
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_eric_eccli_command_module_exists_and_imports
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_get_connection_function_exists
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_get_capabilities_function_exists
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_run_commands_function_exists
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_cliconf_plugin_exists
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_terminal_plugin_exists
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_module_utils_network_eric_eccli_exists
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_eric_eccli_command_main_function_signature
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_cliconf_get_method_exists
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_cliconf_run_commands_method_exists
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_terminal_module_prompt_handling
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_get_connection_returns_cached_connection
+FAILED test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_module_utils_functions_handle_missing_capabilities
+========================= 13 failed, 39 rerun in 9.03s =========================

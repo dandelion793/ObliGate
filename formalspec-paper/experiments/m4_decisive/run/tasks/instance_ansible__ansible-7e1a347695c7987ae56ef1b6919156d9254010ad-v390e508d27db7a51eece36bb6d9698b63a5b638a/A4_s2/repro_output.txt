@@ -1,0 +1,93 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 8 items
+
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py RRRFRRRFRRRFRR [ 50%]
+RFRRRFRRRFRRRFRRRF                                                       [100%]
+
+=================================== FAILURES ===================================
+____________ TestICXLinkAggModule.test_range_to_members_single_port ____________
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:22: in test_range_to_members_single_port
+    from ansible.modules.network.icx.icx_linkagg import range_to_members
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:24: in test_range_to_members_single_port
+    pytest.fail("icx_linkagg module not found - O01 obligation unfulfilled")
+E   Failed: icx_linkagg module not found - O01 obligation unfulfilled
+_____________ TestICXLinkAggModule.test_map_config_to_obj_parsing ______________
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:45: in test_map_config_to_obj_parsing
+    from ansible.modules.network.icx.icx_linkagg import map_config_to_obj
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:47: in test_map_config_to_obj_parsing
+    pytest.fail("icx_linkagg module not found - O01 obligation unfulfilled")
+E   Failed: icx_linkagg module not found - O01 obligation unfulfilled
+________ TestICXLinkAggModule.test_map_params_to_obj_aggregate_support _________
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:78: in test_map_params_to_obj_aggregate_support
+    from ansible.modules.network.icx.icx_linkagg import map_params_to_obj
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:80: in test_map_params_to_obj_aggregate_support
+    pytest.fail("icx_linkagg module not found - O01 obligation unfulfilled")
+E   Failed: icx_linkagg module not found - O01 obligation unfulfilled
+______________ TestICXLinkAggModule.test_is_member_functionality _______________
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:105: in test_is_member_functionality
+    from ansible.modules.network.icx.icx_linkagg import is_member
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:107: in test_is_member_functionality
+    pytest.fail("icx_linkagg module not found - O01 obligation unfulfilled")
+E   Failed: icx_linkagg module not found - O01 obligation unfulfilled
+___________ TestICXLinkAggModule.test_map_obj_to_commands_generation ___________
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:128: in test_map_obj_to_commands_generation
+    from ansible.modules.network.icx.icx_linkagg import map_obj_to_commands
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:130: in test_map_obj_to_commands_generation
+    pytest.fail("icx_linkagg module not found - O01 obligation unfulfilled")
+E   Failed: icx_linkagg module not found - O01 obligation unfulfilled
+________________ TestICXLinkAggModule.test_purge_functionality _________________
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:164: in test_purge_functionality
+    from ansible.modules.network.icx.icx_linkagg import map_obj_to_commands
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:166: in test_purge_functionality
+    pytest.fail("icx_linkagg module not found - O01 obligation unfulfilled")
+E   Failed: icx_linkagg module not found - O01 obligation unfulfilled
+_____________ TestICXLinkAggModule.test_mode_parameter_validation ______________
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:185: in test_mode_parameter_validation
+    from ansible.modules.network.icx.icx_linkagg import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:187: in test_mode_parameter_validation
+    pytest.fail("icx_linkagg module not found - O01 obligation unfulfilled")
+E   Failed: icx_linkagg module not found - O01 obligation unfulfilled
+______________ TestICXLinkAggModule.test_exec_command_skip_called ______________
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:206: in test_exec_command_skip_called
+    from ansible.modules.network.icx.icx_linkagg import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_linkagg'
+
+During handling of the above exception, another exception occurred:
+test/units/modules/cloud/xenserver/test_obligate_s2_m4.py:208: in test_exec_command_skip_called
+    pytest.fail("icx_linkagg module not found - O01 obligation unfulfilled")
+E   Failed: icx_linkagg module not found - O01 obligation unfulfilled
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_range_to_members_single_port
+FAILED test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_map_config_to_obj_parsing
+FAILED test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_map_params_to_obj_aggregate_support
+FAILED test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_is_member_functionality
+FAILED test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_generation
+FAILED test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_purge_functionality
+FAILED test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_mode_parameter_validation
+FAILED test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_exec_command_skip_called
+========================= 8 failed, 24 rerun in 0.14s ==========================

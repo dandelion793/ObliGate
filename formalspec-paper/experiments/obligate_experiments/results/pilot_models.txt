@@ -1,0 +1,8 @@
+model deepseek-v4-pro; calls 19; tokens prompt 28,863 completion 28,676; cost (conservative counter) $2.154; stopped by cap: True
+M1 checker calls 7; accepted-set changed 3/7; empty acceptance 0
+  astropy__astropy-8707 (k=1): F accuracy M0 1.00 M1 1.00 M2 0.50 M3 0.00; J top Qwen c0 vs new w1; E Qwen {'c0': 0, 'w0': -2, 'w1': -2, 'w2': -2} new {'c0': 0, 'w0': 0, 'w1': 0, 'w2': 0}
+  django__django-10097 (k=2): F accuracy M0 1.00 M1 1.00 M2 1.00 M3 1.00; J top Qwen c1 vs new w0; E Qwen {'c0': 0, 'c1': -3, 'w0': -3, 'w1': -3} new {'c0': 0, 'c1': -3, 'w0': -3, 'w1': -3}
+  django__django-11239 (k=3): F accuracy M0 0.75 M1 0.00 M2 1.00 M3 0.75; J top Qwen w0 vs new c0; E Qwen {'c0': -1, 'c1': -1, 'c2': -1, 'w0': -2} new {'c0': -1, 'c1': -1, 'c2': -1, 'w0': -1}
+  astropy__astropy-14598 (k=1): F accuracy M0 1.00 M1 1.00 M2 0.25 M3 0.25; J top Qwen c0 vs new c0; E Qwen {'c0': 0, 'w0': 0, 'w1': 0, 'w2': 0} new {'c0': 0, 'w0': 0, 'w1': 0, 'w2': 0}
+  django__django-11141 (k=1): F accuracy M0 1.00 M1 1.00 M2 0.25 M3 0.25; J top Qwen c0 vs new c0; E Qwen {'c0': 0, 'w0': 0, 'w1': 0, 'w2': 0} new {'c0': 0, 'w0': 0, 'w1': 0, 'w2': 0}
+projection (conservative counter): 3.8 calls/task, $0.431/task -> 40 tasks $17.23, 60 tasks $25.84

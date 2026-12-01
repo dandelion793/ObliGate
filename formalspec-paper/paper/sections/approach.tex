@@ -1,0 +1,53 @@
+\section{\ov{}: The Study Vehicle}
+\label{sec:approach}
+
+\ov{} takes a task (container image plus task text) and a set of candidate patches, and returns a score per candidate.
+It generates observational probes, executes them on every candidate, has an LLM adjudicate the outputs where candidates disagree, and fuses the resulting evidence with an execution-free review (Figure~\ref{fig:method}).
+No step uses hidden tests, candidate labels, or fitted parameters.
+We describe the frozen configuration evaluated in \S\ref{sec:results}; its components are deliberately standard, so that what we learn about evidence is not tied to an unusual design.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/method.pdf}
+\caption{\ov{}. Probes reveal where candidates behave differently, a checker judges those differences against the request, and the resulting rejections are fused with an execution-free review.}
+\Description{Pipeline diagram. Task and candidates feed probe generation, differential execution, and evidence collection, which give a probe score. They also feed an execution-free review, which gives a review score. Rank fusion of both scores selects the patch.}
+\label{fig:method}
+\end{figure*}
+
+\paragraph{Input boundary.}
+The method sees the task text, a requirement list (\S\ref{sec:collections}), the base commit's source, and the candidate patches.
+Its task loaders expose only whitelisted fields and refuse the benchmark's hidden test and solution paths; we added this guard after an audit of an earlier pipeline of ours found hidden tests reaching its prompts and selection through infrastructure code.
+Containers run without network access, and each patch is applied after a hard reset to the base commit with the container's own \texttt{git}.
+
+\paragraph{Probes.}
+A \emph{probe} is an observation, not a test: it calls the project's public API on one concrete input and returns what it observes, asserting nothing.
+An LLM writes one module of 12--20 probes per \emph{probe set} from the task text, the requirement list, the base-commit locations of identifiers named in the task, and up to four relevant source files.
+Probes import project names inside their bodies and must not catch exceptions, because a raised exception is itself an observation.
+Probes marked \texttt{PRESERVE} target adjacent behavior that the request does not ask to change.
+If the module yields no observations on the base commit, it is regenerated once.
+\ov{} uses two probe sets.
+The \emph{generic} set is written from the task alone.
+The \emph{diff-targeted} set additionally shows the candidate patches, with test files removed, shuffled, lettered, and truncated per candidate, and asks for probes where the patches are likely to behave differently.
+
+\paragraph{Differential execution.}
+A harness runs each probe under a 20-second alarm and records the canonicalized return value or the exception's type and message.
+Each module runs twice on the base commit and once per candidate; probes whose two base observations differ are dropped as nondeterministic.
+Probes on which candidates do not all agree are \emph{differing probes}.
+
+\paragraph{Adjudication.}
+For a \texttt{PRESERVE} probe that returned normally on the base commit, the expected output is the base observation.
+For every other differing probe, one LLM call (the \emph{checker}, temperature 0) receives the change request, the requirement list, the probe's source, and the distinct outputs under anonymous letters, and must name at least one acceptable output.
+It does not see which candidate produced which output or how many share one.
+A probe counts as evidence only if it accepts at least one candidate and rejects at least one.
+Passing a probe does not show that a patch is correct, so evidence uses rejections only: $E(p) = -\lvert\{\text{probes that reject } p\}\rvert$.
+$E_\text{union}$ sums the rejections of both probe sets; $E_\text{generic}$ uses the generic set alone.
+
+\paragraph{Execution-free review.}
+For each candidate, one LLM call receives the task text, the requirement list, and the candidate's source diff (tests, documents, and configuration removed; truncated at 14{,}000 characters), labels each requirement, and estimates the probability $J(p)$ that the patch fully implements the request.
+
+\paragraph{Fusion and selection.}
+Within a task, candidates are ranked separately by $E$ and by $J$ in ascending order, so that rank 1 goes to the lowest score (most rejections, or lowest $J$) and higher ranks are better, with ties given their average rank.
+The fused score $F(E,J)$ is the mean of the two ranks, and the candidate with the highest fused score is selected; ties are broken uniformly at random and we report the expected outcome.
+Without any differing probe, $E$ is constant and the ranking follows $J$.
+Rank fusion needs no weight, so nothing is fitted on development data.
+The frozen selector is $F(E_\text{union},J)$, with Qwen-Plus for every LLM call.

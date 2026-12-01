@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/contrib/messages/storage/base.py", "django/conf/global_settings.py", "django/contrib/messages/storage/cookie.py", "django/contrib/messages/storage/session.py"], "style_test_file": "tests/messages_tests/tests.py"}, "symbol_locations": ["level_tag: django/contrib/messages/storage/base.py:40", "tags: django/contrib/messages/storage/base.py:36"]}

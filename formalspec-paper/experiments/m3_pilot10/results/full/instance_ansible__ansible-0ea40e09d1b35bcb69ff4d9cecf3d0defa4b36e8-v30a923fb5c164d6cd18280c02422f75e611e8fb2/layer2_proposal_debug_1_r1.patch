@@ -1,0 +1,24 @@
+--- a/lib/ansible/utils/vars.py
++++ b/lib/ansible/utils/vars.py
+@@ -88,7 +88,20 @@
+     else:
+         # HASH_BEHAVIOUR == 'replace'
+         _validate_mutable_mappings(a, b)
+-        result = a | b
++        # Convert VarsWithSources to dict for union operation
++        if hasattr(b, 'copy') and not isinstance(b, dict):
++            try:
++                b_dict = dict(b)
++            except (TypeError, ValueError):
++                b_dict = {}
++                for key in getattr(b, 'keys', lambda: [])():
++                    try:
++                        b_dict[key] = b[key]
++                    except (KeyError, TypeError):
++                        pass
++        else:
++            b_dict = b
++        result = a | b_dict
+         return result
+ 
+ 

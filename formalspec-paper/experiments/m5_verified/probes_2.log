@@ -1,0 +1,77 @@
+[task] astropy__astropy-14369
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] astropy__astropy-8707
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-10973
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11206
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11433
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11885
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-12273
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13344
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-14053
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] django__django-14349
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-14534
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15127
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] django__django-15563
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15916
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-16560
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-16950
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 15}]
+[task] matplotlib__matplotlib-25775
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psf__requests-1921
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pydata__xarray-4687
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pylint-dev__pylint-7080
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] pytest-dev__pytest-7205
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-10323
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-8548
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-9258
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-9602
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-13974
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-15599
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-17630
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-19495
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-21612
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]

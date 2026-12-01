@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/contrib/staticfiles/storage.py", "django/contrib/staticfiles/management/commands/collectstatic.py"], "style_test_file": "tests/staticfiles_tests/tests.py"}, "symbol_locations": []}

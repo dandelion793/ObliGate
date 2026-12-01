@@ -1,0 +1,137 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/catalog/add_book/load_book.py",
+      "openlibrary/catalog/add_book/match.py",
+      "openlibrary/core/models.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_match.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The author import system should accept Open Library keys and external identifier dictionaries (remote_ids) containing known identifiers like VIAF, Goodreads, Amazon, and LibriVox for improved matching."
+    },
+    {
+      "id": "O02",
+      "text": "The author matching process should follow a priority-based approach starting with Open Library key matching, then external identifier matching, then traditional name and date matching."
+    },
+    {
+      "id": "O03",
+      "text": "The system should handle identifier conflicts appropriately by raising clear errors when conflicting external identifiers are detected for the same identifier type."
+    },
+    {
+      "id": "O04",
+      "text": "The import process should merge additional external identifiers into matched author records when they don't conflict with existing identifiers."
+    },
+    {
+      "id": "O05",
+      "text": "The system should create new author records when no matches are found through any of the matching methods, preserving the provided identifier information."
+    },
+    {
+      "id": "O06",
+      "text": "The author matching logic should provide deterministic results when multiple potential matches exist by using consistent tie-breaking criteria."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_external_identifiers_accepted": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O02_priority_based_matching": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O03_identifier_conflict_handling": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O04_merge_non_conflicting_identifiers": "O04",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O05_create_new_author_with_identifiers": "O05",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O06_deterministic_tie_breaking": "O06",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_SUSPECT_DATE_EXEMPT_SOURCES_constant": "O02"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_external_identifiers_accepted",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O02_priority_based_matching"
+  ],
+  "pass_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O05_create_new_author_with_identifiers",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O06_deterministic_tie_breaking",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4"
+  ],
+  "wrong_reason": [],
+  "n_tests": 5,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-4b7ea2977be2747496ba792a678940baa985f7ea-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/add_book/__init__.py",
+    "openlibrary/catalog/add_book/load_book.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Anicet-Bourgeois M.-Anicet-Bourgeois M.]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Doctor Ivo \"Eggman\" Robotnik-Ivo \"Eggman\" Robotnik]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Dr Seuss-Dr Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Dr. Seuss-Dr. Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Drake von Drake-Drake von Drake]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[John M. Keynes-John M. Keynes]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[M. Anicet-Bourgeois-Anicet-Bourgeois]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr Blobby-Blobby]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr. Blobby-Blobby]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr.-Mr.]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[dr. Seuss-dr. Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[monsieur Anicet-Bourgeois-Anicet-Bourgeois]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_match_is_case_insensitive_for_names",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_wildcard_match_with_no_matches_creates_author_with_wildcard",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_birth_and_death_date_match_is_on_year_strings",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_first_match_priority_name_and_dates",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_last_match_on_surname_and_dates",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_last_match_on_surname_and_dates_and_dates_are_required",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_non_matching_birth_death_creates_new_author",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_second_match_priority_alternate_names_and_dates",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_build_query",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author0]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author1]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author2]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author3]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author0]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author1]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author2]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author3]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author4]"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Anicet-Bourgeois M.-Anicet-Bourgeois M.]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Doctor Ivo \"Eggman\" Robotnik-Ivo \"Eggman\" Robotnik]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Dr Seuss-Dr Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Dr. Seuss-Dr. Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Drake von Drake-Drake von Drake]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[John M. Keynes-John M. Keynes]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[M. Anicet-Bourgeois-Anicet-Bourgeois]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr Blobby-Blobby]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr. Blobby-Blobby]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr.-Mr.]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[dr. Seuss-dr. Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[monsieur Anicet-Bourgeois-Anicet-Bourgeois]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_match_is_case_insensitive_for_names",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_wildcard_match_with_no_matches_creates_author_with_wildcard",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_birth_and_death_date_match_is_on_year_strings",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_first_match_priority_name_and_dates",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_last_match_on_surname_and_dates",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_last_match_on_surname_and_dates_and_dates_are_required",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_non_matching_birth_death_creates_new_author",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_second_match_priority_alternate_names_and_dates",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_build_query",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author0]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author1]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author2]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author3]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author0]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author1]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author2]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author3]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author4]"
+  ],
+  "tokens": {
+    "prompt_tokens": 14587,
+    "completion_tokens": 2249,
+    "total_tokens": 16836
+  }
+}

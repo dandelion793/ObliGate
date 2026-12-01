@@ -1,0 +1,68 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 4,
+    "checks_total": 4,
+    "checks": [
+      {
+        "rule": "SYNTAX(vars.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(plugins.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(vars.py)",
+        "passed": true,
+        "detail": "-0 lines from 275 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(plugins.py)",
+        "passed": true,
+        "detail": "-1 lines from 114 total (1%)"
+      }
+    ],
+    "structural_checks": [],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.982,
+    "issues": []
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 4,
+    "checks_total": 4,
+    "checks": [
+      {
+        "rule": "SYNTAX(vars.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(plugins.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(vars.py)",
+        "passed": true,
+        "detail": "-0 lines from 275 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(plugins.py)",
+        "passed": true,
+        "detail": "-1 lines from 114 total (1%)"
+      }
+    ],
+    "structural_checks": [],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.946,
+    "issues": []
+  }
+]

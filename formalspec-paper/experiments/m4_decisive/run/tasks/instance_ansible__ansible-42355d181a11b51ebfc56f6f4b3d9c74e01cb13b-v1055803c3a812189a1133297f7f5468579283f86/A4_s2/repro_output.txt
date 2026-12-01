@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2.2, pluggy-1.0.0
+rootdir: /app
+plugins: forked-1.6.0, cov-4.0.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+collected 8 items
+
+test/units/vars/test_obligate_s2_m4.py RRRFRRRFRRRFRRRF...R              [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_____ TestObligateS2M4.test_get_delegated_vars_and_hostname_method_exists ______
+test/units/vars/test_obligate_s2_m4.py:45: in test_get_delegated_vars_and_hostname_method_exists
+    assert hasattr(vm, 'get_delegated_vars_and_hostname')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.vars.manager.VariableManager object at 0x74b5740d6280>, 'get_delegated_vars_and_hostname')
+_____________ TestObligateS2M4.test_get_play_method_exists_on_task _____________
+test/units/vars/test_obligate_s2_m4.py:57: in test_get_play_method_exists_on_task
+    assert hasattr(task, 'get_play')
+E   AssertionError: assert False
+E    +  where False = hasattr(TASK: None, 'get_play')
+_____ TestObligateS2M4.test_get_delegated_vars_and_hostname_returns_tuple ______
+test/units/vars/test_obligate_s2_m4.py:77: in test_get_delegated_vars_and_hostname_returns_tuple
+    result = vm.get_delegated_vars_and_hostname(templar, task, variables)
+E   AttributeError: 'VariableManager' object has no attribute 'get_delegated_vars_and_hostname'
+_ TestObligateS2M4.test_task_executor_resolves_delegate_to_before_loop_processing _
+test/units/vars/test_obligate_s2_m4.py:135: in test_task_executor_resolves_delegate_to_before_loop_processing
+    result = executor.run()
+lib/ansible/executor/task_executor.py:107: in run
+    display.debug("in run() - task %s" % self._task._uuid)
+/usr/local/lib/python3.9/unittest/mock.py:630: in __getattr__
+    raise AttributeError("Mock object has no attribute %r" % name)
+E   AttributeError: Mock object has no attribute '_uuid'
+_ TestObligateS2M4.test_get_delegated_vars_and_hostname_called_once_per_task_execution _
+test/units/vars/test_obligate_s2_m4.py:296: in test_get_delegated_vars_and_hostname_called_once_per_task_execution
+    original_method = vm.get_delegated_vars_and_hostname
+E   AttributeError: 'VariableManager' object has no attribute 'get_delegated_vars_and_hostname'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/vars/test_obligate_s2_m4.py::TestObligateS2M4::test_no_loop_cache_used_in_get_loop_items
+PASSED test/units/vars/test_obligate_s2_m4.py::TestObligateS2M4::test_variable_retrieval_no_longer_includes_delegation_resolution_by_default
+PASSED test/units/vars/test_obligate_s2_m4.py::TestObligateS2M4::test_task_executor_has_access_to_variable_management_capabilities
+FAILED test/units/vars/test_obligate_s2_m4.py::TestObligateS2M4::test_get_delegated_vars_and_hostname_method_exists
+FAILED test/units/vars/test_obligate_s2_m4.py::TestObligateS2M4::test_get_play_method_exists_on_task
+FAILED test/units/vars/test_obligate_s2_m4.py::TestObligateS2M4::test_get_delegated_vars_and_hostname_returns_tuple
+FAILED test/units/vars/test_obligate_s2_m4.py::TestObligateS2M4::test_task_executor_resolves_delegate_to_before_loop_processing
+FAILED test/units/vars/test_obligate_s2_m4.py::TestObligateS2M4::test_get_delegated_vars_and_hostname_called_once_per_task_execution
+==================== 5 failed, 3 passed, 15 rerun in 0.60s =====================

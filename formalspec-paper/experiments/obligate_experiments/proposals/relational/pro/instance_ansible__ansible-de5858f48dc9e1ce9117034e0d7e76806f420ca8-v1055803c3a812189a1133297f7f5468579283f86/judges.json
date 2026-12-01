@@ -1,0 +1,25 @@
+{
+ "probe_mr1_cache_reuse": {
+  "qwen-plus": {
+   "explicit": true,
+   "reason": "The change request explicitly states in 'Expected Behavior': 'Galaxy API responses should be cached in a dedicated cache directory to improve performance across repeated runs. Cached responses should be reused when still valid and safely stored...' and in the Requirements: 'Implement persistent reuse of API responses in the `GalaxyAPI` class...', 'Implement `_call_galaxy` and related caching logic to reuse cached responses for repeatable requests...', and 'Implement caching behavior in both unit and integration flows to allow reuse of cached responses when installing the same collection multiple times without changes.' The precondition (identical invocations, no cache clearing, no new version) matches the described scenario of 'repeated runs' and 'installing the same collection multiple times without changes', and the assertion (reuse \u2192 no duplicate HTTP calls, reduced time) is directly entailed by 'reuse cached responses' and 'avoiding unsafe cache files' \u2014 all stated unambiguously as requirements, not merely suggested or conventional."
+  },
+  "glm-5.1": {
+   "explicit": true,
+   "reason": "The change request explicitly states that 'Galaxy API responses should be cached in a dedicated cache directory to improve performance across repeated runs. Cached responses should be reused when still valid'. The precondition ensures the cache is valid (no cache-clearing flags, no new version published), and the claimed assertion is a direct logical consequence of the explicitly stated requirement to reuse cached responses to improve performance across repeated runs. Furthermore, the requirements section explicitly mandates 'correctly reuse responses when installing the same collection multiple times without changes', which directly matches the claimed relation for two identical invocations."
+  }
+ },
+ "probe_mr2_cache_invalidation_on_update": {
+  "skipped": "quote not verbatim"
+ },
+ "probe_mr3_clear_cache_flag": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request states that `--clear-response-cache` removes 'any existing server response cache in the directory specified by `GALAXY_CACHE_DIR` before execution continues'. It does not state or unambiguously require that the cache directory is *empty or reset after execution* \u2014 only that removal occurs *before* execution continues. It also does not explicitly state that the follow-up execution performs *fresh network requests* (though implied by cache removal, that is not explicit: e.g., a conforming implementation could remove the cache but then skip the network request for other reasons). Crucially, the claimed relation asserts *output equivalence (with reset)* \u2014 i.e., behavior equivalent to running with an empty cache \u2014 but the text never defines or references 'output equivalence', nor does it specify that post-execution state (e.g., cache directory contents *after* the command) must be empty or reset; it only mandates removal *before* execution. The requirement says nothing about the cache state *after* the command completes, nor about equivalence of observable outputs (e.g., network traffic, timing, installed artifacts) between the follow-up execution and a truly empty-cache run. Thus, the relation is not explicitly stated."
+  },
+  "glm-5.1": {
+   "explicit": true,
+   "reason": "The change request explicitly states that the `--clear-response-cache` flag should 'remove any existing server response cache in the directory specified by `GALAXY_CACHE_DIR` before execution continues.' This unambiguously requires that when this flag is passed, the existing cache is deleted prior to the command running. Therefore, the follow-up execution will not reuse the prior cache (since it was removed) and will perform fresh network requests, resulting in behavior equivalent to running with an empty cache."
+  }
+ }
+}

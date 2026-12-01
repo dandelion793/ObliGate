@@ -1,0 +1,47 @@
+{
+ "task": "instance_ansible__ansible-de5858f48dc9e1ce9117034e0d7e76806f420ca8-v1055803c3a812189a1133297f7f5468579283f86",
+ "dataset": "pro",
+ "relations": {
+  "probe_mr1_cache_reuse": {
+   "function": "probe_mr1_cache_reuse",
+   "type": "output equivalence",
+   "quote": "Galaxy API responses should be cached in a dedicated cache directory to improve performance across repeated runs. Cached responses should be reused when still valid and safely stored, avoiding unsafe cache files (e.g., world-writable).",
+   "quote_location": "Expected Behavior.",
+   "support": "explicit",
+   "precondition": "Two identical `ansible-galaxy collection install` invocations with no intervening cache-clearing or disabling flags, under same environment (including GALAXY_CACHE_DIR), and same network state (i.e., no new collection version published between them).",
+   "source_input": "First execution of `ansible-galaxy collection install <namespace.collection>`",
+   "followup_input": "Second execution of `ansible-galaxy collection install <namespace.collection>` with identical arguments and environment",
+   "assertion": "The second execution reuses cached API responses and avoids repeating network requests (observable via reduced execution time and absence of duplicate HTTP calls to Galaxy API endpoints)",
+   "quote_ok": true
+  },
+  "probe_mr2_cache_invalidation_on_update": {
+   "function": "probe_mr2_cache_invalidation_on_update",
+   "type": "output divergence",
+   "quote": "When a new collection version is published, the client may not detect it promptly, since there is no mechanism to handle stale data. [...] Ensure cached listings are invalidated and updated when a new collection version is published",
+   "quote_location": "Actual Behavior. / Requirements",
+   "support": "explicit",
+   "precondition": "A collection is installed; then a new version is published to Galaxy; then `ansible-galaxy collection install` is run again *without* `--no-cache`, and the cache has not been cleared.",
+   "source_input": "Execution of `ansible-galaxy collection install <namespace.collection>` before new version is published",
+   "followup_input": "Execution of `ansible-galaxy collection install <namespace.collection>` after new version is published",
+   "assertion": "The follow-up execution detects and installs the new version (i.e., output differs from source: different version installed or reported), because cache invalidation based on 'modified' timestamp triggers fresh API request",
+   "quote_ok": false
+  },
+  "probe_mr3_clear_cache_flag": {
+   "function": "probe_mr3_clear_cache_flag",
+   "type": "output equivalence (with reset)",
+   "quote": "Implement `--clear-response-cache` in the `ansible-galaxy` CLI to remove any existing server response cache in the directory specified by `GALAXY_CACHE_DIR` before execution continues.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "Cache directory exists and contains valid cached responses; `--clear-response-cache` is passed in follow-up execution.",
+   "source_input": "Execution of `ansible-galaxy collection install <namespace.collection>` without `--clear-response-cache`",
+   "followup_input": "Execution of `ansible-galaxy collection install <namespace.collection>` with `--clear-response-cache` flag",
+   "assertion": "The follow-up execution does *not* reuse prior cache (i.e., performs fresh network requests), and the cache directory is empty or reset after execution \u2014 behavior equivalent to running with an empty cache",
+   "quote_ok": true
+  }
+ },
+ "functions": [
+  "probe_mr1_cache_reuse",
+  "probe_mr2_cache_invalidation_on_update",
+  "probe_mr3_clear_cache_flag"
+ ]
+}

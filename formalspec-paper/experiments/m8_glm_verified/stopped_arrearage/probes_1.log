@@ -1,0 +1,99 @@
+[task] astropy__astropy-14365
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] astropy__astropy-14598
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] django__django-10097
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] django__django-11149
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11265
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] django__django-11790
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-12193
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 19}]
+[task] django__django-13023
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 3}]
+[task] django__django-13925
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 19}]
+[task] django__django-14170
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-14404
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 16}]
+[task] django__django-15022
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 23}]
+[task] django__django-15554
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] django__django-15732
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] django__django-16454
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] django__django-16938
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'NO_OUTPUT', 'n_obs': 0}]
+[task] matplotlib__matplotlib-24870
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psf__requests-1724
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psf__requests-6028
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] pylint-dev__pylint-4970
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-5e69da1a-93a4-9a33-b54f-8a8fa821f014', 'request_id': '5e69da1a-93a4-9a33-b54f-8a8fa821f014'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-283dba4e-7b60-96e0-82b3-1daaf8e50fae', 'request_id': '283dba4e-7b60-96e0-82b3-1daaf8e50fae'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-6df498a0-69ab-99dc-a6f8-bb9f5d6671cc', 'request_id': '6df498a0-69ab-99dc-a6f8-bb9f5d6671cc'}
+[task] pytest-dev__pytest-10356
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-7f17ddfb-3abc-9619-ae3e-187b7c6eb9ab', 'request_id': '7f17ddfb-3abc-9619-ae3e-187b7c6eb9ab'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-4bc13479-cf31-9e59-a0c9-1a4c99933534', 'request_id': '4bc13479-cf31-9e59-a0c9-1a4c99933534'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-c411ac27-49da-953c-8a8d-c46b21721422', 'request_id': 'c411ac27-49da-953c-8a8d-c46b21721422'}
+[task] scikit-learn__scikit-learn-25747
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-d420478f-6b66-922b-a6b5-15867897adda', 'request_id': 'd420478f-6b66-922b-a6b5-15867897adda'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-e24bef06-cddf-9a6e-b6de-14c405f98684', 'request_id': 'e24bef06-cddf-9a6e-b6de-14c405f98684'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-ab34f096-9528-92fb-a6d9-705d03583ac3', 'request_id': 'ab34f096-9528-92fb-a6d9-705d03583ac3'}
+[task] sphinx-doc__sphinx-7440
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-f650c499-937e-9947-994d-6b1c14159621', 'request_id': 'f650c499-937e-9947-994d-6b1c14159621'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-e028c915-3b63-9659-9086-7e78b0aa9e61', 'request_id': 'e028c915-3b63-9659-9086-7e78b0aa9e61'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-087f8f0b-4d3f-90c7-b44f-f3096c243db5', 'request_id': '087f8f0b-4d3f-90c7-b44f-f3096c243db5'}
+[task] sphinx-doc__sphinx-8638
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-8a586cdb-ded4-9b3c-bf49-1df21ee71b10', 'request_id': '8a586cdb-ded4-9b3c-bf49-1df21ee71b10'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-95a1898d-05f9-92fe-add3-f6c8ff7a7adc', 'request_id': '95a1898d-05f9-92fe-add3-f6c8ff7a7adc'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-51a60314-0fca-9265-bf67-4c39e7b47f3c', 'request_id': '51a60314-0fca-9265-bf67-4c39e7b47f3c'}
+[task] sphinx-doc__sphinx-9591
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-c9a3c076-91dc-9262-b3f8-eb04c61d52f0', 'request_id': 'c9a3c076-91dc-9262-b3f8-eb04c61d52f0'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-6878969a-6b59-979d-a11c-4235421a7f8b', 'request_id': '6878969a-6b59-979d-a11c-4235421a7f8b'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-eec0c1af-00e9-9b3a-bdf3-cfc44bad8bf1', 'request_id': 'eec0c1af-00e9-9b3a-bdf3-cfc44bad8bf1'}
+[task] sympy__sympy-13031
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-3c963141-9ecc-900d-810a-7a12c61ee478', 'request_id': '3c963141-9ecc-900d-810a-7a12c61ee478'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-cb737c7d-d7d0-9a83-acb8-e4a31c5b1047', 'request_id': 'cb737c7d-d7d0-9a83-acb8-e4a31c5b1047'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-a20b6f95-3590-9a80-9c17-b0f35777b066', 'request_id': 'a20b6f95-3590-9a80-9c17-b0f35777b066'}
+[task] sympy__sympy-15017
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-54390b4d-1371-9a19-885c-69a31b78d0b5', 'request_id': '54390b4d-1371-9a19-885c-69a31b78d0b5'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-9a1a27dd-d7ac-9a26-81fd-299d5cb0e4d6', 'request_id': '9a1a27dd-d7ac-9a26-81fd-299d5cb0e4d6'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-ab2f36b8-34f1-9688-afea-58b7eacfe8b6', 'request_id': 'ab2f36b8-34f1-9688-afea-58b7eacfe8b6'}
+[task] sympy__sympy-16792
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-7477456a-c8a7-92d5-afff-42a03b65d672', 'request_id': '7477456a-c8a7-92d5-afff-42a03b65d672'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-553a2798-084f-9003-b07e-768d80d2c9c8', 'request_id': '553a2798-084f-9003-b07e-768d80d2c9c8'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-d541f4c7-211a-9c14-b8b7-58fff16780da', 'request_id': 'd541f4c7-211a-9c14-b8b7-58fff16780da'}
+[task] sympy__sympy-18763
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-882bfce9-d942-93cc-8221-a6c161e3aab2', 'request_id': '882bfce9-d942-93cc-8221-a6c161e3aab2'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-b1fc5939-c68a-94e7-8d37-33eca579e2d0', 'request_id': 'b1fc5939-c68a-94e7-8d37-33eca579e2d0'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-fe73ab59-b989-9508-9621-af4806f3890a', 'request_id': 'fe73ab59-b989-9508-9621-af4806f3890a'}
+[task] sympy__sympy-21379
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-75ac0250-ad61-9f76-9bdd-a1c1b6315b9f', 'request_id': '75ac0250-ad61-9f76-9bdd-a1c1b6315b9f'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-7ae7429f-6c65-99ae-bc4e-5bf1cf675336', 'request_id': '7ae7429f-6c65-99ae-bc4e-5bf1cf675336'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-8ca2b2f3-1cf5-9e37-9aab-0eeb2e470c39', 'request_id': '8ca2b2f3-1cf5-9e37-9aab-0eeb2e470c39'}
+[task] sympy__sympy-23950
+  [LLM] attempt 1/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-df3414fe-3204-9d31-b684-ef3c9d45d9d8', 'request_id': 'df3414fe-3204-9d31-b684-ef3c9d45d9d8'}; retry in 8s
+  [LLM] attempt 2/3 failed: BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-4cdbc3e7-572f-90af-9719-662cf97458cf', 'request_id': '4cdbc3e7-572f-90af-9719-662cf97458cf'}; retry in 16s
+       ERROR BadRequestError: Error code: 400 - {'error': {'message': 'Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment', 'type': 'Arrearage', 'param': None, 'code': 'Arrearage'}, 'id': 'chatcmpl-733ec5a5-04b0-9e96-8fa6-9feba2220609', 'request_id': '733ec5a5-04b0-9e96-8fa6-9feba2220609'}

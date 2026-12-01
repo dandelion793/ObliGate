@@ -1,0 +1,56 @@
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -197,18 +197,45 @@
+     '''
+     password = content
+     salt = None
+-
++    ident = None
++
++    # Handle empty content
++    if not content:
++        return password, salt, ident
++
++    # Look for ' salt=' first (must come before ' ident=' according to requirements)
+     salt_slug = u' salt='
++    ident_slug = u' ident='
++
++    # Find salt position
+     try:
+-        sep = content.rindex(salt_slug)
++        salt_pos = content.rindex(salt_slug)
+     except ValueError:
+-        # No salt
+-        pass
++        # No salt found
++        salt_pos = -1
+     else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++        # Extract salt value (everything after ' salt=')
++        salt = content[salt_pos + len(salt_slug):]
++        # Update password to be everything before ' salt='
++        password = content[:salt_pos]
++
++    # If salt was found, look for ident after the salt position
++    if salt_pos != -1:
++        # Search for ' ident=' only in the part after salt position
++        try:
++            ident_pos = content.rindex(ident_slug, salt_pos)
++        except ValueError:
++            # No ident found after salt
++            pass
++        else:
++            # Extract ident value (everything after ' ident=')
++            ident = content[ident_pos + len(ident_slug):]
++            # Note: password is already set to content before salt, so we don't change it again
++
++    # If salt was not found, then ident should not be parsed either (as per test requirement)
++    # So ident remains None when salt is not present
++
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

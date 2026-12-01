@@ -1,0 +1,59 @@
+{"instance_id": "sympy__sympy-13551", "probe": "probe_01_q_pochhammer_symbol_form", "tag": "O01", "samples": [], "checker_ok": ["RET \"n**n*q_pochhammer(-1/n, 1/2, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_07_general_exponential_form", "tag": "O05", "samples": [], "checker_ok": ["RET \"3**n*q_pochhammer(-2/3, 0.2, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_08_general_exponential_positive_k", "tag": "O05", "samples": [], "checker_ok": ["RET \"2**n*q_pochhammer(-3/2, 2, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_09_symbolic_upper_limit_handling", "tag": "O01 [A vs B ", "samples": [], "checker_ok": ["RET \"Product(n + 2**(-k), (k, 0, m))\"", "RET \"n**(m + 1)*q_pochhammer(-1/n, 1/2, m + 1)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_11_fractional_term_handling", "tag": "O05 [A vs C ", "samples": [], "checker_ok": ["RET \"2**(-n)*q_pochhammer(-2, 1/3, n)\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_12_add_term_with_multiple_parts", "tag": "O03 [A vs B ", "samples": [], "checker_ok": ["RET \"Product(k + 2**(-k), (k, 0, n - 1))\""]}
+{"instance_id": "sympy__sympy-13551", "probe": "probe_18_mixed_terms", "tag": "O05 [C vs D]", "samples": [], "checker_ok": ["RET \"Product(k + 2 + 3*2**(-k), (k, 0, n - 1))\""]}
+{"instance_id": "sympy__sympy-15875", "probe": "probe_01_complex_add_zero_issue", "tag": "O01", "samples": [], "checker_ok": ["RET null", "RET true"]}
+{"instance_id": "sympy__sympy-15875", "probe": "probe_10_complex_add_nested", "tag": "O01 [A vs C]", "samples": [], "checker_ok": ["RET null", "RET true"]}
+{"instance_id": "sympy__sympy-15875", "probe": "probe_17_complex_add_zero_with_constant", "tag": "O01 [B vs C]", "samples": [], "checker_ok": ["RET null", "RET true"]}
+{"instance_id": "sympy__sympy-15875", "probe": "probe_19_complex_add_with_zero_component", "tag": "O03 [A vs C]", "samples": [], "checker_ok": ["RET null", "RET true"]}
+{"instance_id": "pylint-dev__pylint-7277", "probe": "probe_08_empty_sys_path", "tag": "O03", "samples": [], "checker_ok": ["RET \"IndexError\""]}
+{"instance_id": "pylint-dev__pylint-7277", "probe": "probe_17_sys_path_none_check", "tag": "O03 [A vs B ", "samples": [], "checker_ok": ["RET \"IndexError\""]}
+{"instance_id": "psf__requests-2931", "probe": "probe_01_bytes_identity", "tag": "O01", "samples": [], "checker_ok": ["RET {\"equals_input\": true, \"input\": \"bytes:b'hello world'\", \"is_bytes\": true, \"is_same_object\": true, \"output\": \"bytes:b'hello world'\"}"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_06_empty_bytes", "tag": "O01 [B vs C]", "samples": [], "checker_ok": ["RET {\"input\": \"bytes:b''\", \"is_bytes\": true, \"length\": 0, \"output\": \"bytes:b''\"}"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_07_unicode_encoded_bytes", "tag": "O01 [B vs C]", "samples": [], "checker_ok": ["RET {\"equals_input\": true, \"input\": \"bytes:b'\\\\xc3\\\\xb6\\\\xc3\\\\xb6\\\\xc3\\\\xb6'\", \"is_bytes\": true, \"length\": 6, \"output\": \"bytes:b'\\\\xc3\\\\xb6\\\\xc3\\\\xb6\\\\xc3\\\\xb6'\"}"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_11_prepare_request_bytes_payload", "tag": "O05", "samples": [], "checker_ok": ["RET {\"body_equals_data\": true, \"body_type\": \"bytes\", \"data_input\": \"bytes:b'\\\\xc3\\\\xb6\\\\xc3\\\\xb6\\\\xc3\\\\xb6'\", \"prepared_body\": \"bytes:b'\\\\xc3\\\\xb6\\\\xc3\\\\xb6\\\\xc3\\\\xb6'\"}"]}
+{"instance_id": "psf__requests-2931", "probe": "probe_16_bytes_vs_str_discrimination", "tag": "O01/O02 [B v", "samples": [], "checker_ok": ["RET {\"bytes_input_result\": \"bytes:b'test'\", \"bytes_result_is_bytes\": true, \"results_differ\": true, \"str_input_result\": \"test\", \"str_result_is_string\": true}"]}
+{"instance_id": "django__django-14771", "probe": "probe_01_xoptions_included", "tag": "O01", "samples": [], "checker_ok": ["RET [\"-Xdev=extra\", \"-Xutf8\"]"]}
+{"instance_id": "django__django-14771", "probe": "probe_03_graceful_missing_xoptions", "tag": "O03", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-14771", "probe": "probe_05_string_formatting", "tag": "O04", "samples": [], "checker_ok": ["RET [true, true]"]}
+{"instance_id": "django__django-14771", "probe": "probe_07_cpython_check", "tag": "O01 [B vs ot", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "django__django-14771", "probe": "probe_12_none_xoptions_value", "tag": "O04 [A vs C]", "samples": [], "checker_ok": ["EXC RuntimeError: Script manage.py does not exist."]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_01_float_false_symmetry", "tag": "O01 [A vs C ", "samples": [], "checker_ok": ["RET false"]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_02_false_float_symmetry", "tag": "O02 [A vs C ", "samples": [], "checker_ok": ["RET false"]}
+{"instance_id": "sympy__sympy-20801", "probe": "probe_14_float_false_reverse_order", "tag": "O01/O02 [B v", "samples": [], "checker_ok": ["RET false"]}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_01_structured_array_warning", "tag": "O01", "samples": [], "checker_ok": ["RET true"]}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_07_structured_array_result_type", "tag": "O05", "samples": [], "checker_ok": ["RET \"Column\""]}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_09_empty_structured_array", "tag": "O01/O05", "samples": [], "checker_ok": ["RET {\"type\": \"Column\", \"warnings\": 0}"]}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_10_nested_structured_array", "tag": "O01/O05", "samples": [], "checker_ok": ["RET {\"type\": \"Column\", \"warnings\": 0}"]}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_11_structured_array_with_unit", "tag": "O01/O05", "samples": [], "checker_ok": ["RET {\"type\": \"Column\", \"warnings\": 0}"]}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_13_structured_array_warning_message_content", "tag": "O01", "samples": [], "checker_ok": ["RET {\"has_future_behavior\": true, \"has_version_5_2\": true, \"has_wrap_in_column\": true}"]}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_14_structured_array_stacklevel", "tag": "O01", "samples": [], "checker_ok": []}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_15_structured_array_length_one", "tag": "O01/O05", "samples": [], "checker_ok": ["RET {\"type\": \"Column\", \"warnings\": 0}"]}
+{"instance_id": "astropy__astropy-13236", "probe": "probe_19_structured_array_warning_repeated", "tag": "O01", "samples": [], "checker_ok": ["RET 2"]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_03_mocked_class_with_display_name", "tag": "O03", "samples": [], "checker_ok": ["RET \":py:class:`torch.nn.Module`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_04_mocked_class_without_display_name", "tag": "O03 [C vs D]", "samples": [], "checker_ok": ["RET \":py:class:`torch.nn.MockWithoutDisplay`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_09_mocked_class_mro_handling", "tag": "O04 [A vs B ", "samples": [], "checker_ok": ["RET \":py:class:`__main__.InheritedClass`\"", "RET \":py:class:`__main__.probe_09_mocked_class_mro_handling.<locals>.InheritedClass`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_11_mocked_class_qualname_fix", "tag": "O01 [A vs D]", "samples": [], "checker_ok": ["RET \":py:class:`torch.nn.MockEmptyQualname`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_12_mocked_class_inheritance_chain", "tag": "O03 [B vs D]", "samples": [], "checker_ok": ["RET \":py:class:`alibi_detect.utils.pytorch.kernels.DeepKernel`\"", "RET \":py:class:`alibi_detect.utils.pytorch.kernels.probe_12_mocked_class_inheritance_chain.<locals>.DeepKernel`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_13_mocked_class_with_real_module", "tag": "O03 [D]", "samples": [], "checker_ok": ["RET \":py:class:`torch.nn.MockWithRealModule`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_15_nested_mocked_class", "tag": "O04 [D]", "samples": [], "checker_ok": ["RET \":py:class:`torch.nn.InnerMock`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_16_mocked_class_with_mro_check", "tag": "O05 [D]", "samples": [], "checker_ok": ["RET \":py:class:`torch.nn.MockQualnameProblem`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_18_mocked_class_display_name_priority", "tag": "O03 [C]", "samples": [], "checker_ok": ["RET \":py:class:`torch.nn.Module`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_19_mocked_class_module_name_fallback", "tag": "O03 [D]", "samples": [], "checker_ok": ["RET \":py:class:`torch.nn.MockWithoutDisplayName`\""]}
+{"instance_id": "sphinx-doc__sphinx-9658", "probe": "probe_20_mocked_class_empty_module", "tag": "O04 [D]", "samples": [], "checker_ok": ["RET \":py:class:`.MockEmptyModule`\"", "RET \":py:class:`.probe_20_mocked_class_empty_module.<locals>.MockEmptyModule`\""]}
+{"instance_id": "django__django-12741", "probe": "probe_01_signature_check", "tag": "O01", "samples": [], "checker_ok": ["RET {\"other_params\": [\"sql_list\"], \"param_count\": 2, \"self_in_params\": true}"]}
+{"instance_id": "django__django-12741", "probe": "probe_02_atomic_using_value", "tag": "O02", "samples": [], "checker_ok": ["RET \"correct_signature\""]}
+{"instance_id": "django__django-12741", "probe": "probe_03_sql_execution", "tag": "O03 [A vs C ", "samples": [], "checker_ok": ["RET \"single_param_signature\""]}
+{"instance_id": "django__django-12741", "probe": "probe_08_sql_list_parameter", "tag": "O03 [B]", "samples": [], "checker_ok": ["RET {\"has_default_for_second\": false, \"params\": [\"self\", \"sql_list\"], \"signature_str\": \"(self, sql_list)\"}"]}
+{"instance_id": "django__django-12741", "probe": "probe_11_signature_compatibility", "tag": "O01 [B]", "samples": [], "checker_ok": ["RET \"new_signature_only\""]}
+{"instance_id": "django__django-12741", "probe": "probe_12_transaction_savepoint", "tag": "O05", "samples": [], "checker_ok": ["RET {\"has_savepoint_in_doc\": false, \"signature_params\": [\"self\", \"sql_list\"]}"]}
+{"instance_id": "django__django-12741", "probe": "probe_13_sql_list_empty", "tag": "O03 [A vs C ", "samples": [], "checker_ok": ["RET {\"empty_sql_list_handling\": true, \"param_count\": 2}"]}
+{"instance_id": "django__django-12741", "probe": "probe_14_database_alias_usage", "tag": "O02 [A vs C ", "samples": [], "checker_ok": ["RET {\"signature\": \"(self, sql_list)\", \"sql_list_param_present\": true, \"using_param_present\": false}"]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_02_missing_attr_in_property", "tag": "O02", "samples": [], "checker_ok": ["RET \"'custom_coord' object has no attribute 'random_attr'\""]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_06_property_with_internal_exception", "tag": "O02 [A vs B ", "samples": [], "checker_ok": ["RET \"custom message\""]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_13_missing_attr_in_nested_property", "tag": "O02 [A vs B ", "samples": [], "checker_ok": ["RET \"'custom_coord' object has no attribute 'some_obj'\""]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_15_underscore_prefixed_property", "tag": "O01 [D]", "samples": [], "checker_ok": ["RET \"'custom_coord' object has no attribute 'random_attr'\"", "RET \"'custom_coord' object property '_prop' raised AttributeError. Check that all attributes accessed by this property exist.\""]}
+{"instance_id": "astropy__astropy-14096", "probe": "probe_19_property_with_complex_expression", "tag": "O02 [A vs B ", "samples": [], "checker_ok": ["RET \"Longitude instance has no attribute 'random_attr'\""]}

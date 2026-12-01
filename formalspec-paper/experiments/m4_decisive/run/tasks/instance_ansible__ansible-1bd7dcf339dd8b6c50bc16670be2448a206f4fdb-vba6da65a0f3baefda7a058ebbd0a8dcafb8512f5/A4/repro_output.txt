@@ -1,0 +1,77 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-6.2.4, py-1.10.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.6.1, forked-1.3.0, xdist-2.2.1, rerunfailures-9.1.1
+collected 8 items
+
+test/ansible_test/unit/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRFRRRF. [100%]
+
+=================================== FAILURES ===================================
+_______________ test_obligate_m4_bcrypt_ident_parameter_exposed ________________
+test/ansible_test/unit/test_obligate_m4.py:16: in test_obligate_m4_bcrypt_ident_parameter_exposed
+    result = get_encrypted_password("password", hashtype="blowfish", ident="2a")
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+
+During handling of the above exception, another exception occurred:
+test/ansible_test/unit/test_obligate_m4.py:20: in test_obligate_m4_bcrypt_ident_parameter_exposed
+    pytest.fail("O01: ident parameter not exposed in get_encrypted_password API")
+E   Failed: O01: ident parameter not exposed in get_encrypted_password API
+________________ test_obligate_m4_bcrypt_ident_values_accepted _________________
+test/ansible_test/unit/test_obligate_m4.py:32: in test_obligate_m4_bcrypt_ident_values_accepted
+    result = get_encrypted_password("password", hashtype="blowfish", ident=ident)
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+
+During handling of the above exception, another exception occurred:
+test/ansible_test/unit/test_obligate_m4.py:38: in test_obligate_m4_bcrypt_ident_values_accepted
+    pytest.fail(f"O01: ident='{ident}' not accepted: {e}")
+E   Failed: O01: ident='2' not accepted: get_encrypted_password() got an unexpected keyword argument 'ident'
+_____________ test_obligate_m4_bcrypt_ident_backward_compatibility _____________
+test/ansible_test/unit/test_obligate_m4.py:48: in test_obligate_m4_bcrypt_ident_backward_compatibility
+    pytest.fail(f"O01: Default bcrypt hash does not start with '$2a$', got '{result_without_ident}'")
+E   Failed: O01: Default bcrypt hash does not start with '$2a$', got '$2b$12$Is.J1jaA8qUJF86QttrdYuWoZflV.8oGciZ7Fo5AYfKe54vzCNUtS'
+____ test_obligate_m4_bcrypt_ident_propagation_to_underlying_implementation ____
+test/ansible_test/unit/test_obligate_m4.py:64: in test_obligate_m4_bcrypt_ident_propagation_to_underlying_implementation
+    result = get_encrypted_password(
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+
+During handling of the above exception, another exception occurred:
+test/ansible_test/unit/test_obligate_m4.py:74: in test_obligate_m4_bcrypt_ident_propagation_to_underlying_implementation
+    pytest.fail(f"O01: ident not propagated with salt and rounds: {e}")
+E   Failed: O01: ident not propagated with salt and rounds: get_encrypted_password() got an unexpected keyword argument 'ident'
+_________________ test_obligate_m4_bcrypt_ident_default_value __________________
+test/ansible_test/unit/test_obligate_m4.py:81: in test_obligate_m4_bcrypt_ident_default_value
+    assert result.startswith("$2a$"), f"O01: Default bcrypt ident is not '2a', got '{result}'"
+E   AssertionError: O01: Default bcrypt ident is not '2a', got '$2b$12$Kv6Prk4OFHyIO5WXwZsL3eITZkhOYhZdjhIBs6qHZ5OMPabAHElFm'
+E   assert False
+E    +  where False = <built-in method startswith of str object at 0x74facdcb9ab0>('$2a$')
+E    +    where <built-in method startswith of str object at 0x74facdcb9ab0> = '$2b$12$Kv6Prk4OFHyIO5WXwZsL3eITZkhOYhZdjhIBs6qHZ5OMPabAHElFm'.startswith
+_____________ test_obligate_m4_bcrypt_ident_honor_in_both_backends _____________
+test/ansible_test/unit/test_obligate_m4.py:101: in test_obligate_m4_bcrypt_ident_honor_in_both_backends
+    result = get_encrypted_password("test", hashtype="blowfish", ident=ident)
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+
+During handling of the above exception, another exception occurred:
+test/ansible_test/unit/test_obligate_m4.py:105: in test_obligate_m4_bcrypt_ident_honor_in_both_backends
+    pytest.fail(f"O01: ident='{ident}' fails with backend error: {e}")
+E   Failed: O01: ident='2a' fails with backend error: get_encrypted_password() got an unexpected keyword argument 'ident'
+________ test_obligate_m4_bcrypt_ident_composition_with_salt_and_rounds ________
+test/ansible_test/unit/test_obligate_m4.py:115: in test_obligate_m4_bcrypt_ident_composition_with_salt_and_rounds
+    result = get_encrypted_password(
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+
+During handling of the above exception, another exception occurred:
+test/ansible_test/unit/test_obligate_m4.py:132: in test_obligate_m4_bcrypt_ident_composition_with_salt_and_rounds
+    pytest.fail(f"O01: ident cannot be composed with salt and rounds: {e}")
+E   Failed: O01: ident cannot be composed with salt and rounds: get_encrypted_password() got an unexpected keyword argument 'ident'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_bcrypt_ident_invalid_values_rejected
+FAILED test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_bcrypt_ident_parameter_exposed
+FAILED test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_bcrypt_ident_values_accepted
+FAILED test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_bcrypt_ident_backward_compatibility
+FAILED test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_bcrypt_ident_propagation_to_underlying_implementation
+FAILED test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_bcrypt_ident_default_value
+FAILED test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_bcrypt_ident_honor_in_both_backends
+FAILED test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_bcrypt_ident_composition_with_salt_and_rounds
+==================== 7 failed, 1 passed, 21 rerun in 1.56s =====================

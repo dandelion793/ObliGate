@@ -1,0 +1,145 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.0, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1
+collected 8 items
+
+test/units/module_utils/common/text/converters/test_obligate_m4.py RRRFR [ 25%]
+RRFRRRERRRE..RRRFRRRF                                                    [100%]
+
+==================================== ERRORS ====================================
+______ ERROR at setup of test_to_yaml_dump_vault_tags_true_undecryptable _______
+test/units/module_utils/common/text/converters/test_obligate_m4.py:31: in undecryptable_vault
+    return vault.format_ciphertext(ciphertext)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'VaultAES256' object has no attribute 'format_ciphertext'
+______ ERROR at setup of test_to_yaml_dump_vault_tags_false_undecryptable ______
+test/units/module_utils/common/text/converters/test_obligate_m4.py:31: in undecryptable_vault
+    return vault.format_ciphertext(ciphertext)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'VaultAES256' object has no attribute 'format_ciphertext'
+=================================== FAILURES ===================================
+__________________ test_from_yaml_preserves_trust_and_origin ___________________
+test/units/module_utils/common/text/converters/test_obligate_m4.py:53: in test_from_yaml_preserves_trust_and_origin
+    origin = Origin.get_or_create_tag(yaml_str, "test.yml")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lib/ansible/_internal/_datatag/_tags.py:36: in get_or_create_tag
+    origin = Origin(path=str(path))  # convert tagged strings and path-like values to a native str
+             ^^^^^^^^^^^^^^^^^^^^^^
+<string>:7: in __init__
+    ???
+<string> generated for <class 'ansible._internal._datatag._tags.Origin'>:10: in __post_init__
+    ???
+lib/ansible/_internal/_datatag/_tags.py:67: in _post_validate
+    raise RuntimeError('The `src` field must be an absolute path.')
+E   RuntimeError: The `src` field must be an absolute path.
+________________ test_from_yaml_all_preserves_trust_and_origin _________________
+test/units/module_utils/common/text/converters/test_obligate_m4.py:79: in test_from_yaml_all_preserves_trust_and_origin
+    origin = Origin.get_or_create_tag(yaml_str, "test.yml")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lib/ansible/_internal/_datatag/_tags.py:36: in get_or_create_tag
+    origin = Origin(path=str(path))  # convert tagged strings and path-like values to a native str
+             ^^^^^^^^^^^^^^^^^^^^^^
+<string>:7: in __init__
+    ???
+<string> generated for <class 'ansible._internal._datatag._tags.Origin'>:10: in __post_init__
+    ???
+lib/ansible/_internal/_datatag/_tags.py:67: in _post_validate
+    raise RuntimeError('The `src` field must be an absolute path.')
+E   RuntimeError: The `src` field must be an absolute path.
+_________________ test_to_yaml_undefined_variable_raises_error _________________
+test/units/module_utils/common/text/converters/test_obligate_m4.py:159: in test_to_yaml_undefined_variable_raises_error
+    to_yaml({"x": undefined_var})
+lib/ansible/plugins/filter/core.py:54: in to_yaml
+    return yaml.dump(a, Dumper=dumper, allow_unicode=True, default_flow_style=default_flow_style, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/site-packages/yaml/__init__.py:253: in dump
+    return dump_all([data], stream, Dumper=Dumper, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/site-packages/yaml/__init__.py:241: in dump_all
+    dumper.represent(data)
+/usr/local/lib/python3.11/site-packages/yaml/representer.py:27: in represent
+    node = self.represent_data(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/site-packages/yaml/representer.py:48: in represent_data
+    node = self.yaml_representers[data_types[0]](self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/site-packages/yaml/representer.py:207: in represent_dict
+    return self.represent_mapping('tag:yaml.org,2002:map', data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/site-packages/yaml/representer.py:118: in represent_mapping
+    node_value = self.represent_data(item_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/site-packages/yaml/representer.py:58: in represent_data
+    node = self.yaml_representers[None](self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/site-packages/yaml/representer.py:231: in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+E   yaml.representer.RepresenterError: ('cannot represent an object', <test_obligate_m4.test_to_yaml_undefined_variable_raises_error.<locals>.MockUndefined object at 0x7e61855fa510>)
+________________ test_origin_offsets_correct_relative_to_source ________________
+test/units/module_utils/common/text/converters/test_obligate_m4.py:176: in test_origin_offsets_correct_relative_to_source
+    origin = Origin.get_or_create_tag(yaml_str, "test.yml")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lib/ansible/_internal/_datatag/_tags.py:36: in get_or_create_tag
+    origin = Origin(path=str(path))  # convert tagged strings and path-like values to a native str
+             ^^^^^^^^^^^^^^^^^^^^^^
+<string>:7: in __init__
+    ???
+<string> generated for <class 'ansible._internal._datatag._tags.Origin'>:10: in __post_init__
+    ???
+lib/ansible/_internal/_datatag/_tags.py:67: in _post_validate
+    raise RuntimeError('The `src` field must be an absolute path.')
+E   RuntimeError: The `src` field must be an absolute path.
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/module_utils/common/text/converters/test_obligate_m4.py::test_to_yaml_dump_vault_tags_none_implicit_behavior
+PASSED test/units/module_utils/common/text/converters/test_obligate_m4.py::test_to_yaml_handles_other_data_types
+ERROR test/units/module_utils/common/text/converters/test_obligate_m4.py::test_to_yaml_dump_vault_tags_true_undecryptable
+ERROR test/units/module_utils/common/text/converters/test_obligate_m4.py::test_to_yaml_dump_vault_tags_false_undecryptable
+FAILED test/units/module_utils/common/text/converters/test_obligate_m4.py::test_from_yaml_preserves_trust_and_origin
+FAILED test/units/module_utils/common/text/converters/test_obligate_m4.py::test_from_yaml_all_preserves_trust_and_origin
+FAILED test/units/module_utils/common/text/converters/test_obligate_m4.py::test_to_yaml_undefined_variable_raises_error
+FAILED test/units/module_utils/common/text/converters/test_obligate_m4.py::test_origin_offsets_correct_relative_to_source
+=============== 4 failed, 2 passed, 2 errors, 18 rerun in 0.64s ================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-1c06c46cc14324df35ac4f39a45fb3ccd602195d-v0f01c69f1e2528b935359cfe578530722bca2c59' locally
+ansible.ansible-ansible__ansible-1c06c46cc14324df35ac4f39a45fb3ccd602195d-v0f01c69f1e2528b935359cfe578530722bca2c59: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+91e6593878cc: Already exists
+c229bae17638: Already exists
+befce1679853: Already exists
+63d3275d7266: Already exists
+4f4fb700ef54: Already exists
+fc8c6ea0b8fa: Already exists
+024a99762349: Already exists
+bfa595f738b0: Already exists
+c8c16f73f908: Pulling fs layer
+c3b541b982b8: Pulling fs layer
+e927e3dbd22c: Pulling fs layer
+1f029aa5d182: Pulling fs layer
+61d5d9302358: Pulling fs layer
+6ba8d46092a2: Pulling fs layer
+1f029aa5d182: Waiting
+61d5d9302358: Waiting
+6ba8d46092a2: Waiting
+c8c16f73f908: Verifying Checksum
+c8c16f73f908: Download complete
+c3b541b982b8: Verifying Checksum
+c3b541b982b8: Download complete
+e927e3dbd22c: Verifying Checksum
+e927e3dbd22c: Download complete
+1f029aa5d182: Verifying Checksum
+1f029aa5d182: Download complete
+61d5d9302358: Verifying Checksum
+61d5d9302358: Download complete
+6ba8d46092a2: Verifying Checksum
+6ba8d46092a2: Download complete
+c8c16f73f908: Pull complete
+c3b541b982b8: Pull complete
+e927e3dbd22c: Pull complete
+1f029aa5d182: Pull complete
+61d5d9302358: Pull complete
+6ba8d46092a2: Pull complete
+Digest: sha256:550e245208e434861e8bce53a93c4f9dc330be7c94b3d140c2dac7ed2c5ae9ce
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-1c06c46cc14324df35ac4f39a45fb3ccd602195d-v0f01c69f1e2528b935359cfe578530722bca2c59

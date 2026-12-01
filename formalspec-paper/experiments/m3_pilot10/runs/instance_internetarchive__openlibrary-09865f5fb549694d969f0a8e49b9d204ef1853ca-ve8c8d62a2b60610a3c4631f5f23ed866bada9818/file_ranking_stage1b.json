@@ -1,0 +1,253 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "top_files": [
+    {
+      "file": "openlibrary/plugins/upstream/table_of_contents.py",
+      "score": 0.381,
+      "tb_score": 0.45,
+      "content_score": 0.33,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/code.py",
+      "score": 0.2122,
+      "tb_score": 0.0,
+      "content_score": 0.14,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/utils.py",
+      "score": 0.2081,
+      "tb_score": 0.0,
+      "content_score": 0.25,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.7
+    },
+    {
+      "file": "openlibrary/core/olmarkdown.py",
+      "score": 0.2019,
+      "tb_score": 0.0,
+      "content_score": 0.11,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/helpers.py",
+      "score": 0.195,
+      "tb_score": 0.0,
+      "content_score": 0.09,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/lending.py",
+      "score": 0.1847,
+      "tb_score": 0.0,
+      "content_score": 0.06,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/schemes/works.py",
+      "score": 0.1847,
+      "tb_score": 0.0,
+      "content_score": 0.06,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/models.py",
+      "score": 0.1847,
+      "tb_score": 0.0,
+      "content_score": 0.06,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/schemes/editions.py",
+      "score": 0.1743,
+      "tb_score": 0.0,
+      "content_score": 0.03,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/solr/query_utils.py",
+      "score": 0.1743,
+      "tb_score": 0.0,
+      "content_score": 0.03,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/search.py",
+      "score": 0.1743,
+      "tb_score": 0.0,
+      "content_score": 0.03,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/schemes/authors.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/olcompress.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/lccn.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/middleware.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/isbn.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/schemes/subjects.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/processors.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/i18n/__init__.py",
+      "score": 0.1518,
+      "tb_score": 0.0,
+      "content_score": 0.03,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/schemes/__init__.py",
+      "score": 0.1518,
+      "tb_score": 0.0,
+      "content_score": 0.03,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    }
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "TOC entry round-trip serialization is lossy and unstable due to inconsistent whitespace and omission of optional metadata; the fix enforces strict pipe-delimited layout and JSON-encoded metadata preservation.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R2",
+    "summary": "TOC entry round-trip serialization is lossy and unstable due to inconsistent whitespace and omission of optional metadata; the fix enforces strict pipe-delimited layout and JSON-encoded metadata preservation.",
+    "affected_functions": [
+      "TocEntry.to_markdown",
+      "TocEntry.from_markdown"
+    ],
+    "affected_classes": [
+      "InfogamiThingEncoder",
+      "TocEntry"
+    ],
+    "new_parameters": [],
+    "semantic_keywords": [
+      "toc-entry",
+      "level-and-label-segment",
+      "pipe-delimited",
+      "json-metadata-column"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 2918,
+    "edge_count": 2944
+  }
+}

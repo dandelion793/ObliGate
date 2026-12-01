@@ -1,0 +1,251 @@
+{
+  "instance_id": "instance_ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+  "top_files": [
+    {
+      "file": "lib/ansible/utils/vars.py",
+      "score": 0.4955,
+      "tb_score": 0.45,
+      "content_score": 0.6625,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/vars/manager.py",
+      "score": 0.3553,
+      "tb_score": 0.45,
+      "content_score": 0.575,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/vars/plugins.py",
+      "score": 0.3061,
+      "tb_score": 0.0,
+      "content_score": 0.4125,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/inventory/helpers.py",
+      "score": 0.2932,
+      "tb_score": 0.0,
+      "content_score": 0.375,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/inventory/host.py",
+      "score": 0.2932,
+      "tb_score": 0.0,
+      "content_score": 0.375,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/inventory/group.py",
+      "score": 0.2867,
+      "tb_score": 0.0,
+      "content_score": 0.5,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/vars/clean.py",
+      "score": 0.2802,
+      "tb_score": 0.0,
+      "content_score": 0.3375,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/plugins/loader.py",
+      "score": 0.263,
+      "tb_score": 0.0,
+      "content_score": 0.2875,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/collection_loader/_collection_finder.py",
+      "score": 0.2566,
+      "tb_score": 0.0,
+      "content_score": 0.4125,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/display.py",
+      "score": 0.2458,
+      "tb_score": 0.0,
+      "content_score": 0.2375,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/parsing/splitter.py",
+      "score": 0.2458,
+      "tb_score": 0.0,
+      "content_score": 0.2375,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/errors/__init__.py",
+      "score": 0.229,
+      "tb_score": 0.0,
+      "content_score": 0.375,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/template/__init__.py",
+      "score": 0.229,
+      "tb_score": 0.0,
+      "content_score": 0.375,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/config/manager.py",
+      "score": 0.1961,
+      "tb_score": 0.0,
+      "content_score": 0.4125,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/module_utils/common/text/converters.py",
+      "score": 0.1899,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/utils/listify.py",
+      "score": 0.1898,
+      "tb_score": 0.0,
+      "content_score": 0.075,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/vars/fact_cache.py",
+      "score": 0.1898,
+      "tb_score": 0.0,
+      "content_score": 0.075,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/unsafe_proxy.py",
+      "score": 0.1898,
+      "tb_score": 0.0,
+      "content_score": 0.075,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/template/vars.py",
+      "score": 0.1877,
+      "tb_score": 0.0,
+      "content_score": 0.2125,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/plugin_docs.py",
+      "score": 0.1877,
+      "tb_score": 0.0,
+      "content_score": 0.2125,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    }
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "The union operator `|` between `dict` and `VarsWithSources` fails in `combine_vars` under 'replace' mode; `VarsWithSources` must support right-hand union with standard mappings.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R2",
+    "summary": "The union operator `|` between `dict` and `VarsWithSources` fails in `combine_vars` under 'replace' mode; `VarsWithSources` must support right-hand union with standard mappings.",
+    "affected_functions": [
+      "ansible.utils.vars.combine_vars"
+    ],
+    "affected_classes": [
+      "ansible.vars.manager.VarsWithSources"
+    ],
+    "new_parameters": [],
+    "semantic_keywords": [
+      "replace",
+      "DEFAULT_HASH_BEHAVIOUR",
+      "VarsWithSources",
+      "combine_vars"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 880,
+    "edge_count": 932
+  }
+}

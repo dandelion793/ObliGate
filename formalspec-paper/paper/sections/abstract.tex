@@ -1,0 +1,11 @@
+\begin{abstract}
+Agents now produce several candidate patches per issue, and selecting among them often relies on behavioral evidence: generated tests or probes that expose where candidates differ, judged by an LLM.
+We study when this evidence helps, using as a vehicle \ov{}, a selector that uses no hidden tests or labels and combines observational probes, LLM adjudication of behavioral differences, and execution-free patch review.
+Developed on SWE-bench Pro, \ov{} selects a correct patch from one-correct-of-four pools \ProDFEuRand{} above random; frozen and run on fresh SWE-bench Verified tasks and on DeepSWE, its gain is \VfreshDFEuRand{} and \DsweDFEuRand{}, and neither interval excludes zero.
+To explain this, we separate three layers, behavioral observability, adjudication reliability, and decision utility, and measure each against chance baselines that preserve the candidates' output partition, with same-task pool recomposition and counterfactual eliminations.
+Most probes that reach the changed code expose no difference.
+Where differences exist, verdicts agree with the benchmark labels more often than partition-matched random verdicts (task-weighted, \OSixHelpVfresh{} to \OSixHelpDswe{} pp on all four collections), yet a single verdict is detectably more useful than a random one on only two: helpfulness and decision utility are related but not interchangeable.
+Utility depends on the decision state: correct eliminations often hit candidates already ranked low, false ones overturn correct leaders, and the reliability an added elimination needs tracks the chance rate unless it strikes the leader.
+With evidence fixed, composition moves absolute and normalized gains in opposite directions and explains only \ReweightVfreshShare--\ReweightVdevShare{} of the cross-benchmark gap; generated requirements cost accuracy through the review rather than the checker.
+The gap between discrimination and utility replicates on tests from our TestGRAD reimplementation.
+\end{abstract}

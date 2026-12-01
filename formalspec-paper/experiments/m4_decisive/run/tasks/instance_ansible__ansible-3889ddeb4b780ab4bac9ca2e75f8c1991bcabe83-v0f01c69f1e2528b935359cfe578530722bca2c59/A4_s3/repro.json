@@ -1,0 +1,61 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/modules/test_obligate_s3_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/iptables.py"
+    ],
+    "style_test_file": "test/units/modules/test_iptables.py"
+  },
+  "symbol_locations": [
+    "absent: lib/ansible/modules/lineinfile.py:509",
+    "check_present: lib/ansible/modules/iptables.py:671",
+    "present: lib/ansible/modules/lineinfile.py:296"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The `iptables` module should accept a new boolean parameter named `chain_management`, with a default value of `false`.\\n\\n- When `chain_management` is `true` and `state` is `present`, the module should create the specified user-defined chain (from the `chain` parameter) if it does not already exist, without modifying or interfering with existing rules in that chain.\\n\\n- When `chain_management` is `true` and `state` is `absent`, and only the `chain` parameter and optionally the `table` parameter are provided, the module should delete the specified chain if it exists and contains no rules.\\n\\n- If the specified chain already exists and `chain_management` is `true`, the module should not attempt to create it again.\\n\\n- The module should distinguish between the existence of a chain and the presence of rules within that chain when determining whether a create or delete operation should occur.\\n\\n- The chain creation and deletion behaviors should function both in normal execution and in check mode.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/modules/test_obligate_s3_m4.py::test_chain_management_default_false": "O01",
+    "test/units/modules/test_obligate_s3_m4.py::test_chain_management_present_creates_chain_when_absent": "O01",
+    "test/units/modules/test_obligate_s3_m4.py::test_chain_management_present_noop_when_chain_exists": "O01",
+    "test/units/modules/test_obligate_s3_m4.py::test_chain_management_absent_deletes_chain_when_empty": "O01",
+    "test/units/modules/test_obligate_s3_m4.py::test_chain_management_absent_noop_when_chain_does_not_exist": "O01",
+    "test/units/modules/test_obligate_s3_m4.py::test_chain_management_check_mode_present": "O01",
+    "test/units/modules/test_obligate_s3_m4.py::test_chain_management_check_mode_absent": "O01"
+  },
+  "fail_on_base": [
+    "test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_absent_deletes_chain_when_empty",
+    "test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_absent_noop_when_chain_does_not_exist",
+    "test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_check_mode_absent",
+    "test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_check_mode_present",
+    "test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_present_creates_chain_when_absent",
+    "test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_present_noop_when_chain_exists"
+  ],
+  "pass_on_base": [
+    "test/units/modules/test_obligate_s3_m4.py::TestIptablesChainManagement::test_chain_management_default_false"
+  ],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-3889ddeb4b780ab4bac9ca2e75f8c1991bcabe83-v0f01c69f1e2528b935359cfe578530722bca2c59/A4_s3/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/modules/iptables.py",
+    "lib/ansible/modules/lineinfile.py"
+  ],
+  "regression_changed_symbols": [
+    "absent",
+    "check_present",
+    "present"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 8044,
+    "completion_tokens": 1799,
+    "total_tokens": 9843
+  }
+}

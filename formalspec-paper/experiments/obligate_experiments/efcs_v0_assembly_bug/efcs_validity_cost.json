@@ -1,0 +1,24 @@
+{
+ "B1": {
+  "probes": 634,
+  "valid": 557,
+  "valid_rate": 0.879,
+  "stable": 634,
+  "valid_diff_per_valid": 0.079,
+  "usd": 0.347,
+  "diff_tasks_per_usd": 25.9,
+  "correct_elim_tasks_per_usd": 14.4,
+  "helpful_minus_harmful": 8
+ },
+ "B2": {
+  "probes": 59,
+  "valid": 57,
+  "valid_rate": 0.966,
+  "stable": 59,
+  "valid_diff_per_valid": 0.211,
+  "usd": 0.271,
+  "diff_tasks_per_usd": 22.1,
+  "correct_elim_tasks_per_usd": 11.1,
+  "helpful_minus_harmful": -1
+ }
+}

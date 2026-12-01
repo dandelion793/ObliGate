@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.2.0, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-14.0
+collected 7 items
+
+test/units/plugins/action/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRFR  [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestObligateM4.test_get_sysinfo_facts_absent_proc_sysinfo_returns_empty_dict _
+test/units/plugins/action/test_obligate_m4.py:49: in test_get_sysinfo_facts_absent_proc_sysinfo_returns_empty_dict
+    result = LinuxHardware.get_sysinfo_facts()
+E   AttributeError: type object 'LinuxHardware' has no attribute 'get_sysinfo_facts'
+_ TestObligateM4.test_get_sysinfo_facts_present_proc_sysinfo_returns_expected_keys _
+test/units/plugins/action/test_obligate_m4.py:68: in test_get_sysinfo_facts_present_proc_sysinfo_returns_expected_keys
+    result = LinuxHardware.get_sysinfo_facts()
+E   AttributeError: type object 'LinuxHardware' has no attribute 'get_sysinfo_facts'
+______ TestObligateM4.test_get_sysinfo_facts_serial_without_leading_zeros ______
+test/units/plugins/action/test_obligate_m4.py:87: in test_get_sysinfo_facts_serial_without_leading_zeros
+    result = LinuxHardware.get_sysinfo_facts()
+E   AttributeError: type object 'LinuxHardware' has no attribute 'get_sysinfo_facts'
+________ TestObligateM4.test_get_sysinfo_facts_missing_fields_remain_na ________
+test/units/plugins/action/test_obligate_m4.py:104: in test_get_sysinfo_facts_missing_fields_remain_na
+    result = LinuxHardware.get_sysinfo_facts()
+E   AttributeError: type object 'LinuxHardware' has no attribute 'get_sysinfo_facts'
+___________ TestObligateM4.test_get_sysinfo_facts_all_fields_present ___________
+test/units/plugins/action/test_obligate_m4.py:127: in test_get_sysinfo_facts_all_fields_present
+    result = LinuxHardware.get_sysinfo_facts()
+E   AttributeError: type object 'LinuxHardware' has no attribute 'get_sysinfo_facts'
+______ TestObligateM4.test_get_sysinfo_facts_empty_file_returns_na_values ______
+test/units/plugins/action/test_obligate_m4.py:146: in test_get_sysinfo_facts_empty_file_returns_na_values
+    result = LinuxHardware.get_sysinfo_facts()
+E   AttributeError: type object 'LinuxHardware' has no attribute 'get_sysinfo_facts'
+___ TestObligateM4.test_get_sysinfo_facts_mixed_case_and_whitespace_handling ___
+test/units/plugins/action/test_obligate_m4.py:168: in test_get_sysinfo_facts_mixed_case_and_whitespace_handling
+    result = LinuxHardware.get_sysinfo_facts()
+E   AttributeError: type object 'LinuxHardware' has no attribute 'get_sysinfo_facts'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/plugins/action/test_obligate_m4.py::TestObligateM4::test_get_sysinfo_facts_absent_proc_sysinfo_returns_empty_dict
+FAILED test/units/plugins/action/test_obligate_m4.py::TestObligateM4::test_get_sysinfo_facts_present_proc_sysinfo_returns_expected_keys
+FAILED test/units/plugins/action/test_obligate_m4.py::TestObligateM4::test_get_sysinfo_facts_serial_without_leading_zeros
+FAILED test/units/plugins/action/test_obligate_m4.py::TestObligateM4::test_get_sysinfo_facts_missing_fields_remain_na
+FAILED test/units/plugins/action/test_obligate_m4.py::TestObligateM4::test_get_sysinfo_facts_all_fields_present
+FAILED test/units/plugins/action/test_obligate_m4.py::TestObligateM4::test_get_sysinfo_facts_empty_file_returns_na_values
+FAILED test/units/plugins/action/test_obligate_m4.py::TestObligateM4::test_get_sysinfo_facts_mixed_case_and_whitespace_handling
+========================= 7 failed, 21 rerun in 1.71s ==========================

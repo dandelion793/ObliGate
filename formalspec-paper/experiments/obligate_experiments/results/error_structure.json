@@ -1,0 +1,62 @@
+{
+ "Verified dev 92": {
+  "SameRejectedPatch": {
+   "pairs": 992,
+   "both_wrong": 512,
+   "N1_mean": 439.087,
+   "N1_p": 0.000999000999000999,
+   "N2_mean": 771.915,
+   "N2_p": 0.995004995004995
+  },
+  "SameOutputPartition": {
+   "pairs": 1006,
+   "both_wrong": 433,
+   "N1_mean": 392.268,
+   "N1_p": 0.002997002997002997,
+   "N2_mean": 709.575,
+   "N2_p": 0.986013986013986
+  },
+  "SameChangedLines": {
+   "pairs": 424,
+   "both_wrong": 237,
+   "N1_mean": 187.297,
+   "N1_p": 0.000999000999000999,
+   "N2_mean": 329.873,
+   "N2_p": 0.938061938061938
+  },
+  "SameFailureSignature": {
+   "pairs": 766,
+   "both_wrong": 408,
+   "N1_mean": 338.213,
+   "N1_p": 0.000999000999000999,
+   "N2_mean": 595.72,
+   "N2_p": 0.9600399600399601
+  }
+ },
+ "Pro dev 80": {
+  "SameRejectedPatch": {
+   "pairs": 12009,
+   "both_wrong": 5605,
+   "N1_mean": 5250.767,
+   "N1_p": 0.000999000999000999,
+   "N2_mean": 9011.554,
+   "N2_p": 1.0
+  },
+  "SameOutputPartition": {
+   "pairs": 3193,
+   "both_wrong": 1117,
+   "N1_mean": 1011.591,
+   "N1_p": 0.000999000999000999,
+   "N2_mean": 2244.034,
+   "N2_p": 1.0
+  },
+  "SameFailureSignature": {
+   "pairs": 3022,
+   "both_wrong": 1254,
+   "N1_mean": 1047.592,
+   "N1_p": 0.000999000999000999,
+   "N2_mean": 2257.394,
+   "N2_p": 1.0
+  }
+ }
+}

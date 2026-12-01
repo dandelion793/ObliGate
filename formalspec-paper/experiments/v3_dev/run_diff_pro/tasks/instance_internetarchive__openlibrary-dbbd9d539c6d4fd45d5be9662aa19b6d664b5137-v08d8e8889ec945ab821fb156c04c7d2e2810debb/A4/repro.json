@@ -1,0 +1,71 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/add_book/tests/test_add_book.py",
+      "openlibrary/catalog/add_book/tests/test_load_book.py",
+      "openlibrary/coverstore/tests/test_webapp.py",
+      "openlibrary/olbase/tests/__init__.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_add_book.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "When body data is present, do not pre-populate parent keys in defaults that are ancestors of any nested/indexed keys present in the body (e.g., if any seeds--* fields exist, do not inject a default for seeds before unflatten)."
+    },
+    {
+      "id": "O02",
+      "text": "Defaults may only fill keys that are absent and not ancestors of any provided nested/indexed keys in the same request body."
+    },
+    {
+      "id": "O03",
+      "text": "When body data is present, prefer the body exclusively; the query string must not be merged."
+    },
+    {
+      "id": "O04",
+      "text": "After unflattening, seeds must be a list of valid elements when provided as nested/indexed entries; invalid/empty items are ignored."
+    },
+    {
+      "id": "O05",
+      "text": "During reconstruction from flattened input, if multiple assignments target the same simple key, the last assignment MUST take precedence (previous values must not block later writes)."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o01_no_default_seeds_when_nested_seeds_present": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o02_defaults_only_for_absent_non_ancestor_keys": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o03_body_exclusively_preferred_over_query_params": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o04_seeds_list_valid_elements_only": "O04",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o05_last_assignment_takes_precedence": "O05",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_conflict_resolution_no_500_error": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_nested_seeds_override_empty_seeds_key": "O01"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_conflict_resolution_no_500_error",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_nested_seeds_override_empty_seeds_key",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o01_no_default_seeds_when_nested_seeds_present",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o02_defaults_only_for_absent_non_ancestor_keys",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o03_body_exclusively_preferred_over_query_params",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o04_seeds_list_valid_elements_only",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4_o05_last_assignment_takes_precedence"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-dbbd9d539c6d4fd45d5be9662aa19b6d664b5137-v08d8e8889ec945ab821fb156c04c7d2e2810debb/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/add_book/tests/test_add_book.py",
+    "openlibrary/catalog/add_book/tests/test_load_book.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 8151,
+    "completion_tokens": 2049,
+    "total_tokens": 10200
+  }
+}

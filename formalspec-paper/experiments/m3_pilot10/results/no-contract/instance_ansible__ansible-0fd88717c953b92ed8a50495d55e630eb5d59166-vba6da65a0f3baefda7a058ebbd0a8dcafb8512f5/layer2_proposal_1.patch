@@ -1,0 +1,63 @@
+diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -370,21 +370,21 @@
+                     ident = BaseHash.algorithms[encrypt].implicit_ident
+                 except KeyError:
+                     ident = None
+-                if ident:
+-                    changed = True
+ 
+             if changed and b_path != to_bytes('/dev/null'):
+-                content = _format_content(plaintext_password, salt, encrypt=encrypt, ident=ident)
++                content = _format_content(plaintext_password, salt, encrypt, ident)
+                 _write_password_file(b_path, content)
+ 
+-            if first_process:
+-                # let other processes continue
+-                _release_lock(lockfile)
+-
++            # Release the lock so other processes can read the password file
++            _release_lock(lockfile)
++
++            # Encrypt the password for return if requested
+             if encrypt:
+-                password = do_encrypt(plaintext_password, encrypt, salt=salt, ident=ident)
+-                ret.append(password)
+-            else:
+-                ret.append(plaintext_password)
++                try:
++                    plaintext_password = do_encrypt(plaintext_password, encrypt, salt=salt, ident=ident)
++                except Exception as e:
++                    raise AnsibleError('Unable to encrypt password: %s' % to_native(e))
++
++            ret.append(plaintext_password)
+ 
+         return ret
+
+diff --git a/lib/ansible/utils/encrypt.py b/lib/ansible/utils/encrypt.py
+--- a/lib/ansible/utils/encrypt.py
++++ b/lib/ansible/utils/encrypt.py
+@@ -268,5 +268,5 @@
+     raise AnsibleError("Unable to encrypt nor hash, either crypt or passlib must be installed.", orig_exc=CRYPT_E)
+ 
+ 
+-def do_encrypt(result, encrypt, salt_size=None, salt=None, ident=None):
+-    return passlib_or_crypt(result, encrypt, salt_size=salt_size, salt=salt, ident=ident)
++def do_encrypt(result, encrypt, salt_size=None, salt=None, ident=None, rounds=None):
++    return passlib_or_crypt(result, encrypt, salt_size=salt_size, salt=salt, ident=ident, rounds=rounds)
+
+diff --git a/lib/ansible/errors/__init__.py b/lib/ansible/errors/__init__.py
+--- a/lib/ansible/errors/__init__.py
++++ b/lib/ansible/errors/__init__.py
+@@ -194,8 +194,8 @@
+                             if (len(middle) > 0 and
+                                     middle[0] in ['"', "'"] and
+                                     middle[-1] in ['"', "'"] and
+-                                    target_line.count("'") > 2 or
+-                                    target_line.count('"') > 2):
++                                    (target_line.count("'") > 2 or
++                                     target_line.count('"') > 2)):
+                                 unbalanced = True
+ 
+                             if match:

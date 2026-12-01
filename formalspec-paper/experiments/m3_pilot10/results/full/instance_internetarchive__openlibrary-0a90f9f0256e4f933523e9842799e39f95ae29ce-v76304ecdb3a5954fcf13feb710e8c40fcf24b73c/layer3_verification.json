@@ -1,0 +1,232 @@
+[
+  {
+    "score": 0.643,
+    "checks_passed": 9,
+    "checks_total": 14,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(uniq)",
+        "passed": true,
+        "detail": "'uniq' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(urlsafe)",
+        "passed": true,
+        "detail": "'urlsafe' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(unflatten)",
+        "passed": false,
+        "detail": "'unflatten' NOT found in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(url_quote)",
+        "passed": false,
+        "detail": "'url_quote' NOT found in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(ungettext)",
+        "passed": true,
+        "detail": "'ungettext' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(update_translations)",
+        "passed": true,
+        "detail": "'update_translations' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(helpers.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(__init__.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(helpers.py)",
+        "passed": true,
+        "detail": "-0 lines from 333 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(__init__.py)",
+        "passed": true,
+        "detail": "-2 lines from 380 total (1%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['returns', 'place'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": false,
+        "detail": "matched keywords=[] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(3)",
+        "passed": false,
+        "detail": "matched keywords=[] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(4)",
+        "passed": false,
+        "detail": "matched keywords=[] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(uniq)",
+        "passed": true,
+        "detail": "hunks [(221, 226), (295, 300)] overlap suspicious spans [(289, 295)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(urlsafe)",
+        "passed": true,
+        "detail": "hunks [(221, 226), (295, 300)] overlap suspicious spans [(219, 225)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(ungettext)",
+        "passed": true,
+        "detail": "hunks [(178, 184), (350, 356)] overlap suspicious spans [(348, 354)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(update_translations)",
+        "passed": true,
+        "detail": "hunks [(178, 184), (350, 356)] overlap suspicious spans [(177, 183)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.989,
+    "issues": [
+      "Target function 'unflatten' not modified",
+      "Target function 'url_quote' not modified",
+      "Repair obligation 2 not clearly reflected in patch",
+      "Repair obligation 3 not clearly reflected in patch",
+      "Repair obligation 4 not clearly reflected in patch"
+    ]
+  },
+  {
+    "score": 0.643,
+    "checks_passed": 9,
+    "checks_total": 14,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(uniq)",
+        "passed": true,
+        "detail": "'uniq' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(urlsafe)",
+        "passed": true,
+        "detail": "'urlsafe' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(unflatten)",
+        "passed": false,
+        "detail": "'unflatten' NOT found in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(url_quote)",
+        "passed": false,
+        "detail": "'url_quote' NOT found in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(ungettext)",
+        "passed": true,
+        "detail": "'ungettext' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(update_translations)",
+        "passed": true,
+        "detail": "'update_translations' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(helpers.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(__init__.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(helpers.py)",
+        "passed": true,
+        "detail": "-0 lines from 333 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(__init__.py)",
+        "passed": true,
+        "detail": "-2 lines from 380 total (1%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['returns', 'place'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": false,
+        "detail": "matched keywords=[] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(3)",
+        "passed": false,
+        "detail": "matched keywords=[] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(4)",
+        "passed": false,
+        "detail": "matched keywords=[] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(uniq)",
+        "passed": true,
+        "detail": "hunks [(221, 226), (295, 300)] overlap suspicious spans [(289, 295)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(urlsafe)",
+        "passed": true,
+        "detail": "hunks [(221, 226), (295, 300)] overlap suspicious spans [(219, 225)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(ungettext)",
+        "passed": true,
+        "detail": "hunks [(178, 184), (350, 356)] overlap suspicious spans [(348, 354)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(update_translations)",
+        "passed": true,
+        "detail": "hunks [(178, 184), (350, 356)] overlap suspicious spans [(177, 183)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.989,
+    "issues": [
+      "Target function 'unflatten' not modified",
+      "Target function 'url_quote' not modified",
+      "Repair obligation 2 not clearly reflected in patch",
+      "Repair obligation 3 not clearly reflected in patch",
+      "Repair obligation 4 not clearly reflected in patch"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+{"context": {"source_files": ["lib/matplotlib/widgets.py", "lib/matplotlib/axes/_axes.py", "lib/matplotlib/pyplot.py", "lib/matplotlib/transforms.py"], "style_test_file": "lib/matplotlib/tests/test_backends_interactive.py"}, "symbol_locations": ["interactive: lib/matplotlib/__init__.py:1139"]}

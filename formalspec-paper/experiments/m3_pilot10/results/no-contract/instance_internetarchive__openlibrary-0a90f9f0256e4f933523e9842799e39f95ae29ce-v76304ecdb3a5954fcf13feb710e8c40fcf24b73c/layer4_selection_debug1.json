@@ -1,0 +1,74 @@
+{
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/openlibrary/utils/olcompress.py b/openlibrary/utils/olcompress.py\n--- a/openlibrary/utils/olcompress.py\n+++ b/openlibrary/utils/olcompress.py\n@@ -17,4 +17,4 @@\n \n def OLCompressor():\n     \"\"\"Create a compressor object for compressing OL data.\"\"\"\n-    return Compressor(seed)\n+    return Compressor(seed.encode('utf-8'))\n\ndiff --git a/openlibrary/utils/dateutil.py b/openlibrary/utils/dateutil.py\n--- a/openlibrary/utils/dateutil.py\n+++ b/openlibrary/utils/dateutil.py\n@@ -132,4 +132,4 @@\n     \"\"\"\n     start = perf_counter()\n     yield\n-    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8} seconds\", file=stderr)\n+    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8f} seconds\", file=stderr)\n",
+    "combined_score": 0.86,
+    "ftp_score": 0.833,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 5,
+    "fail_to_pass_total": 6,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "all_ranked": [
+    {
+      "variant": 0,
+      "patch": "diff --git a/openlibrary/utils/olcompress.py b/openlibrary/utils/olcompress.py\n--- a/openlibrary/utils/olcompress.py\n+++ b/openlibrary/utils/olcompress.py\n@@ -17,4 +17,4 @@\n \n def OLCompressor():\n     \"\"\"Create a compressor object for compressing OL data.\"\"\"\n-    return Compressor(seed)\n+    return Compressor(seed.encode('utf-8'))\n\ndiff --git a/openlibrary/utils/dateutil.py b/openlibrary/utils/dateutil.py\n--- a/openlibrary/utils/dateutil.py\n+++ b/openlibrary/utils/dateutil.py\n@@ -132,4 +132,4 @@\n     \"\"\"\n     start = perf_counter()\n     yield\n-    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8} seconds\", file=stderr)\n+    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8f} seconds\", file=stderr)\n",
+      "combined_score": 0.86,
+      "ftp_score": 0.833,
+      "spec_score": 1.0,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 5,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 1,
+      "patch": "diff --git a/openlibrary/utils/olcompress.py b/openlibrary/utils/olcompress.py\n--- a/openlibrary/utils/olcompress.py\n+++ b/openlibrary/utils/olcompress.py\n@@ -17,4 +17,4 @@\n \n def OLCompressor():\n     \"\"\"Create a compressor object for compressing OL data.\"\"\"\n-    return Compressor(seed)\n+    return Compressor(seed.encode('utf-8'))\n\ndiff --git a/openlibrary/utils/dateutil.py b/openlibrary/utils/dateutil.py\n--- a/openlibrary/utils/dateutil.py\n+++ b/openlibrary/utils/dateutil.py\n@@ -132,4 +132,4 @@\n     \"\"\"\n     start = perf_counter()\n     yield\n-    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8} seconds\", file=stderr)\n+    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8f} seconds\", file=stderr)\n\ndiff --git a/openlibrary/core/helpers.py b/openlibrary/core/helpers.py\n--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -49,6 +49,7 @@\n     \"bookreader_host\",\n     \"private_collections\",\n     \"private_collection_in\",\n+    \"uniq\",\n     # functions imported from elsewhere\n     \"parse_datetime\",\n     \"safeint\",\n",
+      "combined_score": 0.86,
+      "ftp_score": 0.833,
+      "spec_score": 1.0,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 5,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 2,
+      "patch": "--- a/openlibrary/utils/olcompress.py\n+++ b/openlibrary/utils/olcompress.py\n@@ -12,7 +12,7 @@\n seed3 = '{\"name\": \"W. Wilkins Davis\", \"personal_name\": \"W. Wilkins Davis\", \"death_date\": \"1866.\", \"last_modified\": {\"type\": \"/type/datetime\", \"value\": \"2008-08-21 07:57:48.336414\"}, \"key\": \"/a/OL948765A\", \"birth_date\": \"1842\", \"type\": {\"key\": \"/type/author\"}, \"id\": 2985386, \"revision\": 2}'  # noqa: E501\n seed4 = '{\"name\": \"Alberto Tebechrani\", \"personal_name\": \"Alberto Tebechrani\", \"last_modified\": {\"type\": \"/type/datetime\", \"value\": \"2008-09-08 15:29:34.798941\"}, \"key\": \"/a/OL94792A\", \"type\": {\"key\": \"/type/author\"}, \"id\": 238564, \"revision\": 2}'  # noqa: E501\n \n-seed = seed1 + seed2 + seed3 + seed4\n+seed = [seed1, seed2, seed3, seed4]\n \n \n def OLCompressor():\n--- a/openlibrary/utils/dateutil.py\n+++ b/openlibrary/utils/dateutil.py\n@@ -1,135 +1 @@\n-\"\"\"Generic date utilities.\n-\"\"\"\n-\n-import calendar\n-import datetime\n-from contextlib import contextmanager\n-from sys import stderr\n-from time import perf_counter\n-\n-from infogami.utils.view import public\n-\n-\n-MINUTE_SECS = 60\n-HALF_HOUR_SECS = MINUTE_SECS * 30\n-HOUR_SECS = MINUTE_SECS * 60\n-HALF_DAY_SECS = HOUR_SECS * 12\n-DAY_SECS = HOUR_SECS * 24\n-WEEK_SECS = DAY_SECS * 7\n-\n-\n-def days_in_current_month():\n-    now = datetime.datetime.now()\n-    return calendar.monthrange(now.year, now.month)[1]\n-\n-\n-def todays_date_minus(**kwargs):\n-    return datetime.date.today() - datetime.timedelta(**kwargs)\n-\n-\n-def date_n_days_ago(n=None, start=None):\n-    \"\"\"\n-    Args:\n-        n (int) - number of days since start\n-        start (date) - date to start counting from (default: today)\n-    Returns:\n-        A (datetime.date) of `n` days ago if n is provided, else None\n-    \"\"\"\n-    _start = start or datetime.date.today()\n-    return (_start - datetime.timedelta(days=n)) if n else None\n-\n-\n-DATE_ONE_YEAR_AGO = date_n_days_ago(n=365)\n-DATE_ONE_MONTH_AGO = date_n_days_ago(n=days_in_current_month())\n-DATE_ONE_WEEK_AGO = date_n_days_ago(n=7)\n-DATE_ONE_DAY_AGO = date_n_days_ago(n=1)\n-\n-\n-def parse_date(datestr):\n-    \"\"\"Parses date string.\n-\n-    >>> parse_date(\"2010\")\n-    datetime.date(2010, 1, 1)\n-    >>> parse_date(\"2010-02\")\n-    datetime.date(2010, 2, 1)\n-    >>> parse_date(\"2010-02-04\")\n-    datetime.date(2010, 2, 4)\n-    \"\"\"\n-    tokens = datestr.split(\"-\")\n-    _resize_list(tokens, 3)\n-\n-    yyyy, mm, dd = tokens[:3]\n-    return datetime.date(int(yyyy), mm and int(mm) or 1, dd and int(dd) or 1)\n-\n-\n-def parse_daterange(datestr):\n-    \"\"\"Parses date range.\n-\n-    >>> parse_daterange(\"2010-02\")\n-    (datetime.date(2010, 2, 1), datetime.date(2010, 3, 1))\n-    \"\"\"\n-    date = parse_date(datestr)\n-    tokens = datestr.split(\"-\")\n-\n-    if len(tokens) == 1:  # only year specified\n-        return date, nextyear(date)\n-    elif len(tokens) == 2:  # year and month specified\n-        return date, nextmonth(date)\n-    else:\n-        return date, nextday(date)\n-\n-\n-def nextday(date):\n-    return date + datetime.timedelta(1)\n-\n-\n-def nextmonth(date):\n-    \"\"\"Returns a new date object with first day of the next month.\"\"\"\n-    year, month = date.year, date.month\n-    month = month + 1\n-\n-    if month > 12:\n-        month = 1\n-        year += 1\n-\n-    return datetime.date(year, month, 1)\n-\n-\n-def nextyear(date):\n-    \"\"\"Returns a new date object with first day of the next year.\"\"\"\n-    return datetime.date(date.year + 1, 1, 1)\n-\n-\n-def _resize_list(x, size):\n-    \"\"\"Increase the size of the list x to the specified size it is smaller.\"\"\"\n-    if len(x) < size:\n-        x += [None] * (size - len(x))\n-\n-\n-@public\n-def current_year():\n-    return datetime.datetime.now().year\n-\n-\n-@public\n-def get_reading_goals_year():\n-    now = datetime.datetime.now()\n-    year = now.year\n-    return year if now.month < 12 else year + 1\n-\n-\n-@contextmanager\n-def elapsed_time(name=\"elapsed_time\"):\n-    \"\"\"\n-    Two ways to use elapsed_time():\n-    1. As a decorator to time the execution of an entire function:\n-        @elapsed_time(\"my_slow_function\")\n-        def my_slow_function(n=10_000_000):\n-            pass\n-    2. As a context manager to time the execution of a block of code inside a function:\n-        with elapsed_time(\"my_slow_block_of_code\"):\n-            pass\n-    \"\"\"\n-    start = perf_counter()\n-    yield\n-    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8} seconds\", file=stderr)\n+yyyy, mm, dd = tokens[:3]\n",
+      "combined_score": 0.31,
+      "ftp_score": 0.0,
+      "spec_score": 1.0,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 0,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 3,
+      "patch": "--- a/openlibrary/utils/olcompress.py\n+++ b/openlibrary/utils/olcompress.py\n@@ -12,7 +12,7 @@\n seed3 = '{\"name\": \"W. Wilkins Davis\", \"personal_name\": \"W. Wilkins Davis\", \"death_date\": \"1866.\", \"last_modified\": {\"type\": \"/type/datetime\", \"value\": \"2008-08-21 07:57:48.336414\"}, \"key\": \"/a/OL948765A\", \"birth_date\": \"1842\", \"type\": {\"key\": \"/type/author\"}, \"id\": 2985386, \"revision\": 2}'  # noqa: E501\n seed4 = '{\"name\": \"Alberto Tebechrani\", \"personal_name\": \"Alberto Tebechrani\", \"last_modified\": {\"type\": \"/type/datetime\", \"value\": \"2008-09-08 15:29:34.798941\"}, \"key\": \"/a/OL94792A\", \"type\": {\"key\": \"/type/author\"}, \"id\": 238564, \"revision\": 2}'  # noqa: E501\n \n-seed = seed1 + seed2 + seed3 + seed4\n+seed = \"[\" + seed1 + \",\" + seed2 + \",\" + seed3 + \",\" + seed4 + \"]\"\n \n \n def OLCompressor():\n--- a/openlibrary/utils/dateutil.py\n+++ b/openlibrary/utils/dateutil.py\n@@ -1,135 +1 @@\n-\"\"\"Generic date utilities.\n-\"\"\"\n-\n-import calendar\n-import datetime\n-from contextlib import contextmanager\n-from sys import stderr\n-from time import perf_counter\n-\n-from infogami.utils.view import public\n-\n-\n-MINUTE_SECS = 60\n-HALF_HOUR_SECS = MINUTE_SECS * 30\n-HOUR_SECS = MINUTE_SECS * 60\n-HALF_DAY_SECS = HOUR_SECS * 12\n-DAY_SECS = HOUR_SECS * 24\n-WEEK_SECS = DAY_SECS * 7\n-\n-\n-def days_in_current_month():\n-    now = datetime.datetime.now()\n-    return calendar.monthrange(now.year, now.month)[1]\n-\n-\n-def todays_date_minus(**kwargs):\n-    return datetime.date.today() - datetime.timedelta(**kwargs)\n-\n-\n-def date_n_days_ago(n=None, start=None):\n-    \"\"\"\n-    Args:\n-        n (int) - number of days since start\n-        start (date) - date to start counting from (default: today)\n-    Returns:\n-        A (datetime.date) of `n` days ago if n is provided, else None\n-    \"\"\"\n-    _start = start or datetime.date.today()\n-    return (_start - datetime.timedelta(days=n)) if n else None\n-\n-\n-DATE_ONE_YEAR_AGO = date_n_days_ago(n=365)\n-DATE_ONE_MONTH_AGO = date_n_days_ago(n=days_in_current_month())\n-DATE_ONE_WEEK_AGO = date_n_days_ago(n=7)\n-DATE_ONE_DAY_AGO = date_n_days_ago(n=1)\n-\n-\n-def parse_date(datestr):\n-    \"\"\"Parses date string.\n-\n-    >>> parse_date(\"2010\")\n-    datetime.date(2010, 1, 1)\n-    >>> parse_date(\"2010-02\")\n-    datetime.date(2010, 2, 1)\n-    >>> parse_date(\"2010-02-04\")\n-    datetime.date(2010, 2, 4)\n-    \"\"\"\n-    tokens = datestr.split(\"-\")\n-    _resize_list(tokens, 3)\n-\n-    yyyy, mm, dd = tokens[:3]\n-    return datetime.date(int(yyyy), mm and int(mm) or 1, dd and int(dd) or 1)\n-\n-\n-def parse_daterange(datestr):\n-    \"\"\"Parses date range.\n-\n-    >>> parse_daterange(\"2010-02\")\n-    (datetime.date(2010, 2, 1), datetime.date(2010, 3, 1))\n-    \"\"\"\n-    date = parse_date(datestr)\n-    tokens = datestr.split(\"-\")\n-\n-    if len(tokens) == 1:  # only year specified\n-        return date, nextyear(date)\n-    elif len(tokens) == 2:  # year and month specified\n-        return date, nextmonth(date)\n-    else:\n-        return date, nextday(date)\n-\n-\n-def nextday(date):\n-    return date + datetime.timedelta(1)\n-\n-\n-def nextmonth(date):\n-    \"\"\"Returns a new date object with first day of the next month.\"\"\"\n-    year, month = date.year, date.month\n-    month = month + 1\n-\n-    if month > 12:\n-        month = 1\n-        year += 1\n-\n-    return datetime.date(year, month, 1)\n-\n-\n-def nextyear(date):\n-    \"\"\"Returns a new date object with first day of the next year.\"\"\"\n-    return datetime.date(date.year + 1, 1, 1)\n-\n-\n-def _resize_list(x, size):\n-    \"\"\"Increase the size of the list x to the specified size it is smaller.\"\"\"\n-    if len(x) < size:\n-        x += [None] * (size - len(x))\n-\n-\n-@public\n-def current_year():\n-    return datetime.datetime.now().year\n-\n-\n-@public\n-def get_reading_goals_year():\n-    now = datetime.datetime.now()\n-    year = now.year\n-    return year if now.month < 12 else year + 1\n-\n-\n-@contextmanager\n-def elapsed_time(name=\"elapsed_time\"):\n-    \"\"\"\n-    Two ways to use elapsed_time():\n-    1. As a decorator to time the execution of an entire function:\n-        @elapsed_time(\"my_slow_function\")\n-        def my_slow_function(n=10_000_000):\n-            pass\n-    2. As a context manager to time the execution of a block of code inside a function:\n-        with elapsed_time(\"my_slow_block_of_code\"):\n-            pass\n-    \"\"\"\n-    start = perf_counter()\n-    yield\n-    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8} seconds\", file=stderr)\n+yyyy, mm, dd = tokens[:3]\n",
+      "combined_score": 0.31,
+      "ftp_score": 0.0,
+      "spec_score": 1.0,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 0,
+      "fail_to_pass_total": 6,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    }
+  ]
+}

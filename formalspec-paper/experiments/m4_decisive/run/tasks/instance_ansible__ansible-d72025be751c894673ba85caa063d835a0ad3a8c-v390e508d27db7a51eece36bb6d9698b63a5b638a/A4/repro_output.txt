@@ -1,0 +1,178 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 9 items
+
+test/units/modules/network/nxos/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRF [ 55%]
+RRRFRRRFRRRFRRRF                                                         [100%]
+
+=================================== FAILURES ===================================
+_________ TestNxosInterfacesModule.test_o01_enabled_no_static_default __________
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_________ TestNxosInterfacesModule.test_o02_facts_gather_both_commands _________
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+__________ TestNxosInterfacesModule.test_o03_to_o06_sysdefs_structure __________
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+____________ TestNxosInterfacesModule.test_o07_enabled_def_mapping _____________
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+__________ TestNxosInterfacesModule.test_o08_default_interfaces_list ___________
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_ TestNxosInterfacesModule.test_o09_to_o10_defaults_available_and_incorporated _
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+_______ TestNxosInterfacesModule.test_o11_replaced_applies_default_mode ________
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+____ TestNxosInterfacesModule.test_o13_to_o15_default_enabled_determination ____
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+________ TestNxosInterfacesModule.test_o16_to_o17_idempotent_comparison ________
+test/units/modules/network/nxos/test_obligate_m4.py:50: in setUp
+    self.edit_config = self.mock_edit_config.start()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <class 'ansible.module_utils.network.nxos.config.interfaces.interfaces.Interfaces'> does not have the attribute 'edit_config'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o01_enabled_no_static_default
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o02_facts_gather_both_commands
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o03_to_o06_sysdefs_structure
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o07_enabled_def_mapping
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o08_default_interfaces_list
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o09_to_o10_defaults_available_and_incorporated
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o11_replaced_applies_default_mode
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o13_to_o15_default_enabled_determination
+FAILED test/units/modules/network/nxos/test_obligate_m4.py::TestNxosInterfacesModule::test_o16_to_o17_idempotent_comparison
+========================= 9 failed, 27 rerun in 4.74s ==========================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a' locally
+ansible.ansible-ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a: Pulling from jefzda/sweap-images
+dad67da3f26b: Already exists
+799440a7bae7: Already exists
+9596beeb5a6d: Already exists
+15658014cd85: Already exists
+b75063028f86: Already exists
+4f4fb700ef54: Already exists
+24a9fdf3fcd9: Already exists
+d175d2b37079: Already exists
+f9ad864be7fa: Already exists
+df88e8e3f9e2: Pulling fs layer
+a9169939a98c: Pulling fs layer
+8f9cd7d219e6: Pulling fs layer
+200208c48fb7: Pulling fs layer
+4958721e9625: Pulling fs layer
+d604296cbf5a: Pulling fs layer
+200208c48fb7: Waiting
+4958721e9625: Waiting
+d604296cbf5a: Waiting
+df88e8e3f9e2: Verifying Checksum
+a9169939a98c: Verifying Checksum
+a9169939a98c: Download complete
+8f9cd7d219e6: Verifying Checksum
+8f9cd7d219e6: Download complete
+200208c48fb7: Verifying Checksum
+200208c48fb7: Download complete
+4958721e9625: Verifying Checksum
+4958721e9625: Download complete
+df88e8e3f9e2: Pull complete
+d604296cbf5a: Verifying Checksum
+d604296cbf5a: Download complete
+a9169939a98c: Pull complete
+8f9cd7d219e6: Pull complete
+200208c48fb7: Pull complete
+4958721e9625: Pull complete
+d604296cbf5a: Pull complete
+Digest: sha256:09ae56de983001253dbbcb2453bbfd41fc789ee642190e02de6dd84a314c508a
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a

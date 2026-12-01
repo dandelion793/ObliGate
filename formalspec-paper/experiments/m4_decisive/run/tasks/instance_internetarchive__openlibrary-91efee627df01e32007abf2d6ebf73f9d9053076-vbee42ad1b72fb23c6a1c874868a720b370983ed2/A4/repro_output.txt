@@ -1,0 +1,86 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.2.2, pluggy-1.6.0
+rootdir: /app, configfile: pyproject.toml
+plugins: anyio-4.10.0, rerunfailures-15.1, asyncio-0.20.3
+asyncio: mode=Mode.STRICT
+collected 7 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py .RRRFRRRFRRRFRRRF [ 71%]
+RRRFR                                                                    [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+________________________ test_within_date_range_import _________________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:21: in test_within_date_range_import
+    from openlibrary.utils.dateutil import within_date_range
+E   ImportError: cannot import name 'within_date_range' from 'openlibrary.utils.dateutil' (/app/openlibrary/utils/dateutil.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:34: in test_within_date_range_import
+    pytest.fail("within_date_range function not found in openlibrary.utils.dateutil")
+E   Failed: within_date_range function not found in openlibrary.utils.dateutil
+_________________ test_within_date_range_december_to_february __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:41: in test_within_date_range_december_to_february
+    from openlibrary.utils.dateutil import within_date_range
+E   ImportError: cannot import name 'within_date_range' from 'openlibrary.utils.dateutil' (/app/openlibrary/utils/dateutil.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:56: in test_within_date_range_december_to_february
+    pytest.fail("within_date_range function not found in openlibrary.utils.dateutil")
+E   Failed: within_date_range function not found in openlibrary.utils.dateutil
+_____________________ test_within_date_range_outside_range _____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:62: in test_within_date_range_outside_range
+    from openlibrary.utils.dateutil import within_date_range
+E   ImportError: cannot import name 'within_date_range' from 'openlibrary.utils.dateutil' (/app/openlibrary/utils/dateutil.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:77: in test_within_date_range_outside_range
+    pytest.fail("within_date_range function not found in openlibrary.utils.dateutil")
+E   Failed: within_date_range function not found in openlibrary.utils.dateutil
+__________________ test_within_date_range_cross_year_boundary __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:83: in test_within_date_range_cross_year_boundary
+    from openlibrary.utils.dateutil import within_date_range
+E   ImportError: cannot import name 'within_date_range' from 'openlibrary.utils.dateutil' (/app/openlibrary/utils/dateutil.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:99: in test_within_date_range_cross_year_boundary
+    pytest.fail("within_date_range function not found in openlibrary.utils.dateutil")
+E   Failed: within_date_range function not found in openlibrary.utils.dateutil
+__________________ test_within_date_range_single_month_range ___________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:105: in test_within_date_range_single_month_range
+    from openlibrary.utils.dateutil import within_date_range
+E   ImportError: cannot import name 'within_date_range' from 'openlibrary.utils.dateutil' (/app/openlibrary/utils/dateutil.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:122: in test_within_date_range_single_month_range
+    pytest.fail("within_date_range function not found in openlibrary.utils.dateutil")
+E   Failed: within_date_range function not found in openlibrary.utils.dateutil
+_________________ test_within_date_range_current_date_default __________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:128: in test_within_date_range_current_date_default
+    from openlibrary.utils.dateutil import within_date_range
+E   ImportError: cannot import name 'within_date_range' from 'openlibrary.utils.dateutil' (/app/openlibrary/utils/dateutil.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:142: in test_within_date_range_current_date_default
+    pytest.fail("within_date_range function not found in openlibrary.utils.dateutil")
+E   Failed: within_date_range function not found in openlibrary.utils.dateutil
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+../usr/local/lib/python3.11/site-packages/requests/__init__.py:109
+  /usr/local/lib/python3.11/site-packages/requests/__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (None)/charset_normalizer (3.4.3) doesn't match a supported version!
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_not_implemented_yet
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_import
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_december_to_february
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_outside_range
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_cross_year_boundary
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_single_month_range
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_current_date_default
+============== 6 failed, 1 passed, 2 warnings, 18 rerun in 0.12s ===============

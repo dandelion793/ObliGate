@@ -1,0 +1,92 @@
+{
+  "attempt": 2,
+  "test_path": "test/units/module_utils/facts/hardware/linux/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/module_utils/facts/hardware/linux.py",
+      "lib/ansible/module_utils/common/warnings.py",
+      "lib/ansible/module_utils/facts/timeout.py",
+      "lib/ansible/modules/mount_facts.py"
+    ],
+    "style_test_file": "test/units/module_utils/facts/hardware/linux/test_get_sysinfo_facts.py"
+  },
+  "symbol_locations": [
+    "ansible_facts: lib/ansible/module_utils/facts/compat.py:48",
+    "error: lib/ansible/utils/display.py:658",
+    "error: lib/ansible/utils/jsonrpc.py:90",
+    "get_mount_facts: lib/ansible/module_utils/facts/hardware/aix.py:188",
+    "get_mount_facts: lib/ansible/module_utils/facts/hardware/freebsd.py:150",
+    "get_mount_facts: lib/ansible/module_utils/facts/hardware/linux.py:567",
+    "options: lib/ansible/module_utils/urls.py:918",
+    "timeout: lib/ansible/module_utils/facts/timeout.py:32",
+    "warn: lib/ansible/module_utils/basic.py:503",
+    "warn: lib/ansible/module_utils/common/warnings.py:13"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "A new `mount_facts` Ansible module must be provided to gather detailed information about filesystem mounts."
+    },
+    {
+      "id": "O02",
+      "text": "The `mount_facts` module must be able to gather mount information from a configurable list of `sources`, including standard static files (like `/etc/fstab`), dynamic files (like `/proc/mounts`), and by executing a specified mount binary (controlled by the `mount_binary` parameter)."
+    },
+    {
+      "id": "O03",
+      "text": "The gathered mount facts must be filterable by the user, supporting `fnmatch` patterns for both device names (via a `devices` parameter) and filesystem types (via an `fstypes` parameter)."
+    },
+    {
+      "id": "O04",
+      "text": "The module must enrich the gathered mount data by attempting to resolve device UUIDs to device paths and by fetching disk usage statistics (such as total size and available space) for each valid mount point."
+    },
+    {
+      "id": "O05",
+      "text": "The module's output must handle duplicate mount point entries by returning a primary `mount_points` dictionary with unique entries, and optionally returning a complete `aggregate_mounts` list if the `include_aggregate_mounts` parameter is true; a warning should be issued for duplicates if this is not explicitly configured."
+    },
+    {
+      "id": "O06",
+      "text": "The information gathering process must be configurable with a `timeout` parameter, and the module's behavior upon a timeout must be controllable via an `on_timeout` parameter, supporting actions to `error`, `warn`, or `ignore`."
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/facts/hardware/linux/test_obligate_m4.py::test_get_mount_facts_includes_gpfs_mounts": "O01",
+    "test/units/module_utils/facts/hardware/linux/test_obligate_m4.py::test_linux_hardware_populate_includes_gpfs_mounts": "O01",
+    "test/units/module_utils/facts/hardware/linux/test_obligate_m4.py::test_get_mount_facts_excludes_non_gpfs_non_slash_devices": "O01",
+    "test/units/module_utils/facts/hardware/linux/test_obligate_m4.py::test_get_mount_facts_handles_empty_mtab": "O01",
+    "test/units/module_utils/facts/hardware/linux/test_obligate_m4.py::test_get_mount_facts_includes_uuid_for_valid_devices": "O04",
+    "test/units/module_utils/facts/hardware/linux/test_obligate_m4.py::test_get_mount_facts_warning_on_timeout": "O06"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/basic.py",
+    "lib/ansible/module_utils/common/warnings.py",
+    "lib/ansible/module_utils/facts/compat.py",
+    "lib/ansible/module_utils/facts/hardware/aix.py",
+    "lib/ansible/module_utils/facts/hardware/freebsd.py",
+    "lib/ansible/module_utils/facts/hardware/linux.py",
+    "lib/ansible/module_utils/facts/timeout.py",
+    "lib/ansible/module_utils/urls.py",
+    "lib/ansible/utils/display.py",
+    "lib/ansible/utils/jsonrpc.py"
+  ],
+  "regression_changed_symbols": [
+    "ansible_facts",
+    "error",
+    "get_mount_facts",
+    "options",
+    "timeout",
+    "warn"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 20168,
+    "completion_tokens": 6281,
+    "total_tokens": 26449
+  }
+}

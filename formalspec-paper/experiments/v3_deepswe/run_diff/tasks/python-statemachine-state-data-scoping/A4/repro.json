@@ -1,0 +1,1 @@
+{"context": {"source_files": ["statemachine/state.py", "statemachine/machine.py", "statemachine/event_data.py", "statemachine/data.py"], "style_test_file": "tests/machines/error/error_in_on_enter_sc.py"}, "symbol_locations": []}

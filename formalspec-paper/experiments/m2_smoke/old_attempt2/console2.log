@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[run ] full instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+    [import_index] error: [Errno 13] Permission denied: '/ARTIFACT/formalspec-paper/experiments/m2_smoke/runs/instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/repo_import_index.json'
+    [trace_graph] OK
+    [stage1] OK
+    [localize] OK
+       -> ok 0/7 140.0s

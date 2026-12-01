@@ -1,0 +1,103 @@
+xdpyinfo was not found, X start can not be checked! Please install xdpyinfo!
+/usr/local/lib/python3.9/ast.py:50: ResourceWarning: unclosed file <_io.FileIO name=11 mode='rb+' closefd=True>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.9/ast.py:50: ResourceWarning: unclosed file <_io.FileIO name=12 mode='rb+' closefd=True>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
+benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.14.2 -- Qt runtime 5.14.2 -- Qt compiled 5.14.2
+rootdir: /app, inifile: pytest.ini
+plugins: benchmark-3.2.3, cov-2.8.1, mock-3.1.0, travis-fold-1.3.0, repeat-0.8.0, hypothesis-5.12.1, instafail-0.4.1.post0, bdd-3.3.0, rerunfailures-9.0, xvfb-1.2.0, qt-3.3.0
+collected 6 items
+
+tests/unit/completion/test_obligate_m4.py RRRF
+
+__ TestTabFocusCompletion.test_O01_tab_focus_command_has_completion_argument ___
+tests/unit/completion/test_obligate_m4.py:66: in test_O01_tab_focus_command_has_completion_argument
+    from qutebrowser.completion.models.miscmodels import tab_focus
+E   ImportError: cannot import name 'tab_focus' from 'qutebrowser.completion.models.miscmodels' (/app/qutebrowser/completion/models/miscmodels.py)
+
+During handling of the above exception, another exception occurred:
+tests/unit/completion/test_obligate_m4.py:70: in test_O01_tab_focus_command_has_completion_argument
+    pytest.fail("tab_focus function not found in miscmodels - O01 not satisfied")
+E   Failed: tab_focus function not found in miscmodels - O01 not satisfied
+
+tests/unit/completion/test_obligate_m4.py RRRF
+
+_ TestTabFocusCompletion.test_O02_tab_focus_returns_completion_model_for_active_window _
+tests/unit/completion/test_obligate_m4.py:75: in test_O02_tab_focus_returns_completion_model_for_active_window
+    from qutebrowser.completion.models.miscmodels import tab_focus
+E   ImportError: cannot import name 'tab_focus' from 'qutebrowser.completion.models.miscmodels' (/app/qutebrowser/completion/models/miscmodels.py)
+
+During handling of the above exception, another exception occurred:
+tests/unit/completion/test_obligate_m4.py:92: in test_O02_tab_focus_returns_completion_model_for_active_window
+    pytest.fail("tab_focus function not found - O02 not satisfied")
+E   Failed: tab_focus function not found - O02 not satisfied
+
+tests/unit/completion/test_obligate_m4.py RRRF
+
+_______ TestTabFocusCompletion.test_O03_tab_entries_have_correct_format ________
+tests/unit/completion/test_obligate_m4.py:101: in test_O03_tab_entries_have_correct_format
+    from qutebrowser.completion.models.miscmodels import tab_focus
+E   ImportError: cannot import name 'tab_focus' from 'qutebrowser.completion.models.miscmodels' (/app/qutebrowser/completion/models/miscmodels.py)
+
+During handling of the above exception, another exception occurred:
+tests/unit/completion/test_obligate_m4.py:135: in test_O03_tab_entries_have_correct_format
+    pytest.fail("tab_focus function not found - O03 not satisfied")
+E   Failed: tab_focus function not found - O03 not satisfied
+
+tests/unit/completion/test_obligate_m4.py RRRF
+
+_ TestTabFocusCompletion.test_O04_completion_model_uses_string_win_id_as_category_key _
+tests/unit/completion/test_obligate_m4.py:144: in test_O04_completion_model_uses_string_win_id_as_category_key
+    from qutebrowser.completion.models.miscmodels import tab_focus
+E   ImportError: cannot import name 'tab_focus' from 'qutebrowser.completion.models.miscmodels' (/app/qutebrowser/completion/models/miscmodels.py)
+
+During handling of the above exception, another exception occurred:
+tests/unit/completion/test_obligate_m4.py:161: in test_O04_completion_model_uses_string_win_id_as_category_key
+    pytest.fail("tab_focus function not found - O04 not satisfied")
+E   Failed: tab_focus function not found - O04 not satisfied
+
+tests/unit/completion/test_obligate_m4.py RRRF
+
+_ TestTabFocusCompletion.test_O05_O06_O07_O08_O09_special_category_with_three_entries _
+tests/unit/completion/test_obligate_m4.py:174: in test_O05_O06_O07_O08_O09_special_category_with_three_entries
+    from qutebrowser.completion.models.miscmodels import tab_focus
+E   ImportError: cannot import name 'tab_focus' from 'qutebrowser.completion.models.miscmodels' (/app/qutebrowser/completion/models/miscmodels.py)
+
+During handling of the above exception, another exception occurred:
+tests/unit/completion/test_obligate_m4.py:218: in test_O05_O06_O07_O08_O09_special_category_with_three_entries
+    pytest.fail("tab_focus function not found - O05-O09 not satisfied")
+E   Failed: tab_focus function not found - O05-O09 not satisfied
+
+tests/unit/completion/test_obligate_m4.py R                              [100%]R [100%]R [100%]F
+
+____ TestTabFocusCompletion.test_O02_and_O04_together_with_multiple_windows ____
+tests/unit/completion/test_obligate_m4.py:227: in test_O02_and_O04_together_with_multiple_windows
+    from qutebrowser.completion.models.miscmodels import tab_focus
+E   ImportError: cannot import name 'tab_focus' from 'qutebrowser.completion.models.miscmodels' (/app/qutebrowser/completion/models/miscmodels.py)
+
+During handling of the above exception, another exception occurred:
+tests/unit/completion/test_obligate_m4.py:247: in test_O02_and_O04_together_with_multiple_windows
+    pytest.fail("tab_focus function not found - O02/O04 not satisfied")
+E   Failed: tab_focus function not found - O02/O04 not satisfied
+                                                                         [100%]
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O01_tab_focus_command_has_completion_argument
+FAILED tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O02_tab_focus_returns_completion_model_for_active_window
+FAILED tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O03_tab_entries_have_correct_format
+FAILED tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O04_completion_model_uses_string_win_id_as_category_key
+FAILED tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O05_O06_O07_O08_O09_special_category_with_three_entries
+FAILED tests/unit/completion/test_obligate_m4.py::TestTabFocusCompletion::test_O02_and_O04_together_with_multiple_windows
+==================== 6 failed, 1 warning, 18 rerun in 0.61s ====================

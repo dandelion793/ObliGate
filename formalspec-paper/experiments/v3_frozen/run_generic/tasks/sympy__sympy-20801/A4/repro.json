@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/core/sympify.py", "sympy/core/numbers.py", "sympy/logic/boolalg.py", "sympy/core/expr.py"], "style_test_file": "sympy/assumptions/tests/test_assumptions_2.py"}, "symbol_locations": []}

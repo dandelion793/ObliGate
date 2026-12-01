@@ -1,0 +1,115 @@
+{
+  "attempt": 1,
+  "test_path": "tests/end2end/features/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "tests/end2end/features/test_scroll_bdd.py",
+      "tests/conftest.py",
+      "tests/end2end/conftest.py",
+      "tests/end2end/features/conftest.py"
+    ],
+    "style_test_file": "tests/end2end/features/test_scroll_bdd.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The configuration key `scrolling.bar` must accept the value `overlay` in addition to `always`, `never`, and `when-searching`.\\n- When the backend is `QtWebEngine` on Qt \u2265 5.11 and the platform is not macOS, setting `scrolling.bar=overlay` must activate overlay scrollbars by including the Chromium flag `--enable-features=OverlayScrollbar` in the generated arguments.\\n- When `scrolling.bar` is set to `always`, `never`, or `when-searching`, the Chromium flag `--enable-features=OverlayScrollbar` must not be included in the generated arguments, regardless of platform, backend, or version.\\n- In all other environments (such as macOS, Qt < 5.11, or non-QtWebEngine backends), setting `scrolling.bar=overlay` must not activate the overlay scrollbar flag.\\n- Legacy boolean values for `scrolling.bar` must migrate as follows: `True` \u2192 `always`, `False` \u2192 `overlay`.\\n- Unit tests validating other Chromium or Qt flags (such as debug logging or GPU disabling) must remain correct when the overlay scrollbar flag is present or absent; the order of flags must not affect the outcome.\\n- End-to-end header tests marked with `@js_headers` must be supported: the marker must skip execution on Qt versions where dynamic JS headers are not functional, and allow execution when supported.\""
+    }
+  ],
+  "test_obligations": {
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_option_accepted": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_activates_flag_on_qtwebengine_non_mac": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_always_never_when_searching": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_macos": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_qt_less_than_5_11": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_non_qtwebengine": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_legacy_boolean_migration_true_to_always": "O01",
+    "tests/end2end/features/test_obligate_m4.py::test_legacy_boolean_migration_false_to_overlay": "O01"
+  },
+  "fail_on_base": [
+    "tests/end2end/features/test_obligate_m4.py::test_legacy_boolean_migration_false_to_overlay",
+    "tests/end2end/features/test_obligate_m4.py::test_legacy_boolean_migration_true_to_always",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_activates_flag_on_qtwebengine_non_mac",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_always_never_when_searching",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_macos",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_non_qtwebengine",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_does_not_activate_flag_on_qt_less_than_5_11",
+    "tests/end2end/features/test_obligate_m4.py::test_overlay_option_accepted",
+    "tests/end2end/features/test_obligate_m4.py::test_relative_scroll_position_with_a_positionabsolute_page",
+    "tests/end2end/features/test_obligate_m4.py::test_scroll_on_a_page_without_scrolling",
+    "tests/end2end/features/test_obligate_m4.py::test_scroll_with_invalid_argument",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_down",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_down_and_up",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_down_and_up_with_count",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_down_and_up_with_scrollpage",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_down_with_count_10",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_down_with_scrollpage",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_down_with_scrollpage_float",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_left_and_right_with_count",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_pixelwise_horizontally",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_pixelwise_vertically",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_right",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_right_and_left",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_right_and_left_with_count",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_right_and_left_with_scrollpage",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_right_and_left_with_scrollpage_and_count",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_right_with_scrollpage",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_right_with_scrollpage_float",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_anchor_in_background_tab",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_bottom",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_bottom_and_to_top",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_bottom_and_to_top_with_scrolltoperc",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_bottom_with_scrolltoperc",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_and_to_left_with_scrolltoperc",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_and_to_top_with_scrolltoperc",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_horizontally_with_scrolltoperc",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_with_scrolltoperc",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_middle_with_scrolltoperc_float",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_right_and_to_left_with_scrolltoperc",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_to_right_with_scrolltoperc",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_with_page_down",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolling_with_page_down_and_page_up",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpage_on_a_page_without_scrolling",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_a_very_big_value",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_bottomnavigate",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_bottomnavigate_and_zoom",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_bottomnavigate_when_not_at_the_bottom",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpage_with_topnavigate",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpx_on_a_page_without_scrolling",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpx_with_a_very_big_value",
+    "tests/end2end/features/test_obligate_m4.py::test_scrollpx_with_floats",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_on_a_page_without_scrolling",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_with_a_very_big_value",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_with_count",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_with_count_and_argument",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_without_argument",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_without_argument_and_horizontal",
+    "tests/end2end/features/test_obligate_m4.py::test_scrolltoperc_without_doctype"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 58,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f184/A4/repro.patch",
+  "regression_source_files": [
+    "tests/conftest.py",
+    "tests/end2end/features/test_scroll_bdd.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "tests/test_conftest.py::test_fail_on_warnings",
+    "tests/test_conftest.py::test_no_qapp",
+    "tests/test_conftest.py::test_qapp_name"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/test_conftest.py::test_fail_on_warnings",
+    "tests/test_conftest.py::test_no_qapp",
+    "tests/test_conftest.py::test_qapp_name"
+  ],
+  "tokens": {
+    "prompt_tokens": 9321,
+    "completion_tokens": 994,
+    "total_tokens": 10315
+  }
+}

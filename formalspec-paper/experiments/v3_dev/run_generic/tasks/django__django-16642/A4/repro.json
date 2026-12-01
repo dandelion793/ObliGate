@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/http/response.py", "django/utils/http.py"], "style_test_file": "tests/responses/test_fileresponse.py"}, "symbol_locations": []}

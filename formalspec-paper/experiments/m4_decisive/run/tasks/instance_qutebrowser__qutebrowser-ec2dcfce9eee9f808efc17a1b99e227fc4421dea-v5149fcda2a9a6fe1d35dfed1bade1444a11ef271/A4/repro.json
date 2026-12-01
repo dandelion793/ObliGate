@@ -1,0 +1,144 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/utils/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/shared.py",
+      "qutebrowser/utils/javascript.py",
+      "qutebrowser/config/configdata.yml",
+      "qutebrowser/config/configtypes.py"
+    ],
+    "style_test_file": "tests/unit/utils/test_javascript.py"
+  },
+  "symbol_locations": [
+    "javascript_log_message: qutebrowser/browser/shared.py:162"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "There should be a new configuration option `content.javascript.log_message.excludes`, which is a dictionary mapping source glob patterns to lists of message glob patterns; these should determine which JavaScript log messages are excluded from being shown in the UI."
+    },
+    {
+      "id": "O02",
+      "text": "The `content.javascript.log_message.levels` configuration, also a dictionary mapping source glob patterns to lists of log level names, should be checked to determine which JavaScript log messages are eligible to be shown."
+    },
+    {
+      "id": "O03",
+      "text": "A helper function named `_js_log_to_ui(level, source, line, msg)` should exist and return `True` if a JavaScript message is displayed to the UI or `False` if not, with its behavior matching these exclusion and inclusion rules."
+    },
+    {
+      "id": "O04",
+      "text": "The filtering logic should first match the source using glob patterns in `levels` and confirm the level is enabled, then check for a matching source in `excludes`, and finally, if present, match the message `msg` against the exclusion patterns for that source; if a match occurs, the message should not be shown in the UI."
+    },
+    {
+      "id": "O05",
+      "text": "All user-visible JavaScript messages shown via `_js_log_to_ui` should use the format `\"JS: [{source}:{line}] {msg}\"`, and should be sent to the UI at the appropriate message level."
+    },
+    {
+      "id": "O06",
+      "text": "The `javascript_log_message` function should call `_js_log_to_ui`; if `_js_log_to_ui` returns `True`, it should not log the message to the standard logger, but if it returns `False`, it should log the message as before."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/utils/test_obligate_m4.py::test_O01_excludes_setting_exists": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_O02_levels_setting_used_for_eligibility": "O02",
+    "tests/unit/utils/test_obligate_m4.py::test_O03_js_log_to_ui_helper_function_exists": "O03",
+    "tests/unit/utils/test_obligate_m4.py::test_O04_filtering_logic_order": "O04",
+    "tests/unit/utils/test_obligate_m4.py::test_O05_message_format_for_ui_display": "O05",
+    "tests/unit/utils/test_obligate_m4.py::test_O06_javascript_log_message_calls_js_log_to_ui": "O06",
+    "tests/unit/utils/test_obligate_m4.py::test_O01_excludes_setting_type_validation": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_O04_exclusion_matching_behavior": "O04"
+  },
+  "fail_on_base": [
+    "tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O03_js_log_to_ui_helper_function_exists",
+    "tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O04_exclusion_matching_behavior",
+    "tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O06_javascript_log_message_calls_js_log_to_ui"
+  ],
+  "pass_on_base": [
+    "tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O01_excludes_setting_exists",
+    "tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O01_excludes_setting_type_validation",
+    "tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O02_levels_setting_used_for_eligibility",
+    "tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O04_filtering_logic_order",
+    "tests/unit/utils/test_obligate_m4.py::TestObligateM4::test_O05_message_format_for_ui_display"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-ec2dcfce9eee9f808efc17a1b99e227fc4421dea-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/shared.py",
+    "qutebrowser/utils/javascript.py"
+  ],
+  "regression_changed_symbols": [
+    "javascript_log_message"
+  ],
+  "regression_tests": [
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_broken_installation",
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_get_pdfjs_res_bundled",
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_get_pdfjs_res_not_found",
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_get_pdfjs_res_oserror",
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_get_pdfjs_res_system",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_page[False-<h1>No pdf.js installation found</h1>]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_page[force-fake PDF.js]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_script[foo\"bar-foo%22bar]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_script[foo.bar-foo.bar]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_script[foo\\x00bar-foo%00bar]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_script[foobar\");alert(\"attack!\");-foobar%22);alert(%22attack!%22);]",
+    "tests/unit/browser/test_pdfjs.py::test_get_main_url",
+    "tests/unit/browser/test_pdfjs.py::test_is_available[False]",
+    "tests/unit/browser/test_pdfjs.py::test_is_available[True]",
+    "tests/unit/browser/test_pdfjs.py::test_read_from_system[names0-one]",
+    "tests/unit/browser/test_pdfjs.py::test_read_from_system[names1-two]",
+    "tests/unit/browser/test_pdfjs.py::test_read_from_system[names2-one]",
+    "tests/unit/browser/test_pdfjs.py::test_read_from_system[names3-None]",
+    "tests/unit/browser/test_pdfjs.py::test_remove_prefix[build/locale/foo.bar-locale/foo.bar]",
+    "tests/unit/browser/test_pdfjs.py::test_remove_prefix[foo/viewer.css-foo/viewer.css]",
+    "tests/unit/browser/test_pdfjs.py::test_remove_prefix[viewer.js-viewer.js]",
+    "tests/unit/browser/test_pdfjs.py::test_remove_prefix[web/viewer.js-viewer.js]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/octet-stream-http://www.example.com-True-False]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/pdf-blob:qute%3A///b45250b3-True-False]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/pdf-http://www.example.com-False-False]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/pdf-http://www.example.com-True-True]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/x-pdf-http://www.example.com-True-True]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs_url_pattern[http://example.com-True]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs_url_pattern[http://example.org-False]",
+    "tests/unit/browser/test_shared.py::test_custom_headers[False-None-custom_headers1-expected1]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_broken_installation",
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_get_pdfjs_res_bundled",
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_get_pdfjs_res_not_found",
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_get_pdfjs_res_oserror",
+    "tests/unit/browser/test_pdfjs.py::TestResources::test_get_pdfjs_res_system",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_page[False-<h1>No pdf.js installation found</h1>]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_page[force-fake PDF.js]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_script[foo\"bar-foo%22bar]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_script[foo.bar-foo.bar]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_script[foo\\x00bar-foo%00bar]",
+    "tests/unit/browser/test_pdfjs.py::test_generate_pdfjs_script[foobar\");alert(\"attack!\");-foobar%22);alert(%22attack!%22);]",
+    "tests/unit/browser/test_pdfjs.py::test_get_main_url",
+    "tests/unit/browser/test_pdfjs.py::test_is_available[False]",
+    "tests/unit/browser/test_pdfjs.py::test_is_available[True]",
+    "tests/unit/browser/test_pdfjs.py::test_read_from_system[names0-one]",
+    "tests/unit/browser/test_pdfjs.py::test_read_from_system[names1-two]",
+    "tests/unit/browser/test_pdfjs.py::test_read_from_system[names2-one]",
+    "tests/unit/browser/test_pdfjs.py::test_read_from_system[names3-None]",
+    "tests/unit/browser/test_pdfjs.py::test_remove_prefix[build/locale/foo.bar-locale/foo.bar]",
+    "tests/unit/browser/test_pdfjs.py::test_remove_prefix[foo/viewer.css-foo/viewer.css]",
+    "tests/unit/browser/test_pdfjs.py::test_remove_prefix[viewer.js-viewer.js]",
+    "tests/unit/browser/test_pdfjs.py::test_remove_prefix[web/viewer.js-viewer.js]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/octet-stream-http://www.example.com-True-False]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/pdf-blob:qute%3A///b45250b3-True-False]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/pdf-http://www.example.com-False-False]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/pdf-http://www.example.com-True-True]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs[application/x-pdf-http://www.example.com-True-True]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs_url_pattern[http://example.com-True]",
+    "tests/unit/browser/test_pdfjs.py::test_should_use_pdfjs_url_pattern[http://example.org-False]",
+    "tests/unit/browser/test_shared.py::test_custom_headers[False-None-custom_headers1-expected1]"
+  ],
+  "tokens": {
+    "prompt_tokens": 13152,
+    "completion_tokens": 3053,
+    "total_tokens": 16205
+  }
+}

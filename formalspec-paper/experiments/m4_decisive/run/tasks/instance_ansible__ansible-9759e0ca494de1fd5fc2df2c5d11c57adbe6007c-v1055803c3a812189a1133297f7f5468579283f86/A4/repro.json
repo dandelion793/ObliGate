@@ -1,0 +1,69 @@
+{
+  "attempt": 2,
+  "test_path": "test/integration/targets/ansible-doc/collections/ansible_collections/testns/testcol/plugins/modules/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/galaxy/collection/__init__.py",
+      "lib/ansible/galaxy/dependency_resolution/__init__.py"
+    ],
+    "style_test_file": "test/integration/targets/ansible-doc/collections/ansible_collections/testns/testcol/plugins/modules/fakemodule.py"
+  },
+  "symbol_locations": [
+    "_resolve_depenency_map: lib/ansible/galaxy/collection/__init__.py:1285",
+    "build_collection_dependency_resolver: lib/ansible/galaxy/dependency_resolution/__init__.py:31",
+    "install_collections: lib/ansible/galaxy/collection/__init__.py:402"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "Implement the `--upgrade` (alias `-U`) option for the `ansible-galaxy collection install` command, defaulting to \"False\", and ensure it is passed correctly to `install_collections`."
+    },
+    {
+      "id": "O02",
+      "text": "Ensure idempotency in `install_collections` when the newest permitted version is already installed, and do nothing if `upgrade=False` and constraints are satisfied."
+    },
+    {
+      "id": "O03",
+      "text": "Implement upgrade-aware dependency resolution in `_resolve_depenency_map` and `build_collection_dependency_resolver` update transitive dependencies as needed when `--upgrade` is set; respect `--no-deps` to avoid changes and fail if constraints cannot be met; leave dependencies unchanged when `--upgrade` is not set."
+    },
+    {
+      "id": "O04",
+      "text": "Handle pre-release versions in an opt-in manner; include them only when `--pre` is specified, consistently in both upgrade and non-upgrade flows."
+    },
+    {
+      "id": "O05",
+      "text": "Ensure version constraints are always respected; `--upgrade` must not install versions outside declared constraints, and if the currently installed version falls outside updated constraints, resolve to a valid version or fail with a clear error."
+    },
+    {
+      "id": "O06",
+      "text": "Ensure upgrading via a requirements file (`-r <requirements.yml>`) applies the same upgrade semantics to all listed collections."
+    },
+    {
+      "id": "O07",
+      "text": "Ensure that `ansible-galaxy collection install --upgrade` updates installed collections to the latest allowed versions, behaves idempotently if already up-to-date, and is covered by new `upgrade.yml`."
+    }
+  ],
+  "test_obligations": {},
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-9759e0ca494de1fd5fc2df2c5d11c57adbe6007c-v1055803c3a812189a1133297f7f5468579283f86/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/galaxy/collection/__init__.py",
+    "lib/ansible/galaxy/dependency_resolution/__init__.py"
+  ],
+  "regression_changed_symbols": [
+    "_resolve_depenency_map",
+    "build_collection_dependency_resolver",
+    "install_collections"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 12767,
+    "completion_tokens": 3283,
+    "total_tokens": 16050
+  }
+}

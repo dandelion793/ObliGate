@@ -1,0 +1,548 @@
+  [docker-runner] repo=internetarchive/openlibrary  tests=3  xvfb=False
+  [docker-runner] running before_repo_set_cmd...
+  [docker-runner] running openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_new_work_author_role_role_equals_parsed_author_role_when_present
+    outcome=failed  cov_files=143
+  [docker-runner] running openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_new_work_author_role_role_is_nothing_when_parsed_author_has_no_role
+    outcome=failed  cov_files=143
+  [docker-runner] running openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_new_work_preserves_one_to_one_correspondence_between_edition_authors_and_parsed_authors
+    outcome=failed  cov_files=143
+  [docker-runner] summary written  cov_files=143
+  [docker-runner] building import index...
+  [docker-runner] import index: 421 files
+{
+  "full_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/trace_graph.full.json",
+  "hierarchical_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/trace_graph.hierarchical.json",
+  "node_count": 2576,
+  "edge_count": 10149,
+  "hierarchical_node_count": 3001,
+  "hierarchical_edge_count": 3022
+}
+{
+  "output": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/file_ranking_stage1.json",
+  "total_covered_files": 186,
+  "top_k": 20,
+  "has_passing_coverage": false,
+  "top_files": [
+    {
+      "rank": 1,
+      "file": "openlibrary/plugins/openlibrary/authors.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 2,
+      "file": "openlibrary/catalog/marc/marc_base.py",
+      "composite_score": 0.255,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 1.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 3,
+      "file": "openlibrary/plugins/upstream/merge_authors.py",
+      "composite_score": 0.2437,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.7034,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.8276,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.8276,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 4,
+      "file": "openlibrary/catalog/add_book/load_book.py",
+      "composite_score": 0.2116,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.7448,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 5,
+      "file": "openlibrary/solr/updater/author.py",
+      "composite_score": 0.2031,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5862,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6897,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6897,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 6,
+      "file": "openlibrary/solr/updater/edition.py",
+      "composite_score": 0.2031,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5862,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6897,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6897,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 7,
+      "file": "openlibrary/solr/updater/work.py",
+      "composite_score": 0.2031,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5862,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6897,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6897,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 8,
+      "file": "openlibrary/plugins/worksearch/schemes/authors.py",
+      "composite_score": 0.2023,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.6898,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.8621,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 9,
+      "file": "openlibrary/plugins/upstream/addtag.py",
+      "composite_score": 0.1929,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5569,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6552,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 10,
+      "file": "openlibrary/plugins/upstream/checkins.py",
+      "composite_score": 0.1929,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5569,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6552,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 11,
+      "file": "openlibrary/plugins/upstream/code.py",
+      "composite_score": 0.1929,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5569,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6552,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 12,
+      "file": "openlibrary/plugins/upstream/covers.py",
+      "composite_score": 0.1929,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5569,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6552,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 13,
+      "file": "openlibrary/plugins/upstream/data.py",
+      "composite_score": 0.1929,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5569,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6552,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 14,
+      "file": "openlibrary/plugins/upstream/edits.py",
+      "composite_score": 0.1929,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5569,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6552,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 15,
+      "file": "openlibrary/plugins/upstream/jsdef.py",
+      "composite_score": 0.1929,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5569,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6552,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 16,
+      "file": "openlibrary/plugins/upstream/recentchanges.py",
+      "composite_score": 0.1929,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5569,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.6552,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 17,
+      "file": "openlibrary/catalog/marc/parse.py",
+      "composite_score": 0.1863,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.596,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 18,
+      "file": "openlibrary/catalog/add_book/match.py",
+      "composite_score": 0.1587,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4335,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 19,
+      "file": "openlibrary/plugins/importapi/import_edition_builder.py",
+      "composite_score": 0.1523,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4397,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5172,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5172,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 20,
+      "file": "openlibrary/plugins/upstream/models.py",
+      "composite_score": 0.1496,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3799,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.6552,
+        "structural_penalty": 1.0
+      }
+    }
+  ]
+}
+[localize] Extracting formal spec via LLM...
+  change_type:        R2
+  summary:            MARC catalog import fails to normalize author roles from $4 and $e subfields, causing loss of role i
+  affected_functions: ['read_author_person', 'new_work']
+  new_parameters:     []
+  semantic_keywords:  ['MARC 21', 'relator code', '$4', '$e', 'ROLES', 'Editor', 'Compiler', 'Translator', 'Author']
+
+[Layer 1] Computing traceback scores...
+  [P2] fused call_depth_from_test for 1 files
+  [P0.2] loaded Stage1 signals for 186 files
+  [P1.1] SpecMatch re-scoring with 11 semantic tokens
+  [P1.1]  0.532  openlibrary/plugins/openlibrary/authors.py
+  [P1.1]  0.446  openlibrary/plugins/upstream/merge_authors.py
+  [P1.1]  0.377  openlibrary/solr/updater/author.py
+  [P1.1]  0.345  openlibrary/solr/updater/edition.py
+  [P1.1]  0.345  openlibrary/solr/updater/work.py
+  0.450  openlibrary/catalog/add_book/__init__.py
+
+[Layer 2] Content search in repo source (graph files)...
+  0.511  openlibrary/plugins/worksearch/schemes/works.py
+  0.506  openlibrary/catalog/marc/parse.py
+  0.467  openlibrary/plugins/upstream/utils.py
+  0.461  openlibrary/plugins/upstream/addbook.py
+  0.456  openlibrary/plugins/upstream/mybooks.py
+
+[Layer 2b] Repo-wide path-keyword search...
+  0.428  openlibrary/solr/updater/author.py
+  0.394  openlibrary/solr/updater/work.py
+  0.265  openlibrary/plugins/upstream/merge_authors.py
+  0.265  scripts/mail_bad_author_query.py
+  0.213  openlibrary/core/yearly_reading_goals.py
+
+[Layer 2c] Symbol-based file search (git grep)...
+  (no new files found via symbol search)
+  [weights] change_type=R2  tb=0.28 content=0.42 path=0.10 sym=0.20 caller=0.00
+
+[Layer 3] Import-graph expansion...
+  +0.550  openlibrary/utils/isbn.py
+  +0.550  openlibrary/solr/query_utils.py
+  +0.550  openlibrary/utils/ddc.py
+  +0.550  openlibrary/plugins/upstream/utils.py
+  +0.550  openlibrary/utils/lcc.py
+
+=================================================================
+TOP 20 FILES
+=================================================================
+   1. [0.321]  openlibrary/core/models.py
+       tb=0.000  content=0.456  expand=0.550  penalty=1.00
+   2. [0.321]  openlibrary/plugins/upstream/account.py
+       tb=0.000  content=0.456  expand=0.550  penalty=1.00
+   3. [0.321]  openlibrary/plugins/upstream/models.py
+       tb=0.000  content=0.456  expand=0.550  penalty=1.00
+   4. [0.286]  openlibrary/core/helpers.py
+       tb=0.000  content=0.356  expand=0.550  penalty=1.00
+   5. [0.286]  openlibrary/utils/lcc.py
+       tb=0.000  content=0.356  expand=0.550  penalty=1.00
+   6. [0.286]  openlibrary/core/lending.py
+       tb=0.000  content=0.356  expand=0.550  penalty=1.00
+   7. [0.271]  openlibrary/plugins/upstream/mybooks.py
+       tb=0.000  content=0.456  expand=0.302  penalty=1.00
+   8. [0.271]  openlibrary/core/edits.py
+       tb=0.000  content=0.456  expand=0.302  penalty=1.00
+   9. [0.271]  openlibrary/plugins/worksearch/code.py
+       tb=0.000  content=0.456  expand=0.302  penalty=1.00
+  10. [0.267]  openlibrary/core/bookshelves.py
+       tb=0.000  content=0.300  expand=0.550  penalty=1.00
+  11. [0.267]  openlibrary/catalog/marc/get_subjects.py
+       tb=0.000  content=0.300  expand=0.550  penalty=1.00
+  12. [0.260]  openlibrary/plugins/upstream/utils.py
+       tb=0.000  content=0.467  expand=0.550  penalty=0.70
+  13. [0.254]  openlibrary/catalog/add_book/__init__.py
+       tb=0.450  content=0.406  expand=0.302  penalty=0.65
+  14. [0.252]  openlibrary/accounts/model.py
+       tb=0.000  content=0.256  expand=0.550  penalty=1.00
+  15. [0.252]  openlibrary/core/bookshelves_events.py
+       tb=0.000  content=0.256  expand=0.550  penalty=1.00
+  16. [0.252]  openlibrary/solr/query_utils.py
+       tb=0.000  content=0.256  expand=0.550  penalty=1.00
+  17. [0.252]  openlibrary/core/observations.py
+       tb=0.000  content=0.256  expand=0.550  penalty=1.00
+  18. [0.237]  openlibrary/core/vendors.py
+       tb=0.000  content=0.211  expand=0.550  penalty=1.00
+  19. [0.233]  openlibrary/core/ratings.py
+       tb=0.000  content=0.200  expand=0.550  penalty=1.00
+  20. [0.233]  openlibrary/core/imports.py
+       tb=0.000  content=0.200  expand=0.550  penalty=1.00
+
+======================================================================
+INSTANCE: e4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+  GT files (0): []
+  Fail-to-pass tests: 3
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=2430, filtered=773):
+  100%  openlibrary/core/lending.py::ACS4Item.__init__
+  100%  openlibrary/core/lending.py::ACS4Item._format2resource_type
+  100%  openlibrary/core/lending.py::ACS4Item.get_data
+  100%  openlibrary/core/lending.py::ACS4Item.get_loan
+  100%  openlibrary/core/lending.py::ACS4Item.has_loan
+
+[LAYER 1] Building patch contract from requirements + interface...
+  [P2.1] found read_author_person via full-repo grep: openlibrary/catalog/marc/parse.py
+  Change type: R2
+  Intent: Normalize MARC 21 relator codes ($4) and relator-term abbreviations ($e) into hu
+  Root files: ['openlibrary/catalog/add_book/__init__.py', 'openlibrary/catalog/marc/parse.py', 'openlibrary/core/imports.py']
+  Target edits (3):
+    • openlibrary/catalog/add_book/__init__.py::new_work  [modify]
+      Modify new_work to propagate parsed author roles from edition['authors'] into work['author
+    • openlibrary/catalog/marc/parse.py::read_author_person  [modify]
+      Modify read_author_person to extract and normalize role from $4 and $e subfields using ROL
+    • openlibrary/core/imports.py::Batch.new  [modify]
+      CAUSAL TARGET (fail_overlap=100%, corroborated by formal_spec): Modify Batch.new — execute
+  Parameters (0): []
+  Consistency rules (4):
+    • ROLES mapping must be defined at module level in openlibrary/catalog/marc/parse.py and con
+    • The 'role' key must never appear in an author dict unless explicitly derived from $4 or $e
+    • All author-role propagation in new_work and update_work_with_rec_data must preserve strict
+    • When a parsed author has a role, the corresponding work['authors'][i]['role'] value must e
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2-plan] new_work: type=modify_logic anchor='w = {'
+  [L2-plan] read_author_person: type=modify_logic anchor="author['name'] = name_from_li
+  [L2-plan] Batch.new: type=insert_block anchor='db.insert('
+  [L2-caller] read_author_person: found caller context
+  [L2-caller] Batch.new: found caller context
+  Generated: 2 proposals
+  Proposal 0: files_patched=['openlibrary/catalog/add_book/__init__.py', 'openlibrary/catalog/marc/parse.py', 'openlibrary/core/imports.py'] failed=[]
+  Proposal 1: files_patched=['openlibrary/catalog/add_book/__init__.py', 'openlibrary/catalog/marc/parse.py', 'openlibrary/core/imports.py'] failed=[]
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (11/11 checks)  struct=0.50(4) issues=[hunks [(257, 266)] miss suspicious spans [(240, 246), (248, 256)], hunks [(446, 451)] miss suspicious spans [(429, 435)]]
+  Proposal 1: score=1.000 (11/11 checks)  struct=0.50(4) issues=[hunks [(257, 266)] miss suspicious spans [(240, 246), (248, 256)], hunks [(439, 451)] miss suspicious spans [(429, 435)]]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=28/33
+    [fail] test_new_work_author_role_role_equals_parsed_author_role_when_present
+      rootdir: /app
+      configfile: pyproject.toml
+      plugins: anyio-4.10.0, cov-4.1.0, asyncio-0.25.0, rerunfailures-15.0
+      asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+      collected 1 item
+      
+      openlibrary/catalog/add_book/tests/test_add_book.py .                    [100%]
+      
+      ============================== 1 passed in 0.04s ===============================
+      PASS:openlibrary/catalog/add_book/tests/test_add_book.py::test_editions_matched
+  Proposal 1: apply=OK  FTP=28/33
+    [fail] test_new_work_author_role_role_equals_parsed_author_role_when_present
+      rootdir: /app
+      configfile: pyproject.toml
+      plugins: anyio-4.10.0, cov-4.1.0, asyncio-0.25.0, rerunfailures-15.0
+      asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+      collected 1 item
+      
+      openlibrary/catalog/add_book/tests/test_add_book.py .                    [100%]
+      
+      ============================== 1 passed in 0.04s ===============================
+      PASS:openlibrary/catalog/add_book/tests/test_add_book.py::test_editions_matched
+
+[DEBUG ROUND 1/2] Best so far: FTP=28/33. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_new
+  Spec issues to fix: ['hunks [(257, 266)] miss suspicious spans [(240, 246), (248, 256)]', 'hunks [(446, 451)] miss suspicious spans [(429, 435)]']
+    [debug] Batch.new: unchanged after forced retry — skipped
+    [debug] variant 0: files_patched=2 failed=1
+    [debug] Batch.new: unchanged after forced retry — skipped
+    [debug] variant 1: files_patched=2 failed=1
+  Debug variant debug_0: apply=OK  FTP=32/33  spec=0.667
+  Debug variant debug_1: apply=OK  FTP=32/33  spec=0.667
+  After debug round 1: best FTP=32/33
+
+[DEBUG ROUND 2/2] Best so far: FTP=32/33. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_new
+  Spec issues to fix: ["Target function 'new_work' not modified", "Target function 'read_author_person' not modified", "Target function 'Batch.new' not modified"]
+    [debug] Batch.new: unchanged after forced retry — skipped
+    [debug] variant 0: files_patched=2 failed=1
+    [debug] Batch.new: unchanged after forced retry — skipped
+    [debug] variant 1: files_patched=2 failed=1
+  Debug variant debug_0: apply=OK  FTP=32/33  spec=0.667
+  Debug variant debug_1: apply=OK  FTP=32/33  spec=0.667
+  After debug round 2: best FTP=32/33
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: R2 change, 3 target edits, 0 params, 4 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v2): FTP=32/33 spec=0.667 struct=1.000 min=0.500 combined=0.910
+  Resolved: NO ✗
+  Elapsed: 434.2s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/full/instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+======================================================================
+

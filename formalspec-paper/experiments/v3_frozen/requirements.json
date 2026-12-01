@@ -1,0 +1,272 @@
+{
+ "django__django-11728": {
+  "requirements": "- `replace_named_groups` in `django/contrib/admindocs/utils.py` should replace all named groups including trailing ones when the URL pattern ends without a trailing '/'\n- `replace_named_groups` in `django/contrib/admindocs/utils.py` should replace the named group 'related_field' in pattern r'entries/(?P<pk>[^/.]+)/relationships/(?P<related_field>\\w+)' with '<related_field>'\n- `replace_named_groups` in `django/contrib/admindocs/utils.py` should preserve existing behavior for patterns that already end with '/'\n- `replace_named_groups` in `django/contrib/admindocs/utils.py` should preserve existing behavior for patterns with nested parentheses\n- `replace_named_groups` in `django/contrib/admindocs/utils.py` should preserve existing behavior for patterns with unnamed groups",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 20849,
+   "completion": 686
+  }
+ },
+ "django__django-12965": {
+  "requirements": "- `as_sql` method in `django/db/models/sql/compiler.py` should generate simple 'DELETE FROM table_name' SQL when the query has no WHERE clause and no joins, instead of 'DELETE FROM table_name WHERE id IN (SELECT id FROM table_name)' when called on a DeleteQuery instance.\n- The `as_sql` method in `django/db/models/sql/compiler.py` should preserve existing behavior for queries with WHERE clauses, joins, or other conditions that require subquery-based deletion.\n- The `DeleteQuery` class in `django/db/models/sql/subqueries.py` should continue to work with the updated compiler to generate efficient DELETE SQL for simple cases.\n- The change should not affect the behavior of `Model.objects.filter(...).delete()` which should still use subquery-based deletion when appropriate.\n- The change should restore the pre-Django 3.1 performance characteristics for `Model.objects.all().delete()` operations on MySQL/MariaDB databases.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44098,
+   "completion": 770
+  }
+ },
+ "django__django-13121": {
+  "requirements": "- `convert_durationfield_value` in `django/db/backends/base/operations.py` should handle duration field values that cannot be converted to decimal when the value is already a timedelta or integer representing microseconds, instead of attempting `decimal.Decimal(value) / decimal.Decimal(1000000)` which causes `decimal.InvalidOperation`\n- `convert_durationfield_value` in `django/db/backends/base/operations.py` should preserve existing behavior for valid decimal-convertible values\n- Duration expressions like `F('estimated_time') + datetime.timedelta(1)` should work correctly on SQLite and MySQL backends without raising `decimal.InvalidOperation`\n- The fix should not break existing duration field functionality for cases where the current implementation works correctly",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 19515,
+   "completion": 871
+  }
+ },
+ "django__django-12741": {
+  "requirements": "- `execute_sql_flush` in `django/db/backends/base/operations.py` should have signature `def execute_sql_flush(self, sql_list):` instead of `def execute_sql_flush(self, using, sql_list):`\n- `execute_sql_flush` in `django/db/backends/base/operations.py` should use `self.connection.alias` instead of the `using` parameter when calling `transaction.atomic()` on line 405\n- `execute_sql_flush` in `django/db/backends/base/operations.py` should still execute each SQL statement in `sql_list` using a database cursor when called\n- All existing calls to `connection.ops.execute_sql_flush(connection.alias, sql_list)` in `django/core/management/commands/flush.py`, `tests/backends/tests.py`, and `tests/backends/base/test_operations.py` must be updated to `connection.ops.execute_sql_flush(sql_list)`\n- The method should preserve its current behavior of executing SQL statements within an atomic transaction",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 15413,
+   "completion": 915
+  }
+ },
+ "django__django-12325": {
+  "requirements": "- `setup_pk` in `django/db/models/options.py` should check for parent_link=True on the correct field when multiple OneToOneFields exist, regardless of declaration order.\n- The error message 'Add parent_link=True to %s.' in `django/db/models/options.py` at line 256 should only be raised when no OneToOneField with parent_link=True is found among the model's fields.\n- The logic in `django/db/models/options.py` should identify the appropriate parent link field by examining all OneToOneFields with parent_link=True, not just the first one encountered in field iteration order.\n- Existing MTI behavior must be preserved: when a model has exactly one OneToOneField with parent_link=True, it should work correctly regardless of its position in the field declaration order.\n- The validation should not depend on the order of field declarations but should scan all fields to find any OneToOneField with parent_link=True.\n- When multiple OneToOneFields exist and at least one has parent_link=True, the setup should use that field as the parent link without raising ImproperlyConfigured.\n- The error should only be raised when no OneToOneField with parent_link=True exists, not when there are multiple OneToOneFields without parent_link=True.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37962,
+   "completion": 822
+  }
+ },
+ "django__django-11138": {
+  "requirements": "- `_convert_field_to_tz` in `django/db/backends/mysql/operations.py` should use the database-specific TIME_ZONE setting from DATABASES configuration instead of hardcoding 'UTC' when constructing CONVERT_TZ SQL expressions\n- `datetime_cast_date_sql` in `django/db/backends/mysql/operations.py` should pass the database-specific TIME_ZONE to `_convert_field_to_tz` instead of the global TIME_ZONE\n- `datetime_cast_time_sql` in `django/db/backends/mysql/operations.py` should pass the database-specific TIME_ZONE to `_convert_field_to_tz` instead of the global TIME_ZONE\n- `datetime_extract_sql` in `django/db/backends/mysql/operations.py` should pass the database-specific TIME_ZONE to `_convert_field_to_tz` instead of the global TIME_ZONE\n- `_convert_field_to_tz` in `django/db/backends/sqlite3/operations.py` should use the database-specific TIME_ZONE setting instead of the global TIME_ZONE when constructing timezone conversion SQL\n- `datetime_cast_date_sql` in `django/db/backends/sqlite3/operations.py` should pass the database-specific TIME_ZONE to `_convert_tzname_to_sql` instead of the global TIME_ZONE\n- `_convert_field_to_tz` in `django/db/backends/oracle/operations.py` should use the database-specific TIME_ZONE setting instead of the global TIME_ZONE when constructing timezone conversion SQL\n- `datetime_cast_date_sql` in `django/db/backends/oracle/operations.py` should pass the database-specific TIME_ZONE to `_convert_field_to_tz` instead of the global TIME_ZONE\n- When the database-specific TIME_ZONE equals the global TIME_ZONE, the MySQL backend should avoid using CONVERT_TZ and generate simpler SQL without timezone conversion\n- The existing behavior for databases without a TIME_ZONE setting in DATABASES configuration should be preserved (fall back to global TIME_ZONE)\n- The existing behavior for databases with USE_TZ=False should be preserved (no timezone conversion)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 28756,
+   "completion": 1132
+  }
+ },
+ "django__django-13158": {
+  "requirements": "- `none()` method in `django/db/models/query.py` should return an empty QuerySet that evaluates to no results when used in combined queries like `union()`\n- When `QuerySet.none()` is used as one of the operands in a `union()` operation, the result should be equivalent to the other non-empty QuerySet (not all results from the union)\n- The behavior of `QuerySet.none()` on simple (non-combined) queries must be preserved - it should still return an empty QuerySet with no results\n- The behavior of `QuerySet.none()` on OR queries (`|`) must be preserved - it should still return an empty QuerySet with no results\n- Combined queries using `union()` with `QuerySet.none()` as one operand should not return all results from the other operand when the form is submitted empty\n- The `union()` method in `django/db/models/query.py` should handle `QuerySet.none()` operands correctly by treating them as empty sets in set operations",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 28505,
+   "completion": 748
+  }
+ },
+ "django__django-13346": {
+  "requirements": "- The `In` lookup in `django/db/models/lookups.py` should handle key transforms on JSONField correctly when used with database backends that support JSON fields (MySQL, Oracle, and SQLite).\n- The `JSONField` class in `django/db/models/fields/json.py` should support `__in` lookups on key transforms (e.g., `field__key__in`) by properly generating SQL that extracts the JSON path and applies the IN condition.\n- The `compile_json_path` function in `django/db/models/fields/json.py` should be used to generate the correct JSON path for key transforms in `__in` lookups, similar to how it's used in other JSON lookups like `JSONExact`.\n- Existing `__in` lookups on non-JSON fields must continue to work unchanged.\n- Existing JSON field lookups (`DataContains`, `ContainedBy`, `HasKey`, `HasKeys`, `HasAnyKeys`, `JSONExact`) must continue to work unchanged.\n- The behavior should be consistent across MySQL, Oracle, and SQLite database backends as mentioned in the issue description.\n- When using `field__key__in=[value]` on a JSONField, it should return the same results as `field__key=value` for single-value cases, as expected by the user.\n- The fix should not break existing functionality for PostgreSQL JSONField lookups, which already have native support for JSON operations.",
+  "interface": "None",
+  "tool_calls": 12,
+  "tokens": {
+   "prompt": 10063,
+   "completion": 811
+  }
+ },
+ "django__django-13551": {
+  "requirements": "- `_make_hash_value` in `django/contrib/auth/tokens.py` should include the user's email address in the hash value when generating password reset tokens, to invalidate tokens when the user's email changes.\n- `_make_hash_value` in `django/contrib/auth/tokens.py` should continue to include the user's primary key, password, last_login timestamp (truncated to seconds), and timestamp parameters as before, to maintain backward compatibility with existing token validation.\n- The `PasswordResetTokenGenerator._make_hash_value` method should handle cases where the user model does not have an email field (as per AbstractBaseUser) by using an empty string or similar fallback, since the issue states 'Nothing forces a user to even have an email as per AbstractBaseUser'.\n- The `check_token` method in `django/contrib/auth/tokens.py` should continue to work correctly with both old and new tokens, maintaining backward compatibility for existing password reset links.\n- The `make_token` method in `django/contrib/auth/tokens.py` should generate tokens that incorporate the user's email address in the hash calculation, so that changing a user's email invalidates previously generated password reset tokens.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 39561,
+   "completion": 813
+  }
+ },
+ "django__django-13568": {
+  "requirements": "- `check_user_model` in `django/contrib/auth/checks.py` should skip the auth.E003 error when the USERNAME_FIELD is covered by a total UniqueConstraint in the model's Meta.constraints, in addition to checking the field's `unique` attribute.\n- `check_user_model` in `django/contrib/auth/checks.py` should still raise auth.E003 when the USERNAME_FIELD is not unique and not covered by any total UniqueConstraint.\n- `check_user_model` in `django/contrib/auth/checks.py` should preserve existing behavior for the case where AUTHENTICATION_BACKENDS is not the default ModelBackend (it should still raise auth.W004 warning instead of auth.E003 error).\n- `check_user_model` in `django/contrib/auth/checks.py` should preserve existing behavior for all other checks (auth.E001, auth.E002, auth.C009, auth.C010).\n- The check should use `cls._meta.total_unique_constraints` to get the list of total unique constraints and verify if the USERNAME_FIELD is included in any of them.\n- The check should only consider constraints where `isinstance(constraint, UniqueConstraint) and constraint.condition is None` (total unique constraints without conditions).",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 29290,
+   "completion": 860
+  }
+ },
+ "django__django-13401": {
+  "requirements": "- `__eq__` method in `django/db/models/fields/__init__.py` should return False when comparing two Field instances from different models, even if they have the same `creation_counter` value.\n- `__eq__` method in `django/db/models/fields/__init__.py` should return True when comparing two Field instances from the same model with the same `creation_counter` value.\n- `__hash__` method in `django/db/models/fields/__init__.py` should return different hash values for Field instances from different models that have the same `creation_counter` value.\n- `__lt__` method in `django/db/models/fields/__init__.py` should compare Field instances first by `creation_counter`, then by model identity (using `id(self.model)` or similar) to maintain ordering stability for fields from the same model.\n- The existing behavior of `__eq__`, `__hash__`, and `__lt__` methods must be preserved for Field instances from the same model - they should continue to compare based on `creation_counter` as before.\n- Field instances from different models should not be considered equal even when they are instances of the same field class with identical parameters and the same `creation_counter` value.\n- The change should not break existing code that relies on field ordering within the same model (e.g., `B._meta.get_fields()` should maintain the same order).",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33468,
+   "completion": 1160
+  }
+ },
+ "django__django-15280": {
+  "requirements": "- `get_deferred_fields` in `django/db/models/base.py` should return only the fields actually deferred for the specific instance, not inherit deferred fields from outer querysets when following prefetches back to parent objects.\n- When `User.objects.only('email').prefetch_related(Prefetch('profile', queryset=Profile.objects.prefetch_related(Prefetch('user', queryset=User.objects.only('kind')))))` is executed, accessing `user.profile.user.kind` should not trigger a database query because 'kind' was explicitly selected in the inner User queryset.\n- The `prefetch_related_objects` function in `django/db/models/query.py` should preserve the deferred field state of prefetched querysets and not override it with the deferred state of the outer queryset.\n- Existing behavior must be preserved: `User.objects.only('email').first().email` should still work without database queries, and `User.objects.only('email').first().kind` should still trigger a database query when no prefetching is involved.\n- The `DeferredAttribute.__get__` method in `django/db/models/query_utils.py` should not trigger `refresh_from_db` when the field is actually loaded in the instance from a prefetch queryset.\n- When accessing `user.profile.user.kind` in the test case, `user.profile.user.get_deferred_fields()` should return an empty set, not `{'kind'}`.\n- The behavior must be consistent for both OneToOneField and ForeignKey relationships as mentioned in the issue description.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 46889,
+   "completion": 901
+  }
+ },
+ "matplotlib__matplotlib-24149": {
+  "requirements": "- `_safe_first_finite` in `lib/matplotlib/cbook/__init__.py` should return `np.nan` when the input contains only NaN values instead of raising `StopIteration`\n- `Axes._convert_dx` in `lib/matplotlib/axes/_axes.py` should handle the case where `_safe_first_finite` returns `np.nan` without error when converting x-coordinates for bar plots\n- `Axes.bar` in `lib/matplotlib/axes/_axes.py` should successfully create a `BarCollection` with one `Rectangle` when passed all-NaN x-coordinates (e.g., `ax.bar([np.nan], [np.nan])`), preserving the behavior from matplotlib 3.6.0\n- `Axes.bar` should continue to work correctly for mixed data (e.g., `ax.bar([0], [np.nan])` should still work)\n- `Axes.bar` should continue to work correctly for valid finite data (e.g., `ax.bar([1, 2, 3], [4, 5, 6])` should still work)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 25769,
+   "completion": 622
+  }
+ },
+ "pydata__xarray-6721": {
+  "requirements": "- `chunks` property in `xarray/core/dataset.py` should inspect the `encoding` attribute of variables instead of accessing `v.data` when determining chunk information for zarr-backed datasets;\n- `get_chunksizes` function in `xarray/core/common.py` should not trigger loading of data arrays when checking for chunks information;\n- `chunksizes` property in `xarray/core/variable.py` should not access `self.data.chunks` when the underlying data is a zarr array and should instead use encoding information;\n- The `chunks` property must continue to work correctly for dask-backed arrays (existing behavior must be preserved);\n- The `chunks` property must continue to work correctly for numpy-backed arrays (existing behavior must be preserved);\n- The `chunks` property must return the same mapping structure as before (Mapping[Hashable, tuple[int, ...]]) for all cases;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 54006,
+   "completion": 890
+  }
+ },
+ "psf__requests-1766": {
+  "requirements": "- `build_digest_header` in `requests/auth.py` should quote the `qop` parameter value with double quotes in the Authorization header when `qop` is present (e.g., `qop=\"auth\"` instead of `qop=auth`)\n- `build_digest_header` in `requests/auth.py` should preserve all existing behavior for other parameters (username, realm, nonce, uri, opaque, algorithm, cnonce, nc, response) which are already properly quoted with double quotes\n- `build_digest_header` in `requests/auth.py` should continue to handle `qop=None` cases correctly by omitting the qop-related parameters from the Authorization header\n- `build_digest_header` in `requests/auth.py` should continue to work with both `qop=\"auth\"` and `qop=\"auth-int\"` server responses, quoting whichever value is provided in the WWW-Authenticate header",
+  "interface": "None",
+  "tool_calls": 8,
+  "tokens": {
+   "prompt": 27107,
+   "completion": 1171
+  }
+ },
+ "matplotlib__matplotlib-22871": {
+  "requirements": "- ConciseDateFormatter in lib/matplotlib/dates.py should show the year in the offset string when the data spans less than 12 months but does not include January (e.g., February 2021 to August 2021);\n- ConciseDateFormatter in lib/matplotlib/dates.py should continue to use the offset_formats[1] format ('%Y') for the offset when level=1 (months) is selected;\n- ConciseDateFormatter in lib/matplotlib/dates.py should preserve existing behavior for cases where level=0 (years) is selected, keeping show_offset=False for that case;\n- ConciseDateFormatter in lib/matplotlib/dates.py should preserve existing behavior for cases where level>=2 (days, hours, minutes, seconds) is selected;\n- ConciseDateFormatter in lib/matplotlib/dates.py should preserve the default offset_formats values: ['', '%Y', '%Y-%b', '%Y-%b-%d', '%Y-%b-%d', '%Y-%b-%d %H:%M'];\n- ConciseDateFormatter in lib/matplotlib/dates.py should preserve the existing logic that determines the labeling level by finding the highest level (5 down to 0) where there is more than one unique value in the tick dates;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 48545,
+   "completion": 1652
+  }
+ },
+ "pytest-dev__pytest-6197": {
+  "requirements": "- `pytest_pycollect_makemodule` in `src/_pytest/python.py` should return `Package` instance for `__init__.py` files only when they are part of a package structure (i.e., when the directory contains other Python modules or packages), not for standalone `__init__.py` files in arbitrary directories; when `__init__.py` is encountered during collection and the parent directory is not a proper package (no other Python files/modules), it should be skipped from collection.\n- `_collectfile` method in `Package` class in `src/_pytest/python.py` should not attempt to collect standalone `__init__.py` files that are not part of a package hierarchy; specifically, when `self.fspath == path` (line 633) for a standalone `__init__.py`, it should not yield the package itself if there are no other collectable items in the directory.\n- `path_matches_patterns` function in `src/_pytest/python.py` should not include `__init__.py` in the patterns list by default when checking files for collection; the current behavior at line 181 adds `__init__.py` to the patterns, causing all `__init__.py` files to be matched regardless of context.\n- The collection logic must preserve existing behavior where `__init__.py` files in proper package directories (containing other Python modules) are still collected as packages, and test functions/classes within them are properly discovered and executed.\n- The collection logic must preserve existing behavior where `__init__.py` files that are explicitly included in `python_files` configuration are still collected, but standalone `__init__.py` files not in package contexts should be ignored.\n- Error messages and collection behavior for invalid `__init__.py` files (like the one with `assert False`) should not cause collection failures; instead, such files should be silently skipped during collection phase.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 29356,
+   "completion": 1051
+  }
+ },
+ "matplotlib__matplotlib-24570": {
+  "requirements": "- _get_aligned_offsets in lib/matplotlib/offsetbox.py should align the top edges of boxes (i.e., position them such that their top boundaries are at the same y-coordinate) when align=\"top\" is used with height/descent data (as used by HPacker);\n- _get_aligned_offsets in lib/matplotlib/offsetbox.py should align the bottom edges of boxes (i.e., position them such that their bottom boundaries are at the same y-coordinate) when align=\"bottom\" is used with height/descent data (as used by HPacker);\n- _get_aligned_offsets in lib/matplotlib/offsetbox.py should preserve existing behavior for align=\"baseline\", align=\"center\", and the left/right cases (which are used by VPacker);\n- HPacker in lib/matplotlib/offsetbox.py should work correctly with align=\"top\" and align=\"bottom\" after the change, showing top-aligned children when align=\"top\" and bottom-aligned children when align=\"bottom\";\n- VPacker in lib/matplotlib/offsetbox.py should continue to work correctly with its alignment options (which use left/right for horizontal alignment) after the change;",
+  "interface": "None",
+  "tool_calls": 8,
+  "tokens": {
+   "prompt": 27988,
+   "completion": 1915
+  }
+ },
+ "pytest-dev__pytest-7490": {
+  "requirements": "- `evaluate_xfail_marks` in `src/_pytest/skipping.py` should return an `Xfail` instance when `item.iter_markers(name=\"xfail\")` returns markers added dynamically via `request.node.add_marker()` before test execution\n- `pytest_runtest_makereport` in `src/_pytest/skipping.py` should set `rep.wasxfail` when the test fails and `evaluate_xfail_marks` returned an `Xfail` instance, regardless of whether the xfail marker was added statically or dynamically\n- `pytest_runtest_makereport` in `src/_pytest/skipping.py` should not raise an exception when an xfail marker is added dynamically via `request.node.add_marker()`\n- The behavior of statically marked xfail tests must be preserved (tests with `@pytest.mark.xfail` decorator should continue to work as before)\n- The behavior of dynamically added xfail markers in pytest 5.x must be restored (tests that add xfail markers via `request.node.add_marker()` and then fail should be reported as xfailed, not failed)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 96053,
+   "completion": 1076
+  }
+ },
+ "scikit-learn__scikit-learn-14629": {
+  "requirements": "- `_fit_and_predict` in `sklearn/model_selection/_validation.py` should access `estimator.estimators_[i_label].classes_` instead of `estimator.classes_` when `estimator` is a `MultiOutputClassifier` and `predictions` is a list (line 859) when `method='predict_proba'`\n- `_fit_and_predict` in `sklearn/model_selection/_validation.py` should access `estimator.estimators_[0].classes_` instead of `estimator.classes_` when `estimator` is a `MultiOutputClassifier` and `predictions` is not a list (line 866) when `method='predict_proba'`\n- `_fit_and_predict` in `sklearn/model_selection/_validation.py` should preserve existing behavior for all other estimator types (non-MultiOutputClassifier) when accessing `estimator.classes_`\n- `_fit_and_predict` in `sklearn/model_selection/_validation.py` should preserve existing behavior for `method` values other than 'predict_proba', 'decision_function', and 'predict_log_proba'\n- `cross_val_predict` with `MultiOutputClassifier` and `method='predict_proba'` should return prediction probabilities without raising `AttributeError: 'MultiOutputClassifier' object has no attribute 'classes_'`",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 25110,
+   "completion": 774
+  }
+ },
+ "scikit-learn__scikit-learn-12973": {
+  "requirements": "- LassoLarsIC in sklearn/linear_model/least_angle.py should use self.copy_X for preprocessing in _preprocess_data when fit is called without explicit copy_X argument\n- LassoLarsIC in sklearn/linear_model/least_angle.py should use the explicitly passed copy_X value for lars_path when fit is called with explicit copy_X argument\n- LassoLarsIC in sklearn/linear_model/least_angle.py should maintain backward compatibility by accepting copy_X as a keyword argument in fit method\n- LassoLarsIC in sklearn/linear_model/least_angle.py should preserve existing behavior when copy_X is explicitly passed to fit (e.g., fit(X, y, copy_X=False) should still work and override self.copy_X)\n- LassoLarsIC in sklearn/linear_model/least_angle.py should preserve existing behavior when copy_X is not passed to fit (e.g., fit(X, y) should use self.copy_X instead of defaulting to True)\n- The fit method of LassoLarsIC in sklearn/linear_model/least_angle.py should have copy_X parameter default to None instead of True",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33691,
+   "completion": 1165
+  }
+ },
+ "scikit-learn__scikit-learn-13124": {
+  "requirements": "- `_make_test_folds` method in `sklearn/model_selection/_split.py` should shuffle the indices within each class before assigning them to folds when `shuffle=True`, not shuffle the fold assignment process itself.\n- `StratifiedKFold._make_test_folds` should use `rng.permutation` on the indices of samples within each class when `self.shuffle=True`, rather than passing `shuffle=self.shuffle` to KFold instances that split arrays of zeros.\n- When `shuffle=True` and different `random_state` values are used, the resulting train/test splits should be different (not just reordered), as demonstrated by the issue's example showing identical splits for different random seeds.\n- When `shuffle=False`, the current behavior of preserving the original order within each class must be preserved.\n- The documentation string for the `shuffle` parameter in `StratifiedKFold.__init__` (line 578-580) correctly states 'Whether to shuffle each stratification of the data before splitting into batches' and this behavior must be implemented as described.\n- The `split` method in `StratifiedKFold` must continue to yield the same interface (train/test indices) and maintain backward compatibility for all existing use cases.\n- The `_iter_test_masks` method must continue to work correctly with the updated `_make_test_folds` implementation.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 73959,
+   "completion": 1039
+  }
+ },
+ "scikit-learn__scikit-learn-14983": {
+  "requirements": "- `__repr__` method in `sklearn/model_selection/_split.py` for `RepeatedKFold` class should return 'RepeatedKFold(n_splits=5, n_repeats=10, random_state=None)' when called on a default instance;\n- `__repr__` method in `sklearn/model_selection/_split.py` for `RepeatedStratifiedKFold` class should return 'RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=None)' when called on a default instance;\n- `__repr__` method in `sklearn/model_selection/_split.py` for `RepeatedKFold` class should show the actual parameter values when called on an instance with non-default parameters, e.g., `RepeatedKFold(n_splits=3, n_repeats=5, random_state=42)` should return 'RepeatedKFold(n_splits=3, n_repeats=5, random_state=42)';\n- `__repr__` method in `sklearn/model_selection/_split.py` for `RepeatedStratifiedKFold` class should show the actual parameter values when called on an instance with non-default parameters, e.g., `RepeatedStratifiedKFold(n_splits=3, n_repeats=5, random_state=42)` should return 'RepeatedStratifiedKFold(n_splits=3, n_repeats=5, random_state=42)';\n- The existing behavior of all other cross-validator classes that already have proper `__repr__` methods must be preserved;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44429,
+   "completion": 1338
+  }
+ },
+ "sphinx-doc__sphinx-9229": {
+  "requirements": "- `GenericAliasMixin.update_content` in `sphinx/ext/autodoc/__init__.py` should preserve existing docstrings for type aliases instead of unconditionally appending 'alias of ...' text when a docstring is present.\n- `GenericAliasMixin.update_content` in `sphinx/ext/autodoc/__init__.py` should only append 'alias of ...' text when no docstring is available for the type alias.\n- `GenericAliasMixin.update_content` in `sphinx/ext/autodoc/__init__.py` should maintain backward compatibility by still showing 'alias of ...' text for type aliases without docstrings.\n- The behavior for non-type-alias objects must be preserved unchanged.\n- The behavior for NewType and TypeVar objects must be preserved unchanged as they have their own mixins.\n- The docstring extraction logic from `DataDocumenter.get_doc()` must continue to work for type aliases with docstrings.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 53347,
+   "completion": 1017
+  }
+ },
+ "sphinx-doc__sphinx-9658": {
+  "requirements": "- `restify` in `sphinx/util/typing.py` should format mocked classes with their full qualified name (e.g., `torch.nn.Module`) instead of truncated names (e.g., `torch.nn.`) when generating 'Bases' documentation;\n- The `restify` function should preserve existing behavior for non-mocked classes, including proper formatting of built-in classes, typing classes, and regular user-defined classes;\n- The `restify` function should handle mocked classes by using their `__display_name__` attribute (if available) or constructing a proper qualified name from `__module__` and the class name;\n- The `restify` function should not break existing functionality for any other type of class or type annotation;\n- The fix should be applied in the `_restify_py37` function in `sphinx/util/typing.py` to handle mocked classes before the `__qualname__` check at lines 194-198;\n- The `restify` function should continue to use `:py:class:`%s.%s`' % (cls.__module__, cls.__qualname__)` for regular classes as before, but for mocked classes it should use a different approach that produces the full qualified name;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 53142,
+   "completion": 1233
+  }
+ },
+ "sympy__sympy-13091": {
+  "requirements": "- `__eq__` in `sympy/core/basic.py` should return `NotImplemented` instead of `False` at line 316 when `_sympify(other)` raises `SympifyError`\n- `__eq__` in `sympy/core/basic.py` should return `NotImplemented` instead of `False` at line 319 when `type(self) != type(other)` after `_sympify` succeeds but types differ\n- `__ne__` in `sympy/core/basic.py` should preserve existing behavior by returning `not self.__eq__(other)`\n- `__lt__`, `__le__`, `__gt__`, `__ge__` methods in `sympy/core/expr.py` should return `NotImplemented` instead of raising `TypeError` when `_sympify(other)` fails (lines 250, 273, 295, 317)\n- All rich comparison methods should maintain backward compatibility for cases where they currently succeed (e.g., when `_sympify` succeeds and comparisons are valid)\n- The change should preserve the existing behavior that `NotImplemented` is returned for unsupported types rather than `False`, enabling proper delegation to reflected methods on other objects",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 46849,
+   "completion": 1104
+  }
+ },
+ "sympy__sympy-15875": {
+  "requirements": "- `is_zero` property in `sympy/core/expr.py` should return `None` when it cannot determine if an expression is zero, rather than returning `False` incorrectly for complex integer expressions like `-2*I + (1 + I)**2`.\n- `is_zero` property in `sympy/core/expr.py` should return `True` for expressions that simplify to zero, such as `simplify(-2*I + (1 + I)**2).is_zero`.\n- The `is_zero` property must preserve existing correct behavior for all other cases, including real numbers, simple complex numbers, and other expressions where the zero status can be determined definitively.\n- The fix should specifically address the `Add` class behavior for complex number expressions where the current implementation incorrectly returns `False` instead of `None` or `True`.\n- The `is_zero` property should never return `False` for expressions that are actually zero, as this violates the contract that `is_zero` should only return `True` (definitely zero), `False` (definitely not zero), or `None` (cannot determine).",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 22779,
+   "completion": 859
+  }
+ },
+ "sympy__sympy-13877": {
+  "requirements": "- `_eval_det_bareiss` in `sympy/matrices/matrices.py` should not call `cancel` on symbolic expressions that may contain NaN values when computing determinants for symbolic matrices.\n- `bareiss` function in `sympy/matrices/matrices.py` should avoid the problematic comparison `a.as_coeff_Mul()[0] < 0` that triggers 'Invalid NaN comparison' when processing symbolic matrices with indeterminate entries.\n- `_eval_det_bareiss` in `sympy/matrices/matrices.py` should fall back to a different determinant algorithm (like `_eval_det_berkowitz` or `_eval_det_lu`) when the Bareiss algorithm encounters symbolic entries that cannot be safely compared.\n- The determinant computation for the matrix `Matrix([[i + a*j for i in range(n)] for j in range(n)])` should return a valid symbolic expression for all n >= 1, not `nan` or raise `TypeError: Invalid NaN comparison`.\n- Existing determinant computations for integer matrices and simple symbolic matrices (n=1,2,3,4) must continue to work unchanged.\n- The `det` function in `sympy/matrices/expressions/determinant.py` should continue to work for all existing use cases without breaking backward compatibility.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 43191,
+   "completion": 1079
+  }
+ },
+ "sympy__sympy-20801": {
+  "requirements": "- `Float.__eq__` in `sympy/core/numbers.py` should return `False` when comparing a Float object representing 0.0 to `S.false` (BooleanFalse instance), to ensure symmetric behavior where `S(0.0) == S.false` and `S.false == S(0.0)` both return the same result;\n- `BooleanFalse.__eq__` in `sympy/logic.py` should return `False` when comparing `S.false` to a Float object representing 0.0, to ensure symmetric behavior where `S.false == S(0.0)` and `S(0.0) == S.false` both return the same result;\n- The existing behavior `S(0) == S.false` should continue to return `False`;\n- The existing behavior `S.false == S(0)` should continue to return `False`;\n- The existing behavior `S(0.0) == S(0.0)` should continue to return `True`;\n- The existing behavior `S.false == S.false` should continue to return `True`;\n- The existing behavior `S(0) == S(0)` should continue to return `True`;\n- The comparison `S(0.0) == S(0)` should continue to return `False` (since Float and Integer are different types);\n- The comparison `S.false == S(0)` should continue to return `False` (maintaining current Boolean vs numeric comparison behavior).",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 43234,
+   "completion": 949
+  }
+ },
+ "sympy__sympy-23413": {
+  "requirements": "- `hermite_normal_form` in `sympy/matrices/normalforms.py` should return a matrix with the same number of rows as the input matrix when computing the Hermite Normal Form, preserving all rows including those that may appear to be linearly dependent during intermediate computations.\n- `hermite_normal_form` in `sympy/matrices/normalforms.py` should not drop rows from the output matrix when the input matrix has full row rank or when rows are not actually linearly dependent.\n- `_hermite_normal_form` in `sympy/polys/matrices/normalforms.py` should not use column slicing `[:, k:]` that results in loss of row information; the Hermite Normal Form computation should preserve the original matrix dimensions for the row-style HNF.\n- The behavior of `hermite_normal_form` must be preserved for existing test cases and examples in the documentation, such as the 3x3 matrix example that returns a 3x3 result.\n- When `check_rank=False` (the default), `hermite_normal_form` should not perform rank-based row removal that incorrectly identifies matrices as rank-deficient.\n- The fix should ensure that `np.flip(hermite_normal_form(Matrix(np.flip(np.array([[5, 8, 12], [0, 0, 1]]))).T).T)` produces `Matrix([[5, 8, 0], [0, 0, 1]])` instead of `Matrix([[5, 8, 0]])`.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 38268,
+   "completion": 2212
+  }
+ }
+}

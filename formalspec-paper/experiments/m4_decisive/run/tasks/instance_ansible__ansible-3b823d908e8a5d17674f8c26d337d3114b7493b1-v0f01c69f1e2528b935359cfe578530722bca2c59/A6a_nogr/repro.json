@@ -1,0 +1,53 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/parsing/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/parsing/dataloader.py"
+    ],
+    "style_test_file": "test/units/parsing/test_dataloader.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The function `DataLoader.load_from_file` must accept a `cache` parameter with at least the values `'none'` and `'vaulted'`.\\n- When called with `cache='none'`, the function must return the parsed contents of the given file and must not add any entry to the internal file cache.\\n- When called with `cache='vaulted'` on a vaulted file, the function must return the parsed contents of the file and also add the parsed result into the internal file cache.\\n- When a file has already been loaded with `cache='vaulted'`, a subsequent call to `load_from_file` with the same parameters must return the cached result from the internal file cache instead of re-reading the file.\\n- The internal file cache must remain empty if only `cache='none'` is used, and must contain an entry if `cache='vaulted'` is used on a vaulted file.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/parsing/test_obligate_nogr_m4.py::test_load_from_file_accepts_cache_parameter": "O01",
+    "test/units/parsing/test_obligate_nogr_m4.py::test_load_from_file_cache_none_does_not_add_to_cache": "O01",
+    "test/units/parsing/test_obligate_nogr_m4.py::test_load_from_file_cache_vaulted_adds_to_cache_for_vaulted_files": "O01",
+    "test/units/parsing/test_obligate_nogr_m4.py::test_load_from_file_cache_vaulted_returns_cached_result_on_subsequent_calls": "O01",
+    "test/units/parsing/test_obligate_nogr_m4.py::test_load_from_file_cache_none_multiple_times_keeps_cache_empty": "O01",
+    "test/units/parsing/test_obligate_nogr_m4.py::test_load_from_file_cache_vaulted_only_for_vaulted_files": "O01",
+    "test/units/parsing/test_obligate_nogr_m4.py::test_load_from_file_cache_vaulted_vs_none_behavior_different": "O01",
+    "test/units/parsing/test_obligate_nogr_m4.py::test_load_from_file_cache_parameter_validation": "O01"
+  },
+  "fail_on_base": [
+    "test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_accepts_cache_parameter",
+    "test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_none_does_not_add_to_cache",
+    "test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_none_multiple_times_keeps_cache_empty",
+    "test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_parameter_validation",
+    "test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_vaulted_adds_to_cache_for_vaulted_files",
+    "test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_vaulted_only_for_vaulted_files",
+    "test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_vaulted_returns_cached_result_on_subsequent_calls",
+    "test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_vaulted_vs_none_behavior_different"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-3b823d908e8a5d17674f8c26d337d3114b7493b1-v0f01c69f1e2528b935359cfe578530722bca2c59/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/parsing/dataloader.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 7651,
+    "completion_tokens": 1954,
+    "total_tokens": 9605
+  }
+}

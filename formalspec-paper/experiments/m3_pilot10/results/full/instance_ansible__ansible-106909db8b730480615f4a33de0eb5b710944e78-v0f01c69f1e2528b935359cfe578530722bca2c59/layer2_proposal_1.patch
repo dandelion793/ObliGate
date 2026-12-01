@@ -1,0 +1,124 @@
+diff --git a/lib/ansible/module_utils/urls.py b/lib/ansible/module_utils/urls.py
+--- a/lib/ansible/module_utils/urls.py
++++ b/lib/ansible/module_utils/urls.py
+@@ -1036,6 +1036,28 @@
+             'Mapping is required, cannot be type %s' % fields.__class__.__name__
+         )
+ 
++    def set_multipart_encoding(encoding):
++        if encoding == 'base64':
++            def encoder(msg):
++                msg.add_header('Content-Transfer-Encoding', 'base64')
++                email.encoders.encode_base64(msg)
++            return encoder
++        elif encoding == '7or8bit':
++            def encoder(msg):
++                payload = msg.get_payload(decode=True)
++                if payload is None:
++                    payload = b''
++                # Check if payload is pure ASCII (7bit) or needs 8bit
++                try:
++                    payload.decode('ascii')
++                    msg.add_header('Content-Transfer-Encoding', '7bit')
++                except UnicodeDecodeError:
++                    msg.add_header('Content-Transfer-Encoding', '8bit')
++                # Do not encode the payload for 7or8bit
++            return encoder
++        else:
++            raise ValueError("Unsupported multipart_encoding: %s" % encoding)
++
+     m = email.mime.multipart.MIMEMultipart('form-data')
+     for field, value in sorted(fields.items()):
+         if isinstance(value, str):
+@@ -1063,26 +1085,77 @@
+ 
+         if not content and filename:
+             with open(to_bytes(filename, errors='surrogate_or_strict'), 'rb') as f:
+-                part = email.mime.application.MIMEApplication(f.read())
+-                del part['Content-Type']
+-                part.add_header('Content-Type', '%s/%s' % (main_type, sub_type))
++                data = f.read()
++            # Determine encoding
++            encoding = value.get('multipart_encoding', 'base64')
++            try:
++                encoder_fn = set_multipart_encoding(encoding)
++            except ValueError as e:
++                raise e
++            part = email.mime.base.MIMEBase(main_type, sub_type)
++            part.set_payload(data)
++            encoder_fn(part)
++            # Reorder headers: Content-Transfer-Encoding first, then Content-Type, then Content-Disposition
++            # We'll reconstruct the part with correct header order
++            # First, get current headers
++            headers_list = list(part._headers)
++            # Remove existing headers we'll re-add in order
++            new_headers = []
++            # Add Content-Transfer-Encoding first
++            cte_header = None
++            ct_header = None
++            cd_header = None
++            for h in headers_list:
++                if h[0].lower() == 'content-transfer-encoding':
++                    cte_header = h
++                elif h[0].lower() == 'content-type':
++                    ct_header = h
++                elif h[0].lower() == 'content-disposition':
++                    cd_header = h
++            if cte_header:
++                new_headers.append(cte_header)
++            if ct_header:
++                new_headers.append(ct_header)
++            # Now add Content-Disposition manually with name and filename
++            # But we need to build it properly
++            part = email.mime.base.MIMEBase(main_type, sub_type)
++            part.set_payload(data)
++            encoder_fn(part)
++            # Now set headers in correct order manually by rebuilding
++            # Clear all headers
++            part._headers = []
++            # Add Content-Transfer-Encoding
++            if cte_header:
++                part.add_header(cte_header[0], *cte_header[1:])
++            # Add Content-Type
++            part.add_header('Content-Type', '%s/%s' % (main_type, sub_type))
++            # Add Content-Disposition
++            part.add_header('Content-Disposition', 'form-data', name=field, filename=to_native(os.path.basename(filename)))
+         else:
+             part = email.mime.nonmultipart.MIMENonMultipart(main_type, sub_type)
+             part.set_payload(to_bytes(content))
+-
+-        part.add_header('Content-Disposition', 'form-data')
+-        del part['MIME-Version']
+-        part.set_param(
+-            'name',
+-            field,
+-            header='Content-Disposition'
+-        )
+-        if filename:
++            # For content-backed parts, no Content-Transfer-Encoding header
++            # So remove it if somehow present
++            if 'Content-Transfer-Encoding' in part:
++                del part['Content-Transfer-Encoding']
++
++        if not content and filename:
++            # We already handled the file case above, so skip the rest
++            pass
++        else:
++            part.add_header('Content-Disposition', 'form-data')
++            del part['MIME-Version']
+             part.set_param(
+-                'filename',
+-                to_native(os.path.basename(filename)),
++                'name',
++                field,
+                 header='Content-Disposition'
+             )
++            if filename:
++                part.set_param(
++                    'filename',
++                    to_native(os.path.basename(filename)),
++                    header='Content-Disposition'
++                )
+ 
+         m.attach(part)
+ 

@@ -1,0 +1,4 @@
+{"cid": "c0", "label": 1, "status": "NO_OUTPUT", "obs": {}, "tail": "  File \"/testbed/probe_m4.py\", line 17\n    ```python\n    ^\nSyntaxError: invalid syntax\nrc=1\n"}
+{"cid": "c2", "label": 1, "status": "NO_OUTPUT", "obs": {}, "tail": "  File \"/testbed/probe_m4.py\", line 17\n    ```python\n    ^\nSyntaxError: invalid syntax\nrc=1\n"}
+{"cid": "c1", "label": 1, "status": "NO_OUTPUT", "obs": {}, "tail": "  File \"/testbed/probe_m4.py\", line 17\n    ```python\n    ^\nSyntaxError: invalid syntax\nrc=1\n"}
+{"cid": "w0", "label": 0, "status": "NO_OUTPUT", "obs": {}, "tail": "  File \"/testbed/probe_m4.py\", line 17\n    ```python\n    ^\nSyntaxError: invalid syntax\nrc=1\n"}

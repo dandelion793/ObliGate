@@ -1,0 +1,67 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/tests/core/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/core/bookshelves.py",
+      "docker-compose.yml"
+    ],
+    "style_test_file": "openlibrary/tests/core/test_fulltext.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The Solr service in `docker-compose.yml` must include the environment variable \u25cb6SOLR_OPTS` containing the JVM flag `-Dsolr.max.booleanClauses=<N>` where `<N>` is greater than or equal to the application cap `FILTER_BOOK_LIMIT`."
+    },
+    {
+      "id": "O02",
+      "text": "The `SOLR_OPTS` value may span multiple lines in YAML, but its flags must be whitespace-separated so they can be parsed by splitting on whitespace (as done in the test)."
+    },
+    {
+      "id": "O03",
+      "text": "The bookshelves logic in `openlibrary/core/bookshelves.py` must expose an importable integer constant `FILTER_BOOK_LIMIT` set to `30_000` (i.e., 30000) to define the application\u2019s cap for reading-log filtering."
+    },
+    {
+      "id": "O04",
+      "text": "The constant `FILTER_BOOK_LIMIT` must remain in the module `openlibrary.core.bookshelves` with the same name so other modules and tests can import it consistently."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/tests/core/test_obligate_m4.py::test_obligation_o01_solr_opts_contains_max_boolean_clauses": "O01",
+    "openlibrary/tests/core/test_obligate_m4.py::test_obligation_o02_solr_opts_whitespace_separated": "O02",
+    "openlibrary/tests/core/test_obligate_m4.py::test_obligation_o03_filter_book_limit_constant_exists": "O03",
+    "openlibrary/tests/core/test_obligate_m4.py::test_obligation_o04_filter_book_limit_constant_location": "O04"
+  },
+  "fail_on_base": [
+    "openlibrary/tests/core/test_obligate_m4.py::TestObligateM4::test_obligation_o01_solr_opts_contains_max_boolean_clauses",
+    "openlibrary/tests/core/test_obligate_m4.py::TestObligateM4::test_obligation_o04_filter_book_limit_constant_location"
+  ],
+  "pass_on_base": [
+    "openlibrary/tests/core/test_obligate_m4.py::TestObligateM4::test_obligation_o02_solr_opts_whitespace_separated"
+  ],
+  "wrong_reason": [
+    "openlibrary/tests/core/test_obligate_m4.py::TestObligateM4::test_obligation_o03_filter_book_limit_constant_exists"
+  ],
+  "n_tests": 4,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-92db3454aeaa02f89b4cdbc3103f7e95c9759f92-v2c55207218fb8a0138425cbf7d9675272e240b90/A4/repro.patch",
+  "regression_source_files": [
+    "docker-compose.yml",
+    "openlibrary/core/bookshelves.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "tests/test_docker_compose.py::TestDockerCompose::test_all_prod_services_need_profile",
+    "tests/test_docker_compose.py::TestDockerCompose::test_all_root_services_must_be_in_prod"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/test_docker_compose.py::TestDockerCompose::test_all_prod_services_need_profile",
+    "tests/test_docker_compose.py::TestDockerCompose::test_all_root_services_must_be_in_prod"
+  ],
+  "tokens": {
+    "prompt_tokens": 13311,
+    "completion_tokens": 2996,
+    "total_tokens": 16307
+  }
+}

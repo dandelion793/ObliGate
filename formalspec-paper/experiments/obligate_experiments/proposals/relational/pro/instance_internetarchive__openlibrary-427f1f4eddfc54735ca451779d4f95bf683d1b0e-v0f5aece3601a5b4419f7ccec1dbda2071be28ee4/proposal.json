@@ -1,0 +1,47 @@
+{
+ "task": "instance_internetarchive__openlibrary-427f1f4eddfc54735ca451779d4f95bf683d1b0e-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "dataset": "pro",
+ "relations": {
+  "probe_mr1_user_work_query": {
+   "function": "probe_mr1_user_work_query",
+   "type": "output equality",
+   "quote": "q_to_solr_params should include a parameter named `userWorkQuery` (replacing `workQuery`) whose value is exactly the user\u2019s original query string.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "The input is a valid work search query string.",
+   "source_input": "q_to_solr_params('author:Smith', {'key'}, [])",
+   "followup_input": "q_to_solr_params('title:Hamlet', {'key'}, [])",
+   "assertion": "For each input, the returned parameter list must contain exactly one ('userWorkQuery', <original_query>) pair, and no ('workQuery', ...) pair.",
+   "quote_ok": true
+  },
+  "probe_mr2_user_ed_query": {
+   "function": "probe_mr2_user_ed_query",
+   "type": "output equality",
+   "quote": "convert_work_query_to_edition_query (and its plumbing into q_to_solr_params) should include a parameter named `userEdQuery` whose value is exactly the computed edition-level query.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "The input is a valid work search query string that triggers edition query conversion (e.g., contains fields mappable to editions).",
+   "source_input": "q_to_solr_params('author:Smith', {'editions:[subquery]'}, [])",
+   "followup_input": "q_to_solr_params('title:Hamlet', {'editions:[subquery]'}, [])",
+   "assertion": "For each input, the returned parameter list must contain exactly one ('userEdQuery', <computed_edition_query>) pair, where the value matches the output of convert_work_query_to_edition_query(<original_query>).",
+   "quote_ok": true
+  },
+  "probe_mr3_edition_key_normalization": {
+   "function": "probe_mr3_edition_key_normalization",
+   "type": "canonical equivalence",
+   "quote": "Parsing of `edition_key` should accept bare IDs, quoted IDs, full paths, a single parenthesized ID, or a parenthesized OR list, and normalize them to a canonical filter that targets the `key` field using the book-path form, uses standard double quotes with no backslash-escaped quotes, and preserves grouping/OR semantics.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "The input contains an `edition_key` clause in any of the accepted syntactic forms.",
+   "source_input": "q_to_solr_params('edition_key:\"OL123M\"', {'key'}, [])",
+   "followup_input": "q_to_solr_params('edition_key:(OL123M)', {'key'}, [])",
+   "assertion": "The generated Solr filter for `edition_key` (e.g., appearing in `fq` or embedded in `q`) must be identical for both inputs \u2014 specifically, it must be `key:\"/books/OL123M\"` (no backslash escaping, book-path form, standard double quotes).",
+   "quote_ok": true
+  }
+ },
+ "functions": [
+  "probe_mr1_user_work_query",
+  "probe_mr2_user_ed_query",
+  "probe_mr3_edition_key_normalization"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "task": "pylint-dev__pylint-4970",
+ "dataset": "verified",
+ "relations": {},
+ "functions": [
+  "probe_mr1_min_similarity_lines_zero"
+ ]
+}

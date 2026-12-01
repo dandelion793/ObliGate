@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2.2, pluggy-1.0.0
+rootdir: /app
+plugins: forked-1.6.0, cov-4.0.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+collected 8 items
+
+test/units/vars/test_obligate_s3_m4.py ..RRRFRRRFRRRF.RRRFR              [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestObligateS3M4.test_O03_variable_manager_provides_delegated_vars_and_hostname _
+test/units/vars/test_obligate_s3_m4.py:182: in test_O03_variable_manager_provides_delegated_vars_and_hostname
+    delegated_vars, delegated_host_name = var_manager.get_delegated_vars_and_hostname(
+E   AttributeError: 'VariableManager' object has no attribute 'get_delegated_vars_and_hostname'
+___________ TestObligateS3M4.test_O04_task_provides_get_play_method ____________
+test/units/vars/test_obligate_s3_m4.py:220: in test_O04_task_provides_get_play_method
+    play = mock_task.get_play()
+E   AttributeError: 'Task' object has no attribute 'get_play'
+_ TestObligateS3M4.test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default _
+test/units/vars/test_obligate_s3_m4.py:250: in test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default
+    vars_dict = var_manager.get_vars(
+lib/ansible/vars/manager.py:223: in get_vars
+    all_vars = _combine_and_track(all_vars, task._role.get_default_vars(dep_chain=task.get_dep_chain()),
+lib/ansible/vars/manager.py:192: in _combine_and_track
+    return combine_vars(data, new_data)
+lib/ansible/utils/vars.py:90: in combine_vars
+    _validate_mutable_mappings(a, b)
+lib/ansible/utils/vars.py:76: in _validate_mutable_mappings
+    raise AnsibleError("failed to combine variables, expected dicts but got a '{0}' and a '{1}': \n{2}\n{3}".format(
+E   ansible.errors.AnsibleError: failed to combine variables, expected dicts but got a 'dict' and a 'MagicMock': 
+E   {}
+E   <MagicMock name='mock._role.get_default_vars()' id='138234568819664'>
+__ TestObligateS3M4.test_O01_and_O03_combined_delegation_and_loop_consistency __
+test/units/vars/test_obligate_s3_m4.py:359: in test_O01_and_O03_combined_delegation_and_loop_consistency
+    delegated_vars, delegated_host_name = var_manager.get_delegated_vars_and_hostname(
+E   AttributeError: 'VariableManager' object has no attribute 'get_delegated_vars_and_hostname'
+____ TestObligateS3M4.test_O04_task_get_play_traverses_hierarchy_correctly _____
+test/units/vars/test_obligate_s3_m4.py:393: in test_O04_task_get_play_traverses_hierarchy_correctly
+    play = mock_task.get_play()
+E   AttributeError: 'Task' object has no attribute 'get_play'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/vars/test_obligate_s3_m4.py::TestObligateS3M4::test_O01_delegate_to_resolved_before_loop_iterations
+PASSED test/units/vars/test_obligate_s3_m4.py::TestObligateS3M4::test_O02_task_executor_has_variable_management_access
+PASSED test/units/vars/test_obligate_s3_m4.py::TestObligateS3M4::test_O06_no_internal_loop_caching_mechanisms
+FAILED test/units/vars/test_obligate_s3_m4.py::TestObligateS3M4::test_O03_variable_manager_provides_delegated_vars_and_hostname
+FAILED test/units/vars/test_obligate_s3_m4.py::TestObligateS3M4::test_O04_task_provides_get_play_method
+FAILED test/units/vars/test_obligate_s3_m4.py::TestObligateS3M4::test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default
+FAILED test/units/vars/test_obligate_s3_m4.py::TestObligateS3M4::test_O01_and_O03_combined_delegation_and_loop_consistency
+FAILED test/units/vars/test_obligate_s3_m4.py::TestObligateS3M4::test_O04_task_get_play_traverses_hierarchy_correctly
+==================== 5 failed, 3 passed, 15 rerun in 0.86s =====================

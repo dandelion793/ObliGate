@@ -1,0 +1,130 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.4.2, pluggy-1.3.0
+benchmark: 4.0.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt6 6.9.1 -- Qt runtime 6.9.1 -- Qt compiled 6.9.0
+backend: QtWebEngine 6.9.1, based on Chromium 130.0.6723.192 (from api)
+rootdir: /app
+configfile: pytest.ini
+plugins: bdd-6.1.1, xdist-3.3.1, anyio-4.10.0, cov-4.1.0, repeat-0.9.1, rerunfailures-12.0, hypothesis-6.87.0, instafail-0.5.0, mock-3.11.1, xvfb-3.0.0, benchmark-4.0.0, qt-4.2.0
+collected 7 items
+
+tests/end2end/test_obligate_m4.py RRRF
+
+_______________ test_O01_extra_suffixes_workaround_module_level ________________
+tests/end2end/test_obligate_m4.py:19: in test_O01_extra_suffixes_workaround_module_level
+    from qutebrowser.browser.webengine.webview import extra_suffixes_workaround
+E   ImportError: cannot import name 'extra_suffixes_workaround' from 'qutebrowser.browser.webengine.webview' (/app/qutebrowser/browser/webengine/webview.py)
+-------------------------------- server output ---------------------------------
+ * Running on http://127.0.0.1:48193/ (Press CTRL+C to quit)
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+
+tests/end2end/test_obligate_m4.py RRRF
+
+___________ test_O02_O05_version_check_applies_only_in_target_range ____________
+tests/end2end/test_obligate_m4.py:28: in test_O02_O05_version_check_applies_only_in_target_range
+    from qutebrowser.browser.webengine.webview import extra_suffixes_workaround
+E   ImportError: cannot import name 'extra_suffixes_workaround' from 'qutebrowser.browser.webengine.webview' (/app/qutebrowser/browser/webengine/webview.py)
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+
+tests/end2end/test_obligate_m4.py RRRF
+
+_______________________ test_O03_wildcard_mime_expansion _______________________
+tests/end2end/test_obligate_m4.py:52: in test_O03_wildcard_mime_expansion
+    from qutebrowser.browser.webengine.webview import extra_suffixes_workaround
+E   ImportError: cannot import name 'extra_suffixes_workaround' from 'qutebrowser.browser.webengine.webview' (/app/qutebrowser/browser/webengine/webview.py)
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+
+tests/end2end/test_obligate_m4.py RRRF
+
+_________________ test_O04_no_duplicates_in_returned_suffixes __________________
+tests/end2end/test_obligate_m4.py:66: in test_O04_no_duplicates_in_returned_suffixes
+    from qutebrowser.browser.webengine.webview import extra_suffixes_workaround
+E   ImportError: cannot import name 'extra_suffixes_workaround' from 'qutebrowser.browser.webengine.webview' (/app/qutebrowser/browser/webengine/webview.py)
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+
+tests/end2end/test_obligate_m4.py RRRF
+
+____________ test_O07_extra_suffixes_workaround_function_signature _____________
+tests/end2end/test_obligate_m4.py:83: in test_O07_extra_suffixes_workaround_function_signature
+    from qutebrowser.browser.webengine.webview import extra_suffixes_workaround
+E   ImportError: cannot import name 'extra_suffixes_workaround' from 'qutebrowser.browser.webengine.webview' (/app/qutebrowser/browser/webengine/webview.py)
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+
+tests/end2end/test_obligate_m4.py RRRF
+
+_ test_O08_O09_O10_WebEnginePage_chooseFiles_calls_super_once_with_merged_suffixes _
+tests/end2end/test_obligate_m4.py:129: in test_O08_O09_O10_WebEnginePage_chooseFiles_calls_super_once_with_merged_suffixes
+    WebEnginePage.chooseFiles(None, mode, old_files, accepted_mimetypes)
+qutebrowser/browser/webengine/webview.py:298: in chooseFiles
+    extra_suffixes = self.extra_suffixes_workaround(accepted_mimetypes)
+E   AttributeError: 'NoneType' object has no attribute 'extra_suffixes_workaround'
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+
+tests/end2end/test_obligate_m4.py R                                      [100%]R [100%]R [100%]F
+
+_________________ test_O06_no_static_method_reference_remains __________________
+tests/end2end/test_obligate_m4.py:147: in test_O06_no_static_method_reference_remains
+    assert not hasattr(WebEnginePage, 'extra_suffixes_workaround') or \
+E   AssertionError: assert (not True or not True)
+E    +  where True = hasattr(WebEnginePage, 'extra_suffixes_workaround')
+E    +  and   True = callable(<function WebEnginePage.extra_suffixes_workaround at 0x7039c3c759e0>)
+E    +    where <function WebEnginePage.extra_suffixes_workaround at 0x7039c3c759e0> = getattr(WebEnginePage, 'extra_suffixes_workaround')
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+-------------------------------- server output ---------------------------------
+
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/end2end/test_obligate_m4.py::test_O01_extra_suffixes_workaround_module_level
+FAILED tests/end2end/test_obligate_m4.py::test_O02_O05_version_check_applies_only_in_target_range
+FAILED tests/end2end/test_obligate_m4.py::test_O03_wildcard_mime_expansion - ...
+FAILED tests/end2end/test_obligate_m4.py::test_O04_no_duplicates_in_returned_suffixes
+FAILED tests/end2end/test_obligate_m4.py::test_O07_extra_suffixes_workaround_function_signature
+FAILED tests/end2end/test_obligate_m4.py::test_O08_O09_O10_WebEnginePage_chooseFiles_calls_super_once_with_merged_suffixes
+FAILED tests/end2end/test_obligate_m4.py::test_O06_no_static_method_reference_remains
+========================= 7 failed, 21 rerun in 0.40s ==========================

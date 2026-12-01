@@ -1,0 +1,28 @@
+
+== Pro same-task composition (63 tasks, 60 balanced subsets per task and k)
+  k  n     F(E_union,J)         E_union  F(E_generic,J)               J   NormLift(F)  leader_ok  benef  harm   net
+  1   63  0.418 (+0.168)  0.386 (+0.136)  0.405 (+0.155)  0.351 (+0.101)   +0.224       0.405    0.061  0.048  +0.013
+  2   63  0.659 (+0.159)  0.605 (+0.105)  0.618 (+0.118)  0.595 (+0.095)   +0.319       0.618    0.076  0.035  +0.041
+  3   63  0.843 (+0.093)  0.777 (+0.027)  0.825 (+0.075)  0.806 (+0.056)   +0.372       0.825    0.035  0.018  +0.018
+  Lift(1+3) - Lift(3+1) F(E_union,J)  : +0.075 [+0.031, +0.121]  tasks positive 41/63
+  Lift(1+3) - Lift(3+1) E_union       : +0.109 [+0.070, +0.151]  tasks positive 38/63
+  Lift(1+3) - Lift(3+1) F(E_generic,J): +0.080 [+0.041, +0.122]  tasks positive 42/63
+  Lift(1+3) - Lift(3+1) J             : +0.046 [+0.021, +0.074]  tasks positive 38/63
+
+== Verified dev 92 (stratified by k)
+  k  n     F(E_union,J)         E_union  F(E_generic,J)               J   NormLift(F)  leader_ok  benef  harm   net
+  1   26  0.481 (+0.231)  0.369 (+0.119)  0.468 (+0.218)  0.458 (+0.208)   +0.308       0.468    0.013  0.000  +0.013
+  2   22  0.667 (+0.167)  0.553 (+0.053)  0.636 (+0.136)  0.568 (+0.068)   +0.333       0.636    0.038  0.008  +0.030
+  3   44  0.663 (-0.087)  0.737 (-0.013)  0.646 (-0.104)  0.634 (-0.116)   -0.348       0.646    0.017  0.000  +0.017
+  Lift(k=1) - Lift(k=3) F(E_union,J): +0.318 [+0.107, +0.533]  (n1=26, n3=44)
+
+== Verified fresh 68 (stratified by k)
+  k  n     F(E_union,J)         E_union  F(E_generic,J)               J   NormLift(F)  leader_ok  benef  harm   net
+  1   13  0.346 (+0.096)  0.449 (+0.199)  0.308 (+0.058)  0.199 (-0.051)   +0.128       0.308    0.038  0.000  +0.038
+  2   17  0.363 (-0.137)  0.422 (-0.078)  0.422 (-0.078)  0.422 (-0.078)   -0.275       0.422    0.000  0.059  -0.059
+  3   38  0.741 (-0.009)  0.787 (+0.037)  0.715 (-0.035)  0.654 (-0.096)   -0.035       0.715    0.053  0.026  +0.026
+  Lift(k=1) - Lift(k=3) F(E_union,J): +0.105 [-0.160, +0.387]  (n1=13, n3=38)
+
+Decision rule: SUPPORTED (Pro +0.075 [+0.031,+0.121]; Verified dev 92 +0.318; Verified fresh 68 +0.105)
+  reweight Pro per-k Lift to Verified dev 92 k-mix {1: 26, 2: 22, 3: 44}: predicted Lift +0.130; observed +0.063; Pro 1+3 Lift +0.168; share of gap removed 36%
+  reweight Pro per-k Lift to Verified fresh 68 k-mix {1: 13, 2: 17, 3: 38}: predicted Lift +0.124; observed -0.021; Pro 1+3 Lift +0.168; share of gap removed 23%

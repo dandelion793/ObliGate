@@ -1,0 +1,12 @@
+[
+ "astropy__astropy-8707",
+ "django__django-14404",
+ "django__django-12663",
+ "sympy__sympy-20916",
+ "django__django-13925",
+ "django__django-11433",
+ "pylint-dev__pylint-4970",
+ "django__django-11790",
+ "django__django-14534",
+ "sphinx-doc__sphinx-8638"
+]

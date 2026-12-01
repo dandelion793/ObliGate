@@ -1,0 +1,1 @@
+{"context": {"source_files": ["gql/transport/aiohttp_websockets.py", "gql/transport/websockets.py", "gql/transport/websockets_protocol.py", "tests/test_aiohttp_websocket_query.py"], "style_test_file": "tests/test_aiohttp_websocket_query.py"}, "symbol_locations": []}

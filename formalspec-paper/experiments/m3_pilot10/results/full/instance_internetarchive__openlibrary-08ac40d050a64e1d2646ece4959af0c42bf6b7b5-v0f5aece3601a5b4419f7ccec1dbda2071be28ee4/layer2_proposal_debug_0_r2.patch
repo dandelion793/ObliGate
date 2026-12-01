@@ -1,0 +1,320 @@
+--- a/openlibrary/catalog/add_book/__init__.py
++++ b/openlibrary/catalog/add_book/__init__.py
+@@ -257,10 +257,23 @@
+             w[s] = rec[s]
+ 
+     if 'authors' in edition:
+-        w['authors'] = [
+-            {'type': {'key': '/type/author_role'}, 'author': akey}
+-            for akey in edition['authors']
+-        ]
++        # Get parsed authors from rec if available, otherwise use empty list
++        parsed_authors = rec.get('authors', [])
++
++        # Create author_role entries with proper role handling
++        w['authors'] = []
++        for i, akey in enumerate(edition['authors']):
++            author_role = {'type': {'key': '/type/author_role'}, 'author': akey}
++
++            # Check if we have a corresponding parsed author at this index
++            if i < len(parsed_authors) and 'role' in parsed_authors[i]:
++                author_role['role'] = parsed_authors[i]['role']
++            else:
++                # Import Nothing here to avoid circular imports at module level
++                from infogami.infobase.client import Nothing
++                author_role['role'] = Nothing()
++
++            w['authors'].append(author_role)
+ 
+     if 'description' in rec:
+         w['description'] = {'type': '/type/text', 'value': rec['description']}
+--- a/openlibrary/catalog/marc/parse.py
++++ b/openlibrary/catalog/marc/parse.py
+@@ -438,6 +438,246 @@
+     720 Added Entry - Uncontrolled Name (repeatable)
+     and returns an author import dict.
+     """
++    # ROLES mapping for MARC 21 relator codes and common abbreviations
++    ROLES = {
++        'ed.': 'Editor',
++        'comp.': 'Compiler',
++        'trans.': 'Translator',
++        'tr.': 'Translator',
++        'ed': 'Editor',
++        'comp': 'Compiler',
++        'trans': 'Translator',
++        'tr': 'Translator',
++        'aqt': 'Author',
++        'aut': 'Author',
++        'cre': 'Author',
++        'dte': 'Author',
++        'dte;cre': 'Author',
++        'cre;dte': 'Author',
++        'edt': 'Editor',
++        'com': 'Compiler',
++        'trl': 'Translator',
++        'ctb': 'Contributor',
++        'prt': 'Printer',
++        'pbl': 'Publisher',
++        'fmo': 'Former owner',
++        'hst': 'Host',
++        'int': 'Interviewer',
++        'ive': 'Interviewee',
++        'lbt': 'Librettist',
++        'lyr': 'Lyricist',
++        'mod': 'Moderator',
++        'mus': 'Musician',
++        'nrt': 'Narrator',
++        'opn': 'Opponent',
++        'org': 'Originator',
++        'prf': 'Performer',
++        'pht': 'Photographer',
++        'pnd': 'Pendant',
++        'rce': 'Recorder',
++        'rps': 'Repository',
++        'scl': 'Sculptor',
++        'spk': 'Speaker',
++        'ths': 'Thesis advisor',
++        'wde': 'Wood engraver',
++        'wdc': 'Woodcut creator',
++        'wri': 'Writer',
++        'art': 'Artist',
++        'asg': 'Assignee',
++        'att': 'Attributed name',
++        'aui': 'Author of introduction',
++        'aus': 'Author of supplementary textual content',
++        'bnd': 'Binder',
++        'bpd': 'Book producer',
++        'bsl': 'Bookseller',
++        'cas': 'Caster',
++        'ccp': 'Collaborator',
++        'chr': 'Choreographer',
++        'clb': 'Collaborator',
++        'cmm': 'Commentator',
++        'cmp': 'Composer',
++        'cnd': 'Conductor',
++        'cns': 'Consultant',
++        'coe': 'Contestant',
++        'col': 'Collector',
++        'com': 'Compiler',
++        'cor': 'Corrector',
++        'cpc': 'Copyright claimant',
++        'cpe': 'Copyright holder',
++        'cph': 'Copyright holder',
++        'cpl': 'Complainant',
++        'cpt': 'Complainant',
++        'crp': 'Correspondent',
++        'crr': 'Carrier',
++        'csl': 'Consultant',
++        'ctg': 'Cartographer',
++        'ctt': 'Contractor',
++        'cur': 'Curator',
++        'dfd': 'Defendant',
++        'dfe': 'Defendant',
++        'dft': 'Defendant',
++        'dis': 'Dissertant',
++        'dnr': 'Donor',
++        'dpc': 'Depositor',
++        'dpt': 'Depositor',
++        'drm': 'Draftsman',
++        'drt': 'Director',
++        'dsr': 'Designer',
++        'dst': 'Distributor',
++        'dtc': 'Data contributor',
++        'dte': 'Dedicatee',
++        'dto': 'Dedicator',
++        'dub': 'Dubious author',
++        'edc': 'Editor',
++        'edm': 'Editor',
++        'edt': 'Editor',
++        'elg': 'Electrician',
++        'eng': 'Engineer',
++        'enj': 'Engraver',
++        'etr': 'Etcher',
++        'exp': 'Expert',
++        'fac': 'Facsimilist',
++        'fld': 'Field director',
++        'flm': 'Film editor',
++        'fmd': 'Film director',
++        'fmo': 'Former owner',
++        'fnd': 'Funder',
++        'frg': 'Forger',
++        'fsh': 'Fisherman',
++        'ftr': 'Forester',
++        'gdn': 'Gardener',
++        'grt': 'Graphic technician',
++        'hnr': 'Honoree',
++        'hst': 'Host',
++        'ill': 'Illustrator',
++        'ins': 'Inscriber',
++        'inv': 'Inventor',
++        'itr': 'Interpreter',
++        'lbr': 'Laboratory',
++        'lbt': 'Librettist',
++        'led': 'Leader',
++        'lee': 'Licensee',
++        'len': 'Lender',
++        'let': 'Letterer',
++        'lgd': 'Landscape architect',
++        'lib': 'Librarian',
++        'lie': 'Licensor',
++        'lil': 'Lighting designer',
++        'lit': 'Literary',
++        'lsa': 'Landscape architect',
++        'lse': 'Lessee',
++        'lso': 'Lessor',
++        'ltg': 'Lithographer',
++        'lyr': 'Lyricist',
++        'mcp': 'Microfilm producer',
++        'mfp': 'Microfilm publisher',
++        'mfr': 'Manufacturer',
++        'mod': 'Moderator',
++        'mon': 'Monitor',
++        'mte': 'Metal-engraver',
++        'mus': 'Musician',
++        'nrt': 'Narrator',
++        'opn': 'Opponent',
++        'org': 'Originator',
++        'orm': 'Organizer',
++        'oth': 'Other',
++        'own': 'Owner',
++        'pan': 'Panelist',
++        'pat': 'Patent holder',
++        'pbd': 'Publishing director',
++        'pbl': 'Publisher',
++        'pdr': 'Project director',
++        'pfr': 'Proofreader',
++        'pht': 'Photographer',
++        'plt': 'Platemaker',
++        'pma': 'Performing musician',
++        'pmn': 'Production manager',
++        'pop': 'Populist',
++        'ppm': 'Papermaker',
++        'ppt': 'Puppeteer',
++        'prc': 'Processor',
++        'prd': 'Production personnel',
++        'pre': 'Presenter',
++        'prf': 'Performer',
++        'prg': 'Programmer',
++        'prn': 'Printer',
++        'pro': 'Producer',
++        'prs': 'Press',
++        'prt': 'Printer',
++        'prv': 'Provider',
++        'pta': 'Patent applicant',
++        'pte': 'Patent examiner',
++        'ptf': 'Patent filer',
++        'pth': 'Pathologist',
++        'pup': 'Publisher',
++        'rbr': 'Rubricator',
++        'rcd': 'Recorded by',
++        'rce': 'Recorder',
++        'rcp': 'Recipient',
++        'rdd': 'Radio director',
++        'red': 'Redactor',
++        'ren': 'Renderer',
++        'res': 'Researcher',
++        'rev': 'Reviewer',
++        'rps': 'Repository',
++        'rpt': 'Reporter',
++        'rpy': 'Reply',
++        'rse': 'Researcher',
++        'rsp': 'Respondent',
++        'rth': 'Researcher',
++        'rtm': 'Ritual master',
++        'sad': 'Scientific advisor',
++        'scl': 'Sculptor',
++        'scr': 'Screenwriter',
++        'sdf': 'Sound designer',
++        'sec': 'Secretary',
++        'sgn': 'Signer',
++        'sht': 'Sheet metal worker',
++        'sll': 'Seller',
++        'sng': 'Singer',
++        'spk': 'Speaker',
++        'spn': 'Sponsor',
++        'srv': 'Surveyor',
++        'std': 'Stage director',
++        'stn': 'Stationer',
++        'str': 'Structural engineer',
++        'stt': 'Set designer',
++        'ths': 'Thesis advisor',
++        'tld': 'Television director',
++        'tlp': 'Television producer',
++        'trc': 'Transcriber',
++        'trl': 'Translator',
++        'tyd': 'Type designer',
++        'tyg': 'Type founder',
++        'voc': 'Vocalist',
++        'wam': 'Writer of accompanying material',
++        'wal': 'Writer of added lyrics',
++        'wam': 'Writer of accompanying material',
++        'wat': 'Writer of added text',
++        'wcb': 'Writer of commentary',
++        'wcr': 'Writer of criticism',
++        'wdc': 'Woodcut creator',
++        'wde': 'Wood engraver',
++        'win': 'Writer of introduction',
++        'wit': 'Witness',
++        'wpr': 'Writer of preface',
++        'wst': 'Writer of supplementary textual content',
++        'wri': 'Writer',
++        'wst': 'Writer of supplementary textual content',
++        'wam': 'Writer of accompanying material',
++        'wal': 'Writer of added lyrics',
++        'wat': 'Writer of added text',
++        'wcb': 'Writer of commentary',
++        'wcr': 'Writer of criticism',
++        'wdc': 'Woodcut creator',
++        'wde': 'Wood engraver',
++        'win': 'Writer of introduction',
++        'wit': 'Witness',
++        'wpr': 'Writer of preface',
++        'wst': 'Writer of supplementary textual content',
++        'wri': 'Writer',
++    }
++
+     author: dict[str, Any] = {}
+     contents = field.get_contents('abcde6')
+     if 'a' not in contents and 'c' not in contents:
+@@ -447,11 +687,39 @@
+         author = pick_first_date(strip_foc(d).strip(',[]') for d in contents['d'])
+     author['name'] = name_from_list(field.get_subfield_values('abc'))
+     author['entity_type'] = 'person'
++
++    # Handle role from $4 (relator code) and $e (role term) subfields
++    role = None
++
++    # Check $4 subfield first (MARC 21 relator code)
++    if '4' in contents and contents['4']:
++        relator_code = contents['4'][0].strip().lower()
++        if relator_code in ROLES:
++            role = ROLES[relator_code]
++
++    # If no role from $4, check $e subfield (role term/abbreviation)
++    if role is None and 'e' in contents and contents['e']:
++        role_term = contents['e'][0].strip()
++        # Try exact match first
++        if role_term in ROLES:
++            role = ROLES[role_term]
++        else:
++            # Try with trailing dot removed
++            role_term_no_dot = role_term.rstrip('.')
++            if role_term_no_dot in ROLES:
++                role = ROLES[role_term_no_dot]
++            else:
++                # Use raw value if not found in mapping
++                role = role_term
++
++    # Only add role to author dict if we found one
++    if role is not None:
++        author['role'] = role
++
+     subfields = [
+         ('a', 'personal_name'),
+         ('b', 'numeration'),
+         ('c', 'title'),
+-        ('e', 'role'),
+     ]
+     for subfield, field_name in subfields:
+         if subfield in contents:

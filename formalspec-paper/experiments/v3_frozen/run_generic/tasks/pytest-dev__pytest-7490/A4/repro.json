@@ -1,0 +1,1 @@
+{"context": {"source_files": ["src/_pytest/outcomes.py", "testing/example_scripts/fixtures/test_fixture_named_request.py"], "style_test_file": "testing/example_scripts/fixtures/test_fixture_named_request.py"}, "symbol_locations": ["request: testing/example_scripts/fixtures/test_fixture_named_request.py:5", "xfail: src/_pytest/outcomes.py:164"]}

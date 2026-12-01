@@ -1,0 +1,87 @@
+{
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/utils/vars.py b/lib/ansible/utils/vars.py\n--- a/lib/ansible/utils/vars.py\n+++ b/lib/ansible/utils/vars.py\n@@ -88,6 +88,8 @@\n     else:\n         # HASH_BEHAVIOUR == 'replace'\n         _validate_mutable_mappings(a, b)\n+        if hasattr(b, 'items') and not isinstance(b, dict):\n+            b = dict(b)\n         result = a | b\n         return result\n \n\ndiff --git a/lib/ansible/utils/display.py b/lib/ansible/utils/display.py\n--- a/lib/ansible/utils/display.py\n+++ b/lib/ansible/utils/display.py\n@@ -426,6 +426,8 @@\n             logger.log(lvl, msg2)\n \n     def v(self, msg: str, host: str | None = None) -> None:\n+        if host is not None and not isinstance(host, str):\n+            host = str(host)\n         return self.verbose(msg, host=host, caplevel=0)\n \n     def vv(self, msg: str, host: str | None = None) -> None:\n",
+    "combined_score": 0.934,
+    "ftp_score": 0.971,
+    "spec_score": 0.857,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 34,
+    "fail_to_pass_total": 35,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Repair obligation 1 not clearly reflected in patch"
+    ],
+    "apply_ok": true
+  },
+  "all_ranked": [
+    {
+      "variant": 0,
+      "patch": "diff --git a/lib/ansible/utils/vars.py b/lib/ansible/utils/vars.py\n--- a/lib/ansible/utils/vars.py\n+++ b/lib/ansible/utils/vars.py\n@@ -88,6 +88,8 @@\n     else:\n         # HASH_BEHAVIOUR == 'replace'\n         _validate_mutable_mappings(a, b)\n+        if hasattr(b, 'items') and not isinstance(b, dict):\n+            b = dict(b)\n         result = a | b\n         return result\n \n\ndiff --git a/lib/ansible/utils/display.py b/lib/ansible/utils/display.py\n--- a/lib/ansible/utils/display.py\n+++ b/lib/ansible/utils/display.py\n@@ -426,6 +426,8 @@\n             logger.log(lvl, msg2)\n \n     def v(self, msg: str, host: str | None = None) -> None:\n+        if host is not None and not isinstance(host, str):\n+            host = str(host)\n         return self.verbose(msg, host=host, caplevel=0)\n \n     def vv(self, msg: str, host: str | None = None) -> None:\n",
+      "combined_score": 0.934,
+      "ftp_score": 0.971,
+      "spec_score": 0.857,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 34,
+      "fail_to_pass_total": 35,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Repair obligation 1 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 1,
+      "patch": "diff --git a/lib/ansible/utils/vars.py b/lib/ansible/utils/vars.py\n--- a/lib/ansible/utils/vars.py\n+++ b/lib/ansible/utils/vars.py\n@@ -88,6 +88,8 @@\n     else:\n         # HASH_BEHAVIOUR == 'replace'\n         _validate_mutable_mappings(a, b)\n+        if hasattr(b, 'items') and not isinstance(b, dict):\n+            b = dict(b)\n         result = a | b\n         return result\n \n\ndiff --git a/lib/ansible/utils/display.py b/lib/ansible/utils/display.py\n--- a/lib/ansible/utils/display.py\n+++ b/lib/ansible/utils/display.py\n@@ -426,6 +426,8 @@\n             logger.log(lvl, msg2)\n \n     def v(self, msg: str, host: str | None = None) -> None:\n+        if host is not None and not isinstance(host, str):\n+            host = str(host)\n         return self.verbose(msg, host=host, caplevel=0)\n \n     def vv(self, msg: str, host: str | None = None) -> None:\n",
+      "combined_score": 0.934,
+      "ftp_score": 0.971,
+      "spec_score": 0.857,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 34,
+      "fail_to_pass_total": 35,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Repair obligation 1 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 3,
+      "patch": "--- a/lib/ansible/utils/vars.py\n+++ b/lib/ansible/utils/vars.py\n@@ -88,7 +88,20 @@\n     else:\n         # HASH_BEHAVIOUR == 'replace'\n         _validate_mutable_mappings(a, b)\n-        result = a | b\n+        # Convert VarsWithSources to dict for union operation\n+        if hasattr(b, 'copy') and not isinstance(b, dict):\n+            try:\n+                b_dict = dict(b)\n+            except (TypeError, ValueError):\n+                b_dict = {}\n+                for key in getattr(b, 'keys', lambda: [])():\n+                    try:\n+                        b_dict[key] = b[key]\n+                    except (KeyError, TypeError):\n+                        pass\n+        else:\n+            b_dict = b\n+        result = a | b_dict\n         return result\n \n \n",
+      "combined_score": 0.903,
+      "ftp_score": 0.971,
+      "spec_score": 0.6,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 34,
+      "fail_to_pass_total": 35,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'combine_vars' not modified",
+        "Target function 'Display.v' not modified"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 2,
+      "patch": "--- a/lib/ansible/utils/vars.py\n+++ b/lib/ansible/utils/vars.py\n@@ -88,7 +88,13 @@\n     else:\n         # HASH_BEHAVIOUR == 'replace'\n         _validate_mutable_mappings(a, b)\n-        result = a | b\n+        # Convert VarsWithSources to dict for union operation\n+        # since VarsWithSources may not support | operator directly\n+        if hasattr(b, 'copy') and callable(getattr(b, 'copy')):\n+            b_dict = b.copy()\n+        else:\n+            b_dict = dict(b)\n+        result = a | b_dict\n         return result\n \n \n",
+      "combined_score": 0.766,
+      "ftp_score": 0.8,
+      "spec_score": 0.4,
+      "sv_score": 1.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 28,
+      "fail_to_pass_total": 35,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'combine_vars' not modified",
+        "Target function 'Display.v' not modified",
+        "Repair obligation 1 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    }
+  ]
+}

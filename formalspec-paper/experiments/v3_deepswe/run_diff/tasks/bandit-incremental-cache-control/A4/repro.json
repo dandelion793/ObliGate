@@ -1,0 +1,1 @@
+{"context": {"source_files": ["bandit/core/manager.py", "bandit/core/config.py", "bandit/cli/main.py", "bandit/core/cache.py"], "style_test_file": "tests/unit/core/test_manager.py"}, "symbol_locations": []}

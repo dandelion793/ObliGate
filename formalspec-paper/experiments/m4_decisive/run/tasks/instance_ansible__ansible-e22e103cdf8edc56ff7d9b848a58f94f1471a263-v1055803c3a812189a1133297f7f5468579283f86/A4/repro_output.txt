@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.2.0, cov-2.10.0, forked-1.2.0, xdist-1.33.0, rerunfailures-9.0
+collected 7 items
+
+test/units/plugins/connection/test_obligate_m4.py ......R                [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestConnectionWinRMObligateM4.test_kinit_args_consistent_across_execution_paths _
+test/units/plugins/connection/test_obligate_m4.py:334: in test_kinit_args_consistent_across_execution_paths
+    assert '-R' in pexpect_args
+E   AssertionError: assert '-R' in ['user@domain.com']
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/plugins/connection/test_obligate_m4.py::TestConnectionWinRMObligateM4::test_kinit_args_option_supported
+PASSED test/units/plugins/connection/test_obligate_m4.py::TestConnectionWinRMObligateM4::test_kinit_args_used_in_command_line
+PASSED test/units/plugins/connection/test_obligate_m4.py::TestConnectionWinRMObligateM4::test_kinit_args_replaces_default_delegation_flag
+PASSED test/units/plugins/connection/test_obligate_m4.py::TestConnectionWinRMObligateM4::test_kinit_args_parsed_correctly_with_spaces
+PASSED test/units/plugins/connection/test_obligate_m4.py::TestConnectionWinRMObligateM4::test_kinit_args_precedence_over_delegation_flag
+PASSED test/units/plugins/connection/test_obligate_m4.py::TestConnectionWinRMObligateM4::test_kinit_args_used_with_custom_kinit_cmd
+FAILED test/units/plugins/connection/test_obligate_m4.py::TestConnectionWinRMObligateM4::test_kinit_args_consistent_across_execution_paths
+=============== 1 failed, 6 passed, 1 warning, 3 rerun in 22.38s ===============

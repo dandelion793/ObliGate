@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-6.0.1, py-1.9.0, pluggy-0.13.1
+benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.1 -- Qt runtime 5.15.1 -- Qt compiled 5.15.1
+rootdir: /app, configfile: pytest.ini
+plugins: benchmark-3.2.3, xvfb-2.0.0, hypothesis-5.33.0, repeat-0.8.0, instafail-0.4.2, cov-2.10.1, rerunfailures-9.1, qt-3.3.0, bdd-3.4.0, mock-3.3.1
+collected 13 items
+
+tests/unit/mainwindow/test_obligate_m4.py RRRF
+
+________ TestAbstractTabPinnedSignal.test_pinned_changed_signal_emitted ________
+tests/unit/mainwindow/test_obligate_m4.py:50: in test_pinned_changed_signal_emitted
+    assert hasattr(AbstractTab, 'pinned_changed')
+E   AssertionError: assert False
+E    +  where False = hasattr(AbstractTab, 'pinned_changed')
+
+tests/unit/mainwindow/test_obligate_m4.py Fatal Python error: Aborted
+
+Current thread 0x0000777773713b80 (most recent call first):
+  File "/app/qutebrowser/mainwindow/tabbedbrowser.py", line 208 in __init__
+  File "/app/tests/unit/mainwindow/test_obligate_m4.py", line 61 in test_tabbedbrowser_listens_to_pinned_changes
+  File "/usr/local/lib/python3.8/site-packages/_pytest/python.py", line 180 in pytest_pyfunc_call
+  File "/usr/local/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec
+  File "/usr/local/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__
+  File "/usr/local/lib/python3.8/site-packages/_pytest/python.py", line 1567 in runtest
+  File "/usr/local/lib/python3.8/site-packages/_pytest/runner.py", line 153 in pytest_runtest_call
+  File "/usr/local/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec
+  File "/usr/local/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__
+  File "/usr/local/lib/python3.8/site-packages/_pytest/runner.py", line 247 in <lambda>
+  File "/usr/local/lib/python3.8/site-packages/_pytest/runner.py", line 294 in from_call
+  File "/usr/local/lib/python3.8/site-packages/_pytest/runner.py", line 246 in call_runtest_hook
+  File "/usr/local/lib/python3.8/site-packages/_pytest/runner.py", line 207 in call_and_report
+  File "/usr/local/lib/python3.8/site-packages/_pytest/runner.py", line 117 in runtestprotocol
+  File "/usr/local/lib/python3.8/site-packages/pytest_rerunfailures.py", line 233 in pytest_runtest_protocol
+  File "/usr/local/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec
+  File "/usr/local/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__
+  File "/usr/local/lib/python3.8/site-packages/_pytest/main.py", line 321 in pytest_runtestloop
+  File "/usr/local/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec
+  File "/usr/local/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__
+  File "/usr/local/lib/python3.8/site-packages/_pytest/main.py", line 296 in _main
+  File "/usr/local/lib/python3.8/site-packages/_pytest/main.py", line 240 in wrap_session
+  File "/usr/local/lib/python3.8/site-packages/_pytest/main.py", line 289 in pytest_cmdline_main
+  File "/usr/local/lib/python3.8/site-packages/pluggy/callers.py", line 187 in _multicall
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 84 in <lambda>
+  File "/usr/local/lib/python3.8/site-packages/pluggy/manager.py", line 93 in _hookexec
+  File "/usr/local/lib/python3.8/site-packages/pluggy/hooks.py", line 286 in __call__
+  File "/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py", line 157 in main
+  File "/usr/local/lib/python3.8/site-packages/_pytest/config/__init__.py", line 180 in console_main
+  File "/usr/local/lib/python3.8/site-packages/pytest/__main__.py", line 7 in <module>
+  File "/usr/local/lib/python3.8/runpy.py", line 87 in _run_code
+  File "/usr/local/lib/python3.8/runpy.py", line 194 in _run_module_as_main

@@ -1,0 +1,34 @@
+{
+ "task": "astropy__astropy-8707",
+ "dataset": "verified",
+ "relations": {
+  "probe_mr1_bytes_vs_str": {
+   "function": "probe_mr1_bytes_vs_str",
+   "type": "equivalence",
+   "quote": "change `Header.fromstring` to accept unicode or bytes string types.",
+   "quote_location": "Change request (verbatim)",
+   "support": "explicit",
+   "precondition": "input is a valid FITS header string that can be encoded as ASCII",
+   "source_input": "str (unicode) input containing valid FITS header data",
+   "followup_input": "bytes input containing the same ASCII-encoded FITS header data",
+   "assertion": "Header.fromstring(str_input) == Header.fromstring(bytes_input)",
+   "quote_ok": true
+  },
+  "probe_mr2_card_fromstring_bytes_vs_str": {
+   "function": "probe_mr2_card_fromstring_bytes_vs_str",
+   "type": "equivalence",
+   "quote": "`Card.fromstring` likely needs a similar treatment.",
+   "quote_location": "Change request (verbatim)",
+   "support": "explicit",
+   "precondition": "input is a valid FITS card string that can be encoded as ASCII",
+   "source_input": "str (unicode) input containing a valid FITS card image",
+   "followup_input": "bytes input containing the same ASCII-encoded FITS card image",
+   "assertion": "Card.fromstring(str_input) == Card.fromstring(bytes_input)",
+   "quote_ok": true
+  }
+ },
+ "functions": [
+  "probe_mr1_bytes_vs_str",
+  "probe_mr2_card_fromstring_bytes_vs_str"
+ ]
+}

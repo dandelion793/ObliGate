@@ -1,0 +1,86 @@
+{
+  "instance_id": "instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59",
+  "elapsed_s": 467.2,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/module_utils/facts/network/aix.py",
+      "lib/ansible/module_utils/facts/network/sunos.py",
+      "lib/ansible/module_utils/facts/network/netbsd.py",
+      "lib/ansible/module_utils/facts/network/linux.py",
+      "lib/ansible/module_utils/facts/network/openbsd.py",
+      "lib/ansible/module_utils/facts/network/generic_bsd.py",
+      "lib/ansible/module_utils/facts/default_collectors.py",
+      "lib/ansible/module_utils/facts/network/darwin.py",
+      "lib/ansible/module_utils/facts/network/freebsd.py",
+      "lib/ansible/module_utils/facts/network/dragonfly.py",
+      "lib/ansible/plugins/inventory/script.py",
+      "lib/ansible/module_utils/distro/_distro.py",
+      "lib/ansible/module_utils/facts/hardware/linux.py",
+      "lib/ansible/module_utils/facts/compat.py",
+      "lib/ansible/module_utils/facts/network/hurd.py",
+      "lib/ansible/module_utils/facts/system/pkg_mgr.py",
+      "lib/ansible/module_utils/facts/system/local.py",
+      "lib/ansible/module_utils/common/process.py",
+      "lib/ansible/module_utils/facts/network/iscsi.py",
+      "lib/ansible/module_utils/basic.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 4,
+    "debug_rounds": 1,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/module_utils/facts/network/sunos.py"
+      ],
+      "1": [
+        "lib/ansible/module_utils/facts/network/sunos.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/module_utils/facts/network/sunos.py b/lib/ansible/module_utils/facts/network/sunos.py\n--- a/lib/ansible/module_utils/facts/network/sunos.py\n+++ b/lib/ansible/module_utils/facts/network/sunos.py\n@@ -106,7 +106,7 @@\n     def parse_ether_line(self, words, current_if, ips):\n         macaddress = ''\n         for octet in words[1].split(':'):\n-            octet = ('0' + octet)[-2:None]\n+            octet = ('0' + octet)[-2:]\n             macaddress += (octet + ':')\n         current_if['macaddress'] = macaddress[0:-1]\n \n",
+    "combined_score": 0.31,
+    "ftp_score": 0.0,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 0,
+    "fail_to_pass_total": 7,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 21772,
+    "completion_tokens": 11615,
+    "total_tokens": 33387
+  },
+  "elapsed_seconds": 467.2
+}

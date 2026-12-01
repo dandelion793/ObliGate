@@ -1,0 +1,142 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-7.4.0, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, xdist-3.8.0, asyncio-0.21.1
+asyncio: mode=Mode.STRICT
+collected 8 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py ...RRRFRRRF..R    [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+____________ test_obligation_o03_ia_source_bypasses_year_threshold _____________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:55: in test_obligation_o03_ia_source_bypasses_year_threshold
+    validate_record(rec)
+openlibrary/catalog/add_book/__init__.py:786: in validate_record
+    raise PublicationYearTooOld(publication_year)
+E   openlibrary.catalog.add_book.PublicationYearTooOld: publication year is too old (i.e. earlier than 1500): 1399
+________ test_obligation_o03_other_non_seller_sources_bypass_threshold _________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:67: in test_obligation_o03_other_non_seller_sources_bypass_threshold
+    validate_record(rec)
+openlibrary/catalog/add_book/__init__.py:786: in validate_record
+    raise PublicationYearTooOld(publication_year)
+E   openlibrary.catalog.add_book.PublicationYearTooOld: publication year is too old (i.e. earlier than 1500): 1399
+_________ test_obligation_o06_isbn_and_year_logic_use_same_seller_list _________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:125: in test_obligation_o06_isbn_and_year_logic_use_same_seller_list
+    validate_record(ia_rec)
+openlibrary/catalog/add_book/__init__.py:786: in validate_record
+    raise PublicationYearTooOld(publication_year)
+E   openlibrary.catalog.add_book.PublicationYearTooOld: publication year is too old (i.e. earlier than 1500): 1399
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.12/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+../usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160
+  /usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import working_set
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_amazon_source_triggers_year_check
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_bwb_source_triggers_year_check
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_seller_sources_rejected_with_correct_message
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o04_centralized_configuration_used
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o05_validation_flow_passes_full_record
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_ia_source_bypasses_year_threshold
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_other_non_seller_sources_bypass_threshold
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o06_isbn_and_year_logic_use_same_seller_list
+=============== 3 failed, 5 passed, 4 warnings, 9 rerun in 0.12s ===============
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-c8996ecc40803b9155935fd7ff3b8e7be6c1437c-ve8fc82d8aae8463b752a211156c5b' locally
+internetarchive.openlibrary-internetarchive__openlibrary-c8996ecc40803b9155935fd7ff3b8e7be6c1437c-ve8fc82d8aae8463b752a211156c5b: Pulling from jefzda/sweap-images
+dad67da3f26b: Already exists
+25244d620b74: Pulling fs layer
+ebb07cd170cc: Pulling fs layer
+d6413c75b31d: Pulling fs layer
+ca66348aeafb: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+eb8838dd5447: Pulling fs layer
+ee7a8109348e: Pulling fs layer
+5440bd559bb4: Pulling fs layer
+e8fa599f0aa1: Pulling fs layer
+c966740d49d4: Pulling fs layer
+8fb3ca915b05: Pulling fs layer
+8497a0b61c0f: Pulling fs layer
+c63ce0af5352: Pulling fs layer
+0643c105e441: Pulling fs layer
+cb8c2f280f56: Pulling fs layer
+dd8cc08ffdb5: Pulling fs layer
+f3bd1f9e5ad7: Pulling fs layer
+4f4fb700ef54: Waiting
+eb8838dd5447: Waiting
+ca66348aeafb: Waiting
+ee7a8109348e: Waiting
+c63ce0af5352: Waiting
+0643c105e441: Waiting
+5440bd559bb4: Waiting
+e8fa599f0aa1: Waiting
+c966740d49d4: Waiting
+dd8cc08ffdb5: Waiting
+cb8c2f280f56: Waiting
+8fb3ca915b05: Waiting
+8497a0b61c0f: Waiting
+f3bd1f9e5ad7: Waiting
+d6413c75b31d: Download complete
+25244d620b74: Verifying Checksum
+25244d620b74: Download complete
+ebb07cd170cc: Verifying Checksum
+ebb07cd170cc: Download complete
+ca66348aeafb: Verifying Checksum
+ca66348aeafb: Download complete
+4f4fb700ef54: Download complete
+ee7a8109348e: Verifying Checksum
+ee7a8109348e: Download complete
+e8fa599f0aa1: Verifying Checksum
+e8fa599f0aa1: Download complete
+5440bd559bb4: Verifying Checksum
+5440bd559bb4: Download complete
+25244d620b74: Pull complete
+eb8838dd5447: Verifying Checksum
+eb8838dd5447: Download complete
+8fb3ca915b05: Verifying Checksum
+8fb3ca915b05: Download complete
+8497a0b61c0f: Verifying Checksum
+8497a0b61c0f: Download complete
+c63ce0af5352: Download complete
+c966740d49d4: Verifying Checksum
+c966740d49d4: Download complete
+0643c105e441: Verifying Checksum
+0643c105e441: Download complete
+cb8c2f280f56: Verifying Checksum
+cb8c2f280f56: Download complete
+dd8cc08ffdb5: Download complete
+f3bd1f9e5ad7: Verifying Checksum
+f3bd1f9e5ad7: Download complete
+ebb07cd170cc: Pull complete
+d6413c75b31d: Pull complete
+ca66348aeafb: Pull complete
+4f4fb700ef54: Pull complete
+eb8838dd5447: Pull complete
+ee7a8109348e: Pull complete
+5440bd559bb4: Pull complete
+e8fa599f0aa1: Pull complete
+c966740d49d4: Pull complete
+8fb3ca915b05: Pull complete
+8497a0b61c0f: Pull complete
+c63ce0af5352: Pull complete
+0643c105e441: Pull complete
+cb8c2f280f56: Pull complete
+dd8cc08ffdb5: Pull complete
+f3bd1f9e5ad7: Pull complete
+Digest: sha256:80d8b02a26eee3ed8d3eabbc1e065a265f920a5eb2e7bfa2578ff887129ed054
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-c8996ecc40803b9155935fd7ff3b8e7be6c1437c-ve8fc82d8aae8463b752a211156c5b

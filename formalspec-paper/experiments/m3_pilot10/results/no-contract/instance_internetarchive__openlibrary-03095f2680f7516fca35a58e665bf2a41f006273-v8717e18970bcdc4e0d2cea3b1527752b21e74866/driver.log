@@ -1,0 +1,87 @@
+
+======================================================================
+INSTANCE: 8e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866
+  GT files (0): []
+  Fail-to-pass tests: 1
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=1106, filtered=244):
+  100%  openlibrary/core/cache.py::Cache.add
+  100%  openlibrary/core/cache.py::Cache.delete
+  100%  openlibrary/core/cache.py::Cache.get
+  100%  openlibrary/core/cache.py::Cache.set
+  100%  openlibrary/utils/olmemcache.py::Client.__init__
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  Generated: 2 proposals
+  Proposal 0: files_patched=['openlibrary/olbase/events.py', 'openlibrary/utils/__init__.py'] failed=['openlibrary/mocks/mock_infobase.py']
+  Proposal 1: files_patched=['openlibrary/olbase/events.py', 'openlibrary/utils/__init__.py'] failed=['openlibrary/mocks/mock_infobase.py']
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (4/4 checks) issues=[none]
+  Proposal 1: score=1.000 (4/4 checks) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=7/8
+    [fail] openlibrary.utils.tests.test_leakfree_repro
+      platform linux -- Python 3.10.18, pytest-7.1.1, pluggy-1.6.0
+      rootdir: /app
+      plugins: rerunfailures-15.1, asyncio-0.18.2, anyio-3.7.1
+      asyncio: mode=legacy
+      collected 1 item
+      
+      openlibrary/tests/core/test_waitinglist.py .                             [100%]
+      
+      ============================== 1 passed in 0.01s ===============================
+      PASS:openlibrary/tests/core/test_waitinglist.py::TestWaitingLoan::test_prune_expired
+  Proposal 1: apply=OK  FTP=7/8
+    [fail] openlibrary.utils.tests.test_leakfree_repro
+      platform linux -- Python 3.10.18, pytest-7.1.1, pluggy-1.6.0
+      rootdir: /app
+      plugins: rerunfailures-15.1, asyncio-0.18.2, anyio-3.7.1
+      asyncio: mode=legacy
+      collected 1 item
+      
+      openlibrary/tests/core/test_waitinglist.py .                             [100%]
+      
+      ============================== 1 passed in 0.01s ===============================
+      PASS:openlibrary/tests/core/test_waitinglist.py::TestWaitingLoan::test_prune_expired
+
+[DEBUG ROUND 1/2] Best so far: FTP=7/8. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: openlibrary/utils/tests/test_leakfree_repro.py::openlibrary.utils.t
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/8  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/8  spec=1.000
+  After debug round 1: best FTP=7/8
+
+[DEBUG ROUND 2/2] Best so far: FTP=7/8. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: openlibrary/utils/tests/test_leakfree_repro.py::openlibrary.utils.t
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/8  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/8  spec=1.000
+  After debug round 2: best FTP=7/8
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v0): FTP=7/8 spec=1.000 struct=1.000 min=0.500 combined=0.887
+  Resolved: NO ✗
+  Elapsed: 498.9s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_internetarchive__openlibrary-03095f2680f7516fca35a58e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866
+======================================================================
+

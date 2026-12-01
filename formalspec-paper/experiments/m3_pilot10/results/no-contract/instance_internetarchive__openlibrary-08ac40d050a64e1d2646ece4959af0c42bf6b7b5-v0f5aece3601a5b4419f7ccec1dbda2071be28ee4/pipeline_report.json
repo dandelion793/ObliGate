@@ -1,0 +1,59 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "elapsed_s": 477.5,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/core/helpers.py",
+      "openlibrary/utils/lcc.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/core/edits.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/core/bookshelves.py",
+      "openlibrary/catalog/marc/get_subjects.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/accounts/model.py",
+      "openlibrary/core/bookshelves_events.py",
+      "openlibrary/solr/query_utils.py",
+      "openlibrary/core/observations.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/core/ratings.py",
+      "openlibrary/core/imports.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 0,
+    "n_total_with_debug": 0,
+    "debug_rounds": 0,
+    "files_coverage": {}
+  },
+  "verification": {
+    "scores": [],
+    "best_spec_score": 0
+  },
+  "selection": null,
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 21620,
+    "completion_tokens": 21183,
+    "total_tokens": 42803
+  },
+  "elapsed_seconds": 477.5
+}

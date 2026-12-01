@@ -1,0 +1,739 @@
+  astropy__astropy-14182 step 1 loss 1 diff 0 suite 0 files
+  astropy__astropy-14182 step 2 loss 1 diff 0 suite 0 files
+  astropy__astropy-14369 step 1 loss 1 diff 0 suite 1 files
+  astropy__astropy-14182 step 3 loss 1 diff 0 suite 1 files
+  astropy__astropy-14369 step 2 loss 1 diff 0 suite 1 files
+  astropy__astropy-14365 step 1 loss 1 diff 0 suite 1 files
+  astropy__astropy-14182 step 4 loss 1 diff 0 suite 1 files
+  astropy__astropy-14182 step 5 loss 1 diff 0 suite 1 files
+  astropy__astropy-14365 step 2 loss 1 diff 0 suite 1 files
+  astropy__astropy-14369 step 3 loss 1 diff 0 suite 1 files
+  astropy__astropy-14365 step 3 loss 1 diff 0 suite 2 files
+  astropy__astropy-14369 step 4 loss 1 diff 0 suite 1 files
+  astropy__astropy-14182 step 6 loss 1 diff 0 suite 1 files
+  astropy__astropy-14365 step 4 loss 1 diff 0 suite 3 files
+  astropy__astropy-14182 step 7 loss 1 diff 0 suite 1 files
+  astropy__astropy-14369 step 5 loss 1 diff 0 suite 2 files
+  astropy__astropy-14365 step 5 loss 1 diff 0 suite 4 files
+  astropy__astropy-14182 step 8 loss 1 diff 0 suite 1 files
+  astropy__astropy-14369 step 6 loss 1 diff 0 suite 3 files
+[done] astropy__astropy-14182 steps 8 loss 1 diff 0 $0.28
+  astropy__astropy-14365 step 6 loss 1 diff 0 suite 4 files
+  astropy__astropy-14539 step 1 loss 1 diff 0 suite 1 files
+  astropy__astropy-14369 step 7 loss 1 diff 0 suite 3 files
+  astropy__astropy-14365 step 7 loss 1 diff 0 suite 5 files
+  astropy__astropy-14539 step 2 loss 1 diff 0 suite 2 files
+  astropy__astropy-14539 step 3 loss 1 diff 0 suite 3 files
+  astropy__astropy-14365 step 8 loss 1 diff 0 suite 5 files
+[done] astropy__astropy-14365 steps 8 loss 1 diff 0 $0.38
+  astropy__astropy-14369 step 8 loss 1 diff 0 suite 3 files
+[done] astropy__astropy-14369 steps 8 loss 1 diff 0 $0.41
+  astropy__astropy-14539 step 4 loss 1 diff 0 suite 4 files
+  astropy__astropy-14598 step 1 loss 1 diff 0 suite 1 files
+  astropy__astropy-8707 step 1 loss 1 diff 0 suite 1 files
+  astropy__astropy-14598 step 2 loss 1 diff 0 suite 1 files
+  astropy__astropy-14539 step 5 loss 1 diff 0 suite 5 files
+  astropy__astropy-8707 step 2 loss 1 diff 0 suite 1 files
+  astropy__astropy-14539 step 6 loss 1 diff 0 suite 6 files
+  astropy__astropy-14598 step 3 loss 1 diff 0 suite 1 files
+  astropy__astropy-8707 step 3 loss 1 diff 0 suite 1 files
+  astropy__astropy-14539 step 7 loss 1 diff 0 suite 7 files
+  astropy__astropy-14598 step 4 loss 1 diff 0 suite 2 files
+  astropy__astropy-8707 step 4 loss 1 diff 0 suite 1 files
+  astropy__astropy-14539 step 8 loss 1 diff 0 suite 7 files
+[done] astropy__astropy-14539 steps 8 loss 1 diff 0 $0.58
+  astropy__astropy-8707 step 5 loss 1 diff 0 suite 1 files
+  astropy__astropy-14598 step 5 loss 1 diff 0 suite 2 files
+  astropy__astropy-8872 step 1 loss 1 diff 0 suite 1 files
+  astropy__astropy-8707 step 6 loss 1 diff 0 suite 1 files
+  astropy__astropy-14598 step 6 loss 1 diff 0 suite 3 files
+  astropy__astropy-8872 step 2 loss 1 diff 0 suite 1 files
+  astropy__astropy-14598 step 7 loss 1 diff 0 suite 4 files
+  astropy__astropy-8872 step 3 loss 1 diff 0 suite 1 files
+  astropy__astropy-8707 step 7 loss 1 diff 0 suite 2 files
+  astropy__astropy-14598 step 8 loss 1 diff 0 suite 5 files
+[done] astropy__astropy-14598 steps 8 loss 1 diff 0 $0.67
+  astropy__astropy-8707 step 8 loss 1 diff 0 suite 2 files
+[done] astropy__astropy-8707 steps 8 loss 1 diff 0 $0.70
+  astropy__astropy-8872 step 4 loss 1 diff 0 suite 1 files
+  django__django-10097 step 1 loss 1 diff 0 suite 1 files
+  astropy__astropy-8872 step 5 loss 1 diff 0 suite 1 files
+  django__django-10973 step 1 loss 1 diff 0 suite 1 files
+  django__django-10097 step 2 loss 1 diff 0 suite 2 files
+  astropy__astropy-8872 step 6 loss 1 diff 0 suite 1 files
+  django__django-10097 step 3 loss 1 diff 0 suite 2 files
+  django__django-10973 step 2 loss 1 diff 0 suite 1 files
+  astropy__astropy-8872 step 7 loss 1 diff 0 suite 1 files
+  django__django-10097 step 4 loss 1 diff 0 suite 2 files
+  astropy__astropy-8872 step 8 loss 1 diff 0 suite 1 files
+[done] astropy__astropy-8872 steps 8 loss 1 diff 0 $0.81
+  django__django-10097 step 5 loss 1 diff 0 suite 2 files
+  django__django-10973 step 3 loss 1 diff 0 suite 1 files
+  django__django-10097 step 6 loss 1 diff 0 suite 2 files
+  django__django-11141 step 1 loss 1 diff 0 suite 1 files
+  django__django-10973 step 4 loss 0 diff 1 suite 1 files
+[done] django__django-10973 steps 4 loss 0 diff 1 $0.86
+  django__django-11149 step 1 loss 1 diff 0 suite 1 files
+  django__django-11149 step 2 loss 1 diff 0 suite 1 files
+  django__django-11141 step 2 loss 1 diff 0 suite 1 files
+  django__django-11149 step 3 loss 1 diff 0 suite 2 files
+  django__django-11149 step 4 loss 1 diff 0 suite 2 files
+  django__django-11141 step 3 loss 1 diff 0 suite 2 files
+  django__django-10097 step 7 loss 1 diff 0 suite 2 files
+  django__django-11149 step 5 loss 1 diff 0 suite 2 files
+  django__django-11141 step 4 loss 1 diff 0 suite 3 files
+  django__django-11149 step 6 loss 1 diff 0 suite 2 files
+  django__django-10097 step 8 loss 1 diff 0 suite 2 files
+[done] django__django-10097 steps 8 loss 1 diff 0 $1.05
+  django__django-11141 step 5 loss 1 diff 0 suite 4 files
+  django__django-11149 step 7 loss 1 diff 0 suite 2 files
+  django__django-11141 step 6 loss 1 diff 0 suite 5 files
+  django__django-11149 step 8 loss 1 diff 0 suite 2 files
+[done] django__django-11149 steps 8 loss 1 diff 0 $1.12
+  django__django-11239 step 1 loss 1 diff 0 suite 0 files
+  django__django-11206 step 1 loss 0 diff 1 suite 1 files
+  django__django-11141 step 7 loss 1 diff 0 suite 6 files
+[done] django__django-11206 steps 1 loss 0 diff 1 $1.14
+  django__django-11265 step 1 loss 1 diff 0 suite 1 files
+  django__django-11141 step 8 loss 1 diff 0 suite 7 files
+[done] django__django-11141 steps 8 loss 1 diff 0 $1.19
+  django__django-11239 step 2 loss 1 diff 0 suite 1 files
+  django__django-11265 step 2 loss 0 diff 2 suite 1 files
+[done] django__django-11265 steps 2 loss 0 diff 2 $1.22
+  django__django-11433 step 1 loss 1 diff 0 suite 1 files
+  django__django-11239 step 3 loss 1 diff 0 suite 1 files
+  django__django-11433 step 2 loss 1 diff 0 suite 2 files
+  django__django-11239 step 4 loss 1 diff 0 suite 1 files
+  django__django-11433 step 3 loss 1 diff 0 suite 2 files
+  django__django-11433 step 4 loss 1 diff 0 suite 2 files
+  django__django-11239 step 5 loss 1 diff 0 suite 1 files
+  django__django-11433 step 5 loss 1 diff 0 suite 2 files
+  django__django-11433 step 6 loss 1 diff 0 suite 3 files
+  django__django-11239 step 6 loss 1 diff 0 suite 1 files
+  django__django-11490 step 1 loss 1 diff 0 suite 1 files
+  django__django-11433 step 7 loss 1 diff 0 suite 3 files
+  django__django-11490 step 2 loss 1 diff 0 suite 1 files
+  django__django-11433 step 8 loss 1 diff 0 suite 3 files
+[done] django__django-11433 steps 8 loss 1 diff 0 $1.39
+  django__django-11490 step 3 loss 1 diff 0 suite 1 files
+  django__django-11239 step 7 loss 1 diff 0 suite 1 files
+  django__django-11790 step 1 loss 1 diff 0 suite 1 files
+  django__django-11490 step 4 loss 1 diff 0 suite 1 files
+  django__django-11790 step 2 loss 1 diff 0 suite 1 files
+  django__django-11239 step 8 loss 1 diff 0 suite 1 files
+[done] django__django-11239 steps 8 loss 1 diff 0 $1.46
+  django__django-11490 step 5 loss 1 diff 0 suite 1 files
+  django__django-11490 step 6 loss 1 diff 0 suite 1 files
+  django__django-11790 step 3 loss 1 diff 0 suite 1 files
+  django__django-11490 step 7 loss 1 diff 0 suite 1 files
+  django__django-11790 step 4 loss 1 diff 0 suite 1 files
+  django__django-11885 step 1 loss 1 diff 0 suite 0 files
+  django__django-11790 step 5 loss 1 diff 0 suite 1 files
+  django__django-11490 step 8 loss 1 diff 0 suite 1 files
+[done] django__django-11490 steps 8 loss 1 diff 0 $1.59
+  django__django-11885 step 2 loss 1 diff 0 suite 1 files
+  django__django-11790 step 6 loss 1 diff 0 suite 1 files
+  django__django-11964 step 1 loss 1 diff 0 suite 1 files
+  django__django-11790 step 7 loss 1 diff 0 suite 1 files
+  django__django-11885 step 3 loss 1 diff 0 suite 2 files
+  django__django-11885 step 4 loss 1 diff 0 suite 2 files
+  django__django-11790 step 8 loss 1 diff 0 suite 1 files
+[done] django__django-11790 steps 8 loss 1 diff 0 $1.67
+  django__django-11964 step 2 loss 0 diff 8 suite 2 files
+[done] django__django-11964 steps 2 loss 0 diff 8 $1.68
+  django__django-11885 step 5 loss 1 diff 0 suite 2 files
+  django__django-11885 step 6 loss 1 diff 0 suite 2 files
+  django__django-12273 step 1 loss 1 diff 0 suite 1 files
+  django__django-12193 step 1 loss 1 diff 0 suite 1 files
+  django__django-11885 step 7 loss 1 diff 0 suite 2 files
+  django__django-12273 step 2 loss 1 diff 0 suite 1 files
+  django__django-12193 step 2 loss 1 diff 0 suite 2 files
+  django__django-11885 step 8 loss 1 diff 0 suite 2 files
+[done] django__django-11885 steps 8 loss 1 diff 0 $1.76
+  django__django-12273 step 3 loss 1 diff 0 suite 2 files
+  django__django-12193 step 3 loss 1 diff 0 suite 2 files
+  django__django-12273 step 4 loss 1 diff 0 suite 3 files
+  django__django-12663 step 1 loss 1 diff 0 suite 1 files
+  django__django-12193 step 4 loss 1 diff 0 suite 3 files
+  django__django-12663 step 2 loss 1 diff 0 suite 1 files
+  django__django-12273 step 5 loss 1 diff 0 suite 3 files
+  django__django-12663 step 3 loss 0 diff 2 suite 1 files
+  django__django-12193 step 5 loss 1 diff 0 suite 4 files
+[done] django__django-12663 steps 3 loss 0 diff 2 $1.88
+  django__django-12273 step 6 loss 1 diff 0 suite 3 files
+  django__django-12193 step 6 loss 1 diff 0 suite 5 files
+  django__django-13023 step 1 loss 1 diff 0 suite 1 files
+  django__django-12273 step 7 loss 1 diff 0 suite 3 files
+  django__django-12193 step 7 loss 1 diff 0 suite 6 files
+  django__django-12273 step 8 loss 1 diff 0 suite 3 files
+[done] django__django-12273 steps 8 loss 1 diff 0 $2.01
+  django__django-12193 step 8 loss 1 diff 0 suite 7 files
+[done] django__django-12193 steps 8 loss 1 diff 0 $2.06
+  django__django-13023 step 2 loss 1 diff 0 suite 1 files
+  django__django-13512 step 1 loss 1 diff 0 suite 1 files
+  django__django-13023 step 3 loss 1 diff 0 suite 1 files
+  django__django-13512 step 2 loss 1 diff 0 suite 1 files
+  django__django-13344 step 1 loss 1 diff 0 suite 0 files
+  django__django-13023 step 4 loss 1 diff 0 suite 1 files
+  django__django-13512 step 3 loss 1 diff 0 suite 1 files
+  django__django-13023 step 5 loss 1 diff 0 suite 1 files
+  django__django-13344 step 2 loss 1 diff 0 suite 1 files
+  django__django-13512 step 4 loss 1 diff 0 suite 1 files
+  django__django-13023 step 6 loss 1 diff 0 suite 1 files
+  django__django-13344 step 3 loss 1 diff 0 suite 1 files
+  django__django-13344 step 4 loss 1 diff 0 suite 1 files
+  django__django-13023 step 7 loss 1 diff 0 suite 1 files
+  django__django-13512 step 5 loss 1 diff 0 suite 1 files
+  django__django-13344 step 5 loss 1 diff 0 suite 1 files
+  django__django-13512 step 6 loss 1 diff 0 suite 1 files
+  django__django-13023 step 8 loss 1 diff 0 suite 1 files
+[done] django__django-13023 steps 8 loss 1 diff 0 $2.26
+  django__django-13344 step 6 loss 1 diff 0 suite 1 files
+  django__django-13512 step 7 loss 1 diff 0 suite 1 files
+  django__django-13512 step 8 loss 1 diff 0 suite 1 files
+[done] django__django-13512 steps 8 loss 1 diff 0 $2.31
+  django__django-13344 step 7 loss 1 diff 0 suite 1 files
+  django__django-13925 step 1 loss 1 diff 0 suite 1 files
+  django__django-14053 step 1 loss 1 diff 0 suite 1 files
+  django__django-13344 step 8 loss 1 diff 0 suite 2 files
+[done] django__django-13344 steps 8 loss 1 diff 0 $2.38
+  django__django-13925 step 2 loss 1 diff 0 suite 1 files
+  django__django-14053 step 2 loss 1 diff 0 suite 1 files
+  django__django-14140 step 1 loss 0 diff 2 suite 1 files
+[done] django__django-14140 steps 1 loss 0 diff 2 $2.41
+  django__django-13925 step 3 loss 1 diff 0 suite 1 files
+  django__django-14053 step 3 loss 1 diff 0 suite 1 files
+  django__django-13925 step 4 loss 1 diff 0 suite 1 files
+  django__django-14053 step 4 loss 0 diff 2 suite 2 files
+[done] django__django-14053 steps 4 loss 0 diff 2 $2.47
+  django__django-13925 step 5 loss 1 diff 0 suite 1 files
+  django__django-14170 step 1 loss 1 diff 0 suite 1 files
+  django__django-13925 step 6 loss 1 diff 0 suite 1 files
+  django__django-14170 step 2 loss 1 diff 0 suite 1 files
+  django__django-14349 step 1 loss 1 diff 0 suite 1 files
+  django__django-13925 step 7 loss 1 diff 0 suite 1 files
+  django__django-14349 step 2 loss 1 diff 0 suite 2 files
+  django__django-14170 step 3 loss 1 diff 0 suite 1 files
+  django__django-13925 step 8 loss 1 diff 0 suite 2 files
+[done] django__django-13925 steps 8 loss 1 diff 0 $2.60
+  django__django-14349 step 3 loss 1 diff 0 suite 2 files
+  django__django-14349 step 4 loss 1 diff 0 suite 2 files
+  django__django-14170 step 4 loss 1 diff 0 suite 1 files
+  django__django-14351 step 1 loss 1 diff 0 suite 1 files
+  django__django-14170 step 5 loss 1 diff 0 suite 1 files
+  django__django-14351 step 2 loss 0 diff 1 suite 1 files
+[done] django__django-14351 steps 2 loss 0 diff 1 $2.69
+  django__django-14349 step 5 loss 1 diff 0 suite 3 files
+  django__django-14170 step 6 loss 1 diff 0 suite 1 files
+  django__django-14404 step 1 loss 1 diff 0 suite 1 files
+  django__django-14349 step 6 loss 1 diff 0 suite 3 files
+  django__django-14170 step 7 loss 1 diff 0 suite 1 files
+  django__django-14404 step 2 loss 1 diff 0 suite 1 files
+  django__django-14349 step 7 loss 1 diff 0 suite 3 files
+  django__django-14349 step 8 loss 1 diff 0 suite 3 files
+[done] django__django-14349 steps 8 loss 1 diff 0 $2.82
+  django__django-14170 step 8 loss 1 diff 0 suite 1 files
+[done] django__django-14170 steps 8 loss 1 diff 0 $2.84
+  django__django-14534 step 1 loss 1 diff 0 suite 1 files
+  django__django-14404 step 3 loss 1 diff 0 suite 1 files
+  django__django-14725 step 1 loss 0 diff 3 suite 1 files
+[done] django__django-14725 steps 1 loss 0 diff 3 $2.89
+  django__django-14534 step 2 loss 1 diff 0 suite 1 files
+  django__django-14404 step 4 loss 1 diff 0 suite 1 files
+  django__django-14404 step 5 loss 1 diff 0 suite 2 files
+  django__django-14534 step 3 loss 1 diff 0 suite 1 files
+  django__django-14404 step 6 loss 1 diff 0 suite 2 files
+  django__django-15022 step 1 loss 1 diff 0 suite 1 files
+  django__django-14534 step 4 loss 1 diff 0 suite 1 files
+  django__django-14404 step 7 loss 1 diff 0 suite 2 files
+  django__django-14534 step 5 loss 1 diff 0 suite 1 files
+  django__django-14404 step 8 loss 1 diff 0 suite 3 files
+[done] django__django-14404 steps 8 loss 1 diff 0 $3.02
+  django__django-15022 step 2 loss 1 diff 0 suite 1 files
+  django__django-15127 step 1 loss 1 diff 0 suite 1 files
+  django__django-14534 step 6 loss 1 diff 0 suite 1 files
+  django__django-15127 step 2 loss 1 diff 0 suite 1 files
+  django__django-15022 step 3 loss 1 diff 0 suite 2 files
+  django__django-15022 step 4 loss 1 diff 0 suite 2 files
+  django__django-15127 step 3 loss 1 diff 0 suite 2 files
+  django__django-14534 step 7 loss 1 diff 0 suite 1 files
+  django__django-15022 step 5 loss 1 diff 0 suite 2 files
+  django__django-14534 step 8 loss 1 diff 0 suite 1 files
+[done] django__django-14534 steps 8 loss 1 diff 0 $3.14
+  django__django-15127 step 4 loss 0 diff 2 suite 3 files
+  django__django-15022 step 6 loss 1 diff 0 suite 2 files
+[done] django__django-15127 steps 4 loss 0 diff 2 $3.17
+  django__django-15503 step 1 loss 1 diff 0 suite 1 files
+  django__django-15022 step 7 loss 1 diff 0 suite 2 files
+  django__django-15022 step 8 loss 1 diff 0 suite 2 files
+[done] django__django-15022 steps 8 loss 1 diff 0 $3.24
+  django__django-15554 step 1 loss 0 diff 10 suite 1 files
+  django__django-15563 step 1 loss 1 diff 0 suite 1 files
+[done] django__django-15554 steps 1 loss 0 diff 10 $3.29
+  django__django-15563 step 2 loss 1 diff 0 suite 1 files
+  django__django-15695 step 1 loss 1 diff 0 suite 1 files
+  django__django-15695 step 2 loss 1 diff 0 suite 1 files
+  django__django-15563 step 3 loss 1 diff 0 suite 1 files
+  django__django-15563 step 4 loss 1 diff 0 suite 1 files
+  django__django-15503 step 2 loss 1 diff 0 suite 1 files
+  django__django-15695 step 3 loss 1 diff 0 suite 1 files
+  django__django-15563 step 5 loss 1 diff 0 suite 2 files
+  django__django-15695 step 4 loss 1 diff 0 suite 1 files
+  django__django-15503 step 3 loss 1 diff 0 suite 2 files
+  django__django-15563 step 6 loss 1 diff 0 suite 2 files
+  django__django-15695 step 5 loss 1 diff 0 suite 1 files
+  django__django-15503 step 4 loss 1 diff 0 suite 2 files
+  django__django-15695 step 6 loss 1 diff 0 suite 1 files
+  django__django-15563 step 7 loss 1 diff 0 suite 2 files
+  django__django-15503 step 5 loss 1 diff 0 suite 2 files
+  django__django-15695 step 7 loss 1 diff 0 suite 1 files
+  django__django-15503 step 6 loss 1 diff 0 suite 2 files
+  django__django-15563 step 8 loss 1 diff 0 suite 2 files
+[done] django__django-15563 steps 8 loss 1 diff 0 $3.53
+  django__django-15695 step 8 loss 1 diff 0 suite 1 files
+[done] django__django-15695 steps 8 loss 1 diff 0 $3.53
+  django__django-15503 step 7 loss 1 diff 0 suite 3 files
+  django__django-15916 step 1 loss 0 diff 2 suite 1 files
+  django__django-15732 step 1 loss 1 diff 0 suite 1 files
+[done] django__django-15916 steps 1 loss 0 diff 2 $3.61
+  django__django-15503 step 8 loss 1 diff 0 suite 4 files
+[done] django__django-15503 steps 8 loss 1 diff 0 $3.63
+  django__django-15973 step 1 loss 1 diff 0 suite 1 files
+  django__django-16454 step 1 loss 1 diff 0 suite 0 files
+  django__django-15973 step 2 loss 1 diff 0 suite 2 files
+  django__django-16454 step 2 loss 1 diff 0 suite 1 files
+  django__django-15732 step 2 loss 1 diff 0 suite 1 files
+  django__django-16454 step 3 loss 1 diff 0 suite 1 files
+  django__django-15973 step 3 loss 1 diff 0 suite 3 files
+  django__django-15732 step 3 loss 1 diff 0 suite 1 files
+  django__django-16454 step 4 loss 1 diff 0 suite 1 files
+  django__django-15973 step 4 loss 1 diff 0 suite 4 files
+  django__django-15732 step 4 loss 1 diff 0 suite 2 files
+  django__django-16454 step 5 loss 1 diff 0 suite 2 files
+  django__django-15973 step 5 loss 1 diff 0 suite 5 files
+  django__django-15732 step 5 loss 1 diff 0 suite 2 files
+  django__django-15973 step 6 loss 1 diff 0 suite 6 files
+  django__django-16454 step 6 loss 1 diff 0 suite 2 files
+  django__django-15973 step 7 loss 1 diff 0 suite 6 files
+  django__django-16454 step 7 loss 1 diff 0 suite 2 files
+  django__django-15973 step 8 loss 1 diff 0 suite 6 files
+[done] django__django-15973 steps 8 loss 1 diff 0 $3.93
+  django__django-16454 step 8 loss 1 diff 0 suite 3 files
+[done] django__django-16454 steps 8 loss 1 diff 0 $3.95
+  django__django-15732 step 6 loss 1 diff 0 suite 2 files
+  django__django-16560 step 1 loss 1 diff 0 suite 1 files
+  django__django-15732 step 7 loss 1 diff 0 suite 3 files
+  django__django-16642 step 1 loss 1 diff 0 suite 1 files
+  django__django-16560 step 2 loss 1 diff 0 suite 1 files
+  django__django-16560 step 3 loss 0 diff 1 suite 1 files
+  django__django-15732 step 8 loss 1 diff 0 suite 3 files
+[done] django__django-15732 steps 8 loss 1 diff 0 $4.06
+[done] django__django-16560 steps 3 loss 0 diff 1 $4.06
+  django__django-16642 step 2 loss 1 diff 0 suite 1 files
+  django__django-16642 step 3 loss 1 diff 0 suite 1 files
+  django__django-16642 step 4 loss 1 diff 0 suite 1 files
+  django__django-16950 step 1 loss 1 diff 0 suite 1 files
+  django__django-16938 step 1 loss 0 diff 1 suite 1 files
+[done] django__django-16938 steps 1 loss 0 diff 1 $4.13
+  django__django-16950 step 2 loss 1 diff 0 suite 1 files
+  django__django-16642 step 5 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-20676 step 1 loss 1 diff 0 suite 1 files
+  django__django-16642 step 6 loss 1 diff 0 suite 1 files
+  django__django-16950 step 3 loss 1 diff 0 suite 1 files
+  django__django-16642 step 7 loss 1 diff 0 suite 1 files
+  django__django-16950 step 4 loss 1 diff 0 suite 1 files
+  django__django-16950 step 5 loss 1 diff 0 suite 1 files
+  django__django-16642 step 8 loss 0 diff 1 suite 1 files
+[done] django__django-16642 steps 8 loss 0 diff 1 $4.25
+  matplotlib__matplotlib-20676 step 2 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-24870 step 1 loss 1 diff 0 suite 0 files
+  django__django-16950 step 6 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-20676 step 3 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-24870 step 2 loss 1 diff 0 suite 1 files
+  django__django-16950 step 7 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-20676 step 4 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-24870 step 3 loss 1 diff 0 suite 1 files
+  django__django-16950 step 8 loss 1 diff 0 suite 2 files
+[done] django__django-16950 steps 8 loss 1 diff 0 $4.34
+  matplotlib__matplotlib-20676 step 5 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-25775 step 1 loss 1 diff 0 suite 0 files
+  matplotlib__matplotlib-24870 step 4 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-25775 step 2 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-20676 step 6 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-25775 step 3 loss 0 diff 1 suite 1 files
+[done] matplotlib__matplotlib-25775 steps 3 loss 0 diff 1 $4.40
+  matplotlib__matplotlib-24870 step 5 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-20676 step 7 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-20676 step 8 loss 1 diff 0 suite 2 files
+[done] matplotlib__matplotlib-20676 steps 8 loss 1 diff 0 $4.46
+  matplotlib__matplotlib-24870 step 6 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-24870 step 7 loss 1 diff 0 suite 1 files
+  psf__requests-1724 step 1 loss 1 diff 0 suite 1 files
+  matplotlib__matplotlib-24870 step 8 loss 1 diff 0 suite 2 files
+[done] matplotlib__matplotlib-24870 steps 8 loss 1 diff 0 $4.52
+  psf__requests-1724 step 2 loss 1 diff 0 suite 1 files
+  psf__requests-1921 step 1 loss 1 diff 0 suite 0 files
+  psf__requests-1724 step 3 loss 1 diff 0 suite 1 files
+  psf__requests-1142 step 1 loss 1 diff 0 suite 0 files
+  psf__requests-1921 step 2 loss 1 diff 0 suite 0 files
+  psf__requests-1724 step 4 loss 1 diff 0 suite 1 files
+  psf__requests-1142 step 2 loss 1 diff 0 suite 0 files
+  psf__requests-1921 step 3 loss 1 diff 0 suite 1 files
+  psf__requests-1724 step 5 loss 1 diff 0 suite 1 files
+  psf__requests-1142 step 3 loss 1 diff 0 suite 0 files
+  psf__requests-1921 step 4 loss 1 diff 0 suite 1 files
+  psf__requests-1724 step 6 loss 1 diff 0 suite 1 files
+  psf__requests-1142 step 4 loss 1 diff 0 suite 1 files
+  psf__requests-1921 step 5 loss 1 diff 0 suite 1 files
+  psf__requests-1724 step 7 loss 1 diff 0 suite 1 files
+  psf__requests-1142 step 5 loss 1 diff 0 suite 1 files
+  psf__requests-1921 step 6 loss 1 diff 0 suite 1 files
+  psf__requests-1142 step 6 loss 1 diff 0 suite 1 files
+  psf__requests-1921 step 7 loss 1 diff 0 suite 1 files
+  psf__requests-1724 step 8 loss 1 diff 0 suite 1 files
+[done] psf__requests-1724 steps 8 loss 1 diff 0 $4.71
+  psf__requests-1142 step 7 loss 1 diff 0 suite 1 files
+  psf__requests-2317 step 1 loss 1 diff 0 suite 0 files
+  psf__requests-1921 step 8 loss 1 diff 0 suite 1 files
+[done] psf__requests-1921 steps 8 loss 1 diff 0 $4.75
+  psf__requests-1142 step 8 loss 1 diff 0 suite 1 files
+[done] psf__requests-1142 steps 8 loss 1 diff 0 $4.76
+  psf__requests-2317 step 2 loss 1 diff 0 suite 0 files
+  pydata__xarray-4687 step 1 loss 1 diff 0 suite 1 files
+  psf__requests-2317 step 3 loss 1 diff 0 suite 0 files
+  psf__requests-6028 step 1 loss 1 diff 0 suite 1 files
+  psf__requests-2317 step 4 loss 1 diff 0 suite 0 files
+  pydata__xarray-4687 step 2 loss 1 diff 0 suite 1 files
+  psf__requests-2317 step 5 loss 1 diff 0 suite 0 files
+  pydata__xarray-4687 step 3 loss 1 diff 0 suite 1 files
+  psf__requests-6028 step 2 loss 1 diff 0 suite 1 files
+  psf__requests-2317 step 6 loss 1 diff 0 suite 0 files
+  pydata__xarray-4687 step 4 loss 1 diff 0 suite 1 files
+  psf__requests-2317 step 7 loss 1 diff 0 suite 1 files
+  psf__requests-6028 step 3 loss 1 diff 0 suite 2 files
+  pydata__xarray-4687 step 5 loss 1 diff 0 suite 1 files
+  psf__requests-2317 step 8 loss 1 diff 0 suite 2 files
+[done] psf__requests-2317 steps 8 loss 1 diff 0 $4.93
+  psf__requests-6028 step 4 loss 1 diff 0 suite 3 files
+  pydata__xarray-4687 step 6 loss 1 diff 0 suite 1 files
+  psf__requests-6028 step 5 loss 1 diff 0 suite 3 files
+  psf__requests-6028 step 6 loss 1 diff 0 suite 4 files
+  pydata__xarray-4687 step 7 loss 1 diff 0 suite 1 files
+  pydata__xarray-6599 step 1 loss 1 diff 0 suite 1 files
+  psf__requests-6028 step 7 loss 1 diff 0 suite 5 files
+  pydata__xarray-4687 step 8 loss 1 diff 0 suite 1 files
+[done] pydata__xarray-4687 steps 8 loss 1 diff 0 $5.03
+  pylint-dev__pylint-4970 step 1 loss 1 diff 0 suite 0 files
+  psf__requests-6028 step 8 loss 1 diff 0 suite 6 files
+[done] psf__requests-6028 steps 8 loss 1 diff 0 $5.07
+  pylint-dev__pylint-4970 step 2 loss 1 diff 0 suite 0 files
+  pydata__xarray-6599 step 2 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-7080 step 1 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-4970 step 3 loss 1 diff 0 suite 1 files
+  pydata__xarray-6599 step 3 loss 1 diff 0 suite 1 files
+  pydata__xarray-6599 step 4 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-4970 step 4 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-7080 step 2 loss 1 diff 0 suite 1 files
+  pydata__xarray-6599 step 5 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-4970 step 5 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-7080 step 3 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-4970 step 6 loss 1 diff 0 suite 1 files
+  pydata__xarray-6599 step 6 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-7080 step 4 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-4970 step 7 loss 1 diff 0 suite 1 files
+  pydata__xarray-6599 step 7 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-7080 step 5 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-4970 step 8 loss 1 diff 0 suite 2 files
+[done] pylint-dev__pylint-4970 steps 8 loss 1 diff 0 $5.40
+  pylint-dev__pylint-7080 step 6 loss 1 diff 0 suite 2 files
+  pydata__xarray-6599 step 8 loss 0 diff 1 suite 1 files
+[done] pydata__xarray-6599 steps 8 loss 0 diff 1 $5.49
+  pylint-dev__pylint-7080 step 7 loss 1 diff 0 suite 2 files
+  pytest-dev__pytest-10356 step 1 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-8898 step 1 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-7080 step 8 loss 1 diff 0 suite 2 files
+[done] pylint-dev__pylint-7080 steps 8 loss 1 diff 0 $5.56
+  pytest-dev__pytest-10356 step 2 loss 0 diff 1 suite 1 files
+[done] pytest-dev__pytest-10356 steps 2 loss 0 diff 1 $5.57
+  pytest-dev__pytest-7205 step 1 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-8898 step 2 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25102 step 1 loss 1 diff 0 suite 1 files
+  pylint-dev__pylint-8898 step 3 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25102 step 2 loss 1 diff 0 suite 1 files
+  pytest-dev__pytest-7205 step 2 loss 0 diff 2 suite 2 files
+[done] pytest-dev__pytest-7205 steps 2 loss 0 diff 2 $5.65
+  pylint-dev__pylint-8898 step 4 loss 0 diff 2 suite 2 files
+[done] pylint-dev__pylint-8898 steps 4 loss 0 diff 2 $5.71
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  scikit-learn__scikit-learn-25102 step 3 loss 1 diff 0 suite 2 files
+  scikit-learn__scikit-learn-25747 step 1 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25102 step 4 loss 0 diff 1 suite 3 files
+[done] scikit-learn__scikit-learn-25102 steps 4 loss 0 diff 1 $5.77
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-10323 step 1 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25747 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10673 step 1 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25747 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10323 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10673 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10323 step 3 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25747 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10673 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10323 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10673 step 4 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25747 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10323 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10673 step 5 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25747 step 6 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10673 step 6 loss 1 diff 0 suite 1 files
+  scikit-learn__scikit-learn-25747 step 7 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10673 step 7 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10323 step 6 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10673 step 8 loss 1 diff 0 suite 1 files
+[done] sphinx-doc__sphinx-10673 steps 8 loss 1 diff 0 $6.01
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-10323 step 7 loss 1 diff 0 suite 2 files
+  scikit-learn__scikit-learn-25747 step 8 loss 1 diff 0 suite 1 files
+[done] scikit-learn__scikit-learn-25747 steps 8 loss 1 diff 0 $6.02
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-7440 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-10323 step 8 loss 1 diff 0 suite 2 files
+[done] sphinx-doc__sphinx-10323 steps 8 loss 1 diff 0 $6.07
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-7440 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8595 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-7440 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8595 step 2 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-8548 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8548 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-7440 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8548 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-7440 step 5 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-8548 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-7440 step 6 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-8548 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8548 step 6 loss 1 diff 0 suite 1 files
+2026-11-05 14:35:46,880 - openai._base_client - INFO - Retrying request to /chat/completions in 0.411378 seconds
+  sphinx-doc__sphinx-8595 step 3 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-7440 step 7 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-8548 step 7 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8595 step 4 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-8548 step 8 loss 1 diff 0 suite 1 files
+[done] sphinx-doc__sphinx-8548 steps 8 loss 1 diff 0 $6.31
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-7440 step 8 loss 1 diff 0 suite 2 files
+[done] sphinx-doc__sphinx-7440 steps 8 loss 1 diff 0 $6.32
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-8595 step 5 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-8638 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9258 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8638 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8595 step 6 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-8595 step 7 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-9258 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8638 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9258 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8595 step 8 loss 1 diff 0 suite 2 files
+[done] sphinx-doc__sphinx-8595 steps 8 loss 1 diff 0 $6.47
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-8638 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9258 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8638 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9461 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9258 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9461 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8638 step 6 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9461 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9258 step 6 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9461 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9258 step 7 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8638 step 7 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9461 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-8638 step 8 loss 1 diff 0 suite 1 files
+[done] sphinx-doc__sphinx-8638 steps 8 loss 1 diff 0 $6.62
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-9258 step 8 loss 1 diff 0 suite 1 files
+[done] sphinx-doc__sphinx-9258 steps 8 loss 1 diff 0 $6.65
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-9461 step 6 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9591 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9461 step 7 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9602 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9591 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9461 step 8 loss 1 diff 0 suite 1 files
+[done] sphinx-doc__sphinx-9461 steps 8 loss 1 diff 0 $6.72
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+  sphinx-doc__sphinx-9602 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9591 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9711 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9591 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9602 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9591 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9602 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9591 step 6 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9602 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9591 step 7 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9602 step 6 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9591 step 8 loss 1 diff 0 suite 1 files
+[done] sphinx-doc__sphinx-9591 steps 8 loss 1 diff 0 $6.87
+  sphinx-doc__sphinx-9711 step 2 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9711 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9602 step 7 loss 1 diff 0 suite 1 files
+  sympy__sympy-13031 step 1 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9711 step 4 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9602 step 8 loss 1 diff 0 suite 1 files
+[done] sphinx-doc__sphinx-9602 steps 8 loss 1 diff 0 $6.95
+  sympy__sympy-13031 step 2 loss 1 diff 0 suite 2 files
+  sphinx-doc__sphinx-9711 step 5 loss 1 diff 0 suite 1 files
+  sympy__sympy-13974 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-13031 step 3 loss 1 diff 0 suite 3 files
+  sphinx-doc__sphinx-9711 step 6 loss 1 diff 0 suite 2 files
+  sympy__sympy-13974 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-13031 step 4 loss 1 diff 0 suite 4 files
+  sympy__sympy-13974 step 3 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9711 step 7 loss 1 diff 0 suite 2 files
+  sympy__sympy-13031 step 5 loss 1 diff 0 suite 4 files
+  sympy__sympy-13974 step 4 loss 1 diff 0 suite 1 files
+  sympy__sympy-13031 step 6 loss 1 diff 0 suite 4 files
+  sympy__sympy-13974 step 5 loss 1 diff 0 suite 1 files
+  sphinx-doc__sphinx-9711 step 8 loss 1 diff 0 suite 2 files
+[done] sphinx-doc__sphinx-9711 steps 8 loss 1 diff 0 $7.19
+  sympy__sympy-13031 step 7 loss 1 diff 0 suite 5 files
+  sympy__sympy-14248 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-13974 step 6 loss 1 diff 0 suite 1 files
+  sympy__sympy-13974 step 7 loss 1 diff 0 suite 1 files
+  sympy__sympy-14248 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-13031 step 8 loss 1 diff 0 suite 6 files
+[done] sympy__sympy-13031 steps 8 loss 1 diff 0 $7.25
+  sympy__sympy-13974 step 8 loss 1 diff 0 suite 1 files
+[done] sympy__sympy-13974 steps 8 loss 1 diff 0 $7.28
+  sympy__sympy-15017 step 1 loss 1 diff 0 suite 0 files
+  sympy__sympy-15017 step 2 loss 1 diff 0 suite 0 files
+  sympy__sympy-15017 step 3 loss 0 diff 1 suite 1 files
+[done] sympy__sympy-15017 steps 3 loss 0 diff 1 $7.31
+  sympy__sympy-14248 step 3 loss 1 diff 0 suite 2 files
+  sympy__sympy-15599 step 1 loss 0 diff 1 suite 1 files
+[done] sympy__sympy-15599 steps 1 loss 0 diff 1 $7.34
+  sympy__sympy-14248 step 4 loss 1 diff 0 suite 2 files
+  sympy__sympy-16792 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-14248 step 5 loss 1 diff 0 suite 2 files
+  sympy__sympy-15976 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-14248 step 6 loss 1 diff 0 suite 2 files
+  sympy__sympy-15976 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-14248 step 7 loss 1 diff 0 suite 3 files
+  sympy__sympy-15976 step 3 loss 1 diff 0 suite 1 files
+  sympy__sympy-14248 step 8 loss 1 diff 0 suite 4 files
+[done] sympy__sympy-14248 steps 8 loss 1 diff 0 $7.46
+  sympy__sympy-16792 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-17630 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-15976 step 4 loss 1 diff 0 suite 1 files
+  sympy__sympy-16792 step 3 loss 1 diff 0 suite 1 files
+  sympy__sympy-17630 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-15976 step 5 loss 1 diff 0 suite 1 files
+  sympy__sympy-17630 step 3 loss 1 diff 0 suite 1 files
+  sympy__sympy-17630 step 4 loss 1 diff 0 suite 1 files
+  sympy__sympy-17630 step 5 loss 1 diff 0 suite 1 files
+  sympy__sympy-15976 step 6 loss 1 diff 0 suite 1 files
+  sympy__sympy-17630 step 6 loss 1 diff 0 suite 2 files
+  sympy__sympy-15976 step 7 loss 1 diff 0 suite 1 files
+  sympy__sympy-17630 step 7 loss 1 diff 0 suite 2 files
+  sympy__sympy-17630 step 8 loss 1 diff 0 suite 2 files
+[done] sympy__sympy-17630 steps 8 loss 1 diff 0 $7.72
+  sympy__sympy-15976 step 8 loss 1 diff 0 suite 1 files
+[done] sympy__sympy-15976 steps 8 loss 1 diff 0 $7.74
+  sympy__sympy-16792 step 4 loss 1 diff 0 suite 1 files
+  sympy__sympy-18211 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-18763 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-18211 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-16792 step 5 loss 1 diff 0 suite 1 files
+  sympy__sympy-18211 step 3 loss 1 diff 0 suite 1 files
+  sympy__sympy-18763 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-18211 step 4 loss 1 diff 0 suite 1 files
+  sympy__sympy-16792 step 6 loss 1 diff 0 suite 1 files
+  sympy__sympy-18211 step 5 loss 1 diff 0 suite 1 files
+  sympy__sympy-16792 step 7 loss 1 diff 0 suite 1 files
+  sympy__sympy-16792 step 8 loss 1 diff 0 suite 1 files
+[done] sympy__sympy-16792 steps 8 loss 1 diff 0 $7.88
+  sympy__sympy-18763 step 3 loss 1 diff 0 suite 2 files
+  sympy__sympy-18211 step 6 loss 1 diff 0 suite 1 files
+  sympy__sympy-19495 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-18211 step 7 loss 1 diff 0 suite 1 files
+  sympy__sympy-18763 step 4 loss 1 diff 0 suite 2 files
+  sympy__sympy-19495 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-18211 step 8 loss 1 diff 0 suite 1 files
+  sympy__sympy-18763 step 5 loss 1 diff 0 suite 2 files
+[done] sympy__sympy-18211 steps 8 loss 1 diff 0 $7.97
+  sympy__sympy-19495 step 3 loss 1 diff 0 suite 1 files
+  sympy__sympy-20916 step 1 loss 1 diff 0 suite 0 files
+  sympy__sympy-19495 step 4 loss 1 diff 0 suite 1 files
+  sympy__sympy-18763 step 6 loss 1 diff 0 suite 2 files
+  sympy__sympy-20916 step 2 loss 1 diff 0 suite 0 files
+  sympy__sympy-20916 step 3 loss 1 diff 0 suite 1 files
+  sympy__sympy-18763 step 7 loss 1 diff 0 suite 2 files
+  sympy__sympy-19495 step 5 loss 1 diff 0 suite 1 files
+  sympy__sympy-20916 step 4 loss 1 diff 0 suite 2 files
+  sympy__sympy-19495 step 6 loss 0 diff 1 suite 2 files
+[done] sympy__sympy-19495 steps 6 loss 0 diff 1 $8.07
+  sympy__sympy-18763 step 8 loss 1 diff 0 suite 2 files
+  sympy__sympy-20916 step 5 loss 1 diff 0 suite 2 files
+[done] sympy__sympy-18763 steps 8 loss 1 diff 0 $8.09
+  sympy__sympy-21379 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-20916 step 6 loss 1 diff 0 suite 3 files
+  sympy__sympy-21379 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-20916 step 7 loss 1 diff 0 suite 3 files
+  sympy__sympy-21612 step 1 loss 1 diff 0 suite 1 files
+  sympy__sympy-20916 step 8 loss 1 diff 0 suite 4 files
+[done] sympy__sympy-20916 steps 8 loss 1 diff 0 $8.16
+  sympy__sympy-22456 step 1 loss 0 diff 1 suite 1 files
+[done] sympy__sympy-22456 steps 1 loss 0 diff 1 $8.20
+  sympy__sympy-21612 step 2 loss 1 diff 0 suite 1 files
+  sympy__sympy-23950 step 1 loss 0 diff 1 suite 1 files
+[done] sympy__sympy-23950 steps 1 loss 0 diff 1 $8.23
+  sympy__sympy-21379 step 3 loss 1 diff 0 suite 1 files
+  sympy__sympy-21612 step 3 loss 1 diff 0 suite 1 files
+  sympy__sympy-21379 step 4 loss 1 diff 0 suite 1 files
+  sympy__sympy-21612 step 4 loss 1 diff 0 suite 1 files
+  sympy__sympy-21379 step 5 loss 1 diff 0 suite 1 files
+  sympy__sympy-21612 step 5 loss 1 diff 0 suite 1 files
+  sympy__sympy-21379 step 6 loss 1 diff 0 suite 2 files
+  sympy__sympy-21612 step 6 loss 1 diff 0 suite 1 files
+  sympy__sympy-21379 step 7 loss 1 diff 0 suite 2 files
+  sympy__sympy-21612 step 7 loss 1 diff 0 suite 1 files
+  sympy__sympy-21612 step 8 loss 1 diff 0 suite 1 files
+[done] sympy__sympy-21612 steps 8 loss 1 diff 0 $8.38
+  sympy__sympy-21379 step 8 loss 1 diff 0 suite 2 files
+[done] sympy__sympy-21379 steps 8 loss 1 diff 0 $8.38
+spend $8.38

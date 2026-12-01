@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-8.3.3, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, rerunfailures-14.0, xdist-3.6.1
+collected 5 items
+
+test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py RRRF [ 20%]
+RRRFRRRFRRRFRRRF                                                         [100%]
+
+=================================== FAILURES ===================================
+__________________ test_get_mount_facts_includes_gpfs_mounts ___________________
+test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py:55: in test_get_mount_facts_includes_gpfs_mounts
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_includes_gpfs_mounts.<locals>.<lambda>() takes 1 positional argument but 2 were given
+_________ test_get_mount_facts_excludes_non_gpfs_non_standard_devices __________
+test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py:113: in test_get_mount_facts_excludes_non_gpfs_non_standard_devices
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_excludes_non_gpfs_non_standard_devices.<locals>.<lambda>() takes 1 positional argument but 2 were given
+___________________ test_get_mount_facts_handles_empty_mtab ____________________
+test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py:144: in test_get_mount_facts_handles_empty_mtab
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_handles_empty_mtab.<locals>.<lambda>() takes 1 positional argument but 2 were given
+___________ test_get_mount_facts_includes_uuid_for_standard_devices ____________
+test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py:173: in test_get_mount_facts_includes_uuid_for_standard_devices
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_includes_uuid_for_standard_devices.<locals>.<lambda>() takes 1 positional argument but 2 were given
+__________________ test_get_mount_facts_handles_missing_uuid ___________________
+test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py:203: in test_get_mount_facts_handles_missing_uuid
+    mount_facts = lh.get_mount_facts()
+lib/ansible/module_utils/facts/hardware/linux.py:574: in get_mount_facts
+    mtab_entries = self._mtab_entries()
+lib/ansible/module_utils/facts/hardware/linux.py:539: in _mtab_entries
+    mtab = get_file_content(mtab_file, '')
+E   TypeError: test_get_mount_facts_handles_missing_uuid.<locals>.<lambda>() takes 1 positional argument but 2 were given
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py::test_get_mount_facts_includes_gpfs_mounts
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py::test_get_mount_facts_excludes_non_gpfs_non_standard_devices
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py::test_get_mount_facts_handles_empty_mtab
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py::test_get_mount_facts_includes_uuid_for_standard_devices
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s2_m4.py::test_get_mount_facts_handles_missing_uuid
+========================= 5 failed, 15 rerun in 0.36s ==========================

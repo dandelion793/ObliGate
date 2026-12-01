@@ -1,0 +1,109 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/browser/webengine/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/webengine/webenginetab.py",
+      "qutebrowser/browser/browsertab.py"
+    ],
+    "style_test_file": "tests/unit/browser/webengine/test_webenginetab.py"
+  },
+  "symbol_locations": [
+    "next_result: qutebrowser/browser/browsertab.py:419",
+    "next_result: qutebrowser/browser/webengine/webenginetab.py:260",
+    "next_result: qutebrowser/browser/webkit/webkittab.py:198",
+    "prev_result: qutebrowser/browser/browsertab.py:410",
+    "prev_result: qutebrowser/browser/webengine/webenginetab.py:238",
+    "prev_result: qutebrowser/browser/webkit/webkittab.py:210"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "`qutebrowser.browser.webengine.webenginetab` must expose `webenginetab._FindFlags` with fields `case_sensitive: bool` and `backward: bool`; their contract is: `to_qt()` reflects `FindCaseSensitively` and/or `FindBackward` based on those fields (or no flag if both are `False`), `__bool__()` is `True` if either is set, and `__str__()` returns exactly `\"FindCaseSensitively|FindBackward\"`, `\"FindCaseSensitively\"`, `\"FindBackward\"`, or `\"<no find flags>\"` as appropriate."
+    },
+    {
+      "id": "O02",
+      "text": "The search must convert the logical state of `_FindFlags` to Qt flags only at search execution time, avoiding type leaks."
+    },
+    {
+      "id": "O03",
+      "text": "`prev_result` must search in the opposite direction to the current value of `backward`, and `next_result` must respect it, in both cases without modifying the stored state of `_FindFlags`."
+    },
+    {
+      "id": "O04",
+      "text": "Search log messages must include `with flags {\u2026}` when at least one flag is set, using the representation produced by `__str__()` of `_FindFlags`."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O01_FindFlags_contract": "O01",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O02_convert_at_execution_time": "O02",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O03_prev_next_without_modifying_state": "O03",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O04_search_log_messages_with_flags": "O04",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O01_and_O03_combined_direction_switching": "O01",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O02_type_safety_in_pyqt5_environments": "O02",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O04_exact_string_representation": "O04"
+  },
+  "fail_on_base": [
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O01_FindFlags_contract",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O01_and_O03_combined_direction_switching",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O02_convert_at_execution_time",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O03_prev_next_without_modifying_state",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O04_search_log_messages_with_flags"
+  ],
+  "pass_on_base": [
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O02_type_safety_in_pyqt5_environments",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestWebEngineSearchObligations::test_O04_exact_string_representation"
+  ],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-bf045f7ec7c27709ea3ef61cf41a24e8fdd2e7da-v059c6fdc75567943479b23ebca7c07b5e9a7f34c/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/browsertab.py",
+    "qutebrowser/browser/webengine/webenginetab.py",
+    "qutebrowser/browser/webkit/webkittab.py"
+  ],
+  "regression_changed_symbols": [
+    "next_result",
+    "prev_result"
+  ],
+  "regression_tests": [
+    "tests/unit/browser/test_caret.py::test_selection_callback_wrong_mode",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_document_end_workaround",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_duplicate_name[header10-header20-expected_names0]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_duplicate_name[header11-header21-expected_names1]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_duplicate_name[header12-header22-expected_names2]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_good_worlds_are_passed[0]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_good_worlds_are_passed[10]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_out_of_range_world[-1]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_out_of_range_world[257]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_run_at_values[None-1]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_run_at_values[document-end-1]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_run_at_values[document-idle-0]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_run_at_values[document-start-2]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_undefined_world",
+    "tests/unit/browser/webengine/test_webenginetab.py::test_notification_permission_workaround"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/browser/test_caret.py::test_selection_callback_wrong_mode",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_document_end_workaround",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_duplicate_name[header10-header20-expected_names0]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_duplicate_name[header11-header21-expected_names1]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_duplicate_name[header12-header22-expected_names2]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_good_worlds_are_passed[0]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_good_worlds_are_passed[10]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_out_of_range_world[-1]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_out_of_range_world[257]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_run_at_values[None-1]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_run_at_values[document-end-1]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_run_at_values[document-idle-0]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_run_at_values[document-start-2]",
+    "tests/unit/browser/webengine/test_webenginetab.py::TestWebengineScripts::test_greasemonkey_undefined_world",
+    "tests/unit/browser/webengine/test_webenginetab.py::test_notification_permission_workaround"
+  ],
+  "tokens": {
+    "prompt_tokens": 18205,
+    "completion_tokens": 5496,
+    "total_tokens": 23701
+  }
+}

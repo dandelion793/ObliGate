@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
+rootdir: /app
+plugins: cov-2.8.1, mock-3.1.0, forked-1.1.3, rerunfailures-9.0, xdist-1.32.0
+collected 8 items
+
+test/units/module_utils/urls/test_obligate_nogr_m4.py RRRFsssssss        [100%]
+
+=================================== FAILURES ===================================
+________________________ test_prepare_multipart_exists _________________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:19: in test_prepare_multipart_exists
+    from ansible.module_utils.urls import prepare_multipart
+E   ImportError: cannot import name 'prepare_multipart' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/urls/test_obligate_nogr_m4.py:22: in test_prepare_multipart_exists
+    pytest.fail("prepare_multipart function not found in ansible.module_utils.urls")
+E   Failed: prepare_multipart function not found in ansible.module_utils.urls
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] /app/test/units/module_utils/urls/test_obligate_nogr_m4.py:30: prepare_multipart not available
+SKIPPED [1] /app/test/units/module_utils/urls/test_obligate_nogr_m4.py:54: prepare_multipart not available
+SKIPPED [1] /app/test/units/module_utils/urls/test_obligate_nogr_m4.py:72: prepare_multipart not available
+SKIPPED [1] /app/test/units/module_utils/urls/test_obligate_nogr_m4.py:91: prepare_multipart not available
+SKIPPED [1] /app/test/units/module_utils/urls/test_obligate_nogr_m4.py:115: prepare_multipart not available
+SKIPPED [1] /app/test/units/module_utils/urls/test_obligate_nogr_m4.py:142: prepare_multipart not available
+SKIPPED [1] /app/test/units/module_utils/urls/test_obligate_nogr_m4.py:166: prepare_multipart not available
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_exists
+=============== 1 failed, 7 skipped, 1 warning, 3 rerun in 0.14s ===============

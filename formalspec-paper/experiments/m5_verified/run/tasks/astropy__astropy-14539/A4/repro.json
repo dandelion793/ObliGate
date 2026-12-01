@@ -1,0 +1,1 @@
+{"context": {"source_files": ["astropy/io/fits/diff.py", "astropy/io/fits/hdu/table.py", "astropy/io/fits/column.py", "astropy/io/fits/fitsrec.py"], "style_test_file": "astropy/io/fits/tests/test_diff.py"}, "symbol_locations": ["FITSDiff: astropy/io/fits/diff.py:198"]}

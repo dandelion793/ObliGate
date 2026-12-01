@@ -1,0 +1,1 @@
+{"context": {"source_files": ["requests/api.py", "requests/sessions.py", "requests/adapters.py", "requests/packages/urllib3/connectionpool.py"], "style_test_file": "test_requests.py"}, "symbol_locations": []}

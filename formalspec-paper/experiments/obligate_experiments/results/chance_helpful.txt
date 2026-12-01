@@ -1,0 +1,4 @@
+Pro             tasks 66: helpful share observed 0.618; chance (same rejection size) 0.519, excess +10.0 pp [+1.9, +17.8]; chance (same partition) 0.467, excess +15.1 pp [+5.8, +24.2]
+Verified dev    tasks 42: helpful share observed 0.653; chance (same rejection size) 0.465, excess +18.8 pp [+5.4, +30.2]; chance (same partition) 0.494, excess +15.8 pp [+5.2, +25.5]
+Verified fresh  tasks 38: helpful share observed 0.511; chance (same rejection size) 0.459, excess +5.2 pp [-8.1, +20.1]; chance (same partition) 0.501, excess +1.1 pp [-10.2, +13.3]
+DeepSWE         tasks 32: helpful share observed 0.681; chance (same rejection size) 0.495, excess +18.7 pp [+10.2, +25.6]; chance (same partition) 0.479, excess +20.2 pp [+10.9, +28.1]

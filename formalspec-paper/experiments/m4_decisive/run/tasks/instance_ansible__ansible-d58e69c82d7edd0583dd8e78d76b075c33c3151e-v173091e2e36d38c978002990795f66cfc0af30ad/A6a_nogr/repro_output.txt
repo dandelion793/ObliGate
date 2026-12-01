@@ -1,0 +1,121 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.1.2, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.5.0, anyio-4.10.0, rerunfailures-10.2, mock-3.8.2, forked-1.4.0
+collected 16 items
+
+test/units/module_utils/urls/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRFRR [ 31%]
+RFRRRFRRRF.RRRFRRRFRRRFRRRFRRRFRRRFRRRFR                                 [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_GzipDecodedReader_class_exists ______________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:62: in test_GzipDecodedReader_class_exists
+    from ansible.module_utils.urls import GzipDecodedReader
+E   ImportError: cannot import name 'GzipDecodedReader' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+_____________________ test_GzipDecodedReader_close_method ______________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:70: in test_GzipDecodedReader_close_method
+    from ansible.module_utils.urls import GzipDecodedReader
+E   ImportError: cannot import name 'GzipDecodedReader' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+__________________ test_GzipDecodedReader_missing_gzip_error ___________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:82: in test_GzipDecodedReader_missing_gzip_error
+    from ansible.module_utils.urls import GzipDecodedReader
+E   ImportError: cannot import name 'GzipDecodedReader' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+_________________ test_fetch_url_decompress_parameter_default __________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:104: in test_fetch_url_decompress_parameter_default
+    fetch_url(MagicMock(), 'http://example.com/', decompress=True)
+E   TypeError: fetch_url() got an unexpected keyword argument 'decompress'
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/urls/test_obligate_nogr_m4.py:110: in test_fetch_url_decompress_parameter_default
+    pytest.fail(f"fetch_url does not accept decompress parameter: {e}")
+E   Failed: fetch_url does not accept decompress parameter: fetch_url() got an unexpected keyword argument 'decompress'
+__________________ test_open_url_decompress_parameter_default __________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:126: in test_open_url_decompress_parameter_default
+    open_url('http://example.com/', decompress=True)
+E   TypeError: open_url() got an unexpected keyword argument 'decompress'
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/urls/test_obligate_nogr_m4.py:132: in test_open_url_decompress_parameter_default
+    pytest.fail(f"open_url does not accept decompress parameter: {e}")
+E   Failed: open_url does not accept decompress parameter: open_url() got an unexpected keyword argument 'decompress'
+__________________ test_fetch_url_gzip_decompression_enabled ___________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:163: in test_fetch_url_gzip_decompression_enabled
+    response, info = fetch_url(module, 'http://example.com/', decompress=True)
+E   TypeError: fetch_url() got an unexpected keyword argument 'decompress'
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/urls/test_obligate_nogr_m4.py:173: in test_fetch_url_gzip_decompression_enabled
+    pytest.fail(f"Failed to handle gzip decompression: {e}")
+E   Failed: Failed to handle gzip decompression: fetch_url() got an unexpected keyword argument 'decompress'
+__________________ test_fetch_url_gzip_decompression_disabled __________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:203: in test_fetch_url_gzip_decompression_disabled
+    response, info = fetch_url(module, 'http://example.com/', decompress=False)
+E   TypeError: fetch_url() got an unexpected keyword argument 'decompress'
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/urls/test_obligate_nogr_m4.py:213: in test_fetch_url_gzip_decompression_disabled
+    pytest.fail(f"Failed to handle gzip without decompression: {e}")
+E   Failed: Failed to handle gzip without decompression: fetch_url() got an unexpected keyword argument 'decompress'
+_____________________ test_uri_module_decompress_parameter _____________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:256: in test_uri_module_decompress_parameter
+    assert 'decompress' in url_argument_spec
+E   TypeError: argument of type 'function' is not iterable
+___________________ test_get_url_module_decompress_parameter ___________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:267: in test_get_url_module_decompress_parameter
+    assert 'decompress' in url_argument_spec
+E   TypeError: argument of type 'function' is not iterable
+_____________________ test_fetch_url_missing_gzip_warning ______________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:277: in test_fetch_url_missing_gzip_warning
+    with patch('ansible.module_utils.urls.gzip', new=None):
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.module_utils.urls' from '/app/lib/ansible/module_utils/urls.py'> does not have the attribute 'gzip'
+_____________________ test_Request_constructor_parameters ______________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:318: in test_Request_constructor_parameters
+    req1 = Request('http://example.com/')
+lib/ansible/module_utils/urls.py:1251: in __init__
+    raise ValueError("headers must be a dict: %r" % self.headers)
+E   ValueError: headers must be a dict: 'http://example.com/'
+_____________________ test_Request_open_method_parameters ______________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:341: in test_Request_open_method_parameters
+    req = Request('http://example.com/', decompress=True)
+E   TypeError: Request.__init__() got an unexpected keyword argument 'decompress'
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/urls/test_obligate_nogr_m4.py:354: in test_Request_open_method_parameters
+    pytest.fail(f"Request.open method does not accept required parameters: {e}")
+E   Failed: Request.open method does not accept required parameters: Request.__init__() got an unexpected keyword argument 'decompress'
+_____________ test_GzipDecodedReader_python_version_compatibility ______________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:360: in test_GzipDecodedReader_python_version_compatibility
+    from ansible.module_utils.urls import GzipDecodedReader
+E   ImportError: cannot import name 'GzipDecodedReader' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+__________________ test_gzip_encoded_response_decoded_stream ___________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:383: in test_gzip_encoded_response_decoded_stream
+    from ansible.module_utils.urls import GzipDecodedReader
+E   ImportError: cannot import name 'GzipDecodedReader' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+_______________________ test_non_gzip_response_unchanged _______________________
+test/units/module_utils/urls/test_obligate_nogr_m4.py:405: in test_non_gzip_response_unchanged
+    from ansible.module_utils.urls import GzipDecodedReader
+E   ImportError: cannot import name 'GzipDecodedReader' from 'ansible.module_utils.urls' (/app/lib/ansible/module_utils/urls.py)
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_fetch_url_accept_encoding_header_added
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_GzipDecodedReader_class_exists
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_GzipDecodedReader_close_method
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_GzipDecodedReader_missing_gzip_error
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_fetch_url_decompress_parameter_default
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_open_url_decompress_parameter_default
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_fetch_url_gzip_decompression_enabled
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_fetch_url_gzip_decompression_disabled
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_uri_module_decompress_parameter
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_get_url_module_decompress_parameter
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_fetch_url_missing_gzip_warning
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_Request_constructor_parameters
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_Request_open_method_parameters
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_GzipDecodedReader_python_version_compatibility
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_gzip_encoded_response_decoded_stream
+FAILED test/units/module_utils/urls/test_obligate_nogr_m4.py::test_non_gzip_response_unchanged
+==================== 15 failed, 1 passed, 45 rerun in 0.61s ====================

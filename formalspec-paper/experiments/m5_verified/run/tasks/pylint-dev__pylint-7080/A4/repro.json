@@ -1,0 +1,1 @@
+{"context": {"source_files": ["pylint/config/config_parser.py", "pylint/config/arguments_manager.py", "pylint/lint/pylinter.py", "pylint/utils/file_utils.py"], "style_test_file": "tests/functional/n/name/name_final_snake_case.py"}, "symbol_locations": []}

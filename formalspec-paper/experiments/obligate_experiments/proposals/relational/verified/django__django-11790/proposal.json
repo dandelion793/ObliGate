@@ -1,0 +1,21 @@
+{
+ "task": "django__django-11790",
+ "dataset": "verified",
+ "relations": {
+  "probe_mr1_maxlength_present": {
+   "function": "probe_mr1_maxlength_present",
+   "type": "output equivalence (HTML attribute presence)",
+   "quote": "AuthenticationForm's username field doesn't set maxlength HTML attribute.",
+   "quote_location": "Change request (verbatim)",
+   "support": "explicit",
+   "precondition": "The AuthenticationForm is instantiated with a request and default arguments, and its username field is rendered as HTML.",
+   "source_input": "An instance of AuthenticationForm (with request=None or valid request) before the regression (i.e., expected behavior: maxlength should be present in username widget's attrs).",
+   "followup_input": "An instance of AuthenticationForm (same construction) after the regression (i.e., observed buggy behavior: maxlength missing).",
+   "assertion": "The 'maxlength' key must be present in the HTML attributes dictionary of the username field's widget in the rendered widget context.",
+   "quote_ok": true
+  }
+ },
+ "functions": [
+  "probe_mr1_maxlength_present"
+ ]
+}

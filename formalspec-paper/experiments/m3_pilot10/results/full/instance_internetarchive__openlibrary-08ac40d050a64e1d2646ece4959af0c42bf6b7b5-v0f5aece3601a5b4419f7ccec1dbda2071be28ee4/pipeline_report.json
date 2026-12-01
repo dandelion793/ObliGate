@@ -1,0 +1,96 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "elapsed_s": 434.2,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/upstream/account.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/core/helpers.py",
+      "openlibrary/utils/lcc.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/plugins/upstream/mybooks.py",
+      "openlibrary/core/edits.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/core/bookshelves.py",
+      "openlibrary/catalog/marc/get_subjects.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/accounts/model.py",
+      "openlibrary/core/bookshelves_events.py",
+      "openlibrary/solr/query_utils.py",
+      "openlibrary/core/observations.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/core/ratings.py",
+      "openlibrary/core/imports.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Normalize MARC 21 relator codes ($4) and relator-term abbreviations ($e) into human-readable author roles (Editor, Compiler, Translator, Author) and persist them correctly in work author_role entries.",
+    "parameters": [],
+    "n_target_edits": 3,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "openlibrary/catalog/add_book/__init__.py",
+        "openlibrary/catalog/marc/parse.py",
+        "openlibrary/core/imports.py"
+      ],
+      "1": [
+        "openlibrary/catalog/add_book/__init__.py",
+        "openlibrary/catalog/marc/parse.py",
+        "openlibrary/core/imports.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      0.667,
+      0.667,
+      0.667,
+      0.667
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 2,
+    "patch": "--- a/openlibrary/catalog/add_book/__init__.py\n+++ b/openlibrary/catalog/add_book/__init__.py\n@@ -248,6 +248,8 @@\n     :rtype: dict\n     :return: a work to save\n     \"\"\"\n+    from infogami.infobase.client import Nothing\n+\n     w = {\n         'type': {'key': '/type/work'},\n         'title': rec['title'],\n@@ -257,10 +259,26 @@\n             w[s] = rec[s]\n \n     if 'authors' in edition:\n-        w['authors'] = [\n-            {'type': {'key': '/type/author_role'}, 'author': akey}\n-            for akey in edition['authors']\n-        ]\n+        w['authors'] = []\n+        # Get parsed authors from rec['authors'] if available, otherwise use empty list\n+        parsed_authors = rec.get('authors', [])\n+\n+        # Create author_role entries for each edition author, pairing with parsed authors by position\n+        for i, akey in enumerate(edition['authors']):\n+            author_role = {'type': {'key': '/type/author_role'}, 'author': akey}\n+\n+            # If we have a parsed author at this position, use its role\n+            if i < len(parsed_authors):\n+                parsed_author = parsed_authors[i]\n+                if 'role' in parsed_author:\n+                    author_role['role'] = parsed_author['role']\n+                else:\n+                    author_role['role'] = Nothing()\n+            else:\n+                # No parsed author at this position, use Nothing\n+                author_role['role'] = Nothing()\n+\n+            w['authors'].append(author_role)\n \n     if 'description' in rec:\n         w['description'] = {'type': '/type/text', 'value': rec['description']}\n--- a/openlibrary/catalog/marc/parse.py\n+++ b/openlibrary/catalog/marc/parse.py\n@@ -438,6 +438,19 @@\n     720 Added Entry - Uncontrolled Name (repeatable)\n     and returns an author import dict.\n     \"\"\"\n+    ROLES = {\n+        'ed.': 'Editor',\n+        'comp.': 'Compiler',\n+        'trans.': 'Translator',\n+        'author': 'Author',\n+        'editor': 'Editor',\n+        'compiler': 'Compiler',\n+        'translator': 'Translator',\n+        'tr': 'Translator',\n+        'ed': 'Editor',\n+        'comp': 'Compiler',\n+    }\n+\n     author: dict[str, Any] = {}\n     contents = field.get_contents('abcde6')\n     if 'a' not in contents and 'c' not in contents:\n@@ -451,7 +464,6 @@\n         ('a', 'personal_name'),\n         ('b', 'numeration'),\n         ('c', 'title'),\n-        ('e', 'role'),\n     ]\n     for subfield, field_name in subfields:\n         if subfield in contents:\n@@ -467,6 +479,30 @@\n         ):\n             author['alternate_names'] = [author['name']]\n             author['name'] = name_from_list(name)\n+\n+    # Handle role from $e and $4 subfields\n+    role = None\n+    if 'e' in contents:\n+        role_value = name_from_list(contents['e']).strip()\n+        if role_value:\n+            # Normalize role value by removing trailing dot and checking ROLES mapping\n+            normalized_role = role_value.rstrip('.')\n+            if normalized_role.lower() in ROLES:\n+                role = ROLES[normalized_role.lower()]\n+            else:\n+                role = role_value\n+    elif '4' in contents:\n+        role_value = name_from_list(contents['4']).strip()\n+        if role_value:\n+            # Check ROLES mapping for MARC relator codes\n+            if role_value.lower() in ROLES:\n+                role = ROLES[role_value.lower()]\n+            else:\n+                role = role_value\n+\n+    if role is not None:\n+        author['role'] = role\n+\n     return author\n \n \n",
+    "combined_score": 0.91,
+    "ftp_score": 0.97,
+    "spec_score": 0.667,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 32,
+    "fail_to_pass_total": 33,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Target function 'new_work' not modified",
+      "Target function 'read_author_person' not modified",
+      "Target function 'Batch.new' not modified"
+    ],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 66310,
+    "completion_tokens": 12802,
+    "total_tokens": 79112
+  },
+  "elapsed_seconds": 434.2
+}

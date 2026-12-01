@@ -1,0 +1,12 @@
+diff --git a/lib/ansible/module_utils/facts/network/sunos.py b/lib/ansible/module_utils/facts/network/sunos.py
+--- a/lib/ansible/module_utils/facts/network/sunos.py
++++ b/lib/ansible/module_utils/facts/network/sunos.py
+@@ -106,7 +106,7 @@
+     def parse_ether_line(self, words, current_if, ips):
+         macaddress = ''
+         for octet in words[1].split(':'):
+-            octet = ('0' + octet)[-2:None]
++            octet = ('0' + octet)[-2:]
+             macaddress += (octet + ':')
+         current_if['macaddress'] = macaddress[0:-1]
+ 

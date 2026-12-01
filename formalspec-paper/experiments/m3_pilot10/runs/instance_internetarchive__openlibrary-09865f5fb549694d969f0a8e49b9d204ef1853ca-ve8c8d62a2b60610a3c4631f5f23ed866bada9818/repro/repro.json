@@ -1,0 +1,62 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/plugins/upstream/tests/test_leakfree_repro.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/upstream/table_of_contents.py"
+    ],
+    "style_test_file": "openlibrary/plugins/upstream/tests/test_table_of_contents.py"
+  },
+  "symbol_locations": [
+    "dict: openlibrary/core/lists/model.py:577",
+    "dict: openlibrary/core/waitinglist.py:86",
+    "subtitle: openlibrary/solr/updater/edition.py:117",
+    "subtitle: openlibrary/solr/updater/work.py:316",
+    "to_markdown: openlibrary/plugins/upstream/table_of_contents.py:45",
+    "to_markdown: openlibrary/plugins/upstream/table_of_contents.py:117"
+  ],
+  "fail_on_base": [
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_from_markdown_parses_fourth_json_column_and_restores_metadata",
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_round_trip_preserves_metadata",
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_examples_match_exact_specification",
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_includes_fourth_json_column_for_optional_metadata",
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_level_0_empty_title_returns_exactly_one_leading_space",
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_level_0_no_label_leading_space",
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_level_0_title_only_returns_exactly_one_leading_space",
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_level_and_label_segment_format"
+  ],
+  "pass_on_base": [
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_from_markdown_handles_line_without_pipes_as_plain_title",
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_joins_base_fields_with_exactly_space_pipe_space"
+  ],
+  "wrong_reason": [],
+  "n_tests": 10,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818/repro/repro.patch",
+  "regression_source_files": [
+    "openlibrary/core/lists/model.py",
+    "openlibrary/core/waitinglist.py",
+    "openlibrary/plugins/upstream/table_of_contents.py",
+    "openlibrary/solr/updater/edition.py",
+    "openlibrary/solr/updater/work.py"
+  ],
+  "regression_changed_symbols": [
+    "dict",
+    "subtitle",
+    "to_markdown"
+  ],
+  "regression_tests": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner"
+  ],
+  "tokens": {
+    "prompt_tokens": 4871,
+    "completion_tokens": 1771,
+    "total_tokens": 6642
+  }
+}

@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.2.0, pluggy-1.0.0
+rootdir: /app, configfile: pyproject.toml
+plugins: rerunfailures-10.2, anyio-3.6.2, asyncio-0.20.1
+asyncio: mode=Mode.STRICT
+collected 4 items
+
+openlibrary/tests/core/test_obligate_m4.py RRRF.RRRFR                    [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+__ TestObligateM4.test_obligation_o01_solr_opts_contains_max_boolean_clauses ___
+openlibrary/tests/core/test_obligate_m4.py:53: in test_obligation_o01_solr_opts_contains_max_boolean_clauses
+    assert max_boolean_clauses_flag is not None, "SOLR_OPTS does not contain -Dsolr.max.booleanClauses flag"
+E   AssertionError: SOLR_OPTS does not contain -Dsolr.max.booleanClauses flag
+E   assert None is not None
+_____ TestObligateM4.test_obligation_o03_filter_book_limit_constant_exists _____
+openlibrary/tests/core/test_obligate_m4.py:119: in test_obligation_o03_filter_book_limit_constant_exists
+    from openlibrary.core.bookshelves import FILTER_BOOK_LIMIT
+E   ImportError: cannot import name 'FILTER_BOOK_LIMIT' from 'openlibrary.core.bookshelves' (/app/openlibrary/core/bookshelves.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/core/test_obligate_m4.py:121: in test_obligation_o03_filter_book_limit_constant_exists
+    pytest.fail("FILTER_BOOK_LIMIT constant not found in openlibrary.core.bookshelves")
+E   Failed: FILTER_BOOK_LIMIT constant not found in openlibrary.core.bookshelves
+____ TestObligateM4.test_obligation_o04_filter_book_limit_constant_location ____
+openlibrary/tests/core/test_obligate_m4.py:133: in test_obligation_o04_filter_book_limit_constant_location
+    from openlibrary.core.bookshelves import FILTER_BOOK_LIMIT
+E   ImportError: cannot import name 'FILTER_BOOK_LIMIT' from 'openlibrary.core.bookshelves' (/app/openlibrary/core/bookshelves.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/tests/core/test_obligate_m4.py:135: in test_obligation_o04_filter_book_limit_constant_location
+    pytest.fail("FILTER_BOOK_LIMIT cannot be imported from openlibrary.core.bookshelves")
+E   Failed: FILTER_BOOK_LIMIT cannot be imported from openlibrary.core.bookshelves
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/tests/core/test_obligate_m4.py::TestObligateM4::test_obligation_o02_solr_opts_whitespace_separated
+FAILED openlibrary/tests/core/test_obligate_m4.py::TestObligateM4::test_obligation_o01_solr_opts_contains_max_boolean_clauses
+FAILED openlibrary/tests/core/test_obligate_m4.py::TestObligateM4::test_obligation_o03_filter_book_limit_constant_exists
+FAILED openlibrary/tests/core/test_obligate_m4.py::TestObligateM4::test_obligation_o04_filter_book_limit_constant_location
+=============== 3 failed, 1 passed, 1 warning, 9 rerun in 0.07s ================

@@ -1,0 +1,15 @@
+{
+  "change_type": "?",
+  "semantic_intent": "",
+  "root_files": [
+    "openlibrary/utils/olcompress.py",
+    "openlibrary/utils/dateutil.py",
+    "openlibrary/core/helpers.py",
+    "openlibrary/core/olmarkdown.py",
+    "openlibrary/core/ia.py"
+  ],
+  "target_edits": [],
+  "parameters": [],
+  "consistency_rules": [],
+  "n_target_edits": 0
+}

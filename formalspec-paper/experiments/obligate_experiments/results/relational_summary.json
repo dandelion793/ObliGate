@@ -1,0 +1,78 @@
+{
+ "verified": {
+  "Y_explicit": {
+   "k": 1,
+   "n": 10,
+   "wilson95": [
+    0.018,
+    0.404
+   ]
+  },
+  "Y_executable": {
+   "k": 0,
+   "n": 10,
+   "wilson95": [
+    -0.0,
+    0.278
+   ]
+  },
+  "Y_useful": {
+   "k": 0,
+   "n": 10,
+   "wilson95": [
+    -0.0,
+    0.278
+   ]
+  },
+  "tasks_with_any_mr": 4,
+  "n_mr": 5,
+  "correct_wrongly_rejected_by_trusted": 0
+ },
+ "pro": {
+  "Y_explicit": {
+   "k": 3,
+   "n": 10,
+   "wilson95": [
+    0.108,
+    0.603
+   ]
+  },
+  "Y_executable": {
+   "k": 0,
+   "n": 10,
+   "wilson95": [
+    -0.0,
+    0.278
+   ]
+  },
+  "Y_useful": {
+   "k": 0,
+   "n": 10,
+   "wilson95": [
+    -0.0,
+    0.278
+   ]
+  },
+  "tasks_with_any_mr": 5,
+  "n_mr": 15,
+  "correct_wrongly_rejected_by_trusted": 0
+ },
+ "gate": {
+  "G1 >=5 tasks with trusted executable MR": 0,
+  "G2 >=3 tasks with useful MR": 0,
+  "G3 trusted MR rejecting a correct candidate": 0,
+  "PASS": false
+ },
+ "accuracy_exploratory": {
+  "verified": {
+   "C0": 0.758,
+   "C1": 0.758,
+   "C2": 0.758
+  },
+  "pro": {
+   "C0": 0.399,
+   "C1": 0.399,
+   "C2": 0.399
+  }
+ }
+}

@@ -1,0 +1,80 @@
+# sanity
+  sanity Pro: score mismatches 0; native-equivalent R1 accuracy 0.287 (stored 0.268); n=8
+  sanity Verified dev: score mismatches 0; native-equivalent R1 accuracy 0.438 (stored 0.581); n=8
+  sanity Verified fresh: score mismatches 0; native-equivalent R1 accuracy 0.594 (stored 0.595); n=8
+
+# A1/A2/A4: discrimination, decomposition, recoverability (matched tasks; OG = ObliGate, TG = TestGRAD)
+== Pro OG (n=8): pools with separating unit 100%; J 0.315  R1 0.427  R2 0.315  R3 0.369  R4 0.423  R5 0.304  R6 0.369  R7 0.423
+   delta vs J: R1 +11.2 [-15.7, +37.2]  R3 +5.4 [-14.3, +24.8]  R4 +10.8 [-14.9, +35.2]  R6 +5.4 [-18.1, +28.2]
+   oracles: G1s 0.641 G2x 0.744 E-only exact 0.899 G3 0.589 G4x 0.924; B*=R1 0.427; G2x-B* +31.7 pp; recoverability 11%
+   decomp R3: correct n=60.3 flips=29.4 eff/flip=+0.34 P(leaderOK|flip)=0.20 nochange=51% | false n=3.3 flips=2.4 eff/flip=-0.49 P(leaderOK|flip)=0.49 nochange=27% | mixed n=32.6 flips=25.4 eff/flip=-0.30 P(leaderOK|flip)=0.39 nochange=22%
+   decomp R4: correct n=60.3 flips=29.4 eff/flip=+0.44 P(leaderOK|flip)=0.20 nochange=51% | false n=3.3 flips=2.4 eff/flip=-0.49 P(leaderOK|flip)=0.49 nochange=27% | mixed n=32.6 flips=28.3 eff/flip=-0.43 P(leaderOK|flip)=0.43 nochange=13%
+   decomp R6: correct n=60.3 flips=29.4 eff/flip=+0.39 P(leaderOK|flip)=0.20 nochange=51% | false n=3.3 flips=2.4 eff/flip=-0.49 P(leaderOK|flip)=0.49 nochange=27% | mixed n=32.6 flips=28.3 eff/flip=-0.31 P(leaderOK|flip)=0.43 nochange=13%
+== Pro TG (n=8): pools with separating unit 62%; J 0.315  R1 0.287  R2 0.315  R3 0.278  R4 0.318  R5 0.293  R6 0.297  R7 0.318
+   delta vs J: R1 -2.7 [-29.9, +26.4]  R3 -3.6 [-24.4, +16.2]  R4 +0.3 [-25.3, +29.7]  R6 -1.8 [-21.3, +17.2]
+   oracles: G1s 0.400 G2x 0.400 E-only exact 0.401 G3 0.480 G4x 0.543; B*=R4 0.318; G2x-B* +8.2 pp; recoverability 15%
+   decomp R3: correct n=6.5 flips=4.6 eff/flip=+0.42 P(leaderOK|flip)=0.15 nochange=29% | false n=2.4 flips=2.0 eff/flip=-0.62 P(leaderOK|flip)=0.62 nochange=17% | mixed n=9.5 flips=6.4 eff/flip=-0.48 P(leaderOK|flip)=0.51 nochange=33%
+   decomp R4: correct n=6.5 flips=4.6 eff/flip=+0.72 P(leaderOK|flip)=0.15 nochange=29% | false n=2.4 flips=2.0 eff/flip=-0.62 P(leaderOK|flip)=0.62 nochange=17% | mixed n=9.5 flips=6.7 eff/flip=-0.53 P(leaderOK|flip)=0.53 nochange=29%
+   decomp R6: correct n=6.5 flips=4.6 eff/flip=+0.48 P(leaderOK|flip)=0.15 nochange=29% | false n=2.4 flips=2.0 eff/flip=-0.62 P(leaderOK|flip)=0.62 nochange=17% | mixed n=9.5 flips=6.7 eff/flip=-0.51 P(leaderOK|flip)=0.53 nochange=29%
+== Verified dev OG (n=8): pools with separating unit 50%; J 0.625  R1 0.594  R2 0.625  R3 0.688  R4 0.688  R5 0.625  R6 0.688  R7 0.688
+   delta vs J: R1 -3.1 [-28.1, +18.8]  R3 +6.2 [+0.0, +18.8]  R4 +6.2 [+0.0, +18.8]  R6 +6.2 [+0.0, +18.8]
+   oracles: G1s 0.625 G2x 0.688 E-only exact 0.625 G3 0.688 G4x 0.719; B*=R3 0.688; G2x-B* +0.0 pp; recoverability 0%
+   decomp R3: correct n=2.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | false n=1.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | mixed n=4.0 flips=3.0 eff/flip=+0.50 P(leaderOK|flip)=0.50 nochange=25%
+   decomp R4: correct n=2.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | false n=1.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | mixed n=4.0 flips=3.0 eff/flip=+0.50 P(leaderOK|flip)=0.50 nochange=25%
+   decomp R6: correct n=2.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | false n=1.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | mixed n=4.0 flips=3.0 eff/flip=+0.50 P(leaderOK|flip)=0.50 nochange=25%
+== Verified dev TG (n=8): pools with separating unit 0%; J 0.625  R1 0.438  R2 0.625  R3 0.625  R4 0.625  R5 0.625  R6 0.625  R7 0.625
+   delta vs J: R1 -18.8 [-43.8, +3.1]  R3 +0.0 [+0.0, +0.0]  R4 +0.0 [+0.0, +0.0]  R6 +0.0 [+0.0, +0.0]
+   oracles: G1s 0.625 G2x 0.625 E-only exact 0.438 G3 0.656 G4x 0.656; B*=R2 0.625; G2x-B* +0.0 pp; recoverability 0%
+   decomp R3: 
+   decomp R4: 
+   decomp R6: 
+== Verified fresh OG (n=8): pools with separating unit 38%; J 0.229  R1 0.500  R2 0.229  R3 0.292  R4 0.292  R5 0.292  R6 0.292  R7 0.292
+   delta vs J: R1 +27.1 [+13.5, +40.6]  R3 +6.2 [+0.0, +18.8]  R4 +6.2 [+0.0, +18.8]  R6 +6.2 [+0.0, +18.8]
+   oracles: G1s 0.354 G2x 0.354 E-only exact 0.625 G3 0.500 G4x 0.625; B*=R1 0.500; G2x-B* -14.6 pp; recoverability 62%
+   decomp R3: correct n=15.0 flips=4.0 eff/flip=+0.50 P(leaderOK|flip)=0.12 nochange=73% | false n=7.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | mixed n=2.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100%
+   decomp R4: correct n=15.0 flips=4.0 eff/flip=+0.88 P(leaderOK|flip)=0.12 nochange=73% | false n=7.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | mixed n=2.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100%
+   decomp R6: correct n=15.0 flips=4.0 eff/flip=+0.88 P(leaderOK|flip)=0.12 nochange=73% | false n=7.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100% | mixed n=2.0 flips=0.0 eff/flip=+0.00 P(leaderOK|flip)=nan nochange=100%
+== Verified fresh TG (n=8): pools with separating unit 25%; J 0.229  R1 0.594  R2 0.229  R3 0.292  R4 0.354  R5 0.229  R6 0.354  R7 0.354
+   delta vs J: R1 +36.5 [+18.8, +59.4]  R3 +6.2 [+0.0, +18.8]  R4 +12.5 [+0.0, +37.5]  R6 +12.5 [+0.0, +37.5]
+   oracles: G1s 0.292 G2x 0.292 E-only exact 0.594 G3 0.594 G4x 0.594; B*=R1 0.594; G2x-B* -30.2 pp; recoverability 100%
+   decomp R3: correct n=2.0 flips=1.0 eff/flip=+0.50 P(leaderOK|flip)=0.00 nochange=50%
+   decomp R4: correct n=2.0 flips=1.0 eff/flip=+1.00 P(leaderOK|flip)=0.00 nochange=50%
+   decomp R6: correct n=2.0 flips=1.0 eff/flip=+1.00 P(leaderOK|flip)=0.00 nochange=50%
+
+# A3: break-even q* with TestGRAD decision states
+  A3 Pro             TG R1: k=1 rand 0.767 (n=6)  k=1 lead 0.745 (n=6)  k=2 rand 0.453 (n=6)  k=2 lead 0.5 (n=6)  k=3 rand <0.3 (n=6)  k=3 lead 0.408 (n=6)
+  A3 Pro             TG R3: k=1 rand 0.797 (n=6)  k=1 lead 0.673 (n=6)  k=2 rand 0.638 (n=6)  k=2 lead 0.552 (n=6)  k=3 rand <0.3 (n=6)  k=3 lead 0.347 (n=6)
+  A3 Pro             TG R4: k=1 rand 0.797 (n=6)  k=1 lead 0.716 (n=6)  k=2 rand 0.608 (n=6)  k=2 lead 0.533 (n=6)  k=3 rand <0.3 (n=6)  k=3 lead <0.3 (n=6)
+  A3 Verified dev    TG R1: k=1 rand 0.732 (n=4)  k=1 lead 0.783 (n=4)  k=2 rand 0.479 (n=2)  k=2 lead 0.506 (n=2)  k=3 rand <0.3 (n=2)  k=3 lead <0.3 (n=2)
+  A3 Verified dev    TG R3: k=1 rand >0.9 (n=4)  k=1 lead >0.9 (n=4)  k=2 rand 0.4 (n=2)  k=2 lead 0.409 (n=2)  k=3 rand 0.51 (n=2)  k=3 lead 0.579 (n=2)
+  A3 Verified dev    TG R4: k=1 rand >0.9 (n=4)  k=1 lead >0.9 (n=4)  k=2 rand 0.4 (n=2)  k=2 lead 0.409 (n=2)  k=3 rand 0.51 (n=2)  k=3 lead 0.579 (n=2)
+  A3 Verified fresh  TG R1: k=1 rand 0.691 (n=2)  k=1 lead 0.741 (n=2)  k=2 rand 0.508 (n=4)  k=2 lead 0.571 (n=4)  k=3 rand 0.304 (n=2)  k=3 lead 0.312 (n=2)
+  A3 Verified fresh  TG R3: k=1 rand <0.3 (n=2)  k=1 lead <0.3 (n=2)  k=2 rand 0.576 (n=4)  k=2 lead 0.484 (n=4)  k=3 rand <0.3 (n=2)  k=3 lead <0.3 (n=2)
+  A3 Verified fresh  TG R4: k=1 rand <0.3 (n=2)  k=1 lead <0.3 (n=2)  k=2 rand 0.445 (n=4)  k=2 lead 0.415 (n=4)  k=3 rand <0.3 (n=2)  k=3 lead <0.3 (n=2)
+
+# A5: budget-utility
+  A5 Pro             iterations (step, coverage, native acc): 1:12%/0.219 2:12%/0.219 3:25%/0.312 4:50%/0.294 5:50%/0.294 6:75%/0.287 7:75%/0.287 8:75%/0.287
+     replay R3 from J-only: 0.315 0.277 0.270 0.273 0.280 0.278; redundant 80%; benefit/harm 0.108/0.144
+  A5 Verified dev    iterations (step, coverage, native acc): 1:0%/0.438 2:0%/0.438 3:0%/0.438 4:0%/0.438 5:0%/0.438 6:0%/0.438 7:0%/0.438 8:0%/0.438
+     replay R3 from J-only: 0.625 0.625 0.625 0.625 0.625 0.625; redundant nan%; benefit/harm 0.000/0.000
+  A5 Verified fresh  iterations (step, coverage, native acc): 1:12%/0.531 2:25%/0.594 3:25%/0.594 4:25%/0.594 5:25%/0.594 6:25%/0.594 7:25%/0.594 8:25%/0.594
+     replay R3 from J-only: 0.229 0.229 0.229 0.292 0.292 0.292; redundant 50%; benefit/harm 0.062/0.000
+
+# B: composition-induced ranking reversal (Pro recomposition)
+  B tasks 6; selectors 13
+  k=1: OG-R4 0.521  OG-R7 0.521  OG-R1 0.500  OG-R3 0.438  OG-R6 0.438  TG-R4 0.434  TG-R1 0.392  OG-Egen 0.358  OG-R5 0.354  TG-R3 0.344  TG-R6 0.344  OG-F(Egen,J) 0.309  OG-R2 0.247
+  k=2: OG-R4 0.757  OG-R7 0.757  OG-R3 0.743  OG-R6 0.736  OG-R1 0.729  OG-R5 0.674  TG-R3 0.639  TG-R4 0.639  TG-R6 0.632  OG-F(Egen,J) 0.618  OG-Egen 0.590  OG-R2 0.569  TG-R1 0.569
+  k=3: TG-R1 0.819  TG-R3 0.802  TG-R4 0.802  TG-R6 0.802  OG-R3 0.792  OG-R6 0.792  OG-R1 0.750  OG-R4 0.750  OG-R5 0.750  OG-R7 0.750  OG-R2 0.747  OG-F(Egen,J) 0.667  OG-Egen 0.642
+  Kendall tau-b: k1-2 0.65  k2-3 -0.04  k1-3 -0.03
+  pairs 78: numerical reversals 35, meaningful 20, robust 0; interaction CI excludes 0: 23
+    OG-R2 vs OG-R4: d(k=1) -27.4 [-54.7, +4.0]  d(k=3) -0.3 [-16.2, +18.3]  I -27.1 [-39.6, -12.5]
+    OG-R2 vs OG-R7: d(k=1) -27.4 [-54.7, +4.0]  d(k=3) -0.3 [-16.2, +18.3]  I -27.1 [-39.6, -12.5]
+    OG-R1 vs OG-R2: d(k=1) +25.3 [-7.0, +53.7]  d(k=3) +0.3 [-18.3, +16.2]  I +25.0 [+11.1, +37.5]
+    OG-R4 vs TG-R3: d(k=1) +17.7 [-7.1, +46.4]  d(k=3) -5.2 [-25.0, +12.5]  I +22.9 [+10.6, +35.4]  meaningful
+    OG-R4 vs TG-R6: d(k=1) +17.7 [-7.1, +46.4]  d(k=3) -5.2 [-25.0, +12.5]  I +22.9 [+10.6, +35.4]  meaningful
+    OG-R7 vs TG-R3: d(k=1) +17.7 [-7.1, +46.4]  d(k=3) -5.2 [-25.0, +12.5]  I +22.9 [+10.6, +35.4]  meaningful
+    OG-R7 vs TG-R6: d(k=1) +17.7 [-7.1, +46.4]  d(k=3) -5.2 [-25.0, +12.5]  I +22.9 [+10.6, +35.4]  meaningful
+    OG-R2 vs OG-Egen: d(k=1) -11.1 [-35.6, +11.6]  d(k=3) +10.4 [-8.0, +33.3]  I -21.5 [-34.7, -8.0]  meaningful
+  regret (descriptive): 1->2 0.0pp (best@k OG-R4)  1->3 6.9pp (best@k OG-R4)  2->1 0.0pp (best@k OG-R4)  2->3 6.9pp (best@k OG-R4)  3->1 12.8pp (best@k TG-R1)  3->2 18.8pp (best@k TG-R1)
+  regret (5-fold CV): 1->2 -2.1 [-10.4, +4.2]  1->3 -4.2 [-17.7, +9.4]  2->1 -2.1 [-6.2, +0.0]  2->3 -4.2 [-17.7, +9.4]  3->1 +2.4 [-33.3, +37.8]  3->2 +16.7 [-6.3, +43.8]
+  DECISION B: composition-aware evaluation as core contribution: False

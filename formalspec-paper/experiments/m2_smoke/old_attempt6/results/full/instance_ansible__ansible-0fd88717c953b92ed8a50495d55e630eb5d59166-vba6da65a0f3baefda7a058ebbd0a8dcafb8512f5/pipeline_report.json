@@ -1,0 +1,88 @@
+{
+  "instance_id": "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "elapsed_s": 159.7,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/plugins/lookup/password.py",
+      "lib/ansible/utils/encrypt.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/utils/path.py",
+      "lib/ansible/parsing/splitter.py",
+      "lib/ansible/utils/display.py",
+      "lib/ansible/module_utils/six/__init__.py",
+      "lib/ansible/utils/color.py",
+      "lib/ansible/errors/yaml_strings.py",
+      "lib/ansible/utils/unsafe_proxy.py",
+      "lib/ansible/module_utils/distro/_distro.py",
+      "lib/ansible/plugins/lookup/__init__.py",
+      "lib/ansible/config/manager.py",
+      "lib/ansible/parsing/quoting.py",
+      "lib/ansible/utils/singleton.py",
+      "lib/ansible/__init__.py",
+      "lib/ansible/module_utils/_text.py",
+      "lib/ansible/module_utils/basic.py",
+      "lib/ansible/module_utils/common/text/converters.py",
+      "lib/ansible/plugins/__init__.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Fix _parse_content to correctly extract password, salt, and ident from stored content using strict 'salt=' and 'ident=' delimiters, returning None for missing markers and handling empty input as specified.",
+    "parameters": [],
+    "n_target_edits": 1,
+    "n_rules": 3,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/plugins/lookup/password.py"
+      ],
+      "1": [
+        "lib/ansible/plugins/lookup/password.py"
+      ],
+      "debug_0": 1,
+      "debug_1": 1
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py\n--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -195,20 +195,31 @@\n     :arg content: The data read from the file\n     :returns: password and salt\n     '''\n-    password = content\n+    if not content:\n+        return ('', None, None)\n+    content = to_text(content)\n+    salt_idx = content.find('salt=')\n+    ident_idx = content.find('ident=')\n+    pwd_end = len(content)\n+    if salt_idx != -1 and ident_idx != -1:\n+        pwd_end = min(salt_idx, ident_idx)\n+    elif salt_idx != -1:\n+        pwd_end = salt_idx\n+    elif ident_idx != -1:\n+        pwd_end = ident_idx\n+    password = content[:pwd_end].strip()\n     salt = None\n-\n-    salt_slug = u' salt='\n-    try:\n-        sep = content.rindex(salt_slug)\n-    except ValueError:\n-        # No salt\n-        pass\n-    else:\n-        salt = password[sep + len(salt_slug):]\n-        password = content[:sep]\n-\n-    return password, salt\n+    if salt_idx != -1:\n+        start = salt_idx + 5\n+        end = len(content)\n+        if ident_idx != -1 and ident_idx > salt_idx:\n+            end = ident_idx\n+        salt = content[start:end].strip()\n+    ident = None\n+    if ident_idx != -1:\n+        start = ident_idx + 6\n+        ident = content[start:].strip()\n+    return (password, salt, ident)\n \n \n def _format_content(password, salt, encrypt=None, ident=None):\n",
+    "combined_score": 0.939,
+    "ftp_score": 0.952,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 20,
+    "fail_to_pass_total": 21,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 18321,
+    "completion_tokens": 4453,
+    "total_tokens": 22774
+  },
+  "elapsed_seconds": 159.7
+}

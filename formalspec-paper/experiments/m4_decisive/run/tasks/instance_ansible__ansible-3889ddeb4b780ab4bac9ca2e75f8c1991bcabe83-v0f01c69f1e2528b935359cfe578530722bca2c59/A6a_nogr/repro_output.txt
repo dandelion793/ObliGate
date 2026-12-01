@@ -1,0 +1,68 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-6.2.5, py-1.11.0, pluggy-1.0.0
+rootdir: /app
+plugins: mock-3.6.1, anyio-4.10.0, rerunfailures-10.2
+collected 7 items
+
+test/units/modules/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRF.RRRFR       [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+____ TestIptablesChainManagement.test_chain_management_absent_deletes_chain ____
+test/units/modules/test_obligate_nogr_m4.py:104: in test_chain_management_absent_deletes_chain
+    with patch.object(iptables, 'check_chain_present') as mock_check_chain_present, \
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.iptables' from '/app/lib/ansible/modules/iptables.py'> does not have the attribute 'check_chain_present'
+_ TestIptablesChainManagement.test_chain_management_absent_noop_when_not_exists _
+test/units/modules/test_obligate_nogr_m4.py:128: in test_chain_management_absent_noop_when_not_exists
+    with patch.object(iptables, 'check_chain_present') as mock_check_chain_present, \
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.iptables' from '/app/lib/ansible/modules/iptables.py'> does not have the attribute 'check_chain_present'
+_____ TestIptablesChainManagement.test_chain_management_check_mode_absent ______
+test/units/modules/test_obligate_nogr_m4.py:174: in test_chain_management_check_mode_absent
+    with patch.object(iptables, 'check_chain_present') as mock_check_chain_present, \
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.iptables' from '/app/lib/ansible/modules/iptables.py'> does not have the attribute 'check_chain_present'
+_____ TestIptablesChainManagement.test_chain_management_check_mode_present _____
+test/units/modules/test_obligate_nogr_m4.py:151: in test_chain_management_check_mode_present
+    with patch.object(iptables, 'check_chain_present') as mock_check_chain_present, \
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.iptables' from '/app/lib/ansible/modules/iptables.py'> does not have the attribute 'check_chain_present'
+___ TestIptablesChainManagement.test_chain_management_present_creates_chain ____
+test/units/modules/test_obligate_nogr_m4.py:57: in test_chain_management_present_creates_chain
+    with patch.object(iptables, 'check_chain_present') as mock_check_chain_present, \
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.iptables' from '/app/lib/ansible/modules/iptables.py'> does not have the attribute 'check_chain_present'
+__ TestIptablesChainManagement.test_chain_management_present_noop_when_exists __
+test/units/modules/test_obligate_nogr_m4.py:81: in test_chain_management_present_noop_when_exists
+    with patch.object(iptables, 'check_chain_present') as mock_check_chain_present, \
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.iptables' from '/app/lib/ansible/modules/iptables.py'> does not have the attribute 'check_chain_present'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/modules/test_obligate_nogr_m4.py::TestIptablesChainManagement::test_chain_management_default_false
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestIptablesChainManagement::test_chain_management_absent_deletes_chain
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestIptablesChainManagement::test_chain_management_absent_noop_when_not_exists
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestIptablesChainManagement::test_chain_management_check_mode_absent
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestIptablesChainManagement::test_chain_management_check_mode_present
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestIptablesChainManagement::test_chain_management_present_creates_chain
+FAILED test/units/modules/test_obligate_nogr_m4.py::TestIptablesChainManagement::test_chain_management_present_noop_when_exists
+==================== 6 failed, 1 passed, 18 rerun in 0.64s =====================

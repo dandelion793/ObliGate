@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.1.1, pluggy-1.4.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: mock-3.12.0, anyio-4.10.0, rerunfailures-14.0
+collected 8 items
+
+test/units/parsing/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRFRRRFRRRFRRRF [ 87%]
+R                                                                        [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+________ TestObligateNogrM4.test_load_from_file_accepts_cache_parameter ________
+test/units/parsing/test_obligate_nogr_m4.py:56: in test_load_from_file_accepts_cache_parameter
+    loader.load_from_file('test.yml', cache='none')
+lib/ansible/parsing/dataloader.py:92: in load_from_file
+    (b_file_data, show_content) = self._get_file_contents(file_name)
+lib/ansible/parsing/dataloader.py:160: in _get_file_contents
+    raise AnsibleFileNotFound("Unable to retrieve file contents", file_name=file_name)
+E   ansible.errors.AnsibleFileNotFound: Unable to retrieve file contents
+E   Could not find or access '/app/test.yml' on the Ansible Controller.
+E   If you are using a module and expect the file to exist on the remote, see the remote_src option
+___ TestObligateNogrM4.test_load_from_file_cache_none_does_not_add_to_cache ____
+test/units/parsing/test_obligate_nogr_m4.py:77: in test_load_from_file_cache_none_does_not_add_to_cache
+    assert len(loader._FILE_CACHE) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = len({'/app/test.yml': {'key': 'value'}})
+E    +    where {'/app/test.yml': {'key': 'value'}} = <ansible.parsing.dataloader.DataLoader object at 0x748b8df6a990>._FILE_CACHE
+_ TestObligateNogrM4.test_load_from_file_cache_vaulted_adds_to_cache_for_vaulted_files _
+test/units/parsing/test_obligate_nogr_m4.py:92: in test_load_from_file_cache_vaulted_adds_to_cache_for_vaulted_files
+    assert result == {'key': 'value'}
+E   AssertionError: assert '$ANSIBLE_VAULT;1.1;AES256 34356362636636376361343636366332303231333064336138333134623737366366313565643539 6365303930...31386531616639393735396333393534 6234356561316466610a383764613766613633666133323737643637646439376535336163613737 3336' == {'key': 'value'}
+_ TestObligateNogrM4.test_load_from_file_cache_vaulted_returns_cached_result_on_subsequent_calls _
+test/units/parsing/test_obligate_nogr_m4.py:115: in test_load_from_file_cache_vaulted_returns_cached_result_on_subsequent_calls
+    assert result1 == result2 == {'key': 'value'}
+E   AssertionError: assert '$ANSIBLE_VAULT;1.1;AES256 35653239333236303164663966326366346466636335396439323063336465653064393032356165 3266303063...62646538306330343432653431346337 6637663664333533330a616161383032633939386633376636336564643337633466356431623333 6434' == {'key': 'value'}
+_ TestObligateNogrM4.test_load_from_file_cache_none_multiple_times_keeps_cache_empty _
+test/units/parsing/test_obligate_nogr_m4.py:133: in test_load_from_file_cache_none_multiple_times_keeps_cache_empty
+    assert len(loader._FILE_CACHE) == 0
+E   AssertionError: assert 3 == 0
+E    +  where 3 = len({'/app/test1.yml': {'key': 'value'}, '/app/test2.yml': {'key': 'value'}, '/app/test3.yml': {'key': 'value'}})
+E    +    where {'/app/test1.yml': {'key': 'value'}, '/app/test2.yml': {'key': 'value'}, '/app/test3.yml': {'key': 'value'}} = <ansible.parsing.dataloader.DataLoader object at 0x748b8df50e90>._FILE_CACHE
+_ TestObligateNogrM4.test_load_from_file_cache_vaulted_only_for_vaulted_files __
+test/units/parsing/test_obligate_nogr_m4.py:149: in test_load_from_file_cache_vaulted_only_for_vaulted_files
+    assert 'test_vault.yml' in loader._FILE_CACHE
+E   AssertionError: assert 'test_vault.yml' in {'/app/test_vault.yml': {'key': 'value'}}
+E    +  where {'/app/test_vault.yml': {'key': 'value'}} = <ansible.parsing.dataloader.DataLoader object at 0x748b8df712d0>._FILE_CACHE
+_ TestObligateNogrM4.test_load_from_file_cache_vaulted_vs_none_behavior_different _
+test/units/parsing/test_obligate_nogr_m4.py:168: in test_load_from_file_cache_vaulted_vs_none_behavior_different
+    assert result_vaulted == result_none == {'key': 'value'}
+E   AssertionError: assert '$ANSIBLE_VAULT;1.1;AES256 66386438366539363866613933366364376232316539656438306466346135323438663136343563 3334623364...34633830646634393339323333636230 6131373931333137650a366365363832393631616164343964633236623564333132346161303433 3564' == {'key': 'value'}
+______ TestObligateNogrM4.test_load_from_file_cache_parameter_validation _______
+test/units/parsing/test_obligate_nogr_m4.py:179: in test_load_from_file_cache_parameter_validation
+    loader.load_from_file('test.yml', cache='none')
+lib/ansible/parsing/dataloader.py:92: in load_from_file
+    (b_file_data, show_content) = self._get_file_contents(file_name)
+lib/ansible/parsing/dataloader.py:160: in _get_file_contents
+    raise AnsibleFileNotFound("Unable to retrieve file contents", file_name=file_name)
+E   ansible.errors.AnsibleFileNotFound: Unable to retrieve file contents
+E   Could not find or access '/app/test.yml' on the Ansible Controller.
+E   If you are using a module and expect the file to exist on the remote, see the remote_src option
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_accepts_cache_parameter
+FAILED test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_none_does_not_add_to_cache
+FAILED test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_vaulted_adds_to_cache_for_vaulted_files
+FAILED test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_vaulted_returns_cached_result_on_subsequent_calls
+FAILED test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_none_multiple_times_keeps_cache_empty
+FAILED test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_vaulted_only_for_vaulted_files
+FAILED test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_vaulted_vs_none_behavior_different
+FAILED test/units/parsing/test_obligate_nogr_m4.py::TestObligateNogrM4::test_load_from_file_cache_parameter_validation
+========================= 8 failed, 24 rerun in 0.82s ==========================

@@ -1,0 +1,54 @@
+--- a/lib/ansible/module_utils/urls.py
++++ b/lib/ansible/module_utils/urls.py
+@@ -1066,6 +1066,11 @@
+                 part = email.mime.application.MIMEApplication(f.read())
+                 del part['Content-Type']
+                 part.add_header('Content-Type', '%s/%s' % (main_type, sub_type))
++
++                # Get the multipart_encoding setting for this file
++                multipart_encoding = value.get('multipart_encoding', 'base64')
++                encoder = set_multipart_encoding(multipart_encoding)
++                encoder(part)
+         else:
+             part = email.mime.nonmultipart.MIMENonMultipart(main_type, sub_type)
+             part.set_payload(to_bytes(content))
+@@ -1100,6 +1105,39 @@
+         parser(headers)['content-type'],  # Message converts to native strings
+         b_content
+     )
++
++
++def set_multipart_encoding(encoding_type):
++    """Return an encoder function for the specified encoding type."""
++    if encoding_type == 'base64':
++        def encoder(msg):
++            msg['Content-Transfer-Encoding'] = 'base64'
++            payload = msg.get_payload()
++            if isinstance(payload, str):
++                payload = payload.encode('utf-8')
++            encoded_payload = base64.b64encode(payload).decode('ascii')
++            msg.set_payload(encoded_payload)
++        return encoder
++    elif encoding_type == '7or8bit':
++        def encoder(msg):
++            payload = msg.get_payload()
++            if isinstance(payload, str):
++                payload = payload.encode('utf-8')
++
++            # Check if payload is pure ASCII
++            try:
++                payload.decode('ascii')
++                msg['Content-Transfer-Encoding'] = '7bit'
++                # Keep payload as-is (unencoded)
++                msg.set_payload(payload.decode('ascii'))
++            except UnicodeDecodeError:
++                msg['Content-Transfer-Encoding'] = '8bit'
++                # For 8bit, we need to set payload as bytes but email.Message expects str for non-base64
++                # So we decode using latin-1 which preserves all bytes
++                msg.set_payload(payload.decode('latin-1'))
++        return encoder
++    else:
++        raise ValueError("Unsupported multipart_encoding: %s" % encoding_type)
+ 
+ 
+ #

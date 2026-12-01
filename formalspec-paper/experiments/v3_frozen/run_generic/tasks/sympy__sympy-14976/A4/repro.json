@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/utilities/lambdify.py", "sympy/solvers/solvers.py", "sympy/functions/combinatorial/factorials.py", "sympy/core/numbers.py"], "style_test_file": "sympy/calculus/tests/test_util.py"}, "symbol_locations": ["nsolve: sympy/solvers/solvers.py:2758"]}

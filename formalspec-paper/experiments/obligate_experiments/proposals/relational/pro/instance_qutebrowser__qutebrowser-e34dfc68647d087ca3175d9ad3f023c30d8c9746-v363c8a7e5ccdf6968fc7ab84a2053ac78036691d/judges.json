@@ -1,0 +1,11 @@
+{
+ "probe_mr1_empty_whitespace": {
+  "skipped": "quote not verbatim"
+ },
+ "probe_mr2_search_engine_prefix_base_url": {
+  "skipped": "quote not verbatim"
+ },
+ "probe_mr3_fuzzy_url_exception_consistency": {
+  "skipped": "quote not verbatim"
+ }
+}

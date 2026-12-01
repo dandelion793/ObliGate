@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.4.2, pluggy-1.3.0
+benchmark: 4.0.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.9 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+rootdir: /app
+configfile: pytest.ini
+plugins: hypothesis-6.86.1, bdd-6.1.1, xdist-3.3.1, anyio-4.10.0, cov-4.1.0, repeat-0.9.1, rerunfailures-12.0, instafail-0.5.0, mock-3.11.1, xvfb-3.0.0, benchmark-4.0.0, qt-4.2.0
+collected 8 items
+
+tests/unit/config/test_obligate_m4.py RRRE
+
+________ ERROR at setup of TestObligateM4.test_O01_get_locale_pak_path _________
+tests/unit/config/test_obligate_m4.py:51: in mock_qt_translations_path
+    monkeypatch.setattr(qtargs, 'QLibraryInfo', mock.Mock())
+E   AttributeError: <module 'qutebrowser.config.qtargs' from '/app/qutebrowser/config/qtargs.py'> has no attribute 'QLibraryInfo'
+
+tests/unit/config/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestObligateM4.test_O02_get_lang_override_disabled_when_config_off _
+tests/unit/config/test_obligate_m4.py:35: in config_stub
+    config_stub.val.qt.workarounds.locale = True
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+
+tests/unit/config/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestObligateM4.test_O03_get_lang_override_only_on_linux_5153 _
+tests/unit/config/test_obligate_m4.py:35: in config_stub
+    config_stub.val.qt.workarounds.locale = True
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+
+tests/unit/config/test_obligate_m4.py RRRE
+
+__ ERROR at setup of TestObligateM4.test_O04_get_lang_override_no_locales_dir __
+tests/unit/config/test_obligate_m4.py:35: in config_stub
+    config_stub.val.qt.workarounds.locale = True
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+
+tests/unit/config/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestObligateM4.test_O05_get_lang_override_original_pak_exists _
+tests/unit/config/test_obligate_m4.py:35: in config_stub
+    config_stub.val.qt.workarounds.locale = True
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+
+tests/unit/config/test_obligate_m4.py RRRE
+
+__ ERROR at setup of TestObligateM4.test_O06_get_lang_override_fallback_rules __
+tests/unit/config/test_obligate_m4.py:35: in config_stub
+    config_stub.val.qt.workarounds.locale = True
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+
+tests/unit/config/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestObligateM4.test_O07_get_lang_override_fallback_pak_exists_or_en_US_default _
+tests/unit/config/test_obligate_m4.py:35: in config_stub
+    config_stub.val.qt.workarounds.locale = True
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+
+tests/unit/config/test_obligate_m4.py R                                  [100%]R [100%]R [100%]E
+
+_ ERROR at setup of TestObligateM4.test_O08_no_runtime_chromium_arg_injection __
+tests/unit/config/test_obligate_m4.py:35: in config_stub
+    config_stub.val.qt.workarounds.locale = True
+qutebrowser/config/config.py:620: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:450: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:344: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'qt.workarounds.locale'
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O01_get_locale_pak_path
+ERROR tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O02_get_lang_override_disabled_when_config_off
+ERROR tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O03_get_lang_override_only_on_linux_5153
+ERROR tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O04_get_lang_override_no_locales_dir
+ERROR tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O05_get_lang_override_original_pak_exists
+ERROR tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O06_get_lang_override_fallback_rules
+ERROR tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O07_get_lang_override_fallback_pak_exists_or_en_US_default
+ERROR tests/unit/config/test_obligate_m4.py::TestObligateM4::test_O08_no_runtime_chromium_arg_injection
+========================= 8 errors, 24 rerun in 1.57s ==========================

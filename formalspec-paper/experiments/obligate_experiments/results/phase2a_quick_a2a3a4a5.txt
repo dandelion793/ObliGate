@@ -1,0 +1,65 @@
+
+# A2: training-free group scoring (accuracy; beneficial / harmful mass vs the same rule's linear version)
+  Gate 3 reference: fixed rule R4, equal-weight mean 0.480
+  none|linear|R1   Pro 0.443  Verified  0.594  Verified  0.500  DeepSWE 0.340  | mean 0.469 (-1.0 pp vs ref; worst -8.9)  ben/har 0.000/0.000 0.000/0.000 0.000/0.000 0.000/0.000
+  none|linear|R3   Pro 0.385  Verified  0.688  Verified  0.292  DeepSWE 0.247  | mean 0.403 (-7.7 pp vs ref; worst -29.8)  ben/har 0.000/0.000 0.000/0.000 0.000/0.000 0.000/0.000
+  none|linear|R4   Pro 0.445  Verified  0.688  Verified  0.292  DeepSWE 0.352  | mean 0.444 (-3.6 pp vs ref; worst -29.8)  ben/har 0.000/0.000 0.000/0.000 0.000/0.000 0.000/0.000
+  none|linear|R6   Pro 0.378  Verified  0.688  Verified  0.292  DeepSWE 0.277  | mean 0.409 (-7.1 pp vs ref; worst -29.8)  ben/har 0.000/0.000 0.000/0.000 0.000/0.000 0.000/0.000
+  A1|cap|R1        Pro 0.310  Verified  0.594  Verified  0.500  DeepSWE 0.254  | mean 0.414 (-6.5 pp vs ref; worst -9.1)  ben/har 0.005/0.138 0.000/0.000 0.000/0.000 0.021/0.107
+  A1|cap|R3        Pro 0.289  Verified  0.688  Verified  0.292  DeepSWE 0.203  | mean 0.368 (-11.2 pp vs ref; worst -29.8)  ben/har 0.013/0.109 0.000/0.000 0.000/0.000 0.000/0.044
+  A1|cap|R4        Pro 0.318  Verified  0.688  Verified  0.292  DeepSWE 0.264  | mean 0.390 (-8.9 pp vs ref; worst -29.8)  ben/har 0.005/0.133 0.000/0.000 0.000/0.000 0.016/0.103
+  A1|cap|R6        Pro 0.297  Verified  0.688  Verified  0.292  DeepSWE 0.201  | mean 0.369 (-11.0 pp vs ref; worst -29.8)  ben/har 0.005/0.086 0.000/0.000 0.000/0.000 0.000/0.077
+  A1|log|R1        Pro 0.417  Verified  0.594  Verified  0.500  DeepSWE 0.316  | mean 0.457 (-2.3 pp vs ref; worst -8.9)  ben/har 0.000/0.026 0.000/0.000 0.000/0.000 0.000/0.023
+  A1|log|R3        Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.220  | mean 0.388 (-9.1 pp vs ref; worst -29.8)  ben/har 0.000/0.031 0.000/0.000 0.000/0.000 0.000/0.027
+  A1|log|R4        Pro 0.422  Verified  0.688  Verified  0.292  DeepSWE 0.328  | mean 0.432 (-4.7 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.023
+  A1|log|R6        Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.254  | mean 0.397 (-8.3 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.023
+  A1|sqrt|R1       Pro 0.417  Verified  0.594  Verified  0.500  DeepSWE 0.311  | mean 0.455 (-2.4 pp vs ref; worst -8.9)  ben/har 0.000/0.026 0.000/0.000 0.000/0.000 0.000/0.029
+  A1|sqrt|R3       Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.215  | mean 0.387 (-9.3 pp vs ref; worst -29.8)  ben/har 0.000/0.031 0.000/0.000 0.000/0.000 0.000/0.033
+  A1|sqrt|R4       Pro 0.422  Verified  0.688  Verified  0.292  DeepSWE 0.323  | mean 0.431 (-4.9 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.029
+  A1|sqrt|R6       Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.249  | mean 0.396 (-8.4 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.029
+  A2|cap|R1        Pro 0.342  Verified  0.594  Verified  0.500  DeepSWE 0.273  | mean 0.427 (-5.2 pp vs ref; worst -8.9)  ben/har 0.017/0.117 0.000/0.000 0.000/0.000 0.021/0.087
+  A2|cap|R3        Pro 0.297  Verified  0.688  Verified  0.292  DeepSWE 0.198  | mean 0.368 (-11.1 pp vs ref; worst -29.8)  ben/har 0.013/0.102 0.000/0.000 0.000/0.000 0.000/0.049
+  A2|cap|R4        Pro 0.339  Verified  0.688  Verified  0.292  DeepSWE 0.285  | mean 0.401 (-7.9 pp vs ref; worst -29.8)  ben/har 0.021/0.128 0.000/0.000 0.000/0.000 0.016/0.082
+  A2|cap|R6        Pro 0.292  Verified  0.688  Verified  0.292  DeepSWE 0.188  | mean 0.365 (-11.5 pp vs ref; worst -29.8)  ben/har 0.010/0.096 0.000/0.000 0.000/0.000 0.000/0.090
+  A2|log|R1        Pro 0.424  Verified  0.594  Verified  0.500  DeepSWE 0.316  | mean 0.459 (-2.1 pp vs ref; worst -8.9)  ben/har 0.008/0.026 0.000/0.000 0.000/0.000 0.000/0.023
+  A2|log|R3        Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.225  | mean 0.390 (-9.0 pp vs ref; worst -29.8)  ben/har 0.000/0.031 0.000/0.000 0.000/0.000 0.000/0.022
+  A2|log|R4        Pro 0.438  Verified  0.688  Verified  0.292  DeepSWE 0.328  | mean 0.436 (-4.3 pp vs ref; worst -29.8)  ben/har 0.016/0.023 0.000/0.000 0.000/0.000 0.000/0.023
+  A2|log|R6        Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.262  | mean 0.399 (-8.1 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.016
+  A2|sqrt|R1       Pro 0.424  Verified  0.594  Verified  0.500  DeepSWE 0.311  | mean 0.457 (-2.2 pp vs ref; worst -8.9)  ben/har 0.008/0.026 0.000/0.000 0.000/0.000 0.000/0.029
+  A2|sqrt|R3       Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.220  | mean 0.388 (-9.1 pp vs ref; worst -29.8)  ben/har 0.000/0.031 0.000/0.000 0.000/0.000 0.000/0.027
+  A2|sqrt|R4       Pro 0.438  Verified  0.688  Verified  0.292  DeepSWE 0.323  | mean 0.435 (-4.5 pp vs ref; worst -29.8)  ben/har 0.016/0.023 0.000/0.000 0.000/0.000 0.000/0.029
+  A2|sqrt|R6       Pro 0.354  Verified  0.688  Verified  0.292  DeepSWE 0.249  | mean 0.396 (-8.4 pp vs ref; worst -29.8)  ben/har 0.000/0.023 0.000/0.000 0.000/0.000 0.000/0.029
+  A3|cap|R1        Pro 0.340  Verified  0.594  Verified  0.500  DeepSWE 0.314  | mean 0.437 (-4.3 pp vs ref; worst -8.9)  ben/har 0.055/0.158 0.000/0.000 0.000/0.000 0.029/0.055
+  A3|cap|R3        Pro 0.326  Verified  0.688  Verified  0.292  DeepSWE 0.254  | mean 0.390 (-9.0 pp vs ref; worst -29.8)  ben/har 0.095/0.155 0.000/0.000 0.000/0.000 0.042/0.035
+  A3|cap|R4        Pro 0.314  Verified  0.688  Verified  0.292  DeepSWE 0.307  | mean 0.400 (-7.9 pp vs ref; worst -29.8)  ben/har 0.035/0.167 0.000/0.000 0.000/0.000 0.018/0.062
+  A3|cap|R6        Pro 0.333  Verified  0.688  Verified  0.292  DeepSWE 0.272  | mean 0.396 (-8.3 pp vs ref; worst -29.8)  ben/har 0.085/0.129 0.000/0.000 0.000/0.000 0.026/0.031
+  A3|log|R1        Pro 0.396  Verified  0.594  Verified  0.500  DeepSWE 0.319  | mean 0.452 (-2.7 pp vs ref; worst -8.9)  ben/har 0.000/0.047 0.000/0.000 0.000/0.000 0.008/0.029
+  A3|log|R3        Pro 0.370  Verified  0.688  Verified  0.292  DeepSWE 0.230  | mean 0.395 (-8.5 pp vs ref; worst -29.8)  ben/har 0.008/0.023 0.000/0.000 0.000/0.000 0.008/0.025
+  A3|log|R4        Pro 0.383  Verified  0.688  Verified  0.292  DeepSWE 0.339  | mean 0.425 (-5.4 pp vs ref; worst -29.8)  ben/har 0.000/0.062 0.000/0.000 0.000/0.000 0.008/0.021
+  A3|log|R6        Pro 0.385  Verified  0.688  Verified  0.292  DeepSWE 0.264  | mean 0.407 (-7.2 pp vs ref; worst -29.8)  ben/har 0.023/0.016 0.000/0.000 0.000/0.000 0.008/0.021
+  A3|sqrt|R1       Pro 0.396  Verified  0.594  Verified  0.500  DeepSWE 0.319  | mean 0.452 (-2.7 pp vs ref; worst -8.9)  ben/har 0.000/0.047 0.000/0.000 0.000/0.000 0.008/0.029
+  A3|sqrt|R3       Pro 0.370  Verified  0.688  Verified  0.292  DeepSWE 0.230  | mean 0.395 (-8.5 pp vs ref; worst -29.8)  ben/har 0.008/0.023 0.000/0.000 0.000/0.000 0.008/0.025
+  A3|sqrt|R4       Pro 0.383  Verified  0.688  Verified  0.292  DeepSWE 0.339  | mean 0.425 (-5.4 pp vs ref; worst -29.8)  ben/har 0.000/0.062 0.000/0.000 0.000/0.000 0.008/0.021
+  A3|sqrt|R6       Pro 0.370  Verified  0.688  Verified  0.292  DeepSWE 0.264  | mean 0.403 (-7.6 pp vs ref; worst -29.8)  ben/har 0.008/0.016 0.000/0.000 0.000/0.000 0.008/0.021
+
+# A3: group-level oracles under R3 (labels; diagnostic)
+  Pro             R3 0.385  G2x 0.745  G2g(A1) 0.737  G2g(A2) 0.637  G4g 0.934  share of G2x-R3 recovered by G2g(A1) 98%; decision units per pool: units 12.2, A1 groups 5.0, A2 groups 4.1
+  Verified dev    R3 0.688  G2x 0.688  G2g(A1) 0.688  G2g(A2) 0.688  G4g 0.719  share of G2x-R3 recovered by G2g(A1) nan%; decision units per pool: units 0.9, A1 groups 0.5, A2 groups 0.5
+  Verified fresh  R3 0.292  G2x 0.354  G2g(A1) 0.354  G2g(A2) 0.292  G4g 0.417  share of G2x-R3 recovered by G2g(A1) 100%; decision units per pool: units 3.0, A1 groups 0.8, A2 groups 0.6
+  DeepSWE         R3 0.247  G2x 0.398  G2g(A1) 0.395  G2g(A2) 0.391  G4g 0.656  share of G2x-R3 recovered by G2g(A1) 97%; decision units per pool: units 9.5, A1 groups 3.2, A2 groups 2.6
+
+# A4: Pro recomposition (same tasks): headroom by k
+  k=1 (n=6): B*=R4 0.521; R3 0.438; H_E +31.6  H_F +8.7  H_J +36.1 pp; G2x-G1s +9.4 pp; Jaccard(G2x, G3 improved pools) 0.62
+  k=2 (n=6): B*=R4 0.757; R3 0.743; H_E +16.0  H_F +9.7  H_J +19.4 pp; G2x-G1s +6.3 pp; Jaccard(G2x, G3 improved pools) 0.80
+  k=3 (n=6): B*=R3 0.792; R3 0.792; H_E +13.9  H_F +8.3  H_J +19.8 pp; G2x-G1s +3.5 pp; Jaccard(G2x, G3 improved pools) 0.75
+  (H_F - H_E) k=3 minus k=1: +17.4 pp [-3.5, +35.8]; monotone True; Jaccard decreasing False -> composition shifts the bottleneck: False
+
+# A5: simple adaptive fusion (accuracy)
+  R1  Pro 0.443  Verified  0.594  Verified  0.500  DeepSWE 0.340  | mean 0.469 (-1.0 pp vs R4; worst -8.9)
+  R2  Pro 0.339  Verified  0.625  Verified  0.229  DeepSWE 0.285  | mean 0.369 (-11.0 pp vs R4; worst -36.0)
+  R3  Pro 0.385  Verified  0.688  Verified  0.292  DeepSWE 0.247  | mean 0.403 (-7.7 pp vs R4; worst -29.8)
+  R4  Pro 0.445  Verified  0.688  Verified  0.292  DeepSWE 0.352  | mean 0.444 (-3.6 pp vs R4; worst -29.8)
+  F4  Pro 0.430  Verified  0.625  Verified  0.292  DeepSWE 0.365  | mean 0.428 (-5.2 pp vs R4; worst -29.8)
+  F5  Pro 0.385  Verified  0.688  Verified  0.292  DeepSWE 0.247  | mean 0.403 (-7.7 pp vs R4; worst -29.8)
+  F6  Pro 0.461  Verified  0.625  Verified  0.292  DeepSWE 0.352  | mean 0.432 (-4.7 pp vs R4; worst -29.8)
+  F7  Pro 0.569  Verified  0.737  Verified  0.740  DeepSWE 0.552  | mean 0.650 (+17.0 pp vs R4; worst +13.1)

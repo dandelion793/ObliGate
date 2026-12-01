@@ -1,0 +1,88 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.2.0, pluggy-1.5.0
+PyQt6 6.7.0 -- Qt runtime 6.7.0 -- Qt compiled 6.7.0
+benchmark: 4.0.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+backend: QtWebEngine 6.7
+  based on Chromium 118.0.5993.220
+  with security patches up to 122.0.6261.128 (plus any distribution patches)
+  (source: api)
+rootdir: /app
+configfile: pytest.ini
+plugins: anyio-4.10.0, mock-3.14.0, repeat-0.9.3, cov-5.0.0, rerunfailures-14.0, qt-4.4.0, instafail-0.5.0, hypothesis-6.100.2, xdist-3.6.1, xvfb-3.0.0, bdd-7.1.2, benchmark-4.0.0
+collected 8 items
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+_______________________ test_variant_detection_qt67_plus _______________________
+tests/unit/browser/webengine/test_obligate_m4.py:26: in test_variant_detection_qt67_plus
+    webengine=utils.VersionNumber(6, 7, 0),
+qutebrowser/utils/utils.py:74: in __init__
+    raise ValueError(
+E   ValueError: Refusing to construct non-normalized version from (6, 7, 0) (normalized: (6, 7)).
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+_____________________ test_variant_detection_qt66_fallback _____________________
+tests/unit/browser/webengine/test_obligate_m4.py:42: in test_variant_detection_qt66_fallback
+    webengine=utils.VersionNumber(6, 6, 0),
+qutebrowser/utils/utils.py:74: in __init__
+    raise ValueError(
+E   ValueError: Refusing to construct non-normalized version from (6, 6, 0) (normalized: (6, 6)).
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+_____________________ test_qt67_variant_definition_exists ______________________
+tests/unit/browser/webengine/test_obligate_m4.py:58: in test_qt67_variant_definition_exists
+    assert hasattr(Variant, 'qt_67')
+E   AssertionError: assert False
+E    +  where False = hasattr(Variant, 'qt_67')
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+____________________ test_qt67_definition_derived_from_qt66 ____________________
+tests/unit/browser/webengine/test_obligate_m4.py:65: in test_qt67_definition_derived_from_qt66
+    assert Variant.qt_67 in darkmode._DEFINITIONS
+/usr/local/lib/python3.11/enum.py:786: in __getattr__
+    raise AttributeError(name) from None
+E   AttributeError: qt_67
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+_______________________ test_copy_remove_setting_method ________________________
+tests/unit/browser/webengine/test_obligate_m4.py:89: in test_copy_remove_setting_method
+    _Setting('enabled', 'Enabled', {'true': 'true', 'false': 'false'}),
+E   NameError: name '_Setting' is not defined
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+________________ test_webenginesettings_registers_forcedarkmode ________________
+tests/unit/browser/webengine/test_obligate_m4.py:122: in test_webenginesettings_registers_forcedarkmode
+    settings = WebEngineSettings()
+E   TypeError: AbstractSettings.__init__() missing 1 required positional argument: 'settings'
+
+tests/unit/browser/webengine/test_obligate_m4.py RRRF
+
+_______________ test_webenginesettings_no_forcedarkmode_fallback _______________
+tests/unit/browser/webengine/test_obligate_m4.py:141: in test_webenginesettings_no_forcedarkmode_fallback
+    settings = WebEngineSettings()
+E   TypeError: AbstractSettings.__init__() missing 1 required positional argument: 'settings'
+
+tests/unit/browser/webengine/test_obligate_m4.py R                       [100%]R [100%]R [100%]F
+
+________________________ test_copy_with_method_removed _________________________
+tests/unit/browser/webengine/test_obligate_m4.py:150: in test_copy_with_method_removed
+    assert not hasattr(_Definition, 'copy_with')
+E   AssertionError: assert not True
+E    +  where True = hasattr(_Definition, 'copy_with')
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::test_variant_detection_qt67_plus
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::test_variant_detection_qt66_fallback
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::test_qt67_variant_definition_exists
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::test_qt67_definition_derived_from_qt66
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::test_copy_remove_setting_method
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::test_webenginesettings_registers_forcedarkmode
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::test_webenginesettings_no_forcedarkmode_fallback
+FAILED tests/unit/browser/webengine/test_obligate_m4.py::test_copy_with_method_removed
+========================= 8 failed, 24 rerun in 0.29s ==========================

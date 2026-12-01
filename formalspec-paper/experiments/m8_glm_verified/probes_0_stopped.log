@@ -1,0 +1,6 @@
+[task] astropy__astropy-14182
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  [LLM] attempt 1/3 failed: APITimeoutError: Request timed out.; retry in 8s
+  [LLM] attempt 2/3 failed: APITimeoutError: Request timed out.; retry in 16s
+       ERROR APITimeoutError: Request timed out.
+[task] astropy__astropy-14539

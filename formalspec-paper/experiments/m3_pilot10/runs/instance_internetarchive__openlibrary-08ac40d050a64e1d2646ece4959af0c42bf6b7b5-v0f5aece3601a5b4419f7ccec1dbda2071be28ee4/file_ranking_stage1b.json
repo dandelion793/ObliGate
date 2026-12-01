@@ -1,0 +1,255 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "top_files": [
+    {
+      "file": "openlibrary/core/models.py",
+      "score": 0.3209,
+      "tb_score": 0.0,
+      "content_score": 0.4556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/account.py",
+      "score": 0.3209,
+      "tb_score": 0.0,
+      "content_score": 0.4556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/models.py",
+      "score": 0.3209,
+      "tb_score": 0.0,
+      "content_score": 0.4556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/helpers.py",
+      "score": 0.2865,
+      "tb_score": 0.0,
+      "content_score": 0.3556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/utils/lcc.py",
+      "score": 0.2865,
+      "tb_score": 0.0,
+      "content_score": 0.3556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/lending.py",
+      "score": 0.2865,
+      "tb_score": 0.0,
+      "content_score": 0.3556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/mybooks.py",
+      "score": 0.2714,
+      "tb_score": 0.0,
+      "content_score": 0.4556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/edits.py",
+      "score": 0.2714,
+      "tb_score": 0.0,
+      "content_score": 0.4556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/worksearch/code.py",
+      "score": 0.2714,
+      "tb_score": 0.0,
+      "content_score": 0.4556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/bookshelves.py",
+      "score": 0.2673,
+      "tb_score": 0.0,
+      "content_score": 0.3,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/catalog/marc/get_subjects.py",
+      "score": 0.2673,
+      "tb_score": 0.0,
+      "content_score": 0.3,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/plugins/upstream/utils.py",
+      "score": 0.2603,
+      "tb_score": 0.0,
+      "content_score": 0.4667,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.7
+    },
+    {
+      "file": "openlibrary/catalog/add_book/__init__.py",
+      "score": 0.2535,
+      "tb_score": 0.45,
+      "content_score": 0.4056,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 0.65
+    },
+    {
+      "file": "openlibrary/accounts/model.py",
+      "score": 0.252,
+      "tb_score": 0.0,
+      "content_score": 0.2556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/bookshelves_events.py",
+      "score": 0.252,
+      "tb_score": 0.0,
+      "content_score": 0.2556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/solr/query_utils.py",
+      "score": 0.252,
+      "tb_score": 0.0,
+      "content_score": 0.2556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/observations.py",
+      "score": 0.252,
+      "tb_score": 0.0,
+      "content_score": 0.2556,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/vendors.py",
+      "score": 0.2367,
+      "tb_score": 0.0,
+      "content_score": 0.2111,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/ratings.py",
+      "score": 0.2329,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "openlibrary/core/imports.py",
+      "score": 0.2329,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    }
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "MARC catalog import fails to normalize author roles from $4 and $e subfields, causing loss of role information in work entries.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R2",
+    "summary": "MARC catalog import fails to normalize author roles from $4 and $e subfields, causing loss of role information in work entries.",
+    "affected_functions": [
+      "read_author_person",
+      "new_work"
+    ],
+    "affected_classes": [],
+    "new_parameters": [],
+    "semantic_keywords": [
+      "MARC 21",
+      "relator code",
+      "$4",
+      "$e",
+      "ROLES",
+      "Editor",
+      "Compiler",
+      "Translator",
+      "Author"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 3001,
+    "edge_count": 3022
+  }
+}

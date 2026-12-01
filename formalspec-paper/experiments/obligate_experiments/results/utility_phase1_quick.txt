@@ -1,0 +1,85 @@
+# Exp1: oracle upper bounds (expected accuracy; per-task means; Pro/DeepSWE over 120 1+3 subsets)
+
+== Pro (n=6)
+  Random=0.250  R1=0.400  R2=0.310  R3=0.311  R4=0.383  R5=0.225  R6=0.311  R7=0.383  E_generic=0.454  F(E_generic,J)=0.418  R4_generic=0.456  R5_generic=0.283  R6_generic=0.418  R7_generic=0.456  G0=0.311  G1=0.319  G1s=0.529  G2=0.624  G2max=0.626  G3=0.571  G4=0.907  G4_lt1=0.167
+  B* = R4_generic 0.456; G2 - B* = +16.8 pp [+0.6, +31.8]; G1-G0 +0.8, G1s-G0 +21.8, G2-G0 +31.2, G3-G0 +26.0, G4-B* +45.1 pp
+== Verified dev (n=6)
+  Random=0.458  R1=0.583  R2=0.708  R3=0.708  R4=0.708  R5=0.708  R6=0.708  R7=0.708  E_generic=0.500  F(E_generic,J)=0.708  R4_generic=0.708  R5_generic=0.708  R6_generic=0.708  R7_generic=0.708  G0=0.708  G1=0.708  G1s=0.708  G2=0.708  G2max=0.708  G3=0.708  G4=0.750  G4_lt1=0.500
+  B* = R2 0.708; G2 - B* = +0.0 pp [+0.0, +0.0]; G1-G0 +0.0, G1s-G0 +0.0, G2-G0 +0.0, G3-G0 +0.0, G4-B* +4.2 pp
+== Verified fresh (n=6)
+  Random=0.542  R1=0.542  R2=0.306  R3=0.389  R4=0.389  R5=0.389  R6=0.389  R7=0.389  E_generic=0.625  F(E_generic,J)=0.389  R4_generic=0.389  R5_generic=0.389  R6_generic=0.389  R7_generic=0.389  G0=0.389  G1=0.389  G1s=0.472  G2=0.472  G2max=0.472  G3=0.542  G4=0.708  G4_lt1=0.500
+  B* = E_generic 0.625; G2 - B* = -15.3 pp [-30.6, -2.8]; G1-G0 +0.0, G1s-G0 +8.3, G2-G0 +8.3, G3-G0 +15.3, G4-B* +8.3 pp
+== DeepSWE (n=6)
+  Random=0.250  R1=0.400  R2=0.317  R3=0.275  R4=0.436  R5=0.367  R6=0.307  R7=0.436  E_generic=0.285  F(E_generic,J)=0.263  R4_generic=0.350  R5_generic=0.300  R6_generic=0.271  R7_generic=0.350  G0=0.275  G1=0.275  G1s=0.376  G2=0.376  G2max=0.376  G3=0.604  G4=0.692  G4_lt1=0.467
+  B* = R4 0.436; G2 - B* = -6.0 pp [-46.7, +21.9]; G1-G0 +0.0, G1s-G0 +10.1, G2-G0 +10.1, G3-G0 +32.9, G4-B* +25.6 pp
+
+GATE: mean D over collections = -1.1 pp -> no-go (<3pp)
+
+# Exp2(b): diff-targeted units added alone to generic evidence, per rule
+  Pro             R1: correct n=16.0 flips=5.3 eff/flip=+0.431 leaderOK|flip=0.31 | false n=2.2 flips=2.0 eff/flip=-0.488 leaderOK|flip=0.53 | mixed n=11.3 flips=6.7 eff/flip=-0.422 leaderOK|flip=0.63
+  Pro             R2: correct n=16.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=2.2 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=11.3 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Pro             R3: correct n=16.0 flips=2.8 eff/flip=+0.277 leaderOK|flip=0.33 | false n=2.2 flips=1.3 eff/flip=-0.500 leaderOK|flip=0.50 | mixed n=11.3 flips=2.8 eff/flip=-0.485 leaderOK|flip=0.53
+  Pro             R4: correct n=16.0 flips=2.7 eff/flip=+0.648 leaderOK|flip=0.24 | false n=2.2 flips=1.3 eff/flip=-0.538 leaderOK|flip=0.54 | mixed n=11.3 flips=2.8 eff/flip=-0.583 leaderOK|flip=0.62
+  Pro             R5: correct n=16.0 flips=1.2 eff/flip=+0.458 leaderOK|flip=0.46 | false n=2.2 flips=1.2 eff/flip=-0.500 leaderOK|flip=0.50 | mixed n=11.3 flips=2.0 eff/flip=-0.500 leaderOK|flip=0.50
+  Pro             R6: correct n=16.0 flips=2.3 eff/flip=+0.315 leaderOK|flip=0.32 | false n=2.2 flips=1.3 eff/flip=-0.500 leaderOK|flip=0.50 | mixed n=11.3 flips=2.9 eff/flip=-0.451 leaderOK|flip=0.47
+  Pro             R7: correct n=16.0 flips=2.7 eff/flip=+0.648 leaderOK|flip=0.24 | false n=2.2 flips=1.3 eff/flip=-0.538 leaderOK|flip=0.54 | mixed n=11.3 flips=2.8 eff/flip=-0.583 leaderOK|flip=0.62
+  Verified dev    R1: correct n=2.0 flips=2.0 eff/flip=+0.750 leaderOK|flip=0.25 | false n=1.0 flips=1.0 eff/flip=-0.250 leaderOK|flip=0.25 | mixed n=0.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified dev    R2: correct n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=1.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=0.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified dev    R3: correct n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=1.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=0.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified dev    R4: correct n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=1.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=0.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified dev    R5: correct n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=1.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=0.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified dev    R6: correct n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=1.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=0.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified dev    R7: correct n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=1.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=0.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified fresh  R1: correct n=7.0 flips=3.0 eff/flip=+0.500 leaderOK|flip=0.50 | false n=7.0 flips=7.0 eff/flip=-0.500 leaderOK|flip=0.50 | mixed n=2.0 flips=2.0 eff/flip=-0.250 leaderOK|flip=0.75
+  Verified fresh  R2: correct n=7.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=7.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified fresh  R3: correct n=7.0 flips=3.0 eff/flip=+0.500 leaderOK|flip=0.00 | false n=7.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified fresh  R4: correct n=7.0 flips=3.0 eff/flip=+1.000 leaderOK|flip=0.00 | false n=7.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified fresh  R5: correct n=7.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=7.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified fresh  R6: correct n=7.0 flips=3.0 eff/flip=+1.000 leaderOK|flip=0.00 | false n=7.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  Verified fresh  R7: correct n=7.0 flips=3.0 eff/flip=+1.000 leaderOK|flip=0.00 | false n=7.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=2.0 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  DeepSWE         R1: correct n=22.3 flips=8.9 eff/flip=+0.301 leaderOK|flip=0.19 | false n=0.5 flips=0.3 eff/flip=-0.333 leaderOK|flip=0.33 | mixed n=7.7 flips=6.3 eff/flip=-0.258 leaderOK|flip=0.30
+  DeepSWE         R2: correct n=22.3 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | false n=0.5 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=7.7 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan
+  DeepSWE         R3: correct n=22.3 flips=5.7 eff/flip=+0.173 leaderOK|flip=0.11 | false n=0.5 flips=0.1 eff/flip=-1.000 leaderOK|flip=1.00 | mixed n=7.7 flips=4.9 eff/flip=-0.313 leaderOK|flip=0.37
+  DeepSWE         R4: correct n=22.3 flips=6.0 eff/flip=+0.301 leaderOK|flip=0.08 | false n=0.5 flips=0.1 eff/flip=-1.000 leaderOK|flip=1.00 | mixed n=7.7 flips=5.2 eff/flip=-0.455 leaderOK|flip=0.46
+  DeepSWE         R5: correct n=22.3 flips=4.8 eff/flip=+0.210 leaderOK|flip=0.11 | false n=0.5 flips=0.0 eff/flip=+0.000 leaderOK|flip=nan | mixed n=7.7 flips=1.7 eff/flip=-0.059 leaderOK|flip=0.06
+  DeepSWE         R6: correct n=22.3 flips=6.0 eff/flip=+0.163 leaderOK|flip=0.10 | false n=0.5 flips=0.1 eff/flip=-1.000 leaderOK|flip=1.00 | mixed n=7.7 flips=5.2 eff/flip=-0.337 leaderOK|flip=0.39
+  DeepSWE         R7: correct n=22.3 flips=6.0 eff/flip=+0.301 leaderOK|flip=0.08 | false n=0.5 flips=0.1 eff/flip=-1.000 leaderOK|flip=1.00 | mixed n=7.7 flips=5.2 eff/flip=-0.455 leaderOK|flip=0.46
+
+# Exp2(c): break-even q* per rule (random / leader placement)
+  Pro             R1: k=1 rand 0.737  k=1 lead 0.625  k=2 rand 0.52  k=2 lead 0.516  k=3 rand <0.3  k=3 lead <0.3
+  Pro             R3: k=1 rand 0.685  k=1 lead 0.548  k=2 rand 0.665  k=2 lead 0.632  k=3 rand 0.632  k=3 lead 0.665
+  Pro             R4: k=1 rand 0.816  k=1 lead 0.62  k=2 rand 0.652  k=2 lead 0.686  k=3 rand <0.3  k=3 lead 0.373
+  Pro             R5: k=1 rand 0.801  k=1 lead 0.705  k=2 rand 0.644  k=2 lead 0.616  k=3 rand 0.391  k=3 lead 0.644
+  Pro             R6: k=1 rand 0.768  k=1 lead 0.622  k=2 rand 0.7  k=2 lead 0.58  k=3 rand 0.574  k=3 lead 0.7
+  Verified dev    R1: k=1 rand 0.787  k=1 lead 0.759  k=2 rand 0.53  k=2 lead 0.543  k=3 rand <0.3  k=3 lead 0.381
+  Verified dev    R3: k=1 rand >0.9  k=1 lead >0.9  k=2 rand 0.391  k=2 lead 0.357  k=3 rand 0.35  k=3 lead 0.519
+  Verified dev    R4: k=1 rand >0.9  k=1 lead >0.9  k=2 rand 0.535  k=2 lead 0.511  k=3 rand <0.3  k=3 lead 0.391
+  Verified dev    R5: k=1 rand <0.3  k=1 lead <0.3  k=2 rand 0.5  k=2 lead 0.533  k=3 rand <0.3  k=3 lead <0.3
+  Verified dev    R6: k=1 rand >0.9  k=1 lead >0.9  k=2 rand 0.561  k=2 lead 0.542  k=3 rand 0.332  k=3 lead 0.378
+  Verified fresh  R1: k=1 rand 0.76  k=1 lead 0.8  k=2 rand 0.398  k=2 lead 0.437  k=3 rand <0.3  k=3 lead <0.3
+  Verified fresh  R3: k=1 rand <0.3  k=1 lead <0.3  k=2 rand 0.442  k=2 lead 0.391  k=3 rand 0.9  k=3 lead >0.9
+  Verified fresh  R4: k=1 rand <0.3  k=1 lead <0.3  k=2 rand 0.314  k=2 lead 0.502  k=3 rand <0.3  k=3 lead <0.3
+  Verified fresh  R5: k=1 rand <0.3  k=1 lead <0.3  k=2 rand 0.49  k=2 lead 0.505  k=3 rand 0.9  k=3 lead 0.8
+  Verified fresh  R6: k=1 rand <0.3  k=1 lead <0.3  k=2 rand 0.317  k=2 lead 0.444  k=3 rand 0.7  k=3 lead 0.9
+
+# Exp3: real-evidence replay under R3 from the J-only state
+  Pro             random   units/task  11.8  benefit 0.423  harm 0.421  redundant 87%  curve 0.310 0.344 0.315 0.300 0.326 0.311  harmful-with-sibling 58%
+  Pro             leader   units/task  11.8  benefit 0.793  harm 0.792  redundant 75%  curve 0.310 0.355 0.350 0.324 0.332 0.311
+  Pro             disagree units/task  11.8  benefit 0.417  harm 0.415  redundant 87%  curve 0.310 0.271 0.265 0.251 0.275 0.311
+  Pro             minority units/task  11.8  benefit 0.282  harm 0.281  redundant 91%  curve 0.310 0.201 0.250 0.247 0.276 0.311
+  Pro             oracle   units/task  11.8  benefit 0.389  harm 0.387  redundant 87%  curve 0.310 0.614 0.567 0.553 0.500 0.311
+  Verified dev    random   units/task   0.7  benefit 0.000  harm 0.000  redundant 100%  curve 0.708 0.708 0.708 0.708 0.708 0.708
+  Verified dev    leader   units/task   0.7  benefit 0.000  harm 0.000  redundant 100%  curve 0.708 0.708 0.708 0.708 0.708 0.708
+  Verified dev    disagree units/task   0.7  benefit 0.000  harm 0.000  redundant 100%  curve 0.708 0.708 0.708 0.708 0.708 0.708
+  Verified dev    minority units/task   0.7  benefit 0.000  harm 0.000  redundant 100%  curve 0.708 0.708 0.708 0.708 0.708 0.708
+  Verified dev    oracle   units/task   0.7  benefit 0.000  harm 0.000  redundant 100%  curve 0.708 0.708 0.708 0.708 0.708 0.708
+  Verified fresh  random   units/task   4.0  benefit 0.083  harm 0.000  redundant 96%  curve 0.306 0.306 0.306 0.389 0.389 0.389
+  Verified fresh  leader   units/task   4.0  benefit 0.333  harm 0.250  redundant 71%  curve 0.306 0.306 0.306 0.389 0.389 0.389
+  Verified fresh  disagree units/task   4.0  benefit 0.083  harm 0.000  redundant 96%  curve 0.306 0.306 0.306 0.389 0.389 0.389
+  Verified fresh  minority units/task   4.0  benefit 0.167  harm 0.083  redundant 88%  curve 0.306 0.306 0.306 0.389 0.389 0.389
+  Verified fresh  oracle   units/task   4.0  benefit 0.167  harm 0.083  redundant 88%  curve 0.306 0.389 0.389 0.389 0.389 0.389
+  DeepSWE         random   units/task   7.9  benefit 0.106  harm 0.148  redundant 92%  curve 0.317 0.245 0.269 0.266 0.278 0.275  harmful-with-sibling 36%
+  DeepSWE         leader   units/task   7.9  benefit 0.235  harm 0.276  redundant 87%  curve 0.317 0.224 0.231 0.267 0.271 0.275
+  DeepSWE         disagree units/task   8.0  benefit 0.122  harm 0.164  redundant 91%  curve 0.317 0.257 0.231 0.240 0.269 0.275
+  DeepSWE         minority units/task   8.0  benefit 0.096  harm 0.137  redundant 93%  curve 0.317 0.299 0.303 0.289 0.317 0.275
+  DeepSWE         oracle   units/task   8.0  benefit 0.068  harm 0.110  redundant 94%  curve 0.317 0.331 0.351 0.329 0.312 0.275

@@ -1,0 +1,164 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/tests/core/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/core/lists/model.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/plugins/openlibrary/lists.py"
+    ],
+    "style_test_file": "openlibrary/tests/core/test_lists_model.py"
+  },
+  "symbol_locations": [
+    "Changeset: openlibrary/plugins/upstream/models.py:878",
+    "Image: openlibrary/core/models.py:54",
+    "List: openlibrary/core/models.py:960",
+    "ListChangeset: openlibrary/plugins/upstream/models.py:997",
+    "ListMixin: openlibrary/core/lists/model.py:31",
+    "Seed: openlibrary/core/lists/model.py:323",
+    "Thing: openlibrary/core/models.py:85",
+    "User: openlibrary/core/models.py:755",
+    "User: openlibrary/plugins/upstream/models.py:802",
+    "__repr__: openlibrary/api.py:287",
+    "__repr__: openlibrary/api.py:294",
+    "__repr__: openlibrary/core/lists/model.py:443",
+    "add_seed: openlibrary/core/models.py:1004",
+    "add_seed: scripts/copydocs.py:303",
+    "cover: openlibrary/coverstore/code.py:226",
+    "get_added_seed: openlibrary/plugins/upstream/models.py:998",
+    "get_cover: openlibrary/core/lists/model.py:410",
+    "get_cover: openlibrary/core/models.py:983",
+    "get_cover: openlibrary/plugins/upstream/models.py:71",
+    "get_list: openlibrary/plugins/openlibrary/lists.py:452",
+    "get_list: openlibrary/plugins/upstream/models.py:1008",
+    "get_list: openlibrary/solr/update_work.py:112",
+    "get_owner: openlibrary/core/models.py:978",
+    "get_removed_seed: openlibrary/plugins/upstream/models.py:1003",
+    "get_seed: openlibrary/core/lists/model.py:296",
+    "get_seed: openlibrary/core/models.py:1103",
+    "get_seed: openlibrary/plugins/upstream/models.py:1011",
+    "get_tags: openlibrary/accounts/model.py:297",
+    "get_tags: openlibrary/core/models.py:987",
+    "get_url_suffix: openlibrary/core/models.py:168",
+    "get_url_suffix: openlibrary/core/models.py:221",
+    "get_url_suffix: openlibrary/core/models.py:436",
+    "key: openlibrary/solr/update_edition.py:36",
+    "lists: openlibrary/plugins/openlibrary/lists.py:204",
+    "lists: openlibrary/plugins/upstream/mybooks.py:382",
+    "register_models: openlibrary/core/models.py:1217",
+    "remove_seed: openlibrary/core/models.py:1023"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `List` class must serve as the registered implementation for the `/type/list` thing, ensuring no alternative implementations are used."
+    },
+    {
+      "id": "O02",
+      "text": "The `get_owner` method of a `List` must return the corresponding `/people/<name>` user object when the list key follows the format `/people/<name>/lists/OL\u2026L`."
+    },
+    {
+      "id": "O03",
+      "text": "At application startup, the `/type/list` thing and the `lists` changeset must be registered from the core lists model module without requiring additional manual registration."
+    },
+    {
+      "id": "O04",
+      "text": "The `lists` changeset must be registered only within the core lists model module, and no other module must perform this registration."
+    },
+    {
+      "id": "O05",
+      "text": "The legacy `ListMixin` must be fully removed, and all references must use the consolidated `List` class from the core lists model module."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/tests/core/test_obligate_m4.py::test_O01_list_class_registered_as_type_list": "O01",
+    "openlibrary/tests/core/test_obligate_m4.py::test_O02_get_owner_returns_user_object": "O02",
+    "openlibrary/tests/core/test_obligate_m4.py::test_O02_get_owner_returns_none_for_invalid_key": "O02",
+    "openlibrary/tests/core/test_obligate_m4.py::test_O03_register_models_registers_type_list_and_lists_changeset": "O03",
+    "openlibrary/tests/core/test_obligate_m4.py::test_O04_lists_changeset_registered_only_in_core_lists_model": "O04",
+    "openlibrary/tests/core/test_obligate_m4.py::test_O05_ListMixin_is_not_imported_or_used": "O05",
+    "openlibrary/tests/core/test_obligate_m4.py::test_O05_List_class_has_all_required_methods": "O05"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/accounts/model.py",
+    "openlibrary/api.py",
+    "openlibrary/core/lists/model.py",
+    "openlibrary/core/models.py",
+    "openlibrary/coverstore/code.py",
+    "openlibrary/plugins/openlibrary/lists.py",
+    "openlibrary/plugins/upstream/models.py",
+    "openlibrary/plugins/upstream/mybooks.py",
+    "openlibrary/solr/update_edition.py",
+    "openlibrary/solr/update_work.py",
+    "scripts/copydocs.py"
+  ],
+  "regression_changed_symbols": [
+    "Changeset",
+    "Image",
+    "List",
+    "ListChangeset",
+    "ListMixin",
+    "Seed",
+    "Thing",
+    "User",
+    "__repr__",
+    "add_seed",
+    "cover",
+    "get_added_seed",
+    "get_cover",
+    "get_list",
+    "get_owner",
+    "get_removed_seed",
+    "get_seed",
+    "get_tags",
+    "get_url_suffix",
+    "key",
+    "lists",
+    "register_models",
+    "remove_seed"
+  ],
+  "regression_tests": [
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data0-expected0]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data1-]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data2-expected2]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data3-hello, world]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data4-hello, world]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data5-expected5]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data6-expected6]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data7-expected7]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data8-expected8]"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/test_lists_model.py::test_seed_with_nonstring",
+    "openlibrary/tests/core/test_lists_model.py::test_seed_with_string",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data0-expected0]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data1-]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data2-expected2]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data3-hello, world]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data4-hello, world]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data5-expected5]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data6-expected6]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data7-expected7]",
+    "openlibrary/tests/core/test_unmarshal.py::test_unmarshal[data8-expected8]"
+  ],
+  "tokens": {
+    "prompt_tokens": 32520,
+    "completion_tokens": 2755,
+    "total_tokens": 35275
+  }
+}

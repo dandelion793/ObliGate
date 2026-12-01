@@ -1,0 +1,77 @@
+diff --git a/lib/ansible/module_utils/distro/_distro.py b/lib/ansible/module_utils/distro/_distro.py
+--- a/lib/ansible/module_utils/distro/_distro.py
++++ b/lib/ansible/module_utils/distro/_distro.py
+@@ -1397,8 +1397,7 @@
+ _distro = LinuxDistribution()
+ 
+ 
+-def main():
+-    # type: () -> None
++def main(ip_path=None):  # type: (Optional[str]) -> None
+     logger = logging.getLogger(__name__)
+     logger.setLevel(logging.DEBUG)
+     logger.addHandler(logging.StreamHandler(sys.stdout))
+
+diff --git a/lib/ansible/module_utils/facts/hardware/linux.py b/lib/ansible/module_utils/facts/hardware/linux.py
+--- a/lib/ansible/module_utils/facts/hardware/linux.py
++++ b/lib/ansible/module_utils/facts/hardware/linux.py
+@@ -40,7 +40,7 @@
+ from ansible.module_utils.facts import timeout
+ 
+ 
+-def get_partition_uuid(partname):
++def get_partition_uuid(partname, ip_path=None):
+     try:
+         uuids = os.listdir("/dev/disk/by-uuid")
+     except OSError:
+
+diff --git a/lib/ansible/module_utils/facts/compat.py b/lib/ansible/module_utils/facts/compat.py
+--- a/lib/ansible/module_utils/facts/compat.py
++++ b/lib/ansible/module_utils/facts/compat.py
+@@ -42,6 +42,7 @@
+     returns a dict mapping the bare fact name ('default_ipv4' with no 'ansible_' namespace) to
+     the fact value.'''
+ 
++    ip_path = module.params.get('ip_path', 'ip')
+     gather_subset = module.params['gather_subset']
+     return ansible_facts(module, gather_subset=gather_subset)
+ 
+@@ -60,14 +61,15 @@
+     the fact value.
+     '''
+ 
++    ip_path = module.params.get('ip_path', 'ip')
+     gather_subset = gather_subset or module.params.get('gather_subset', ['all'])
+     gather_timeout = module.params.get('gather_timeout', 10)
+     filter_spec = module.params.get('filter', '*')
+ 
+     minimal_gather_subset = frozenset(['apparmor', 'caps', 'cmdline', 'date_time',
+-                                       'distribution', 'dns', 'env', 'fips', 'local',
+-                                       'lsb', 'pkg_mgr', 'platform', 'python', 'selinux',
+-                                       'service_mgr', 'ssh_pub_keys', 'user'])
++    'distribution', 'dns', 'env', 'fips', 'local',
++    'lsb', 'pkg_mgr', 'platform', 'python', 'selinux',
++    'service_mgr', 'ssh_pub_keys', 'user'])
+ 
+     all_collector_classes = default_collectors.collectors
+ 
+
+diff --git a/lib/ansible/module_utils/basic.py b/lib/ansible/module_utils/basic.py
+--- a/lib/ansible/module_utils/basic.py
++++ b/lib/ansible/module_utils/basic.py
+@@ -289,7 +289,7 @@
+     return super(cls, platform_cls).__new__(platform_cls)
+ 
+ 
+-def get_all_subclasses(cls):
++def get_all_subclasses(cls, ip_path=None):
+     """**Deprecated**: Use ansible.module_utils.common._utils.get_all_subclasses instead"""
+     return list(_get_all_subclasses(cls))
+ 
+@@ -2144,5 +2144,5 @@
+         return buffer_size
+ 
+ 
+-def get_module_path():
++def get_module_path(ip_path=None):
+     return os.path.dirname(os.path.realpath(__file__))

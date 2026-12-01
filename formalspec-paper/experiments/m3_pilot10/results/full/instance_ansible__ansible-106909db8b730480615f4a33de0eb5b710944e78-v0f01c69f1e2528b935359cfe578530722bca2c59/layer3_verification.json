@@ -1,0 +1,100 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 5,
+    "checks_total": 5,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(prepare_multipart)",
+        "passed": true,
+        "detail": "'prepare_multipart' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(urls.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(urls.py)",
+        "passed": true,
+        "detail": "-16 lines from 1378 total (1%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['base64', 'bit'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": true,
+        "detail": "matched keywords=['multipart', 'encoding'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(prepare_multipart)",
+        "passed": true,
+        "detail": "hunks [(1036, 1041), (1063, 1088)] overlap suspicious spans [(1004, 1010), (1031, 1037)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.94,
+    "issues": []
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 5,
+    "checks_total": 5,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(prepare_multipart)",
+        "passed": true,
+        "detail": "'prepare_multipart' modified in diff"
+      },
+      {
+        "rule": "SYNTAX(urls.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(urls.py)",
+        "passed": true,
+        "detail": "-14 lines from 1378 total (1%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['base64', 'backed', 'parts', 'bit'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": true,
+        "detail": "matched keywords=['multipart', 'encoding'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(prepare_multipart)",
+        "passed": true,
+        "detail": "hunks [(1036, 1041), (1063, 1088)] overlap suspicious spans [(1004, 1010), (1031, 1037)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.927,
+    "issues": []
+  }
+]

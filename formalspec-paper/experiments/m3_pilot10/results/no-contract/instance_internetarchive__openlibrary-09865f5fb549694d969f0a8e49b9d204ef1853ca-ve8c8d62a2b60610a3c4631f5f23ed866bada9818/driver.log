@@ -1,0 +1,89 @@
+
+======================================================================
+INSTANCE: 8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818
+  GT files (0): []
+  Fail-to-pass tests: 8
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=2354, filtered=412):
+  100%  openlibrary/core/lending.py::ACS4Item.__init__
+  100%  openlibrary/core/lending.py::ACS4Item._format2resource_type
+  100%  openlibrary/core/lending.py::ACS4Item.get_data
+  100%  openlibrary/core/lending.py::ACS4Item.get_loan
+  100%  openlibrary/core/lending.py::ACS4Item.has_loan
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2] module_level_edit REJECTED for openlibrary/plugins/worksearch/code.py (__module__): 504 lines vs 903 original (dropped >20%)
+  [L2] module_level_edit REJECTED for openlibrary/plugins/worksearch/code.py (__module__): 507 lines vs 903 original (dropped >20%)
+  Generated: 2 proposals
+  Proposal 0: files_patched=['openlibrary/plugins/upstream/table_of_contents.py'] failed=['openlibrary/plugins/worksearch/code.py', 'openlibrary/plugins/upstream/utils.py']
+  Proposal 1: files_patched=['openlibrary/plugins/upstream/table_of_contents.py'] failed=['openlibrary/plugins/worksearch/code.py', 'openlibrary/plugins/upstream/utils.py']
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (2/2 checks) issues=[none]
+  Proposal 1: score=1.000 (2/2 checks) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=7/15
+    [fail] test_from_markdown_parses_fourth_json_column_and_restores_metadata
+      rootdir: /app
+      configfile: pyproject.toml
+      plugins: anyio-4.10.0, rerunfailures-14.0, asyncio-0.24.0, cov-4.1.0
+      asyncio: mode=Mode.STRICT, default_loop_scope=None
+      collected 1 item
+      
+      openlibrary/tests/core/lists/test_model.py .                             [100%]
+      
+      ============================== 1 passed in 0.01s ===============================
+      PASS:openlibrary/tests/core/lists/test_model.py::TestList::test_owner
+  Proposal 1: apply=OK  FTP=7/15
+    [fail] test_from_markdown_parses_fourth_json_column_and_restores_metadata
+      rootdir: /app
+      configfile: pyproject.toml
+      plugins: anyio-4.10.0, rerunfailures-14.0, asyncio-0.24.0, cov-4.1.0
+      asyncio: mode=Mode.STRICT, default_loop_scope=None
+      collected 1 item
+      
+      openlibrary/tests/core/lists/test_model.py .                             [100%]
+      
+      ============================== 1 passed in 0.01s ===============================
+      PASS:openlibrary/tests/core/lists/test_model.py::TestList::test_owner
+
+[DEBUG ROUND 1/2] Best so far: FTP=7/15. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeak
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/15  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/15  spec=1.000
+  After debug round 1: best FTP=7/15
+
+[DEBUG ROUND 2/2] Best so far: FTP=7/15. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeak
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/15  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/15  spec=1.000
+  After debug round 2: best FTP=7/15
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v0): FTP=7/15 spec=1.000 struct=1.000 min=0.500 combined=0.618
+  Resolved: NO ✗
+  Elapsed: 1028.9s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818
+======================================================================
+

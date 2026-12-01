@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[gen] astropy__astropy-8707 relations 2
+[exec] astropy__astropy-8707 runs 5
+[judge] astropy__astropy-8707
+[gen] django__django-14404 relations 0
+[gen] django__django-12663 relations 0
+[gen] sympy__sympy-20916 relations 1
+[exec] sympy__sympy-20916 runs 5
+[judge] sympy__sympy-20916
+[gen] django__django-13925 relations 0
+[gen] django__django-11433 relations 0
+[gen] pylint-dev__pylint-4970 relations 1
+[exec] pylint-dev__pylint-4970 runs 5
+[judge] pylint-dev__pylint-4970
+[gen] django__django-11790 relations 1
+[exec] django__django-11790 runs 5
+[judge] django__django-11790
+[gen] django__django-14534 relations 0
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+[gen] sphinx-doc__sphinx-8638 relations 0
+tokens: {'prompt': 118147, 'completion': 4166}

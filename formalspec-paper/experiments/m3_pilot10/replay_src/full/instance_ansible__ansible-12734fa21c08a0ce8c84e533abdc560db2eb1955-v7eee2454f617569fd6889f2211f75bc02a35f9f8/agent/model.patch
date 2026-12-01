@@ -1,0 +1,65 @@
+diff --git a/lib/ansible/plugins/filter/core.py b/lib/ansible/plugins/filter/core.py
+--- a/lib/ansible/plugins/filter/core.py
++++ b/lib/ansible/plugins/filter/core.py
+@@ -47,12 +47,16 @@
+ def to_yaml(a, *args, **kw):
+     '''Make verbose, human readable yaml'''
+     default_flow_style = kw.pop('default_flow_style', None)
++    if hasattr(a, '__class__') and a.__class__.__name__ == 'AnsibleUndefined':
++        raise a._fail_with_undefined_error()
+     transformed = yaml.dump(a, Dumper=AnsibleDumper, allow_unicode=True, default_flow_style=default_flow_style, **kw)
+     return to_text(transformed)
+ 
+ 
+ def to_nice_yaml(a, indent=4, *args, **kw):
+     '''Make verbose, human readable yaml'''
++    if hasattr(a, '__class__') and a.__class__.__name__ == 'AnsibleUndefined':
++        raise a._fail_with_undefined_error()
+     transformed = yaml.dump(a, Dumper=AnsibleDumper, indent=indent, allow_unicode=True, default_flow_style=False, **kw)
+     return to_text(transformed)
+ 
+
+diff --git a/lib/ansible/utils/unsafe_proxy.py b/lib/ansible/utils/unsafe_proxy.py
+--- a/lib/ansible/utils/unsafe_proxy.py
++++ b/lib/ansible/utils/unsafe_proxy.py
+@@ -139,8 +139,12 @@
+ 
+ 
+ def to_unsafe_bytes(*args, **kwargs):
++    if isinstance(args[0], AnsibleUndefined):
++        raise UndefinedError(str(args[0]))
+     return wrap_var(to_bytes(*args, **kwargs))
+ 
+ 
+ def to_unsafe_text(*args, **kwargs):
++    if isinstance(args[0], AnsibleUndefined):
++        raise UndefinedError(str(args[0]))
+     return wrap_var(to_text(*args, **kwargs))
+
+diff --git a/lib/ansible/utils/unicode.py b/lib/ansible/utils/unicode.py
+--- a/lib/ansible/utils/unicode.py
++++ b/lib/ansible/utils/unicode.py
+@@ -30,4 +30,22 @@
+ 
+     Use with partial to ensure that filter plugins will return text values.
+     """
+-    return to_text(func(*args, **kwargs), nonstring='passthru')
++    from jinja2.exceptions import UndefinedError
++    from ansible.utils.unicode import AnsibleUndefined
++    try:
++        result = func(*args, **kwargs)
++    except UndefinedError:
++        raise
++    except Exception as e:
++        if hasattr(e, '__cause__') and isinstance(e.__cause__, UndefinedError):
++            raise e.__cause__
++        # Check if the function itself returned an AnsibleUndefined (not raised)
++        # Since we can't detect it before calling func, we check result
++        if isinstance(result, AnsibleUndefined):
++            # Re-raise the original UndefinedError if available in the object
++            if hasattr(result, '_undefined_error') and result._undefined_error is not None:
++                raise result._undefined_error
++            # Otherwise, raise a generic UndefinedError with the string representation
++            raise UndefinedError(str(result))
++        raise
++    return to_text(result, nonstring='passthru')

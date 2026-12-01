@@ -1,0 +1,153 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/module_utils/urls/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/uri.py",
+      "lib/ansible/modules/get_url.py",
+      "lib/ansible/module_utils/urls.py",
+      "lib/ansible/module_utils/errors.py"
+    ],
+    "style_test_file": "test/units/module_utils/urls/test_fetch_url.py"
+  },
+  "symbol_locations": [
+    "uri: lib/ansible/modules/uri.py:572"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "HTTP responses with Content-Encoding header set to gzip must be automatically decompressed when decompress parameter defaults to or is explicitly set to True."
+    },
+    {
+      "id": "O02",
+      "text": "HTTP responses with Content-Encoding header set to gzip must remain compressed when decompress parameter is explicitly set to False."
+    },
+    {
+      "id": "O03",
+      "text": "A class named GzipDecodedReader must be available in ansible.module_utils.urls for handling gzip decompression."
+    },
+    {
+      "id": "O04",
+      "text": "The MissingModuleError exception constructor must accept a module parameter in addition to existing parameters."
+    },
+    {
+      "id": "O05",
+      "text": "The Request class constructor must accept unredirected_headers and decompress parameters with appropriate default values."
+    },
+    {
+      "id": "O06",
+      "text": "The Request.open method must accept unredirected_headers and decompress parameters and apply fallback logic from instance defaults."
+    },
+    {
+      "id": "O07",
+      "text": "Decompressed response content must be fully readable regardless of original Content-Length header value."
+    },
+    {
+      "id": "O08",
+      "text": "Functions open_url, fetch_url, and fetch_file must accept and propagate the decompress parameter with default value True."
+    },
+    {
+      "id": "O09",
+      "text": "The uri module must expose a decompress boolean parameter with default True and pass it through the call chain."
+    },
+    {
+      "id": "O10",
+      "text": "The get_url module must expose a decompress boolean parameter with default True and pass it through the call chain."
+    },
+    {
+      "id": "O11",
+      "text": "When gzip module is unavailable and decompress is True, fetch_url must automatically disable decompression and issue a deprecation warning using module.deprecate with version='2.16'."
+    },
+    {
+      "id": "O12",
+      "text": "The missing_gzip_error method must return the result of calling missing_required_lib function with appropriate parameters."
+    },
+    {
+      "id": "O13",
+      "text": "Response header keys in fetch_url return info must remain lowercase regardless of decompression status."
+    },
+    {
+      "id": "O14",
+      "text": "Accept-Encoding header must be automatically added to requests when no explicit Accept-Encoding header is provided."
+    },
+    {
+      "id": "O15",
+      "text": "The GzipDecodedReader class must handle Python 2 and Python 3 file object differences."
+    },
+    {
+      "id": "O16",
+      "text": "Gzip-encoded responses with decompression enabled must yield fully decoded bytes from the returned readable stream."
+    },
+    {
+      "id": "O17",
+      "text": "Non-gzip responses must yield original bytes from the returned readable stream regardless of the decompression setting."
+    },
+    {
+      "id": "O18",
+      "text": "When decompression support is unavailable and decompression is requested, an actionable error must be surfaced to the caller indicating the missing dependency."
+    },
+    {
+      "id": "O19",
+      "text": "Request APIs must honor documented defaults by resolving all request attributes from instance settings without prescribing internal call counts or ordering."
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O01_gzip_auto_decompression_enabled_by_default": "O01",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O02_gzip_compression_preserved_when_disabled": "O02",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O03_GzipDecodedReader_class_exists": "O03",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O04_MissingModuleError_constructor_accepts_module_parameter": "O04",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O05_Request_constructor_accepts_unredirected_headers_and_decompress": "O05",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O06_Request_open_method_accepts_unredirected_headers_and_decompress": "O06",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O07_decompressed_content_fully_readable": "O07",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O08_functions_accept_and_propagate_decompress_parameter": "O08",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O09_uri_module_exposes_decompress_parameter": "O09",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O10_get_url_module_exposes_decompress_parameter": "O10",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O11_gzip_unavailable_deprecation_warning": "O11",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O12_missing_gzip_error_returns_missing_required_lib_result": "O12",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O13_response_header_keys_remain_lowercase": "O13",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O14_accept_encoding_header_automatically_added": "O14",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O15_GzipDecodedReader_handles_python23_differences": "O15",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O16_gzip_encoded_responses_yield_decoded_bytes": "O16",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O17_non_gzip_responses_yield_original_bytes": "O17",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O18_missing_dependency_actionable_error": "O18",
+    "test/units/module_utils/urls/test_obligate_m4.py::test_O19_Request_APIs_honor_documented_defaults": "O19"
+  },
+  "fail_on_base": [
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O01_gzip_auto_decompression_enabled_by_default",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O02_gzip_compression_preserved_when_disabled",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O03_GzipDecodedReader_class_exists",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O04_MissingModuleError_constructor_accepts_module_parameter",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O05_Request_constructor_accepts_unredirected_headers_and_decompress",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O06_Request_open_method_accepts_unredirected_headers_and_decompress",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O07_decompressed_content_fully_readable",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O08_functions_accept_and_propagate_decompress_parameter",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O09_uri_module_exposes_decompress_parameter",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O10_get_url_module_exposes_decompress_parameter",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O11_gzip_unavailable_deprecation_warning",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O13_response_header_keys_remain_lowercase",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O14_accept_encoding_header_automatically_added",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O16_gzip_encoded_responses_yield_decoded_bytes",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O17_non_gzip_responses_yield_original_bytes",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O18_missing_dependency_actionable_error",
+    "test/units/module_utils/urls/test_obligate_m4.py::TestGzipDecoding::test_O19_Request_APIs_honor_documented_defaults"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 17,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-d58e69c82d7edd0583dd8e78d76b075c33c3151e-v173091e2e36d38c978002990795f66cfc0af30ad/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/modules/get_url.py",
+    "lib/ansible/modules/uri.py"
+  ],
+  "regression_changed_symbols": [
+    "uri"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 16216,
+    "completion_tokens": 3981,
+    "total_tokens": 20197
+  }
+}

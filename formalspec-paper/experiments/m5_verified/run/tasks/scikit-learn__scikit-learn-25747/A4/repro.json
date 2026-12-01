@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sklearn/compose/_union.py", "sklearn/utils/_set_output.py", "sklearn/base.py", "sklearn/pipeline.py"], "style_test_file": "sklearn/compose/tests/test_column_transformer.py"}, "symbol_locations": []}

@@ -1,0 +1,71 @@
+
+======================================================================
+INSTANCE: 87a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59
+  GT files (0): []
+  Fail-to-pass tests: 7
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=537, filtered=191):
+  100%  lib/ansible/module_utils/facts/network/aix.py::AIXNetwork.get_default_interfaces
+  100%  lib/ansible/module_utils/facts/network/aix.py::AIXNetwork.get_interfaces_info
+  100%  lib/ansible/module_utils/facts/network/aix.py::AIXNetwork.parse_interface_line
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule.__init__
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._apply_operation_to_mode
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/module_utils/facts/network/sunos.py'] failed=['lib/ansible/module_utils/facts/network/aix.py', 'lib/ansible/module_utils/facts/network/netbsd.py']
+  Proposal 1: files_patched=['lib/ansible/module_utils/facts/network/sunos.py'] failed=['lib/ansible/module_utils/facts/network/aix.py', 'lib/ansible/module_utils/facts/network/netbsd.py']
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (2/2 checks) issues=[none]
+  Proposal 1: score=1.000 (2/2 checks) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=0/7
+    [fail] test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command
+       has no attribute 'get_locally_reachable_ips'
+      =========================== short test summary info ============================
+      FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+      ========================== 1 failed, 3 rerun in 0.27s ==========================
+      FAIL:test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+  Proposal 1: apply=OK  FTP=0/7
+    [fail] test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command
+       has no attribute 'get_locally_reachable_ips'
+      =========================== short test summary info ============================
+      FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+      ========================== 1 failed, 3 rerun in 0.15s ==========================
+      FAIL:test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+  [DEBUG] spec=1.00 but FTP=0 — skipping spec issues, focusing on test failure
+
+[DEBUG ROUND 1/2] Best so far: FTP=0/7. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/facts/hardware/test_leakfree_repro.py::Test
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/7  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/7  spec=1.000
+  After debug round 1: best FTP=0/7
+  [DEBUG] FTP stuck at 0/7 after round 1 — stopping debug loop early (no progress).
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 2 initial + 2 debug (1 debug rounds)
+  Best proposal (v0): FTP=0/7 spec=1.000 struct=1.000 min=0.500 combined=0.310
+  Resolved: NO ✗
+  Elapsed: 467.2s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59
+======================================================================
+

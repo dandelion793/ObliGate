@@ -1,0 +1,1251 @@
+{
+  "run_dir": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "instance_id": "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "total_covered_files": 57,
+  "top_k": 20,
+  "has_passing_coverage": false,
+  "weights": {
+    "alpha (trace_proximity)": 0.35,
+    "beta  (assertion_slice_density)": 0.25,
+    "gamma (spec_match)": 0.2,
+    "delta (failure_only_coverage)": 0.0,
+    "eps   (call_graph_convergence)": 0.1,
+    "zeta  (failure_path_density)": 0.1
+  },
+  "top_files": [
+    {
+      "file": "lib/ansible/plugins/lookup/password.py",
+      "composite_score": 0.34,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 1.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 1.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 37
+    },
+    {
+      "file": "hacking/report.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "lib/ansible/utils/encrypt.py",
+      "composite_score": 0.1253,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2373,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 55
+    },
+    {
+      "file": "lib/ansible/module_utils/distro/_distro.py",
+      "composite_score": 0.1083,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1368,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 117
+    },
+    {
+      "file": "lib/ansible/config/manager.py",
+      "composite_score": 0.1069,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1288,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 208
+    },
+    {
+      "file": "lib/ansible/utils/singleton.py",
+      "composite_score": 0.0997,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0864,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 16
+    },
+    {
+      "file": "lib/ansible/parsing/splitter.py",
+      "composite_score": 0.098,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0764,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 16
+    },
+    {
+      "file": "lib/ansible/utils/display.py",
+      "composite_score": 0.0944,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0552,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 128
+    },
+    {
+      "file": "lib/ansible/parsing/yaml/objects.py",
+      "composite_score": 0.0926,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.045,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 105
+    },
+    {
+      "file": "lib/ansible/constants.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 106
+    },
+    {
+      "file": "lib/ansible/module_utils/compat/selinux.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 42
+    },
+    {
+      "file": "lib/ansible/module_utils/errors.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 51
+    },
+    {
+      "file": "lib/ansible/module_utils/parsing/convert_bool.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 10
+    },
+    {
+      "file": "lib/ansible/module_utils/pycompat24.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 6
+    },
+    {
+      "file": "lib/ansible/parsing/quoting.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 7
+    },
+    {
+      "file": "lib/ansible/utils/color.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 14
+    },
+    {
+      "file": "lib/ansible/utils/fqcn.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 10
+    },
+    {
+      "file": "lib/ansible/utils/path.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 20
+    },
+    {
+      "file": "lib/ansible/utils/py3compat.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 26
+    },
+    {
+      "file": "lib/ansible/utils/unsafe_proxy.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 22
+    }
+  ],
+  "all_files": [
+    {
+      "file": "lib/ansible/plugins/lookup/password.py",
+      "composite_score": 0.34,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 1.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 1.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 37
+    },
+    {
+      "file": "hacking/report.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "lib/ansible/utils/encrypt.py",
+      "composite_score": 0.1253,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2373,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 55
+    },
+    {
+      "file": "lib/ansible/module_utils/distro/_distro.py",
+      "composite_score": 0.1083,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1368,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 117
+    },
+    {
+      "file": "lib/ansible/config/manager.py",
+      "composite_score": 0.1069,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1288,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 208
+    },
+    {
+      "file": "lib/ansible/utils/singleton.py",
+      "composite_score": 0.0997,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0864,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 16
+    },
+    {
+      "file": "lib/ansible/parsing/splitter.py",
+      "composite_score": 0.098,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0764,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 16
+    },
+    {
+      "file": "lib/ansible/utils/display.py",
+      "composite_score": 0.0944,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0552,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 128
+    },
+    {
+      "file": "lib/ansible/parsing/yaml/objects.py",
+      "composite_score": 0.0926,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.045,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 105
+    },
+    {
+      "file": "lib/ansible/constants.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 106
+    },
+    {
+      "file": "lib/ansible/module_utils/compat/selinux.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 42
+    },
+    {
+      "file": "lib/ansible/module_utils/errors.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 51
+    },
+    {
+      "file": "lib/ansible/module_utils/parsing/convert_bool.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 10
+    },
+    {
+      "file": "lib/ansible/module_utils/pycompat24.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 6
+    },
+    {
+      "file": "lib/ansible/parsing/quoting.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 7
+    },
+    {
+      "file": "lib/ansible/utils/color.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 14
+    },
+    {
+      "file": "lib/ansible/utils/fqcn.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 10
+    },
+    {
+      "file": "lib/ansible/utils/path.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 20
+    },
+    {
+      "file": "lib/ansible/utils/py3compat.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 26
+    },
+    {
+      "file": "lib/ansible/utils/unsafe_proxy.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 22
+    },
+    {
+      "file": "lib/ansible/module_utils/common/parameters.py",
+      "composite_score": 0.0785,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0631,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 68
+    },
+    {
+      "file": "lib/ansible/module_utils/basic.py",
+      "composite_score": 0.0716,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0398,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.78
+      },
+      "covered_line_count": 201
+    },
+    {
+      "file": "lib/ansible/module_utils/common/_utils.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 3
+    },
+    {
+      "file": "lib/ansible/module_utils/common/arg_spec.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 25
+    },
+    {
+      "file": "lib/ansible/module_utils/common/collections.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 20
+    },
+    {
+      "file": "lib/ansible/module_utils/common/file.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 54
+    },
+    {
+      "file": "lib/ansible/module_utils/common/locale.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 4
+    },
+    {
+      "file": "lib/ansible/module_utils/common/process.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 5
+    },
+    {
+      "file": "lib/ansible/module_utils/common/sys_info.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 10
+    },
+    {
+      "file": "lib/ansible/module_utils/common/text/converters.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 43
+    },
+    {
+      "file": "lib/ansible/module_utils/common/text/formatters.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 17
+    },
+    {
+      "file": "lib/ansible/module_utils/common/validation.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 32
+    },
+    {
+      "file": "lib/ansible/module_utils/common/warnings.py",
+      "composite_score": 0.0697,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 9
+    },
+    {
+      "file": "lib/ansible/plugins/lookup/__init__.py",
+      "composite_score": 0.0498,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.151,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 21
+    },
+    {
+      "file": "lib/ansible/errors/__init__.py",
+      "composite_score": 0.0383,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 94
+    },
+    {
+      "file": "lib/ansible/plugins/__init__.py",
+      "composite_score": 0.0383,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 38
+    },
+    {
+      "file": "lib/ansible/module_utils/six/__init__.py",
+      "composite_score": 0.0298,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0566,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.315
+      },
+      "covered_line_count": 404
+    },
+    {
+      "file": "lib/ansible/_vendor/__init__.py",
+      "composite_score": 0.0213,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.25
+      },
+      "covered_line_count": 12
+    },
+    {
+      "file": "lib/ansible/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 4
+    },
+    {
+      "file": "lib/ansible/config/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "lib/ansible/errors/yaml_strings.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 12
+    },
+    {
+      "file": "lib/ansible/module_utils/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "lib/ansible/module_utils/_text.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 5
+    },
+    {
+      "file": "lib/ansible/module_utils/common/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.369
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "lib/ansible/module_utils/common/_json_compat.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 6
+    },
+    {
+      "file": "lib/ansible/module_utils/common/text/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.369
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "lib/ansible/module_utils/common/yaml.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      },
+      "covered_line_count": 18
+    },
+    {
+      "file": "lib/ansible/module_utils/compat/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "lib/ansible/module_utils/compat/selectors.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 10
+    },
+    {
+      "file": "lib/ansible/module_utils/distro/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 12
+    },
+    {
+      "file": "lib/ansible/module_utils/parsing/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "lib/ansible/parsing/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 2
+    },
+    {
+      "file": "lib/ansible/parsing/yaml/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 2
+    },
+    {
+      "file": "lib/ansible/release.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 5
+    },
+    {
+      "file": "lib/ansible/utils/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 2
+    },
+    {
+      "file": "lib/ansible/utils/multiprocessing.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 4
+    },
+    {
+      "file": "lib/ansible/utils/native_jinja.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 5
+    }
+  ]
+}

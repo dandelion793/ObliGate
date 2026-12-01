@@ -1,0 +1,70 @@
+{
+  "attempt": 1,
+  "test_path": "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/plugins/connection/ssh.py"
+    ],
+    "style_test_file": "test/integration/targets/ansiballz_python/library/custom_module.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `_STRING_DESERIAL_FIND` regex should be updated to explicitly match UTF-16-BE byte sequences (`b\"\\x00\"` + hex char) while ensuring that valid Unicode escape sequences (e.g., `_x\\u6100\\u6200\\u6300\\u6400_`) remain preserved without alteration."
+    },
+    {
+      "id": "O02",
+      "text": "A new helper function `_replace_stderr_clixml` should accept a bytes `stderr` input and return bytes where any embedded CLIXML block is replaced with decoded content; if no CLIXML is present, it should return the original input unchanged."
+    },
+    {
+      "id": "O03",
+      "text": "`_replace_stderr_clixml` should scan line by line, detect headers matching `b\"\\r\\nCLIXML\\r\\n\"`, and determine when a CLIXML sequence starts and ends."
+    },
+    {
+      "id": "O04",
+      "text": "`_replace_stderr_clixml` should decode CLIXML data as UTF-8, and if decoding fails, it should fall back to Windows codepage cp437 before re-encoding to UTF-8."
+    },
+    {
+      "id": "O05",
+      "text": "`_replace_stderr_clixml` should parse CLIXML content using `_parse_clixml`, replace the original CLIXML block with the decoded text, and preserve any surrounding data (including trailing bytes on the same line) in the correct order, keeping all non-CLIXML lines unchanged."
+    },
+    {
+      "id": "O06",
+      "text": "`_replace_stderr_clixml` should handle parsing errors or incomplete CLIXML blocks by leaving the original data unchanged, including cases where the sequence is split across lines or lacks a closing tag."
+    },
+    {
+      "id": "O07",
+      "text": "The `exec_command` method in `ssh.py` should invoke `_replace_stderr_clixml` on `stderr` when running on Windows, replacing the previous conditional parsing logic."
+    }
+  ],
+  "test_obligations": {
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4": "O01",
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_o01_string_deserial_find_regex": "O01",
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_o02_no_clixml_returns_original": "O02",
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_o03_detects_clixml_header": "O03",
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_o04_utf8_then_cp437_fallback": "O04",
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_o05_preserves_surrounding_data": "O05",
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_o06_handles_incomplete_clixml": "O06",
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_o07_exec_command_invokes_replace_function": "O07"
+  },
+  "fail_on_base": [
+    "test/integration/targets/ansiballz_python/library/test_obligate_nogr_m4.py::test_obligate_nogr_m4"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-f86c58e2d235d8b96029d102c71ee2dfafd57997-v0f01c69f1e2528b935359cfe578530722bca2c59/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/plugins/connection/ssh.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 5989,
+    "completion_tokens": 2268,
+    "total_tokens": 8257
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "probe_mr1_greek_subscript_unicode": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request contrasts 'w\u2080' (with subscript zero) and '\u03c90' (Greek omega followed by plain ASCII zero), implying a desire for consistent subscript rendering on Greek letters. However, it does not explicitly state or unambiguously require that 'omega_0' must render as '\u03c9\u2080' \u2014 it only shows a 'Bad' example where '\u03c90' appears instead of a correctly subscripted form. It does not specify what the correct form *should* be (e.g., '\u03c9\u2080'), nor does it assert that subscript digits *must* be rendered as Unicode subscripts for Greek base symbols; it merely observes an inconsistency. The claim's precondition, source/follow-up inputs, and assertion go beyond the verbatim text, which contains no specification of input structure, rendering rules, or normative requirement \u2014 only a before/after observation without explicit constraints."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request explicitly states that subscripts on Greek letters are not formatted (showing '\u03c90' instead of '\u03c9\u2080'), but it does not explicitly state the precondition that the input must contain a Greek letter with a subscript digit in its symbol name, nor does it explicitly define the follow-up input as a Matrix with Symbol('omega_0'). These specific input conditions and the exact assertion about the rendering of 'omega_0' are inferred from the examples, not explicitly stated in the text."
+  }
+ }
+}

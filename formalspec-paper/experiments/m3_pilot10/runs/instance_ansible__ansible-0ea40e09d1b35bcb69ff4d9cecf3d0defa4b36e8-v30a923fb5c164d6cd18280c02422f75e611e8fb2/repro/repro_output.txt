@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.4.2, pluggy-1.3.0
+rootdir: /app
+plugins: xdist-3.3.1, anyio-4.10.0, forked-1.6.0, rerunfailures-12.0, mock-3.11.1
+collected 8 items
+
+test/units/utils/test_leakfree_repro.py RRRFRRRFRRRFRRRFRRRF.RRRFR       [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestLeakfreeRepro.test_vars_with_sources_must_interoperate_with_standard_mapping_on_left_hand_side_of_union_operator _
+test/units/utils/test_leakfree_repro.py:41: in test_vars_with_sources_must_interoperate_with_standard_mapping_on_left_hand_side_of_union_operator
+    result = mapping | vws
+E   TypeError: unsupported operand type(s) for |: 'dict' and 'VarsWithSources'
+_ TestLeakfreeRepro.test_combine_vars_with_dict_and_vars_with_sources_must_succeed_in_replace_mode _
+test/units/utils/test_leakfree_repro.py:66: in test_combine_vars_with_dict_and_vars_with_sources_must_succeed_in_replace_mode
+    result = combine_vars(a, b)
+lib/ansible/utils/vars.py:91: in combine_vars
+    result = a | b
+E   TypeError: unsupported operand type(s) for |: 'dict' and 'VarsWithSources'
+_ TestLeakfreeRepro.test_combine_vars_with_dict_and_vars_with_sources_in_replace_mode_must_have_b_keys_preval _
+test/units/utils/test_leakfree_repro.py:96: in test_combine_vars_with_dict_and_vars_with_sources_in_replace_mode_must_have_b_keys_preval
+    result = combine_vars(a, b)
+lib/ansible/utils/vars.py:91: in combine_vars
+    result = a | b
+E   TypeError: unsupported operand type(s) for |: 'dict' and 'VarsWithSources'
+_ TestLeakfreeRepro.test_combine_vars_with_dict_and_vars_with_sources_must_not_raise_typeerror_for_union_operation _
+test/units/utils/test_leakfree_repro.py:127: in test_combine_vars_with_dict_and_vars_with_sources_must_not_raise_typeerror_for_union_operation
+    result = combine_vars(a, b)
+lib/ansible/utils/vars.py:91: in combine_vars
+    result = a | b
+E   TypeError: unsupported operand type(s) for |: 'dict' and 'VarsWithSources'
+_ TestLeakfreeRepro.test_combine_vars_with_dict_and_vars_with_sources_must_return_dict_like_mapping _
+test/units/utils/test_leakfree_repro.py:153: in test_combine_vars_with_dict_and_vars_with_sources_must_return_dict_like_mapping
+    result = combine_vars(a, b)
+lib/ansible/utils/vars.py:91: in combine_vars
+    result = a | b
+E   TypeError: unsupported operand type(s) for |: 'dict' and 'VarsWithSources'
+_ TestLeakfreeRepro.test_combine_vars_with_dict_and_vars_with_sources_must_work_with_empty_dict _
+test/units/utils/test_leakfree_repro.py:202: in test_combine_vars_with_dict_and_vars_with_sources_must_work_with_empty_dict
+    result = combine_vars(a, b)
+lib/ansible/utils/vars.py:91: in combine_vars
+    result = a | b
+E   TypeError: unsupported operand type(s) for |: 'dict' and 'VarsWithSources'
+_ TestLeakfreeRepro.test_combine_vars_with_dict_and_vars_with_sources_must_work_with_empty_vars_with_sources _
+test/units/utils/test_leakfree_repro.py:232: in test_combine_vars_with_dict_and_vars_with_sources_must_work_with_empty_vars_with_sources
+    result = combine_vars(a, b)
+lib/ansible/utils/vars.py:91: in combine_vars
+    result = a | b
+E   TypeError: unsupported operand type(s) for |: 'dict' and 'VarsWithSources'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_vars_with_sources_must_be_mutable_mapping_for_combine_vars_validation
+FAILED test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_vars_with_sources_must_interoperate_with_standard_mapping_on_left_hand_side_of_union_operator
+FAILED test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_succeed_in_replace_mode
+FAILED test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_in_replace_mode_must_have_b_keys_preval
+FAILED test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_not_raise_typeerror_for_union_operation
+FAILED test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_return_dict_like_mapping
+FAILED test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_work_with_empty_dict
+FAILED test/units/utils/test_leakfree_repro.py::TestLeakfreeRepro::test_combine_vars_with_dict_and_vars_with_sources_must_work_with_empty_vars_with_sources
+==================== 7 failed, 1 passed, 21 rerun in 0.94s =====================

@@ -1,0 +1,64 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/utils/dateutil.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_add_book.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Introduce a new function `within_date_range` in the date utility module, responsible for determining whether a given or current date falls within a specified month and day range, independently of the year. \\n- Ensure that this function is validated against positive and negative scenarios, including single-month, single-year, and cross-year ranges. \\n- Ensure that the `within_date_range` function is used so that users without an active reading goal are prompted to set one only when the current date falls within the designated seasonal period.\""
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_not_implemented_yet": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_import": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_december_to_february": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_outside_range": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_cross_year_boundary": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_single_month_range": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_current_date_default": "O01"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_cross_year_boundary",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_current_date_default",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_december_to_february",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_import",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_outside_range",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_single_month_range"
+  ],
+  "pass_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_within_date_range_not_implemented_yet"
+  ],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-91efee627df01e32007abf2d6ebf73f9d9053076-vbee42ad1b72fb23c6a1c874868a720b370983ed2/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/utils/dateutil.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "openlibrary/utils/tests/test_dateutil.py::test_nextday",
+    "openlibrary/utils/tests/test_dateutil.py::test_nextmonth",
+    "openlibrary/utils/tests/test_dateutil.py::test_nextyear",
+    "openlibrary/utils/tests/test_dateutil.py::test_parse_date",
+    "openlibrary/utils/tests/test_dateutil.py::test_parse_daterange"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/utils/tests/test_dateutil.py::test_nextday",
+    "openlibrary/utils/tests/test_dateutil.py::test_nextmonth",
+    "openlibrary/utils/tests/test_dateutil.py::test_nextyear",
+    "openlibrary/utils/tests/test_dateutil.py::test_parse_date",
+    "openlibrary/utils/tests/test_dateutil.py::test_parse_daterange"
+  ],
+  "tokens": {
+    "prompt_tokens": 7025,
+    "completion_tokens": 3479,
+    "total_tokens": 10504
+  }
+}

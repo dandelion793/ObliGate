@@ -1,0 +1,15 @@
+{
+  "change_type": "?",
+  "semantic_intent": "",
+  "root_files": [
+    "lib/ansible/module_utils/facts/network/aix.py",
+    "lib/ansible/module_utils/facts/network/sunos.py",
+    "lib/ansible/module_utils/facts/network/netbsd.py",
+    "lib/ansible/module_utils/facts/network/linux.py",
+    "lib/ansible/module_utils/facts/network/openbsd.py"
+  ],
+  "target_edits": [],
+  "parameters": [],
+  "consistency_rules": [],
+  "n_target_edits": 0
+}

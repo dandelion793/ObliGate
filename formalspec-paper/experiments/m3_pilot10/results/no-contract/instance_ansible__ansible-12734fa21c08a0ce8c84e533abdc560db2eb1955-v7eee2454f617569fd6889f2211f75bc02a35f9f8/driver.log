@@ -1,0 +1,89 @@
+
+======================================================================
+INSTANCE: 33abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8
+  GT files (0): []
+  Fail-to-pass tests: 7
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=721, filtered=347):
+  100%  lib/ansible/errors/__init__.py::AnsibleAction.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionFail.__init__
+  100%  lib/ansible/errors/__init__.py::AnsibleActionSkip.__init__
+  100%  lib/ansible/utils/collection_loader/_collection_finder.py::AnsibleCollectionRef.__init__
+  100%  lib/ansible/utils/collection_loader/_collection_finder.py::AnsibleCollectionRef.__repr__
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2] module_level_edit REJECTED for lib/ansible/plugins/filter/core.py (__module__): 522 lines vs 656 original (dropped >20%)
+  [L2] module_level_edit REJECTED for lib/ansible/plugins/filter/core.py (__module__): 497 lines vs 656 original (dropped >20%)
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/template/vars.py'] failed=['lib/ansible/plugins/filter/core.py', 'lib/ansible/template/__init__.py']
+  Proposal 1: files_patched=['lib/ansible/template/vars.py'] failed=['lib/ansible/plugins/filter/core.py', 'lib/ansible/template/__init__.py']
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (2/2 checks) issues=[none]
+  Proposal 1: score=1.000 (2/2 checks) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=26/33
+    [fail] test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable
+      ============================= test session starts ==============================
+      platform linux -- Python 3.8.20, pytest-6.2.5, py-1.10.0, pluggy-1.0.0
+      rootdir: /app
+      plugins: rerunfailures-10.1, forked-1.3.0, xdist-2.3.0
+      collected 1 item
+      
+      test/units/plugins/filter/test_core.py .                                 [100%]
+      
+      ============================== 1 passed in 0.18s ===============================
+      PASS:test/units/plugins/filter/test_core.py::test_to_uuid_invalid_namespace
+  Proposal 1: apply=OK  FTP=26/33
+    [fail] test_ansibleundefined_is_not_converted_to_ansibleundefinedvariable
+      ============================= test session starts ==============================
+      platform linux -- Python 3.8.20, pytest-6.2.5, py-1.10.0, pluggy-1.0.0
+      rootdir: /app
+      plugins: rerunfailures-10.1, forked-1.3.0, xdist-2.3.0
+      collected 1 item
+      
+      test/units/plugins/filter/test_core.py .                                 [100%]
+      
+      ============================== 1 passed in 0.16s ===============================
+      PASS:test/units/plugins/filter/test_core.py::test_to_uuid_invalid_namespace
+
+[DEBUG ROUND 1/2] Best so far: FTP=26/33. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/33  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/33  spec=1.000
+  After debug round 1: best FTP=26/33
+
+[DEBUG ROUND 2/2] Best so far: FTP=26/33. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/parsing/yaml/test_leakfree_repro.py::TestLeakfreeRepro::
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=19/33  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/33  spec=1.000
+  After debug round 2: best FTP=26/33
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v0): FTP=26/33 spec=1.000 struct=1.000 min=0.500 combined=0.830
+  Resolved: NO ✗
+  Elapsed: 803.1s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8
+======================================================================
+

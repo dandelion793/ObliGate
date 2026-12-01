@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.3.2, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-14.0
+collected 8 items
+
+test/units/plugins/shell/test_obligate_m4.py ...RRRFRRRF.RRRFRRRF        [100%]
+
+=================================== FAILURES ===================================
+__________________ test_parse_clixml_unicode_escape_sequences __________________
+test/units/plugins/shell/test_obligate_m4.py:61: in test_parse_clixml_unicode_escape_sequences
+    assert b"\r\n" in result
+E   AssertionError: assert b'\r\n' in b'helloworld_x263A__x005F_test'
+______________________ test_parse_clixml_surrogate_pairs _______________________
+test/units/plugins/shell/test_obligate_m4.py:79: in test_parse_clixml_surrogate_pairs
+    assert b"\xf0\x9f\x98\x80" in result
+E   AssertionError: assert b'\xf0\x9f\x98\x80' in b'face_xD83D__xDE00_'
+_______________________ test_parse_clixml_lowercase_hex ________________________
+test/units/plugins/shell/test_obligate_m4.py:101: in test_parse_clixml_lowercase_hex
+    assert b"lowercase_test" in result
+E   AssertionError: assert b'lowercase_test' in b'lowercase_x005f_test'
+__________________ test_parse_clixml_underscore_special_case ___________________
+test/units/plugins/shell/test_obligate_m4.py:112: in test_parse_clixml_underscore_special_case
+    assert b"before_\n" in result
+E   AssertionError: assert b'before_\n' in b'before_x005F__x000A_after'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/plugins/shell/test_obligate_m4.py::test_parse_clixml_type_annotations_and_signature
+PASSED test/units/plugins/shell/test_obligate_m4.py::test_parse_clixml_stream_filtering
+PASSED test/units/plugins/shell/test_obligate_m4.py::test_parse_clixml_multiple_objs_blocks_separator
+PASSED test/units/plugins/shell/test_obligate_m4.py::test_parse_clixml_invalid_escape_sequences
+FAILED test/units/plugins/shell/test_obligate_m4.py::test_parse_clixml_unicode_escape_sequences
+FAILED test/units/plugins/shell/test_obligate_m4.py::test_parse_clixml_surrogate_pairs
+FAILED test/units/plugins/shell/test_obligate_m4.py::test_parse_clixml_lowercase_hex
+FAILED test/units/plugins/shell/test_obligate_m4.py::test_parse_clixml_underscore_special_case
+==================== 4 failed, 4 passed, 12 rerun in 4.06s =====================

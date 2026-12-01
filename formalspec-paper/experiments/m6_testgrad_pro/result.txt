@@ -1,0 +1,26 @@
+tasks 80 / 80 (missing 0)
+loss reached 0: 42/80; steps when reached: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 8, 8, 8]
+share of subsets with a separating checked node: 0.419
+mean optimizer tokens per task: 200,242
+
+arm          AUC                    selection
+T            0.506 [0.470, 0.543]   0.268 [0.228, 0.312]
+J            0.597 [0.554, 0.640]   0.350 [0.304, 0.398]
+F(E,J)       0.608 [0.555, 0.659]   0.376 [0.316, 0.437]
+F(A4,J)      0.611 [0.563, 0.657]   0.370 [0.314, 0.429]
+F(T,J)       0.586 [0.542, 0.630]   0.336 [0.286, 0.388]
+F(T,F(E,J))  0.587 [0.534, 0.638]   0.351 [0.291, 0.412]
+
+paired differences in selection accuracy (mean, 95% CI):
+  T            - F(E,J)   -0.109 [-0.180, -0.040]
+  F(T,F(E,J))  - T        +0.083 [+0.032, +0.137]
+  F(T,J)       - T        +0.069 [+0.025, +0.114]
+  T            - J        -0.082 [-0.146, -0.020]
+
+Rule 2 (fusion beats TestGRAD): PASS
+Rule 3 reading: TestGRAD no better on Pro
+
+per repository (selection):
+  ansible      n=14 loss0 10  T 0.264  J 0.364  F(E,J) 0.457  F(A4,J) 0.303  F(T,J) 0.341  F(T,F(E,J)) 0.430
+  openlibrary  n=32 loss0 20  T 0.281  J 0.319  F(E,J) 0.300  F(A4,J) 0.334  F(T,J) 0.325  F(T,F(E,J)) 0.291
+  qutebrowser  n=34 loss0 12  T 0.257  J 0.372  F(E,J) 0.414  F(A4,J) 0.432  F(T,J) 0.346  F(T,F(E,J)) 0.375

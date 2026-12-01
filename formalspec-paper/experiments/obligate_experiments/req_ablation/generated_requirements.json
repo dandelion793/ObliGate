@@ -1,0 +1,227 @@
+{
+ "instance_internetarchive__openlibrary-4a5d2a7d24c9e4c11d3069220c0685b736d5ecde-v13642507b4fc1f8d234172bf8129942da2c2ca26": {
+  "requirements": "- `WikidataEntity` in `openlibrary/core/wikidata.py` should have a method `get_property_values` that takes a property identifier (string) and returns a list of valid values when the property exists in the `statements` dictionary;\n- `get_property_values` in `openlibrary/core/wikidata.py` should return an empty list when the specified property identifier is not present in the `statements` dictionary;\n- `get_property_values` in `openlibrary/core/wikidata.py` should skip invalid or malformed statement entries and only return valid values;\n- `get_property_values` in `openlibrary/core/wikidata.py` should preserve the order of values as they appear in the statements data;\n- `get_property_values` in `openlibrary/core/wikidata.py` should return an empty list when no usable values exist for the specified property;\n- Existing methods `get_description` and `get_wikipedia_link` in `WikidataEntity` should continue to work unchanged;",
+  "interface": "def get_property_values(self, property_id: str) -> list:",
+  "tool_calls": 5,
+  "tokens": {
+   "prompt": 11990,
+   "completion": 943
+  }
+ },
+ "instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": {
+  "requirements": "- `get_subfields` in `openlibrary/catalog/marc/marc_xml.py` should include subfield `$6` values when processing MARC XML records with linkage fields\n- `get_subfield_values` in `openlibrary/catalog/marc/marc_xml.py` should return `$6` subfield values when requested for MARC XML records with linkage fields\n- `get_subfields` in `openlibrary/catalog/marc/marc_binary.py` should include subfield `$6` values when processing MARC binary records with linkage fields\n- `get_subfield_values` in `openlibrary/catalog/marc/marc_binary.py` should return `$6` subfield values when requested for MARC binary records with linkage fields\n- `read_edition` in `openlibrary/catalog/marc/parse.py` should process `$6` linkage fields to extract alternate script data (titles, names) from linked fields when parsing MARC records\n- The MARC parsers should preserve existing behavior for records without `$6` linkage fields - all current functionality must continue to work unchanged\n- The output of MARC parsing should include all associated alternate titles and names from `$6`-linked fields, matching the updated JSON expectations for multilingual MARC records",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 32915,
+   "completion": 766
+  }
+ },
+ "instance_ansible__ansible-be59caa59bf47ca78a4760eb7ff38568372a8260-v1055803c3a812189a1133297f7f5468579283f86": {
+  "requirements": "- `construct_rule` in `lib/ansible/modules/iptables.py` should append `-m set --match-set <setname> <flags>` to the rule when `match_set` and `match_set_flags` parameters are provided.\n- `construct_rule` in `lib/ansible/modules/iptables.py` should preserve all existing behavior for all other parameters and iptables functionality.\n- `argument_spec` in `lib/ansible/modules/iptables.py` should include `match_set` parameter of type `str` with default `None`.\n- `argument_spec` in `lib/ansible/modules/iptables.py` should include `match_set_flags` parameter of type `str` with default `None`.\n- The iptables module should support the `--match-set` extension syntax as documented in the issue: `-m set --match-set <setname> <flags>`.\n- The module should maintain backward compatibility - all existing parameters and functionality must continue to work unchanged.\n- The `match_set` parameter should be documented in the module's DOCUMENTATION string with description matching the issue requirements.\n- The `match_set_flags` parameter should be documented in the module's DOCUMENTATION string with description matching the issue requirements.\n- The module should handle the case where only one of `match_set` or `match_set_flags` is provided (the other being None) by not adding the set extension to the rule.\n- The module should generate valid iptables commands that include the set extension when both `match_set` and `match_set_flags` are provided.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 70653,
+   "completion": 848
+  }
+ },
+ "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26": {
+  "requirements": "- `SolrUpdateRequest` class in `openlibrary/solr/update_work.py` should be replaced with a `SolrUpdateState` class that consolidates adds, deletes, and commits functionality;\n- `AddRequest`, `DeleteRequest`, and `CommitRequest` classes in `openlibrary/solr/update_work.py` should be removed or refactored to work with the new `SolrUpdateState` class;\n- `update_keys` function in `openlibrary/solr/update_work.py` should aggregate results from dedicated updater classes for works, authors, and editions;\n- `update_keys` function in `openlibrary/solr/update_work.py` should ensure redirect handling is managed consistently;\n- `update_keys` function in `openlibrary/solr/update_work.py` should ensure synthetic work creation is managed consistently;\n- `update_keys` function in `openlibrary/solr/update_work.py` should ensure author statistics are managed consistently;\n- `solr_update` function in `openlibrary/solr/update_work.py` should be updated to work with the new `SolrUpdateState` structure instead of `SolrUpdateRequest` instances;\n- The existing behavior of `update_keys` function in `openlibrary/solr/update_work.py` must be preserved for all current use cases (commit=True/False, output_file handling, skip_id_check, update modes);\n- The existing behavior of `solr_update` function in `openlibrary/solr/update_work.py` must be preserved for all current use cases (error handling, timeout, params);\n- The existing behavior of `EditionSolrBuilder` class in `openlibrary/solr/update_edition.py` must be preserved;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 38350,
+   "completion": 849
+  }
+ },
+ "instance_ansible__ansible-c616e54a6e23fa5616a1d56d243f69576164ef9b-v1055803c3a812189a1133297f7f5468579283f86": {
+  "requirements": "- `recursive_finder` in `lib/ansible/executor/module_common.py` should resolve redirected `module_utils` names from collection metadata (defined in `meta/runtime.yml` `plugin_routing.module_utils`) when processing module imports.\n- `recursive_finder` in `lib/ansible/executor/module_common.py` should correctly handle relative imports in package `__init__.py` files when resolving `module_utils` dependencies.\n- `recursive_finder` in `lib/ansible/executor/module_common.py` should include missing `__init__.py` files for nested collection packages in the module payload when they are required for proper import resolution.\n- `recursive_finder` in `lib/ansible/executor/module_common.py` should generate clear, actionable error messages when `module_utils` cannot be found, indicating exactly what was searched for and where the system looked (including collection paths and redirect targets).\n- `recursive_finder` in `lib/ansible/executor/module_common.py` should preserve existing behavior for non-collection `module_utils` imports (standard ansible.module_utils and local module_utils) when resolving dependencies.\n- `CollectionModuleInfo` class in `lib/ansible/executor/module_common.py` should support collection metadata redirects by checking `plugin_routing.module_utils` entries before attempting direct module lookup.\n- `CollectionModuleInfo` class in `lib/ansible/executor/module_common.py` should handle relative imports in `__init__.py` files by resolving them relative to the correct package level rather than the module's location.\n- The module payload generation process should include all necessary `__init__.py` files for collection `module_utils` packages, even when those files are empty or missing from the collection source, to ensure proper Python package structure.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 53661,
+   "completion": 900
+  }
+ },
+ "instance_qutebrowser__qutebrowser-99029144b5109bb1b2a53964a7c129e009980cd9-va0fd88aac89cde702ec1ba84877234da33adce8a": {
+  "requirements": "- `settings` function in `qutebrowser/browser/webengine/darkmode.py` should return dark mode configuration that can be applied at runtime via QWebEngineSettings when QtWebEngine 6.7+ is detected, instead of only being used for command-line arguments.\n- `settings` function in `qutebrowser/browser/webengine/darkmode.py` should preserve existing behavior for QtWebEngine versions before 6.7, continuing to return command-line argument configurations only.\n- The dark mode setting `colors.webpage.darkmode.enabled` should be toggleable at runtime without requiring a browser restart when QtWebEngine 6.7+ is available.\n- The dark mode setting `colors.webpage.darkmode.enabled` should support URL pattern matching to apply dark mode conditionally based on the current URL when QtWebEngine 6.7+ is available.\n- The `qutebrowser/browser/webengine/darkmode.py` module should detect QtWebEngine 6.7+ features appropriately using version checking logic similar to the existing `_variant` function.\n- Existing dark mode configuration options (`colors.webpage.darkmode.algorithm`, `colors.webpage.darkmode.policy.*`, etc.) should continue to work unchanged for all QtWebEngine versions.\n- The runtime dark mode toggling should only be enabled when the environment supports Qt 6.7 and PyQt 6.7, with appropriate version detection.\n- The `qutebrowser/config/qtargs.py` file should continue to use the `darkmode.settings()` function for command-line arguments for all QtWebEngine versions, preserving backward compatibility.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 45943,
+   "completion": 845
+  }
+ },
+ "instance_internetarchive__openlibrary-5c6c22f3d2edf2f1b10f5dc335e32cb6a5f40341-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c": {
+  "requirements": "- `normalize` function in `openlibrary/catalog/add_book/__init__.py` should separate publisher names and publish places into `publishers` and `publish_places` fields when the input `publisher` field contains both place and publisher name separated by ' : ' (e.g., \"New York : Simon & Schuster\");\n- `normalize` function in `openlibrary/catalog/add_book/__init__.py` should handle `publisher` field as both string and list inputs, converting string inputs to lists and processing each element;\n- `normalize` function in `openlibrary/catalog/add_book/__init__.py` should normalize ISBNs into two distinct lists: `isbn_10` and `isbn_13` when the input `isbn` field contains a mixed list of ISBN-10 and ISBN-13 values;\n- `normalize` function in `openlibrary/catalog/add_book/__init__.py` should preserve existing behavior for cases where `publisher` is already properly formatted as separate `publishers` and `publish_places` fields;\n- `normalize` function in `openlibrary/catalog/add_book/__init__.py` should preserve existing behavior for cases where `isbn` is already properly formatted as separate `isbn_10` and `isbn_13` fields;\n- `normalize` function in `openlibrary/catalog/add_book/__init__.py` should maintain backward compatibility with existing record structures that don't contain publisher or ISBN fields;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 34206,
+   "completion": 772
+  }
+ },
+ "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": {
+  "requirements": "- `FIELDS_WANTED` in `openlibrary/catalog/marc/parse.py` should include '880' when defining the list of MARC fields to process\n- `read_publisher` function in `openlibrary/catalog/marc/parse.py` should extract publisher information from 880 fields when corresponding 260/264 fields are missing or empty\n- `read_series` function in `openlibrary/catalog/marc/parse.py` should deduplicate series entries when processing 880 fields\n- `read_location` function in `openlibrary/catalog/marc/parse.py` should extract location information from 880 fields when corresponding 852 fields are missing or empty\n- `read_description` function in `openlibrary/catalog/marc/parse.py` should extract description information from 880 fields when corresponding 500-588 fields are missing or empty\n- The import process should apply consistent data normalization rules (like duplicate removal) to data extracted from 880 fields, matching the behavior already applied to standard fields\n- Existing functionality for processing standard MARC fields (001, 008, 245, 260, etc.) must be preserved unchanged\n- The `remove_duplicates` function in `openlibrary/catalog/marc/parse.py` should be used for deduplicating series and other list-based data extracted from 880 fields",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 32289,
+   "completion": 857
+  }
+ },
+ "instance_ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2": {
+  "requirements": "- The new module `bigip_message_routing_route` should be created in `lib/ansible/modules/network/f5/bigip_message_routing_route.py`.\n- The module should support `state` parameter with choices `present` and `absent` to create/update or remove message routing routes.\n- The module should accept `name` parameter as required string to identify the route.\n- The module should accept `description` parameter as optional string for descriptive text.\n- The module should accept `peers` parameter as list of peer names/identifiers that the route should use.\n- The module should accept `addresses` parameter as list of IP addresses or network ranges that the route should handle.\n- The module should use the standard F5 provider specification (server, user, password, validate_certs, etc.) via `f5_argument_spec`.\n- The module should follow the same idempotent pattern as existing BIG-IP modules like `bigip_static_route.py` and `bigip_management_route.py`.\n- The module should use the F5 REST API to interact with the message routing route endpoint (typically under `/mgmt/tm/ltm/message-routing/route` or similar path).\n- The module should preserve existing behavior of all other F5 modules and not break any existing functionality.\n- The module should include proper documentation following the same format as other BIG-IP modules with `DOCUMENTATION`, `EXAMPLES`, and `RETURN` sections.\n- The module should handle error cases by raising `F5ModuleError` with appropriate messages when API calls fail.\n- The module should support the standard partition parameter with default value 'Common'.\n- The module should be compatible with the existing F5 module utilities in `lib/ansible/module_utils/network/f5/`.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 54974,
+   "completion": 975
+  }
+ },
+ "instance_internetarchive__openlibrary-f343c08f89c772f7ba6c0246f384b9e6c3dc0add-v08d8e8889ec945ab821fb156c04c7d2e2810debb": {
+  "requirements": "- `author_dates_match` in `openlibrary/catalog/utils/__init__.py` should compare only years from birth and death dates when matching authors, extracting years from formats like \"September 14th, 1829\", \"1829-09-14\", \"November 1910\", and \"11/2/1910\" using the `re_year` regex pattern\n- `author_dates_match` in `openlibrary/catalog/utils/__init__.py` should return True when both authors have the same birth year and same death year, even if the full date strings differ in format\n- `author_dates_match` in `openlibrary/catalog/utils/__init__.py` should preserve existing behavior where missing dates in either author cause the function to skip comparison for that date field\n- `remove_author_honorifics` in `openlibrary/catalog/add_book/load_book.py` should handle names that consist only of honorifics (like \"Mr.\") by not removing them or by handling this edge case appropriately\n- `remove_author_honorifics` in `openlibrary/catalog/add_book/load_book.py` should preserve existing behavior where honorifics are removed from the beginning of names when they appear as prefixes\n- `remove_author_honorifics` in `openlibrary/catalog/add_book/load_book.py` should handle special characters like asterisks in author names without causing unexpected behavior during the matching process\n- `author_dates_match` in `openlibrary/catalog/utils/__init__.py` should continue to use the existing `re_year` regex pattern to extract years from date strings\n- `author_dates_match` in `openlibrary/catalog/utils/__init__.py` should maintain backward compatibility by returning True when either author has no dates specified",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33593,
+   "completion": 945
+  }
+ },
+ "instance_qutebrowser__qutebrowser-70248f256f93ed9b1984494d0a1a919ddd774892-v2ef375ac784985212b1805e1d0431dc8f1b3c171": {
+  "requirements": "- `later` in `qutebrowser/misc/utilcmds.py` should accept time expressions with unit suffixes (s, m, h) when parsing the `ms` argument\n- `later` in `qutebrowser/misc/utilcmds.py` should interpret bare integers as milliseconds for backward compatibility\n- `later` in `qutebrowser/misc/utilcmds.py` should support compound time expressions like '2m30s' when parsing the `ms` argument\n- `later` in `qutebrowser/misc/utilcmds.py` should raise `cmdutils.CommandError` with appropriate error message when parsing invalid time expressions\n- `later` in `qutebrowser/misc/utilcmds.py` should preserve existing behavior for valid integer arguments (e.g., `:later 5000` still means 5000 milliseconds)\n- `later` in `qutebrowser/misc/utilcmds.py` should handle overflow errors appropriately when converting time expressions to milliseconds\n- The `ms` parameter type annotation in `qutebrowser/misc/utilcmds.py` should be updated from `int` to reflect that it accepts string input that gets parsed",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 20535,
+   "completion": 687
+  }
+ },
+ "instance_ansible__ansible-f02a62db509dc7463fab642c9c3458b9bc3476cc-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+  "requirements": "- The new module `netapp_e_drive_firmware` should be created in `lib/ansible/modules/storage/netapp/` with the name `netapp_e_drive_firmware.py`.\n- The module should integrate with the standard E-Series connection parameters (`api_url`, `api_username`, `api_password`, `ssid`, `validate_certs`) as used by existing `netapp_e_*` modules like `netapp_e_facts.py`.\n- The module should accept a list of drive firmware file paths as input parameter `firmware_files`.\n- The module should support an `online_upgrade` boolean parameter with default value `True` to control whether upgrades are performed while drives are online and accepting I/O.\n- The module should support a `wait_for_completion` boolean parameter with default value `False` to control whether the task waits for upgrade completion before returning.\n- The module should support an `ignore_inaccessible_drives` boolean parameter with default value `False` to control whether the task fails when inaccessible drives are found.\n- The module should support check mode (dry-run) as indicated by `self.module.check_mode` being `True`, and should return appropriate `changed` status without making actual changes.\n- The module should return a `changed` boolean indicating whether any firmware upgrades were initiated or completed.\n- The module should return a `status` field indicating if an upgrade is still in progress when `wait_for_completion` is `False`.\n- The module should fail with a clear error message when invalid firmware files are provided or API errors occur.\n- The module should use the `netapp.eseries` documentation fragment as extended by existing `netapp_e_*` modules.\n- The module should behave idempotently by only applying firmware to drives that are not already at the target version.\n- The module should only apply firmware to compatible drives as determined by the E-Series API.\n- The module should preserve existing behavior of all other `netapp_e_*` modules and not modify them.\n- The module should follow the same pattern for error handling and API communication as existing `netapp_e_*` modules like `netapp_e_facts.py`.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44331,
+   "completion": 929
+  }
+ },
+ "instance_qutebrowser__qutebrowser-36ade4bba504eb96f05d32ceab9972df7eb17bcc-v2ef375ac784985212b1805e1d0431dc8f1b3c171": {
+  "requirements": "- `qt_args` function in `qutebrowser/config/qtargs.py` should process `--disable-features` command line arguments when `objects.backend == usertypes.Backend.QtWebEngine`, extracting feature names from comma-separated values after `--disable-features=`;\n- `qt_args` function in `qutebrowser/config/qtargs.py` should preserve existing `--enable-features` processing behavior and combine both enable and disable flags in the final QtWebEngine arguments;\n- `qt_args` function in `qutebrowser/config/qtargs.py` should handle `--disable-features` flags from both command line arguments and configuration (via `config.val.qt.args`);\n- `_qtwebengine_enabled_features` function in `qutebrowser/config/qtargs.py` should have a corresponding `_qtwebengine_disabled_features` function to extract disabled feature names from `--disable-features` flags;\n- `qt_args` function in `qutebrowser/config/qtargs.py` should include both enabled and disabled features in the final arguments passed to QtWebEngine, with consistent precedence rules (disable should override enable when the same feature is specified in both);\n- The application should accept `--disable-features=SomeFeature` on the command line and apply it to QtWebEngine arguments, not ignore it;\n- The application should support comma-separated lists in `--disable-features=Feature1,Feature2,Feature3` format;\n- Existing `--enable-features` functionality must be preserved and continue to work as before;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 49995,
+   "completion": 868
+  }
+ },
+ "instance_internetarchive__openlibrary-7f7e53aa4cf74a4f8549a5bcd4810c527e2f6d7e-v13642507b4fc1f8d234172bf8129942da2c2ca26": {
+  "requirements": "- `format_languages` in `openlibrary/catalog/utils/__init__.py` should normalize ISO-639-1 two-letter language codes to MARC three-letter codes when called with inputs like `['es']`, returning `[{'key': '/languages/spa'}]` instead of raising `InvalidLanguage`\n- `format_languages` in `openlibrary/catalog/utils/__init__.py` should normalize English language names to MARC three-letter codes when called with inputs like `['German']`, returning `[{'key': '/languages/ger'}]` instead of raising `InvalidLanguage`\n- `format_languages` in `openlibrary/catalog/utils/__init__.py` should normalize native language names to MARC three-letter codes when called with inputs like `['Deutsch']`, returning `[{'key': '/languages/ger'}]` instead of raising `InvalidLanguage`\n- `format_languages` in `openlibrary/catalog/utils/__init__.py` should deduplicate identical language entries when called with inputs like `['eng', 'eng']`, returning `[{'key': '/languages/eng'}]` instead of `[{'key': '/languages/eng'}, {'key': '/languages/eng'}]`\n- `format_languages` in `openlibrary/catalog/utils/__init__.py` should preserve the first occurrence order when deduplicating languages that resolve to the same canonical code, so `['German', 'de', 'eng']` should return `[{'key': '/languages/ger'}, {'key': '/languages/eng'}]` not `[{'key': '/languages/eng'}, {'key': '/languages/ger'}]`\n- `format_languages` in `openlibrary/catalog/utils/__init__.py` should continue to raise `InvalidLanguage` for truly unknown language identifiers that cannot be resolved to any valid MARC code\n- `format_languages` in `openlibrary/catalog/utils/__init__.py` should continue to return an empty list for empty input\n- `format_languages` in `openlibrary/catalog/utils/__init__.py` should continue to handle MARC three-letter codes in a case-insensitive manner as before",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 27503,
+   "completion": 966
+  }
+ },
+ "instance_qutebrowser__qutebrowser-2e961080a85d660148937ee8f0f6b3445a8f2c01-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d": {
+  "requirements": "- `_qtwebengine_settings_args` in `qutebrowser/config/qtargs.py` should yield `--disable-accelerated-2d-canvas` when `config.val.qt.workarounds.disable_accelerated_2d_canvas` is `'always'`.\n- `_qtwebengine_settings_args` in `qutebrowser/config/qtargs.py` should not yield `--disable-accelerated-2d-canvas` when `config.val.qt.workarounds.disable_accelerated_2d_canvas` is `'never'`.\n- `_qtwebengine_settings_args` in `qutebrowser/config/qtargs.py` should yield `--disable-accelerated-2d-canvas` when `config.val.qt.workarounds.disable_accelerated_2d_canvas` is `'auto'` and `versions.chromium_major < 111` and `machinery.IS_QT6` is `True`.\n- `_qtwebengine_settings_args` in `qutebrowser/config/qtargs.py` should not yield `--disable-accelerated-2d-canvas` when `config.val.qt.workarounds.disable_accelerated_2d_canvas` is `'auto'` and either `versions.chromium_major >= 111` or `machinery.IS_QT6` is `False`.\n- `_qtwebengine_settings_args` in `qutebrowser/config/qtargs.py` should preserve existing behavior for all other configuration options in `_WEBENGINE_SETTINGS`.\n- `_qtwebengine_settings_args` in `qutebrowser/config/qtargs.py` should preserve existing behavior for boolean values of `qt.workarounds.disable_accelerated_2d_canvas` (i.e., `True`/`False`) for backward compatibility.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37576,
+   "completion": 1087
+  }
+ },
+ "instance_qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271": {
+  "requirements": "- `settings` function in `qutebrowser/browser/webengine/darkmode.py` should include a new setting for 'darkModeImageClassifier' with mapping to 'kSimple' and 'kML' values when QtWebEngine version is 6.6 or higher, specifically for the 'policy.images' option when it has value 'smart'\n- `_DEFINITIONS` dictionary in `qutebrowser/browser/webengine/darkmode.py` should include the new image classifier setting in the Qt 6.6+ definition variant\n- `colors.webpage.darkmode.policy.images` configuration option should accept 'smart-simple' and 'smart-ml' as additional valid values alongside existing values ('never', 'always', 'smart')\n- The new 'smart-simple' and 'smart-ml' values should only be available when QtWebEngine version is 6.6 or higher, and should be ignored or fall back to 'smart' on older Qt versions\n- Existing dark mode behavior with 'never', 'always', and 'smart' values must be preserved unchanged for all Qt versions\n- Documentation and help texts for `colors.webpage.darkmode.policy.images` should mention the new 'smart-simple' and 'smart-ml' values and their Qt 6.6+ version constraints",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 39173,
+   "completion": 777
+  }
+ },
+ "instance_internetarchive__openlibrary-f3b26c2c0721f8713353fe4b341230332e30008d-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4": {
+  "requirements": "- `load` function in `openlibrary/catalog/add_book/__init__.py` should remove 'publish_date' field when its value is in `SUSPECT_PUBLICATION_DATES` (['1900', 'January 1, 1900', '1900-01-01']) for promise items\n- `load` function in `openlibrary/catalog/add_book/__init__.py` should remove 'publish_date' field when its value is '????' for promise items\n- `load` function in `openlibrary/catalog/add_book/__init__.py` should remove 'authors' entries where the author name is 'Unknown' or 'N/A' for promise items\n- `load` function in `openlibrary/catalog/add_book/__init__.py` should preserve valid publication dates (e.g., '2023', '2023-05-15') for promise items\n- `load` function in `openlibrary/catalog/add_book/__init__.py` should preserve valid author names (e.g., 'Arthur Conan Doyle', 'Jane Austen') for promise items\n- `load` function in `openlibrary/catalog/add_book/__init__.py` should preserve existing behavior for non-promise items (not removing valid publication dates or authors)\n- `load` function in `openlibrary/catalog/add_book/__init__.py` should preserve existing behavior for promise items that don't contain invalid metadata values",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 43499,
+   "completion": 848
+  }
+ },
+ "instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271": {
+  "requirements": "- `settings` function in `qutebrowser/browser/webengine/darkmode.py` should map `colors.webpage.darkmode.threshold.foreground` to `ForegroundBrightnessThreshold` for QtWebEngine \u2265 6.4 when generating dark mode settings\n- `settings` function in `qutebrowser/browser/webengine/darkmode.py` should map `colors.webpage.darkmode.threshold.foreground` to `TextBrightnessThreshold` for QtWebEngine < 6.4 when generating dark mode settings\n- `settings` function in `qutebrowser/browser/webengine/darkmode.py` should support `colors.webpage.darkmode.threshold.text` as an alias for `colors.webpage.darkmode.threshold.foreground` for backward compatibility\n- `settings` function in `qutebrowser/browser/webengine/darkmode.py` should continue to support existing `colors.webpage.darkmode.threshold.background` configuration option mapping to `BackgroundBrightnessThreshold`\n- The configuration system should allow setting `colors.webpage.darkmode.threshold.foreground` as an integer value in the user configuration\n- The configuration system should validate that `colors.webpage.darkmode.threshold.foreground` accepts only integer values\n- The configuration system should maintain backward compatibility with existing `colors.webpage.darkmode.threshold.text` configuration option",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44148,
+   "completion": 741
+  }
+ },
+ "instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d": {
+  "requirements": "- `set_default_family` in `qutebrowser/config/configtypes.py` should accept and store a default font size when called with a list containing both size and family information, maintaining backward compatibility with current behavior when only family is provided\n- `to_py` method in `qutebrowser/config/configtypes.py` should resolve `default_size default_family` tokens to the configured size and family when both are set\n- `to_py` method in `qutebrowser/config/configtypes.py` should preserve existing behavior for `default_family` tokens (resolving only to family) when no default size is configured\n- `to_py` method in `qutebrowser/config/configtypes.py` should preserve existing behavior for explicit sizes like `12pt default_family` (using the explicit size rather than default_size)\n- `_update_font_default_family` function in `qutebrowser/config/configinit.py` should be updated to handle changes to both `fonts.default_family` and `fonts.default_size` settings\n- A new `fonts.default_size` setting should be added to the configuration system with default value '10pt'\n- The `fonts.default_size` setting should be defined in `qutebrowser/config/configdata.yml` with appropriate type and description\n- Font settings that currently use `default_family` should be updated to use `default_size default_family` format in their default values\n- The `Font` class in `qutebrowser/config/configtypes.py` should be modified to support parsing and resolving `default_size` tokens in addition to `default_family` tokens\n- Existing font settings that contain explicit sizes (e.g., `12pt default_family`) must continue to work unchanged and take precedence over the `fonts.default_size` setting",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 46980,
+   "completion": 903
+  }
+ },
+ "instance_ansible__ansible-bf98f031f3f5af31a2d78dc2f0a58fe92ebae0bb-v1055803c3a812189a1133297f7f5468579283f86": {
+  "requirements": "- `remove_values` in `lib/ansible/module_utils/basic.py` should return the input value unchanged when the input is a non-dict-like value (e.g., strings, booleans, sets, lists, None) and none of the no_log_strings match the exact value;\n- `remove_values` in `lib/ansible/module_utils/basic.py` should recursively process dictionaries so that key names containing sensitive tokens are masked (e.g., *-password \u2192 *-********) when the sensitive token appears as a substring in the key;\n- `remove_values` in `lib/ansible/module_utils/basic.py` should replace dictionary keys that exactly match a sensitive token with the sentinel value 'VALUE_SPECIFIED_IN_NO_LOG_PARAMETER';\n- `remove_values` in `lib/ansible/module_utils/basic.py` should support an optional ignore list parameter that allows specific exact keys (e.g., 'changed', 'rc', 'status') to remain untouched even if they contain sensitive substrings;\n- `remove_values` in `lib/ansible/module_utils/basic.py` should preserve existing behavior for non-dictionary values where exact matches are replaced with 'VALUE_SPECIFIED_IN_NO_LOG_PARAMETER' and substring matches cause replacement with '********';\n- `heuristic_log_sanitize` in `lib/ansible/module_utils/basic.py` should be updated to use the new string redaction helper for plain string redaction instead of its current URL/SSH pattern matching logic;\n- A new string redaction helper function should be added that replaces occurrences of sensitive tokens in plain strings with '********' without affecting unrelated output;\n- The new string redaction helper should only process string inputs and return non-string inputs unchanged;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 48016,
+   "completion": 897
+  }
+ },
+ "instance_qutebrowser__qutebrowser-0b621cb0ce2b54d3f93d8d41d8ff4257888a87e5-v2ef375ac784985212b1805e1d0431dc8f1b3c171": {
+  "requirements": "- `_on_error` method in `qutebrowser/misc/guiprocess.py` should display the process name capitalized, the exact command in single quotes, and 'failed to start:' prefix when `error == QProcess.FailedToStart`, followed by a hint about ensuring the command exists and is executable on non-Windows platforms\n- `_on_finished` method in `qutebrowser/misc/guiprocess.py` should display the process name capitalized, the exact command in single quotes, and 'crashed:' prefix when `status == QProcess.CrashExit`\n- `_on_finished` method in `qutebrowser/misc/guiprocess.py` should display the process name capitalized, the exact command in single quotes, and 'exited with status' prefix when `status == QProcess.NormalExit and code != 0`\n- `start_detached` method in `qutebrowser/misc/guiprocess.py` should display the process name capitalized, the exact command in single quotes, and 'failed to start:' prefix when `startDetached` returns `False`, followed by a hint about ensuring the command exists and is executable on non-Windows platforms\n- All existing error message formats must be preserved for cases not involving process startup failures (e.g., `QProcess.Crashed` handling on Windows should remain unchanged)\n- The command should be displayed in single quotes as `'{cmd}'` where `cmd` is the command string passed to `start()` or `start_detached()`\n- The process name (`self._what`) should be capitalized using `.capitalize()` as in the existing code\n- On non-Windows platforms, all process startup failure messages should end with 'Hint: Make sure the command exists and is executable.'\n- Windows platform behavior must be preserved (no hint should be added on Windows)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 42861,
+   "completion": 2061
+  }
+ },
+ "instance_internetarchive__openlibrary-6afdb09df692223c3a31df65cfa92f15e5614c01-v08d8e8889ec945ab821fb156c04c7d2e2810debb": {
+  "requirements": "- `FnToCLI.type_to_argparse` in `scripts/solr_builder/solr_builder/fn_to_cli.py` should support `pathlib.Path` type when converting function annotations to argparse arguments, mapping it to `type=Path` in the argparse configuration.\n- `FnToCLI.type_to_argparse` in `scripts/solr_builder/solr_builder/fn_to_cli.py` should support `list[T]` where `T` is a supported simple type (int, str, float, Path) when converting function annotations to argparse arguments, mapping it to `nargs='*'` and `type=T` in the argparse configuration.\n- `FnToCLI.type_to_argparse` in `scripts/solr_builder/solr_builder/fn_to_cli.py` should preserve existing behavior for all currently supported types (int, str, float, bool, Optional[T], Literal[...]) without modification.\n- `FnToCLI.__init__` in `scripts/solr_builder/solr_builder/fn_to_cli.py` should import `pathlib.Path` if not already imported, to support Path type handling.\n- Required list parameters (without defaults) should be accepted positionally by `FnToCLI` as specified in the current logic at lines 70-71 of `fn_to_cli.py`.\n- Optional list parameters (with defaults) should be accepted as flagged options (e.g., `--files`) by `FnToCLI` as specified in the current logic at lines 67-69 of `fn_to_cli.py`.\n- `FnToCLI.type_to_argparse` in `scripts/solr_builder/solr_builder/fn_to_cli.py` should handle `typing.List[T]` and `list[T]` equivalently for supported T types.\n- `FnToCLI.type_to_argparse` in `scripts/solr_builder/solr_builder/fn_to_cli.py` should raise `ValueError` for unsupported list element types (e.g., `list[dict]`, `list[Union[int, str]]`) as it does for other unsupported types.\n- The existing test cases in `scripts/solr_builder/tests/test_fn_to_cli.py` should continue to pass without modification after the change.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 29564,
+   "completion": 1022
+  }
+ },
+ "instance_qutebrowser__qutebrowser-96b997802e942937e81d2b8a32d08f00d3f4bc4e-v5fc38aaf22415ab0b70567368332beee7955b367": {
+  "requirements": "- The `parse_duration` function should be implemented in `qutebrowser/utils/utils.py` to handle duration parsing according to the requirements.\n- Plain integers (e.g., \"60\") should be parsed as seconds and converted to milliseconds (e.g., \"60\" should return 60000).\n- Duration strings in format `XhYmZs` (e.g., \"1h1m10s\") should return the correct total in milliseconds (e.g., \"1h1m10s\" should return 36610000).\n- Units can appear in any order (e.g., \"1h1s\" and \"1s1h\" should both return the same value).\n- Invalid inputs such as negative values (e.g., \"-1s\", \"-1\") should raise a ValueError with an appropriate error message.\n- Invalid inputs with duplicate units (e.g., \"34ss\") should raise a ValueError with an appropriate error message.\n- Invalid inputs with fractional values (e.g., \"60.4s\") should raise a ValueError with an appropriate error message.\n- The function should reject malformed unit strings that don't match the expected pattern of digits followed by h/m/s units.\n- Existing valid cases like \"59s\", \"1m1s\", \"10h1m10s\" must continue to work correctly after the change.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 13929,
+   "completion": 776
+  }
+ },
+ "instance_qutebrowser__qutebrowser-bf045f7ec7c27709ea3ef61cf41a24e8fdd2e7da-v059c6fdc75567943479b23ebca7c07b5e9a7f34c": {
+  "requirements": "- `prev_result` in `qutebrowser/browser/webengine/webenginetab.py` should preserve the original `self._flags` value unchanged when called, so that subsequent `next_result` calls use the original search direction flags;\n- `prev_result` in `qutebrowser/browser/webengine/webenginetab.py` should create a proper copy of the flags without integer coercion to avoid TypeError in PyQt5 when interacting with Qt;\n- `prev_result` in `qutebrowser/browser/webengine/webenginetab.py` should temporarily invert the `FindBackward` flag for the current search operation while preserving the original flags state;\n- `next_result` in `qutebrowser/browser/webengine/webenginetab.py` should continue to use `self._flags` directly without modification, maintaining existing behavior;\n- The search navigation should work reliably when repeatedly toggling between `prev_result` and `next_result` (e.g., `?foo`, `N`, `n`, `N`, `n`) without type errors or inconsistent navigation;\n- The `search` method in `qutebrowser/browser/webengine/webenginetab.py` should continue to set `self._flags` using `_args_to_flags` and maintain existing behavior for initial search setup;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 39447,
+   "completion": 1138
+  }
+ },
+ "instance_ansible__ansible-cd473dfb2fdbc97acf3293c134b21cbbcfa89ec3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+  "requirements": "- `load` method in `lib/ansible/playbook/play.py` should raise `AnsibleParserError` with a meaningful error message when `data['hosts']` is a list containing non-string elements (e.g., `AnsibleMapping`) instead of allowing `TypeError` to occur at line 110;\n- `load` method in `lib/ansible/playbook/play.py` should preserve existing behavior for valid cases: when `data['hosts']` is `None` or contains only `None` values, it should raise `AnsibleParserError` with message \"Hosts list cannot be empty - please check your playbook\" as on lines 106-108;\n- `load` method in `lib/ansible/playbook/play.py` should preserve existing behavior when `data['hosts']` is a string (line 112) or a list of strings (line 110);\n- `load` method in `lib/ansible/playbook/play.py` should validate that all elements in `data['hosts']` list are string types before attempting `','.join(data['hosts'])` at line 110;",
+  "interface": "None",
+  "tool_calls": 8,
+  "tokens": {
+   "prompt": 30170,
+   "completion": 1358
+  }
+ }
+}

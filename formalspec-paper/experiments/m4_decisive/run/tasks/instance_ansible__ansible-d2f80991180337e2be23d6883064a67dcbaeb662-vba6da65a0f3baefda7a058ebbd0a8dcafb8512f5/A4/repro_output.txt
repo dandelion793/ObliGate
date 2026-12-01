@@ -1,0 +1,72 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-7.1.2, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.5.0, rerunfailures-10.2, mock-3.8.2, forked-1.4.0
+collected 8 items
+
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py R [ 12%]
+RRFssRRRFsss.                                                            [100%]
+
+=================================== FAILURES ===================================
+______ test_build_files_manifest_routes_to_distlib_when_manifest_provided ______
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py:18: in test_build_files_manifest_routes_to_distlib_when_manifest_provided
+    with patch('lib.ansible.galaxy.collection.distlib') as mock_distlib:
+/usr/lib/python3.9/unittest/mock.py:1405: in __enter__
+    original, local = self.get_original()
+/usr/lib/python3.9/unittest/mock.py:1378: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'lib.ansible.galaxy.collection' from '/app/lib/ansible/galaxy/collection/__init__.py'> does not have the attribute 'distlib'
+_________ test_manifest_requires_distlib_and_raises_error_when_missing _________
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py:98: in test_manifest_requires_distlib_and_raises_error_when_missing
+    with patch('lib.ansible.galaxy.collection.distlib', new=None):
+/usr/lib/python3.9/unittest/mock.py:1405: in __enter__
+    original, local = self.get_original()
+/usr/lib/python3.9/unittest/mock.py:1378: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'lib.ansible.galaxy.collection' from '/app/lib/ansible/galaxy/collection/__init__.py'> does not have the attribute 'distlib'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py::test_manifest_prevents_simultaneous_build_ignore_and_manifest
+SKIPPED [1] test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py:59: ManifestControl not available in current version
+SKIPPED [1] test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py:81: ManifestControl not available in current version
+SKIPPED [1] test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py:131: ManifestControl not available in current version
+SKIPPED [1] test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py:149: ManifestControl not available in current version
+SKIPPED [1] test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py:166: ManifestControl not available in current version
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py::test_build_files_manifest_routes_to_distlib_when_manifest_provided
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_m4.py::test_manifest_requires_distlib_and_raises_error_when_missing
+=============== 2 failed, 1 passed, 5 skipped, 6 rerun in 5.92s ================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-d2f80991180337e2be23d6883064a67dcbaeb662-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5' locally
+ansible.ansible-ansible__ansible-d2f80991180337e2be23d6883064a67dcbaeb662-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5: Pulling from jefzda/sweap-images
+e573979f5081: Already exists
+e17d505d4cc0: Already exists
+4f4fb700ef54: Already exists
+c2035ac32571: Already exists
+01ac6d3e14df: Already exists
+a04297268f17: Already exists
+4e18bf999af1: Pulling fs layer
+7b1d5d21dee5: Pulling fs layer
+5314af9fd972: Pulling fs layer
+d3e78a77a42b: Pulling fs layer
+f799c5dbb77d: Pulling fs layer
+d2cae6e941a1: Pulling fs layer
+d3e78a77a42b: Waiting
+f799c5dbb77d: Waiting
+d2cae6e941a1: Waiting
+7b1d5d21dee5: Verifying Checksum
+7b1d5d21dee5: Download complete
+4e18bf999af1: Verifying Checksum
+5314af9fd972: Verifying Checksum
+f799c5dbb77d: Verifying Checksum
+d3e78a77a42b: Verifying Checksum
+f799c5dbb77d: Download complete
+d2cae6e941a1: Verifying Checksum
+d2cae6e941a1: Download complete
+4e18bf999af1: Pull complete
+7b1d5d21dee5: Pull complete
+5314af9fd972: Pull complete
+d3e78a77a42b: Pull complete
+f799c5dbb77d: Pull complete
+d2cae6e941a1: Pull complete
+Digest: sha256:423badf859504dfe67ccffa7326f270030273e22d309d0cfd3f74b1447d619eb
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-d2f80991180337e2be23d6883064a67dcbaeb662-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5

@@ -1,0 +1,114 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/catalog/merge/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/merge/merge_marc.py",
+      "openlibrary/catalog/utils/__init__.py",
+      "openlibrary/catalog/add_book/match.py",
+      "openlibrary/utils/isbn.py"
+    ],
+    "style_test_file": "openlibrary/catalog/merge/tests/test_merge_marc.py"
+  },
+  "symbol_locations": [
+    "add_db_name: openlibrary/catalog/utils/__init__.py:294",
+    "editions_match: openlibrary/catalog/add_book/match.py:9",
+    "editions_match: openlibrary/catalog/merge/merge_marc.py:314",
+    "expand_record: openlibrary/catalog/utils/__init__.py:313",
+    "full_title: openlibrary/core/models.py:225",
+    "isbn: openlibrary/solr/update_edition.py:93"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The function `editions_match` must accept the raw import record (`rec`) together with an existing edition and determine whether they represent the same edition without requiring the input record to be pre-expanded."
+    },
+    {
+      "id": "O02",
+      "text": "The function `add_db_name` must enrich all author entries with a `db_name` constructed from the author\u2019s name and, if available, date information. It must also handle cases where `authors` is empty or set to `None` without errors."
+    },
+    {
+      "id": "O03",
+      "text": "The function `expand_record` must generate derived fields for edition records, including `full_title`, `titles` (with normalized and short variants), `normalized_title`, and `short_title`. It must consolidate values from `isbn`, `isbn_10`, and `isbn_13` into a single `isbn` list, and only include `publish_country` when it is valid (i.e., not equal to `\"   \"` or `\"|||\"`)."
+    },
+    {
+      "id": "O04",
+      "text": "The function `threshold_match` must compare two edition records by expanding their fields and computing a similarity score. It must return `True` or `False` consistently according to threshold values, including the specific thresholds 875 and 515."
+    },
+    {
+      "id": "O05",
+      "text": "Author and contributor comparisons must correctly detect exact matches when `db_name` values are present or generated through `expand_record`, ensuring equivalence is recognized across both roles."
+    },
+    {
+      "id": "O06",
+      "text": "Title matching must succeed even when no ISBNs are present, confirming that equivalent editions can still be identified through title and metadata comparison alone."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::test_O01_editions_match_accepts_raw_import_record": "O01",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::test_O02_add_db_name_handles_none_authors_gracefully": "O02",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::test_O03_expand_record_generates_derived_fields": "O03",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::test_O03_expand_record_excludes_invalid_publish_country": "O03",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::test_O04_threshold_match_returns_consistent_boolean_for_thresholds": "O04",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::test_O05_author_comparison_detects_exact_matches_with_db_name": "O05",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::test_O06_title_matching_succeeds_without_isbns": "O06"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O01_editions_match_accepts_raw_import_record",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O04_threshold_match_returns_consistent_boolean_for_thresholds",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O06_title_matching_succeeds_without_isbns"
+  ],
+  "pass_on_base": [
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O02_add_db_name_handles_none_authors_gracefully",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O03_expand_record_excludes_invalid_publish_country",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O03_expand_record_generates_derived_fields",
+    "openlibrary/catalog/merge/tests/test_obligate_m4.py::TestObligateM4::test_O05_author_comparison_detects_exact_matches_with_db_name"
+  ],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-1be7de788a444f6255e89c10ef6aa608550604a8-v29f82c9cf21d57b242f8d8b0e541525d259e2d63/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/add_book/match.py",
+    "openlibrary/catalog/merge/merge_marc.py",
+    "openlibrary/catalog/utils/__init__.py",
+    "openlibrary/core/models.py",
+    "openlibrary/solr/update_edition.py"
+  ],
+  "regression_changed_symbols": [
+    "add_db_name",
+    "editions_match",
+    "expand_record",
+    "full_title",
+    "isbn"
+  ],
+  "regression_tests": [
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestTitles::test_build_titles",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestTitles::test_build_titles_ampersand",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestTitles::test_build_titles_complex",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::test_compare_publisher",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_setup",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/catalog/add_book/tests/test_match.py::test_editions_match_identical_record",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestAuthors::test_author_contrib",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestRecordMatching::test_match_low_threshold",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestRecordMatching::test_match_without_ISBN",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestTitles::test_build_titles",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestTitles::test_build_titles_ampersand",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::TestTitles::test_build_titles_complex",
+    "openlibrary/catalog/merge/tests/test_merge_marc.py::test_compare_publisher",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_setup",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data"
+  ],
+  "tokens": {
+    "prompt_tokens": 11269,
+    "completion_tokens": 1943,
+    "total_tokens": 13212
+  }
+}

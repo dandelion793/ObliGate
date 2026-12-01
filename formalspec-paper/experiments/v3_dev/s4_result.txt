@@ -1,0 +1,9 @@
+tasks with both probe sets: 92 / 92
+generic   probes 1733, varying 123 (7.1%), base raised 32%, informative verdicts 118 (helpful 73, harmful 31, 70%), tasks with evidence 29, missing 0, varying with name errors 13
+          Random 0.549  E 0.572  F(E,J) 0.593  Lex(E,J) 0.599
+diff      probes 1701, varying 151 (8.9%), base raised 32%, informative verdicts 148 (helpful 85, harmful 53, 62%), tasks with evidence 39, missing 0, varying with name errors 7
+          Random 0.549  E 0.584  F(E,J) 0.603  Lex(E,J) 0.608
+diff - generic, E        : +0.013 [-0.046, +0.074]
+diff - generic, F(E,J)   : +0.010 [-0.033, +0.053]
+diff - generic, Lex(E,J) : +0.009 [-0.043, +0.063]
+Keep rule (E mean > 0 AND tasks with evidence > 29): E +0.013, evidence 39 -> PASS

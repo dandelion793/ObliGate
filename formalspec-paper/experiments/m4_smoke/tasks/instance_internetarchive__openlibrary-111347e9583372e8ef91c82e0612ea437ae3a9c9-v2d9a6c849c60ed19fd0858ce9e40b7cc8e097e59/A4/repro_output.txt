@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.2.1, pluggy-1.6.0
+rootdir: /app, configfile: pyproject.toml
+plugins: rerunfailures-15.1, anyio-3.7.1, asyncio-0.20.3
+asyncio: mode=Mode.STRICT
+collected 6 items
+
+openlibrary/catalog/marc/tests/test_obligate_m4.py RRRF.RRRF.RRRF.       [100%]
+
+=================================== FAILURES ===================================
+_____ TestObligateM4.test_get_linkage_method_resolves_880_fields_correctly _____
+openlibrary/catalog/marc/tests/test_obligate_m4.py:85: in test_get_linkage_method_resolves_880_fields_correctly
+    assert hasattr(record, 'get_linkage'), "get_linkage method must be implemented"
+E   AssertionError: get_linkage method must be implemented
+E   assert False
+E    +  where False = hasattr(<test_obligate_m4.TestObligateM4.test_get_linkage_method_resolves_880_fields_correctly.<locals>.MockMarcRecord object at 0x732861a7a4d0>, 'get_linkage')
+_ TestObligateM4.test_parsers_return_complete_metadata_including_alternate_script_data _
+openlibrary/catalog/marc/tests/test_obligate_m4.py:174: in test_parsers_return_complete_metadata_including_alternate_script_data
+    linked_field = record.get_linkage('245', '880-01')
+E   AttributeError: 'MockLinkedRecord' object has no attribute 'get_linkage'
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/marc/tests/test_obligate_m4.py:187: in test_parsers_return_complete_metadata_including_alternate_script_data
+    pytest.fail("get_linkage method must be implemented to access alternate script data")
+E   Failed: get_linkage method must be implemented to access alternate script data
+_____ TestObligateM4.test_get_linkage_handles_multiple_linkages_correctly ______
+openlibrary/catalog/marc/tests/test_obligate_m4.py:257: in test_get_linkage_handles_multiple_linkages_correctly
+    linked_245 = record.get_linkage('245', '880-01')
+E   AttributeError: 'MockMultiLinkedRecord' object has no attribute 'get_linkage'
+
+During handling of the above exception, another exception occurred:
+openlibrary/catalog/marc/tests/test_obligate_m4.py:266: in test_get_linkage_handles_multiple_linkages_correctly
+    pytest.fail("get_linkage method must handle multiple linkages correctly")
+E   Failed: get_linkage method must handle multiple linkages correctly
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_datafield_and_binarydatafield_expose_subfields_uniformly
+PASSED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_output_includes_subtitles_when_present_in_source_records
+PASSED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_marcfieldbase_unifies_interface_between_formats
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_get_linkage_method_resolves_880_fields_correctly
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_parsers_return_complete_metadata_including_alternate_script_data
+FAILED openlibrary/catalog/marc/tests/test_obligate_m4.py::TestObligateM4::test_get_linkage_handles_multiple_linkages_correctly
+=============== 3 failed, 3 passed, 1 warning, 9 rerun in 0.25s ================

@@ -1,0 +1,53 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/plugins/upstream/tests/test_leakfree_repro.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/utils/isbn.py",
+      "openlibrary/plugins/importapi/code.py"
+    ],
+    "style_test_file": "openlibrary/plugins/upstream/tests/test_utils.py"
+  },
+  "symbol_locations": [
+    "get_ia_record: openlibrary/plugins/importapi/code.py:338",
+    "get_isbn_10_and_13: openlibrary/plugins/upstream/utils.py:1162",
+    "isbn: openlibrary/solr/update_edition.py:93",
+    "publisher: openlibrary/solr/update_edition.py:79",
+    "publishers: openlibrary/plugins/worksearch/publishers.py:17"
+  ],
+  "fail_on_base": [
+    "openlibrary/plugins/upstream/tests/test_leakfree_repro.py::openlibrary.plugins.upstream.tests.test_leakfree_repro"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c/repro/repro.patch",
+  "regression_source_files": [
+    "openlibrary/plugins/importapi/code.py",
+    "openlibrary/plugins/upstream/utils.py",
+    "openlibrary/plugins/worksearch/publishers.py",
+    "openlibrary/solr/update_edition.py",
+    "openlibrary/utils/isbn.py"
+  ],
+  "regression_changed_symbols": [
+    "get_ia_record",
+    "get_isbn_10_and_13",
+    "isbn",
+    "publisher",
+    "publishers"
+  ],
+  "regression_tests": [
+    "openlibrary/coverstore/tests/test_code.py::Test_cover::test_get_tar_filename",
+    "openlibrary/coverstore/tests/test_code.py::test_parse_tarindex",
+    "openlibrary/coverstore/tests/test_code.py::test_tarindex_path",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_cover_upload::test_build_url",
+    "openlibrary/plugins/importapi/tests/test_code_ils.py::Test_ils_search::test_format_result"
+  ],
+  "tokens": {
+    "prompt_tokens": 13275,
+    "completion_tokens": 2295,
+    "total_tokens": 15570
+  }
+}

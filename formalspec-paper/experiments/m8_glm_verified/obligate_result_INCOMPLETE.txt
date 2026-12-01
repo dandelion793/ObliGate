@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+contested 92, evaluated 92, missing 0: []
+all four resolve: 343/500 = 0.686; oracle 0.870
+selector   contested acc   Pass@1 (missing contested counted at Random)   share of Exp-to-Oracle gap
+Random     0.549           0.787                                          0.00
+J          0.532           0.784                                          -0.04
+E          0.509           0.780                                          -0.09
+F(E,J)     0.508           0.779                                          -0.09
+  J - Random (contested acc): -0.017 [-0.057, +0.021]
+  F(E,J) - Random (contested acc): -0.041 [-0.091, +0.006]
+  1 of 4 correct (n=26): Random 0.250, J 0.240, E 0.234, F(E,J) 0.244
+  2 of 4 correct (n=22): Random 0.500, J 0.492, E 0.424, F(E,J) 0.432
+  3 of 4 correct (n=44): Random 0.750, J 0.723, E 0.714, F(E,J) 0.703
+
+TestGRAD reported (N=4): P@1 0.842, Exp 0.792, Oracle 0.87, gap share 0.64
+OBLIGATE_DONE

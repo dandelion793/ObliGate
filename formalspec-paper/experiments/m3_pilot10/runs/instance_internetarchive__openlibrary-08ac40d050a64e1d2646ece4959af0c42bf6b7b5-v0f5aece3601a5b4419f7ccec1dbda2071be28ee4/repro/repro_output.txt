@@ -1,0 +1,84 @@
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.3.4, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, asyncio-0.25.0, rerunfailures-15.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collected 9 items
+
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py RRRFRRRFRRRFRR [ 44%]
+RFRRRFRRRFRRRFRRRFRRRF                                                   [100%]
+
+=================================== FAILURES ===================================
+______ test_ROLES_mapping_translates_marc_relator_codes_and_abbreviations ______
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:52: in test_ROLES_mapping_translates_marc_relator_codes_and_abbreviations
+    from openlibrary.catalog.marc.parse import ROLES
+E   ImportError: cannot import name 'ROLES' from 'openlibrary.catalog.marc.parse' (/app/openlibrary/catalog/marc/parse.py)
+______ test_values_recognized_by_ROLES_mapping_normalize_to_exact_strings ______
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:63: in test_values_recognized_by_ROLES_mapping_normalize_to_exact_strings
+    from openlibrary.catalog.marc.parse import ROLES
+E   ImportError: cannot import name 'ROLES' from 'openlibrary.catalog.marc.parse' (/app/openlibrary/catalog/marc/parse.py)
+___ test_read_author_person_includes_role_key_when_author_field_carries_role ___
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:79: in test_read_author_person_includes_role_key_when_author_field_carries_role
+    result = read_author_person(marc_record, field)
+openlibrary/catalog/marc/parse.py:442: in read_author_person
+    contents = field.get_contents('abcde6')
+E   AttributeError: 'MockMarcBase' object has no attribute 'get_contents'. Did you mean: 'get_control'?
+_ test_read_author_person_role_key_holds_mapped_human_readable_name_when_recognized _
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:87: in test_read_author_person_role_key_holds_mapped_human_readable_name_when_recognized
+    from openlibrary.catalog.marc.parse import ROLES
+E   ImportError: cannot import name 'ROLES' from 'openlibrary.catalog.marc.parse' (/app/openlibrary/catalog/marc/parse.py)
+_ test_read_author_person_role_key_holds_raw_subfield_value_when_not_recognized _
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:105: in test_read_author_person_role_key_holds_raw_subfield_value_when_not_recognized
+    result = read_author_person(marc_record, field)
+openlibrary/catalog/marc/parse.py:442: in read_author_person
+    contents = field.get_contents('abcde6')
+E   AttributeError: 'MockMarcBase' object has no attribute 'get_contents'. Did you mean: 'get_control'?
+________ test_read_author_person_role_key_omitted_when_no_role_subfield ________
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:117: in test_read_author_person_role_key_omitted_when_no_role_subfield
+    result = read_author_person(marc_record, field)
+openlibrary/catalog/marc/parse.py:442: in read_author_person
+    contents = field.get_contents('abcde6')
+E   AttributeError: 'MockMarcBase' object has no attribute 'get_contents'. Did you mean: 'get_control'?
+_ test_new_work_preserves_one_to_one_correspondence_between_edition_authors_and_parsed_authors _
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:153: in test_new_work_preserves_one_to_one_correspondence_between_edition_authors_and_parsed_authors
+    assert work['authors'][0]['author'] == '/authors/OL1A'
+E   AssertionError: assert {'key': '/authors/OL1A'} == '/authors/OL1A'
+____ test_new_work_author_role_role_equals_parsed_author_role_when_present _____
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:198: in test_new_work_author_role_role_equals_parsed_author_role_when_present
+    assert 'role' in work['authors'][0]
+E   AssertionError: assert 'role' in {'author': {'key': '/authors/OL1A'}, 'type': {'key': '/type/author_role'}}
+___ test_new_work_author_role_role_is_nothing_when_parsed_author_has_no_role ___
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:239: in test_new_work_author_role_role_is_nothing_when_parsed_author_has_no_role
+    assert 'role' in work['authors'][0]
+E   AssertionError: assert 'role' in {'author': {'key': '/authors/OL1A'}, 'type': {'key': '/type/author_role'}}
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_ROLES_mapping_translates_marc_relator_codes_and_abbreviations
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_values_recognized_by_ROLES_mapping_normalize_to_exact_strings
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_read_author_person_includes_role_key_when_author_field_carries_role
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_read_author_person_role_key_holds_mapped_human_readable_name_when_recognized
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_read_author_person_role_key_holds_raw_subfield_value_when_not_recognized
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_read_author_person_role_key_omitted_when_no_role_subfield
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_new_work_preserves_one_to_one_correspondence_between_edition_authors_and_parsed_authors
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_new_work_author_role_role_equals_parsed_author_role_when_present
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::test_new_work_author_role_role_is_nothing_when_parsed_author_has_no_role
+=================== 9 failed, 3 warnings, 27 rerun in 0.30s ====================

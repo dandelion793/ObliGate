@@ -1,0 +1,80 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/utils/__init__.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_add_book.py"
+  },
+  "symbol_locations": [
+    "InvalidLanguage: openlibrary/catalog/utils/__init__.py:440",
+    "format_languages: openlibrary/catalog/utils/__init__.py:448",
+    "key: openlibrary/solr/updater/author.py:67",
+    "key: openlibrary/solr/updater/edition.py:110",
+    "key: openlibrary/solr/updater/list.py:98"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "`format_languages` should accept ISO-639-1 2-letter codes and map them to the corresponding MARC 3-letter codes before returning the `key`."
+    },
+    {
+      "id": "O02",
+      "text": "`format_languages` should accept full language names (English and native) and resolve them to the correct MARC 3-letter code."
+    },
+    {
+      "id": "O03",
+      "text": "`format_languages` should de-duplicate results when multiple inputs map to the same language, preserving the order of first occurrence."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_iso639_1_to_marc": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_full_language_names": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_deduplication_preserves_order": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_o02_o03_combined": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_case_insensitive_iso639_1": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_mixed_case_language_names": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_o02_unknown_language": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_case_insensitive_iso639_1",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_iso639_1_to_marc",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_o02_o03_combined",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_o02_unknown_language",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_full_language_names",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_mixed_case_language_names",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_deduplication_preserves_order"
+  ],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-7f7e53aa4cf74a4f8549a5bcd4810c527e2f6d7e-v13642507b4fc1f8d234172bf8129942da2c2ca26/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/utils/__init__.py",
+    "openlibrary/solr/updater/author.py",
+    "openlibrary/solr/updater/edition.py",
+    "openlibrary/solr/updater/list.py"
+  ],
+  "regression_changed_symbols": [
+    "InvalidLanguage",
+    "format_languages",
+    "key"
+  ],
+  "regression_tests": [
+    "openlibrary/tests/solr/updater/test_author.py::TestAuthorUpdater::test_workless_author",
+    "openlibrary/tests/solr/updater/test_edition.py::TestEditionSolrUpdater::test_deletes_old_orphans",
+    "openlibrary/tests/solr/updater/test_edition.py::TestEditionSolrUpdater::test_enqueues_orphans_as_works"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/tests/solr/updater/test_author.py::TestAuthorUpdater::test_workless_author",
+    "openlibrary/tests/solr/updater/test_edition.py::TestEditionSolrUpdater::test_deletes_old_orphans",
+    "openlibrary/tests/solr/updater/test_edition.py::TestEditionSolrUpdater::test_enqueues_orphans_as_works"
+  ],
+  "tokens": {
+    "prompt_tokens": 12069,
+    "completion_tokens": 1675,
+    "total_tokens": 13744
+  }
+}

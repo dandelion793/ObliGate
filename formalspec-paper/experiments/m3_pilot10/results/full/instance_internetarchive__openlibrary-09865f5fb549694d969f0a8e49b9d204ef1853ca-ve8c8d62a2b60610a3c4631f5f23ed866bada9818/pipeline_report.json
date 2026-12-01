@@ -1,0 +1,88 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "elapsed_s": 210.8,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/plugins/upstream/table_of_contents.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/core/olmarkdown.py",
+      "openlibrary/core/helpers.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/worksearch/schemes/editions.py",
+      "openlibrary/solr/query_utils.py",
+      "openlibrary/plugins/worksearch/search.py",
+      "openlibrary/plugins/worksearch/schemes/authors.py",
+      "openlibrary/utils/olcompress.py",
+      "openlibrary/utils/lccn.py",
+      "openlibrary/core/middleware.py",
+      "openlibrary/utils/isbn.py",
+      "openlibrary/plugins/worksearch/schemes/subjects.py",
+      "openlibrary/plugins/openlibrary/processors.py",
+      "openlibrary/i18n/__init__.py",
+      "openlibrary/plugins/worksearch/schemes/__init__.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Enforce strict pipe-delimited TOC serialization with exact whitespace and optional JSON metadata column to enable lossless round-trip parsing of authors, subtitle, and description fields.",
+    "parameters": [],
+    "n_target_edits": 2,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "openlibrary/plugins/upstream/table_of_contents.py"
+      ],
+      "1": [
+        "openlibrary/plugins/upstream/table_of_contents.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      0.875,
+      0.875,
+      0.75,
+      0.75,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 4,
+    "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -33,17 +33,113 @@\n         return [r.to_dict() for r in self.entries]\n \n     @staticmethod\n-    def from_markdown(text: str) -> 'TableOfContents':\n-        return TableOfContents(\n-            [\n-                TocEntry.from_markdown(line)\n-                for line in text.splitlines()\n-                if line.strip(\" |\")\n-            ]\n+    def from_markdown(line: str) -> 'TocEntry':\n+        # Handle lines with no '|' as level-0 plain title\n+        if '|' not in line:\n+            return TocEntry(level=0, title=line.strip(), pagenum=\"\")\n+\n+        # Split by \" | \" to get columns\n+        parts = [part.strip() for part in line.split(\" | \")]\n+\n+        # Parse level-and-label segment (first column)\n+        level_and_label = parts[0] if len(parts) > 0 else \"\"\n+        level = 0\n+        label = None\n+\n+        # Count asterisks for level\n+        if level_and_label.startswith('*'):\n+            level = 0\n+            i = 0\n+            while i < len(level_and_label) and level_and_label[i] == '*':\n+                level += 1\n+                i += 1\n+            # Extract label if present (after asterisks and space)\n+            remaining = level_and_label[i:].strip()\n+            if remaining and not remaining.startswith('|'):\n+                label = remaining\n+\n+        # For level 0, the first part might be empty string or just spaces\n+        elif level_and_label == \"\" or level_and_label.isspace():\n+            level = 0\n+            label = None\n+        # If first part is just spaces or empty, level is 0\n+        elif level_and_label.strip() == \"\":\n+            level = 0\n+            label = None\n+\n+        # Get title and pagenum\n+        title = parts[1].strip() if len(parts) > 1 else \"\"\n+        pagenum = parts[2].strip() if len(parts) > 2 else \"\"\n+\n+        # Initialize optional metadata\n+        authors = None\n+        subtitle = None\n+        description = None\n+\n+        # Parse fourth column if exists (JSON metadata)\n+        if len(parts) > 3:\n+            import json\n+            try:\n+                metadata = json.loads(parts[3])\n+                authors = metadata.get(\"authors\")\n+                subtitle = metadata.get(\"subtitle\")\n+                description = metadata.get(\"description\")\n+            except (json.JSONDecodeError, ValueError):\n+                # If JSON parsing fails, ignore the fourth column\n+                pass\n+\n+        return TocEntry(\n+            level=level,\n+            label=label,\n+            title=title,\n+            pagenum=pagenum,\n+            authors=authors,\n+            subtitle=subtitle,\n+            description=description\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # Handle level 0 with no label: should be empty string, so line starts with \" | \"\n+        if self.level == 0 and not self.label:\n+            level_segment = \"\"\n+\n+        # Build base columns\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add fourth JSON column if there's optional metadata\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        # Join columns with \" | \"\n+        result = \" | \".join(columns)\n+\n+        # Ensure level 0 with no label starts with exactly one space before first \"|\"\n+        # If level_segment is empty (level 0, no label), we need \" | \" at start\n+        if self.level == 0 and not self.label:\n+            if not result.startswith(\" | \"):\n+                # Prepend the leading space for level 0 no-label case\n+                # But only if it doesn't already have it (shouldn't happen with our logic above)\n+                if result.startswith(\"| \"):\n+                    result = \" \" + result\n+                elif not result.startswith(\" \"):\n+                    result = \" \" + result\n+\n+        return result\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+    "combined_score": 0.558,
+    "ftp_score": 0.467,
+    "spec_score": 1.0,
+    "sv_score": 0.5,
+    "structural_score": 1.0,
+    "fail_to_pass": 7,
+    "fail_to_pass_total": 15,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 47180,
+    "completion_tokens": 5728,
+    "total_tokens": 52908
+  },
+  "elapsed_seconds": 210.8
+}

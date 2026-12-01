@@ -1,0 +1,109 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.12, pytest-7.4.2, pluggy-1.3.0
+benchmark: 4.0.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt6 6.5.2 -- Qt runtime 6.5.2 -- Qt compiled 6.5.2
+backend: QtWebEngine 6.5.2, based on Chromium 108.0.5359.220 (from api)
+rootdir: /app
+configfile: pytest.ini
+plugins: bdd-6.1.1, anyio-4.10.0, rerunfailures-12.0, hypothesis-6.87.0, instafail-0.5.0, mock-3.11.1, xvfb-3.0.0, asyncio-0.21.1, benchmark-4.0.0, qt-4.2.0
+asyncio: mode=Mode.STRICT
+collected 7 items
+
+tests/unit/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestDisableAccelerated2DCanvasConfig.test_o01_setting_exists_with_correct_defaults _
+tests/unit/test_obligate_m4.py:20: in setup_config
+    config.instance = config.Config()
+E   TypeError: Config.__init__() missing 1 required positional argument: 'yaml_config'
+
+tests/unit/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestDisableAccelerated2DCanvasConfig.test_o01_setting_only_applies_to_qtwebengine_backend _
+tests/unit/test_obligate_m4.py:20: in setup_config
+    config.instance = config.Config()
+E   TypeError: Config.__init__() missing 1 required positional argument: 'yaml_config'
+
+tests/unit/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestDisableAccelerated2DCanvasConfig.test_o02_always_disables_accelerated_2d_canvas _
+tests/unit/test_obligate_m4.py:20: in setup_config
+    config.instance = config.Config()
+E   TypeError: Config.__init__() missing 1 required positional argument: 'yaml_config'
+
+tests/unit/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestDisableAccelerated2DCanvasConfig.test_o03_never_keeps_accelerated_2d_canvas_enabled _
+tests/unit/test_obligate_m4.py:20: in setup_config
+    config.instance = config.Config()
+E   TypeError: Config.__init__() missing 1 required positional argument: 'yaml_config'
+
+tests/unit/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestDisableAccelerated2DCanvasConfig.test_o04_auto_disables_based_on_qt6_and_chromium_version _
+tests/unit/test_obligate_m4.py:20: in setup_config
+    config.instance = config.Config()
+E   TypeError: Config.__init__() missing 1 required positional argument: 'yaml_config'
+
+tests/unit/test_obligate_m4.py RRRE
+
+_ ERROR at setup of TestDisableAccelerated2DCanvasConfig.test_o05_effect_observable_in_page_rendering _
+tests/unit/test_obligate_m4.py:20: in setup_config
+    config.instance = config.Config()
+E   TypeError: Config.__init__() missing 1 required positional argument: 'yaml_config'
+
+tests/unit/test_obligate_m4.py R                                         [100%]R [100%]R [100%]E
+
+_ ERROR at setup of TestDisableAccelerated2DCanvasConfig.test_o06_no_effect_when_backend_is_not_qtwebengine _
+tests/unit/test_obligate_m4.py:20: in setup_config
+    config.instance = config.Config()
+E   TypeError: Config.__init__() missing 1 required positional argument: 'yaml_config'
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o01_setting_exists_with_correct_defaults
+ERROR tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o01_setting_only_applies_to_qtwebengine_backend
+ERROR tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o02_always_disables_accelerated_2d_canvas
+ERROR tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o03_never_keeps_accelerated_2d_canvas_enabled
+ERROR tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o04_auto_disables_based_on_qt6_and_chromium_version
+ERROR tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o05_effect_observable_in_page_rendering
+ERROR tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o06_no_effect_when_backend_is_not_qtwebengine
+========================= 7 errors, 21 rerun in 0.22s ==========================
+Unable to find image 'jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-f8e7fea0becae25ae20606f1422068137189fe9e' locally
+qutebrowser.qutebrowser-qutebrowser__qutebrowser-f8e7fea0becae25ae20606f1422068137189fe9e: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+fa70febde0f6: Already exists
+9d545c45fb8c: Already exists
+09c4893e5320: Already exists
+bacd2ad49c38: Already exists
+4f4fb700ef54: Already exists
+fe15200e65ba: Already exists
+92453998a403: Already exists
+7b4a1e4771be: Already exists
+f324d21be996: Pulling fs layer
+056aa96b3924: Pulling fs layer
+307f24944560: Pulling fs layer
+37d125ef8fc0: Pulling fs layer
+d82b34f99738: Pulling fs layer
+76ff05747556: Pulling fs layer
+37d125ef8fc0: Waiting
+d82b34f99738: Waiting
+76ff05747556: Waiting
+056aa96b3924: Verifying Checksum
+056aa96b3924: Download complete
+f324d21be996: Download complete
+f324d21be996: Pull complete
+307f24944560: Verifying Checksum
+307f24944560: Download complete
+d82b34f99738: Verifying Checksum
+d82b34f99738: Download complete
+37d125ef8fc0: Verifying Checksum
+37d125ef8fc0: Download complete
+056aa96b3924: Pull complete
+307f24944560: Pull complete
+37d125ef8fc0: Pull complete
+d82b34f99738: Pull complete
+76ff05747556: Verifying Checksum
+76ff05747556: Download complete
+76ff05747556: Pull complete
+Digest: sha256:6fc3ac13ca2a18e7d65fe1f917cb57c6ef5db31e92ad5388e99738da6bfb82a3
+Status: Downloaded newer image for jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-f8e7fea0becae25ae20606f1422068137189fe9e

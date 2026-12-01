@@ -1,0 +1,61 @@
+{
+  "instance_id": "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "repo": "ansible/ansible",
+  "base_commit": "016b7f71b10539c90ddbb3246f19f9cbf0e65428",
+  "problem_statement": "# Title: Password lookup fails on subsequent runs when an encryption identifier is stored in the password file\n\n## Description\nCurrently, the lookup works correctly the first time it creates and stores a password, but on any subsequent run it fails whenever an encryption identifier was previously saved alongside the stored credential, because that stored value is not read back and interpreted correctly; instead of returning the expected stored values, the lookup raises an unhandled error, which interrupts execution and prevents the credential from being reused reliably.",
+  "requirements": "- When `_parse_content` is called on the stored content, it should yield three values in the order password, salt, and ident, so a single call provides the full breakdown of what was saved.\n\n- The stored content given to `_parse_content` should rely on the literal slug `salt=` and then the literal slug `ident=`, kept in that fixed left-to-right order, as the markers separating the password, the salt, and the ident.\n\n- When the content given to `_parse_content` omits the `salt=` marker, the salt value should come back as `None`, and likewise when it omits the `ident=` marker, the ident value should come back as `None`.\n\n- Given empty content, `_parse_content` should report an empty password with no salt and no ident; and given the content `'12345678 salt=87654321 ident=2a'`, it should report the password as `'12345678'`, the salt as `'87654321'`, and the ident as `'2a'`.",
+  "interface": "No new interfaces are introduced",
+  "repo_language": "python",
+  "docker_image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "dockerhub_tag": "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "test_env": {
+    "PYTHONPATH": "/app/lib:/app/test/lib:/app/test"
+  },
+  "fail_to_pass": [
+    "test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_report_correct_values_given_content_with_salt_and_ident",
+    "test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_report_empty_password_with_no_salt_and_no_ident_given_empty_content",
+    "test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_return_none_for_ident_when_ident_marker_omitted",
+    "test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_return_none_for_salt_when_salt_marker_omitted",
+    "test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_use_literal_slug_ident_equals_as_marker",
+    "test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_use_literal_slug_salt_equals_as_marker",
+    "test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_should_yield_three_values_in_order_password_salt_and_ident"
+  ],
+  "pass_to_pass": [],
+  "selected_test_files_to_run": [
+    "test/units/module_utils/basic/test_leakfree_repro.py"
+  ],
+  "test_patch": "diff --git a/test/units/module_utils/basic/test_leakfree_repro.py b/test/units/module_utils/basic/test_leakfree_repro.py\nnew file mode 100644\n--- /dev/null\n+++ b/test/units/module_utils/basic/test_leakfree_repro.py\n@@ -0,0 +1,80 @@\n+from __future__ import (absolute_import, division, print_function)\n+__metaclass__ = type\n+\n+import pytest\n+from ansible.plugins.lookup.password import _parse_content\n+\n+\n+def test_parse_content_should_yield_three_values_in_order_password_salt_and_ident():\n+    \"\"\"When `_parse_content` is called on the stored content, it should yield three values in the order password, salt, and ident, so a single call provides the full breakdown of what was saved.\"\"\"\n+    # The requirement states it should yield three values, but the current implementation only returns two\n+    # We need to check that the fixed version returns three values\n+    # Since the current code only returns (password, salt), this test will fail until fixed\n+    result = _parse_content('12345678 salt=87654321 ident=2a')\n+    assert len(result) == 3\n+    password, salt, ident = result\n+    assert password == '12345678'\n+    assert salt == '87654321'\n+    assert ident == '2a'\n+\n+\n+def test_parse_content_should_use_literal_slug_salt_equals_as_marker():\n+    \"\"\"The stored content given to `_parse_content` should rely on the literal slug `salt=` and then the literal slug `ident=`, kept in that fixed left-to-right order, as the markers separating the password, the salt, and the ident.\"\"\"\n+    # Test that it correctly parses with the exact 'salt=' marker\n+    result = _parse_content('mypassword salt=mysalt ident=myident')\n+    assert len(result) == 3\n+    password, salt, ident = result\n+    assert password == 'mypassword'\n+    assert salt == 'mysalt'\n+    assert ident == 'myident'\n+\n+\n+def test_parse_content_should_use_literal_slug_ident_equals_as_marker():\n+    \"\"\"The stored content given to `_parse_content` should rely on the literal slug `salt=` and then the literal slug `ident=`, kept in that fixed left-to-right order, as the markers separating the password, the salt, and the ident.\"\"\"\n+    # Test that it correctly parses with the exact 'ident=' marker after 'salt='\n+    result = _parse_content('pass salt=saltval ident=identval')\n+    assert len(result) == 3\n+    password, salt, ident = result\n+    assert password == 'pass'\n+    assert salt == 'saltval'\n+    assert ident == 'identval'\n+\n+\n+def test_parse_content_should_return_none_for_salt_when_salt_marker_omitted():\n+    \"\"\"When the content given to `_parse_content` omits the `salt=` marker, the salt value should come back as `None`, and likewise when it omits the `ident=` marker, the ident value should come back as `None`.\"\"\"\n+    result = _parse_content('justapassword')\n+    assert len(result) == 3\n+    password, salt, ident = result\n+    assert password == 'justapassword'\n+    assert salt is None\n+    assert ident is None\n+\n+\n+def test_parse_content_should_return_none_for_ident_when_ident_marker_omitted():\n+    \"\"\"When the content given to `_parse_content` omits the `salt=` marker, the salt value should come back as `None`, and likewise when it omits the `ident=` marker, the ident value should come back as `None`.\"\"\"\n+    result = _parse_content('password salt=mysalt')\n+    assert len(result) == 3\n+    password, salt, ident = result\n+    assert password == 'password'\n+    assert salt == 'mysalt'\n+    assert ident is None\n+\n+\n+def test_parse_content_should_report_empty_password_with_no_salt_and_no_ident_given_empty_content():\n+    \"\"\"Given empty content, `_parse_content` should report an empty password with no salt and no ident; and given the content `'12345678 salt=87654321 ident=2a'`, it should report the password as `'12345678'`, the salt as `'87654321'`, and the ident as `'2a'`.\"\"\"\n+    result = _parse_content('')\n+    assert len(result) == 3\n+    password, salt, ident = result\n+    assert password == ''\n+    assert salt is None\n+    assert ident is None\n+\n+\n+def test_parse_content_should_report_correct_values_given_content_with_salt_and_ident():\n+    \"\"\"Given empty content, `_parse_content` should report an empty password with no salt and no ident; and given the content `'12345678 salt=87654321 ident=2a'`, it should report the password as `'12345678'`, the salt as `'87654321'`, and the ident as `'2a'`.\"\"\"\n+    result = _parse_content('12345678 salt=87654321 ident=2a')\n+    assert len(result) == 3\n+    password, salt, ident = result\n+    assert password == '12345678'\n+    assert salt == '87654321'\n+    assert ident == '2a'\n",
+  "patch": "",
+  "before_repo_set_cmd": "git reset --hard 016b7f71b10539c90ddbb3246f19f9cbf0e65428\ngit clean -fd\ngit checkout -q 016b7f71b10539c90ddbb3246f19f9cbf0e65428\nbash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+  "regression_tests": [
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_encrypt_no_salt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_no_encrypt_no_salt",
+    "test/units/plugins/lookup/test_password.py::TestGenCandidateChars::test_gen_candidate_chars",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslib::test_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslib::test_password_already_created_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslibWrappedAlgo::test_encrypt_wrapped_crypt_algo",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_lock_been_held",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_lock_not_been_held",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_only_a",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_password_already_created_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test_empty_password_file",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test_with_salt",
+    "test/units/plugins/lookup/test_password.py::TestParseParameters::test",
+    "test/units/plugins/lookup/test_password.py::TestParseParameters::test_invalid_params",
+    "test/units/plugins/lookup/test_password.py::TestParseParameters::test_unrecognized_value",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_default",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_free_will",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_gen_password",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_just_a_common",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_seed",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_unicode",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_zero_length",
+    "test/units/plugins/lookup/test_password.py::TestReadPasswordFile::test_no_password_file",
+    "test/units/plugins/lookup/test_password.py::TestReadPasswordFile::test_with_password_file",
+    "test/units/plugins/lookup/test_password.py::TestWritePasswordFile::test_content_written"
+  ]
+}

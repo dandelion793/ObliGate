@@ -1,0 +1,99 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.1.2, pluggy-1.0.0
+rootdir: /app
+plugins: anyio-4.10.0, rerunfailures-10.2, mock-3.7.0
+collected 8 items
+
+test/units/utils/display/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRFRRRFRR [ 75%]
+RFRRRFR                                                                  [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_display_lock_initialization _______________________
+test/units/utils/display/test_obligate_nogr_m4.py:19: in test_display_lock_initialization
+    assert hasattr(d, '_lock')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.utils.display.Display object at 0x7627581e7390>, '_lock')
+_____________________ test_display_final_q_initialization ______________________
+test/units/utils/display/test_obligate_nogr_m4.py:26: in test_display_final_q_initialization
+    assert hasattr(d, '_final_q')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.utils.display.Display object at 0x7627581e7390>, '_final_q')
+___________________ test_display_set_queue_raises_in_parent ____________________
+test/units/utils/display/test_obligate_nogr_m4.py:34: in test_display_set_queue_raises_in_parent
+    d.set_queue(None)
+E   AttributeError: 'Display' object has no attribute 'set_queue'
+
+During handling of the above exception, another exception occurred:
+test/units/utils/display/test_obligate_nogr_m4.py:39: in test_display_set_queue_raises_in_parent
+    assert False, f"Expected RuntimeError but got {type(e).__name__}: {e}"
+E   AssertionError: Expected RuntimeError but got AttributeError: 'Display' object has no attribute 'set_queue'
+E   assert False
+________________ test_display_set_queue_sets_final_q_in_worker _________________
+test/units/utils/display/test_obligate_nogr_m4.py:52: in test_display_set_queue_sets_final_q_in_worker
+    assert hasattr(d, 'set_queue')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.utils.display.Display object at 0x7627581e7390>, 'set_queue')
+_______________ test_display_calls_send_display_when_final_q_set _______________
+/usr/local/lib/python3.11/site-packages/pytest_mock/plugin.py:414: in assert_wrapper
+    __wrapped_mock_method__(*args, **kwargs)
+/usr/local/lib/python3.11/unittest/mock.py:950: in assert_called_once_with
+    raise AssertionError(msg)
+E   AssertionError: Expected 'send_display' to be called once. Called 0 times.
+
+During handling of the above exception, another exception occurred:
+test/units/utils/display/test_obligate_nogr_m4.py:83: in test_display_calls_send_display_when_final_q_set
+    mock_final_q.send_display.assert_called_once_with("test message", color="red", stderr=True)
+E   AssertionError: Expected 'send_display' to be called once. Called 0 times.
+----------------------------- Captured stderr call -----------------------------
+test message
+----------------------------- Captured stderr call -----------------------------
+test message
+----------------------------- Captured stderr call -----------------------------
+test message
+----------------------------- Captured stderr call -----------------------------
+test message
+_____________________ test_display_acquires_lock_in_parent _____________________
+test/units/utils/display/test_obligate_nogr_m4.py:98: in test_display_acquires_lock_in_parent
+    d._lock.acquire = acquire_mock
+E   AttributeError: 'Display' object has no attribute '_lock'
+________________ test_display_skips_lock_acquisition_in_worker _________________
+test/units/utils/display/test_obligate_nogr_m4.py:120: in test_display_skips_lock_acquisition_in_worker
+    d._lock.acquire = acquire_mock
+E   AttributeError: 'Display' object has no attribute '_lock'
+_________________ test_display_send_signature_matches_display __________________
+test/units/utils/display/test_obligate_nogr_m4.py:147: in test_display_send_signature_matches_display
+    assert mock_final_q.send_display.call_count == 4
+E   AssertionError: assert 0 == 4
+E    +  where 0 = <MagicMock name='mock.send_display' id='129911346352272'>.call_count
+E    +    where <MagicMock name='mock.send_display' id='129911346352272'> = <MagicMock id='129911346362832'>.send_display
+----------------------------- Captured stdout call -----------------------------
+msg1
+msg2
+----------------------------- Captured stderr call -----------------------------
+msg3
+----------------------------- Captured stdout call -----------------------------
+msg1
+msg2
+----------------------------- Captured stderr call -----------------------------
+msg3
+----------------------------- Captured stdout call -----------------------------
+msg1
+msg2
+----------------------------- Captured stderr call -----------------------------
+msg3
+----------------------------- Captured stdout call -----------------------------
+msg1
+msg2
+----------------------------- Captured stderr call -----------------------------
+msg3
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/utils/display/test_obligate_nogr_m4.py::test_display_lock_initialization
+FAILED test/units/utils/display/test_obligate_nogr_m4.py::test_display_final_q_initialization
+FAILED test/units/utils/display/test_obligate_nogr_m4.py::test_display_set_queue_raises_in_parent
+FAILED test/units/utils/display/test_obligate_nogr_m4.py::test_display_set_queue_sets_final_q_in_worker
+FAILED test/units/utils/display/test_obligate_nogr_m4.py::test_display_calls_send_display_when_final_q_set
+FAILED test/units/utils/display/test_obligate_nogr_m4.py::test_display_acquires_lock_in_parent
+FAILED test/units/utils/display/test_obligate_nogr_m4.py::test_display_skips_lock_acquisition_in_worker
+FAILED test/units/utils/display/test_obligate_nogr_m4.py::test_display_send_signature_matches_display
+========================= 8 failed, 24 rerun in 0.36s ==========================

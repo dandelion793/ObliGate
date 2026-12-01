@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/sets/conditionset.py", "sympy/solvers/solveset.py"], "style_test_file": "sympy/solvers/tests/test_solveset.py"}, "symbol_locations": ["ConditionSet: sympy/sets/conditionset.py:21", "solveset: sympy/solvers/solveset.py:1862"]}

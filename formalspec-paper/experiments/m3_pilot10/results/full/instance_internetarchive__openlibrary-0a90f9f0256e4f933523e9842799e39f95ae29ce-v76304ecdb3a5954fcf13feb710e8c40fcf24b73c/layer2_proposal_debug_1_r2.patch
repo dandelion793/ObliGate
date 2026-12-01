@@ -1,0 +1,121 @@
+--- a/openlibrary/core/helpers.py
++++ b/openlibrary/core/helpers.py
+@@ -221,7 +221,17 @@
+ 
+ def urlsafe(path):
+     """Replaces the unsafe chars from path with underscores."""
+-    return _get_safepath_re().sub('_', path).strip('_')[:100]
++    if not isinstance(path, str):
++        return ""
++    # Replace unsafe characters with underscores
++    # Unsafe characters are anything that is not alphanumeric, underscore, or hyphen
++    import re
++    safe_path = re.sub(r'[^a-zA-Z0-9_\-]', '_', path)
++    # Strip leading and trailing underscores
++    safe_path = safe_path.strip('_')
++    # Limit to 100 characters
++    safe_path = safe_path[:100]
++    return safe_path
+ 
+ 
+ @web.memoize
+@@ -295,6 +305,8 @@
+     The value of the optional `key` parameter should be a function that takes
+     a single argument and returns a key to test the uniqueness.
+     """
++    if not values:
++        return []
+     key = key or (lambda x: x)
+     s = set()
+     result = []
+--- a/openlibrary/plugins/upstream/utils.py
++++ b/openlibrary/plugins/upstream/utils.py
+@@ -259,7 +259,7 @@
+             return False
+ 
+     def setvalue(data, k, v):
+-        if '--' in k:
++        if separator in k:
+             k, k2 = k.split(separator, 1)
+             setvalue(data.setdefault(k, {}), k2, v)
+         else:
+@@ -268,17 +268,50 @@
+     def makelist(d):
+         """Convert d into a list if all the keys of d are integers."""
+         if isinstance(d, dict):
+-            if all(isint(k) for k in d):
+-                return [makelist(d[k]) for k in sorted(d, key=int)]
++            if d and all(isint(k) for k in d):
++                # Convert to list with sorted indices
++                max_idx = max(int(k) for k in d if isint(k))
++                result = []
++                for i in range(max_idx + 1):
++                    key = str(i)
++                    if key in d:
++                        result.append(makelist(d[key]))
++                    else:
++                        # If there's a gap, we still need to handle it properly
++                        # But per spec, we only include existing keys
++                        pass
++                # Actually, let's reconstruct properly: only include keys that exist
++                keys = sorted(d.keys(), key=int)
++                return [makelist(d[k]) for k in keys]
+             else:
+-                return web.storage((k, makelist(v)) for k, v in d.items())
++                return {k: makelist(v) for k, v in d.items()}
+         else:
+             return d
+ 
+     d2 = {}
+     for k, v in d.items():
+         setvalue(d2, k, v)
+-    return makelist(d2)
++
++    # Handle the case where we have a dict that should be a list
++    def convert_to_list_if_appropriate(obj):
++        if isinstance(obj, dict):
++            # Check if all keys are integers and consecutive from 0
++            if obj and all(isint(k) for k in obj):
++                keys = [int(k) for k in obj.keys()]
++                if keys and min(keys) == 0 and set(keys) == set(range(len(keys))):
++                    # Sort by integer value and convert to list
++                    sorted_keys = sorted(obj.keys(), key=int)
++                    return [convert_to_list_if_appropriate(obj[k]) for k in sorted_keys]
++                else:
++                    # Not consecutive, so keep as dict but convert values
++                    return {k: convert_to_list_if_appropriate(v) for k, v in obj.items()}
++            else:
++                # Not all keys are integers, convert values recursively
++                return {k: convert_to_list_if_appropriate(v) for k, v in obj.items()}
++        else:
++            return obj
++
++    return convert_to_list_if_appropriate(d2)
+ 
+ 
+ def fuzzy_find(value, options, stopwords=None):
+@@ -523,8 +556,8 @@
+ @public
+ def url_quote(text):
+     if isinstance(text, str):
+-        text = text.encode('utf8')
+-    return urllib.parse.quote_plus(text)
++        return urllib.parse.quote_plus(text)
++    return urllib.parse.quote_plus(str(text))
+ 
+ 
+ @public
+--- a/openlibrary/i18n/__init__.py
++++ b/openlibrary/i18n/__init__.py
+@@ -192,9 +192,8 @@
+             catalog = read_po(open(po_path, 'rb'))
+             catalog.update(template)
+ 
+-            f = open(po_path, 'wb')
+-            write_po(f, catalog)
+-            f.close()
++            with open(po_path, 'wb') as f:
++                write_po(f, catalog)
+             print('updated', po_path)
+         else:
+             print(f"ERROR: {po_path} does not exist...")

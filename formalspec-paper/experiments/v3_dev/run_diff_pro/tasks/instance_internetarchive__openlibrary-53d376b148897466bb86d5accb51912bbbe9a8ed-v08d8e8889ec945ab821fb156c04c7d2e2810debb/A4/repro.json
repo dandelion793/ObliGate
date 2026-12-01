@@ -1,0 +1,148 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/mocks/mock_infobase.py",
+      "openlibrary/catalog/add_book/load_book.py",
+      "openlibrary/catalog/add_book/match_names.py",
+      "openlibrary/catalog/add_book/match.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_match.py"
+  },
+  "symbol_locations": [
+    "alternate_names: openlibrary/solr/updater/author.py:55",
+    "birth_date: openlibrary/solr/updater/author.py:59",
+    "death_date: openlibrary/solr/updater/author.py:63",
+    "find_author: openlibrary/catalog/add_book/load_book.py:134",
+    "name: openlibrary/plugins/openlibrary/status.py:66",
+    "name: openlibrary/solr/updater/author.py:51",
+    "name: openlibrary/solr/updater/list.py:105",
+    "update_work_with_rec_data: openlibrary/catalog/add_book/__init__.py:923"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The function `find_entity(author: dict)` must attempt author resolution in the following priority order: name with birth and death dates, alternate\\\\_names with birth and death dates, surname with birth and death dates.\\n- When both `birth_date` and `death_date` are present in the input, they must be used to disambiguate records, and an exact year match for both must take precedence over other matches.\\n- When either `birth_date` or `death_date` is absent, the resolution should fall back to case-insensitive name matching alone, and an existing author record must be returned if one exists under that name.\\n- Matching must be case-insensitive, and different casings of the same name must resolve to the same underlying author record when one exists.\\n- Matching must support wildcards in name patterns, and inputs such as `\\\"John*\\\"` must return the first candidate according to numeric key ordering. If no match is found, a new author candidate must be returned, preserving the input name including the `*`.\\n- A match via `alternate_names` requires both `birth_date` and `death_date` to be present in the input and to exactly match the candidate\u2019s values when dates are available.\\n- A match via surname requires both `birth_date` and `death_date` to be present and to exactly match the candidate\u2019s values, and the surname path must not resolve if either date is missing or mismatched.\\n- If no valid match is found after applying the above rules, a new author candidate dictionary must be returned, and any provided fields such as `name`, `birth_date`, and `death_date` must be preserved unchanged.\\n- Inputs where the `name` contains a comma must also be evaluated with flipped name order using the existing utility function for name reversal as part of the name-matching attempt.\\n- Year comparison for `birth_date` and `death_date` must consider only the year component, and any difference in years between input and candidate invalidates a match.\\n- The function `find_author(author: dict)` must accept the author import dictionary and return a list of candidate author records consistent with the matching rules, and the function `find_entity(author: dict)` must delegate to `find_author` and return either an existing record or `None`.\\n- Mock query behavior must replicate production ILIKE semantics, with case-insensitive full-string matching, `*` treated as a multi-character wildcard, and `_` ignored in patterns.\\n- When authors are added to a work through `update_work_with_rec_data`, each entry must use the dictionary form `a.get(\\\"key\\\")` for the author identifier to prevent attribute access errors.\""
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_name_with_birth_death_dates_priority": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_alternate_names_with_birth_death_dates_fallback": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_surname_with_birth_death_dates_final_fallback": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_case_insensitive_matching": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_comma_name_flipping": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_wildcard_support": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_missing_dates_fallback_to_name_only": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_exact_year_match_precedence": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_no_match_returns_new_candidate": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_alternate_names_match_requires_both_dates": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_surname_match_requires_both_dates": "O01"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_alternate_names_match_requires_both_dates",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_alternate_names_with_birth_death_dates_fallback",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_case_insensitive_matching",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_comma_name_flipping",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_exact_year_match_precedence",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_missing_dates_fallback_to_name_only",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_name_with_birth_death_dates_priority",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_no_match_returns_new_candidate",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_surname_match_requires_both_dates",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_surname_with_birth_death_dates_final_fallback",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_wildcard_support"
+  ],
+  "pass_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4"
+  ],
+  "wrong_reason": [],
+  "n_tests": 12,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/add_book/__init__.py",
+    "openlibrary/catalog/add_book/load_book.py",
+    "openlibrary/mocks/mock_infobase.py",
+    "openlibrary/plugins/openlibrary/status.py",
+    "openlibrary/solr/updater/author.py",
+    "openlibrary/solr/updater/list.py"
+  ],
+  "regression_changed_symbols": [
+    "alternate_names",
+    "birth_date",
+    "death_date",
+    "find_author",
+    "name",
+    "update_work_with_rec_data"
+  ],
+  "regression_tests": [
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Anicet-Bourgeois M.-Anicet-Bourgeois M.]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Doctor Ivo \"Eggman\" Robotnik-Ivo \"Eggman\" Robotnik]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Dr Seuss-Dr Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Dr. Seuss-Dr. Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[John M. Keynes-John M. Keynes]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[M. Anicet-Bourgeois-Anicet-Bourgeois]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr Blobby-Blobby]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr. Blobby-Blobby]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[dr. Seuss-dr. Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[monsieur Anicet-Bourgeois-Anicet-Bourgeois]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_build_query",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author0]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author1]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author2]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author3]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author0]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author1]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author2]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author3]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author4]",
+    "openlibrary/mocks/tests/test_mock_infobase.py::TestMockSite::test_get",
+    "openlibrary/mocks/tests/test_mock_infobase.py::TestMockSite::test_new_key",
+    "openlibrary/mocks/tests/test_mock_infobase.py::TestMockSite::test_query",
+    "openlibrary/mocks/tests/test_mock_infobase.py::TestMockSite::test_work_authors",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::TestDataProcessor::test_get_authors0",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::TestDataProcessor::test_get_authors1",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::TestDataProcessor::test_process_doc0",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::TestDataProcessor::test_process_doc9",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::test_dynlinks",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::test_dynlinks_details"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Anicet-Bourgeois M.-Anicet-Bourgeois M.]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Doctor Ivo \"Eggman\" Robotnik-Ivo \"Eggman\" Robotnik]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Dr Seuss-Dr Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Dr. Seuss-Dr. Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[John M. Keynes-John M. Keynes]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[M. Anicet-Bourgeois-Anicet-Bourgeois]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr Blobby-Blobby]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[Mr. Blobby-Blobby]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[dr. Seuss-dr. Seuss]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::TestImportAuthor::test_author_importer_drops_honorifics[monsieur Anicet-Bourgeois-Anicet-Bourgeois]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_build_query",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author0]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author1]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author2]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_natural_order[author3]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author0]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author1]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author2]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author3]",
+    "openlibrary/catalog/add_book/tests/test_load_book.py::test_import_author_name_unchanged[author4]",
+    "openlibrary/mocks/tests/test_mock_infobase.py::TestMockSite::test_get",
+    "openlibrary/mocks/tests/test_mock_infobase.py::TestMockSite::test_new_key",
+    "openlibrary/mocks/tests/test_mock_infobase.py::TestMockSite::test_query",
+    "openlibrary/mocks/tests/test_mock_infobase.py::TestMockSite::test_work_authors",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::TestDataProcessor::test_get_authors0",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::TestDataProcessor::test_get_authors1",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::TestDataProcessor::test_process_doc0",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::TestDataProcessor::test_process_doc9",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::test_dynlinks",
+    "openlibrary/plugins/books/tests/test_dynlinks.py::test_dynlinks_details"
+  ],
+  "tokens": {
+    "prompt_tokens": 14944,
+    "completion_tokens": 2842,
+    "total_tokens": 17786
+  }
+}

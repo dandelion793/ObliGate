@@ -1,0 +1,73 @@
+{
+  "attempt": 2,
+  "test_path": "tests/unit/utils/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/utils/jinja.py",
+      "qutebrowser/config/config.py",
+      "qutebrowser/config/configexc.py",
+      "qutebrowser/config/configutils.py"
+    ],
+    "style_test_file": "tests/unit/utils/test_jinja.py"
+  },
+  "symbol_locations": [
+    "NoOptionError: qutebrowser/config/configexc.py:90"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "A new function, `template_config_variables`, must statically analyze a Jinja2 template string to identify all referenced configuration options."
+    },
+    {
+      "id": "O02",
+      "text": "It must correctly extract all unique, dot-separated configuration keys that are accessed via the `conf.` namespace."
+    },
+    {
+      "id": "O03",
+      "text": "The extraction must support simple attribute access (`conf.backend`), nested access with dictionary lookups (`conf.aliases['a'].propname`), and variables used within expressions (`conf.auto_save.interval + conf.hints.min_chars`)."
+    },
+    {
+      "id": "O04",
+      "text": "For each configuration key found, the function must validate that the option exists in the global configuration. If any referenced option is not a valid configuration setting, the function must raise a `configexc.NoOptionError`."
+    },
+    {
+      "id": "O05",
+      "text": "References to variables not prefixed with `conf.`, including `notconf.a.b.c`, must be ignored."
+    },
+    {
+      "id": "O06",
+      "text": "The function must return a unique set of the identified configuration keys as strings."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/utils/test_obligate_m4.py::test_template_config_variables_O01_O02_O06": "O01",
+    "tests/unit/utils/test_obligate_m4.py::test_template_config_variables_O03_simple_attribute": "O03",
+    "tests/unit/utils/test_obligate_m4.py::test_template_config_variables_O03_nested_dict_access": "O03",
+    "tests/unit/utils/test_obligate_m4.py::test_template_config_variables_O03_expressions": "O03",
+    "tests/unit/utils/test_obligate_m4.py::test_template_config_variables_O04_validation": "O04",
+    "tests/unit/utils/test_obligate_m4.py::test_template_config_variables_O05_ignore_non_conf": "O05",
+    "tests/unit/utils/test_obligate_m4.py::test_template_config_variables_O02_unique_keys": "O02",
+    "tests/unit/utils/test_obligate_m4.py::test_template_config_variables_O04_multiple_invalid": "O04"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 0,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-35168ade46184d7e5b91dfa04ca42fe2abd82717-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/config/config.py",
+    "qutebrowser/config/configexc.py",
+    "qutebrowser/utils/jinja.py"
+  ],
+  "regression_changed_symbols": [
+    "NoOptionError"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 19015,
+    "completion_tokens": 2684,
+    "total_tokens": 21699
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "instance_id": "instance_ansible__ansible-106909db8b730480615f4a33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59",
+  "elapsed_s": 1047.2,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/module_utils/urls.py",
+      "lib/ansible/module_utils/common/text/converters.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/module_utils/common/parameters.py",
+      "lib/ansible/module_utils/basic.py",
+      "lib/ansible/module_utils/common/collections.py",
+      "lib/ansible/module_utils/parsing/convert_bool.py",
+      "lib/ansible/module_utils/common/validation.py",
+      "lib/ansible/module_utils/common/text/formatters.py",
+      "lib/ansible/module_utils/common/locale.py",
+      "lib/ansible/module_utils/compat/selinux.py",
+      "lib/ansible/module_utils/common/arg_spec.py",
+      "lib/ansible/module_utils/common/warnings.py",
+      "lib/ansible/cli/arguments/option_helpers.py",
+      "lib/ansible/plugins/loader.py",
+      "lib/ansible/executor/interpreter_discovery.py",
+      "lib/ansible/executor/powershell/module_manifest.py",
+      "lib/ansible/executor/module_common.py",
+      "lib/ansible/plugins/filter/urlsplit.py",
+      "lib/ansible/galaxy/api.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/module_utils/common/text/converters.py",
+        "lib/ansible/errors/__init__.py"
+      ],
+      "1": [
+        "lib/ansible/module_utils/common/text/converters.py",
+        "lib/ansible/errors/__init__.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/module_utils/common/text/converters.py b/lib/ansible/module_utils/common/text/converters.py\n--- a/lib/ansible/module_utils/common/text/converters.py\n+++ b/lib/ansible/module_utils/common/text/converters.py\n@@ -287,7 +287,7 @@\n     if isinstance(d, text_type):\n         return to_bytes(d, encoding=encoding, errors=errors)\n     elif isinstance(d, dict):\n-        return dict(container_to_bytes(o, encoding, errors) for o in iteritems(d))\n+        return {container_to_bytes(k, encoding, errors): container_to_bytes(v, encoding, errors) for k, v in iteritems(d)}\n     elif isinstance(d, list):\n         return [container_to_bytes(o, encoding, errors) for o in d]\n     elif isinstance(d, tuple):\n@@ -307,7 +307,7 @@\n         # Warning, can traceback\n         return to_text(d, encoding=encoding, errors=errors)\n     elif isinstance(d, dict):\n-        return dict(container_to_text(o, encoding, errors) for o in iteritems(d))\n+        return {container_to_text(k, encoding, errors): container_to_text(v, encoding, errors) for k, v in iteritems(d)}\n     elif isinstance(d, list):\n         return [container_to_text(o, encoding, errors) for o in d]\n     elif isinstance(d, tuple):\n\ndiff --git a/lib/ansible/errors/__init__.py b/lib/ansible/errors/__init__.py\n--- a/lib/ansible/errors/__init__.py\n+++ b/lib/ansible/errors/__init__.py\n@@ -196,8 +196,8 @@\n                             if (len(middle) > 0 and\n                                     middle[0] in ['\"', \"'\"] and\n                                     middle[-1] in ['\"', \"'\"] and\n-                                    target_line.count(\"'\") > 2 or\n-                                    target_line.count('\"') > 2):\n+                                    (target_line.count(\"'\") > 2 or\n+                                     target_line.count('\"') > 2)):\n                                 unbalanced = True\n \n                             if match:\n",
+    "combined_score": 0.53,
+    "ftp_score": 0.333,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 3,
+    "fail_to_pass_total": 9,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 46200,
+    "completion_tokens": 36196,
+    "total_tokens": 82396
+  },
+  "elapsed_seconds": 1047.2
+}

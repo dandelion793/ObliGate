@@ -1,0 +1,7 @@
+[task] instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+       done {'instance_id': 'instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5', 'n_candidates': 15, 'n_nodes': 26, 'n_scripts': 2, 'gen_seconds': 392.6, 'total_seconds': 464.2, 'spend_usd': 0.0906}
+[task] instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59
+       done {'instance_id': 'instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59', 'n_candidates': 15, 'n_nodes': 16, 'n_scripts': 6, 'gen_seconds': 1336.4, 'total_seconds': 1379.0, 'spend_usd': 0.3897}
+[task] instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271
+       done {'instance_id': 'instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271', 'n_candidates': 22, 'n_nodes': 0, 'n_scripts': 0, 'gen_seconds': 965.8, 'total_seconds': 1000.7, 'spend_usd': 0.6597}

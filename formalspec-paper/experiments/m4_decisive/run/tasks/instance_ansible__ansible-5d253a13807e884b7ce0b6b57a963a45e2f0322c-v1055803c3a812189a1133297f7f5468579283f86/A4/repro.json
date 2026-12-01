@@ -1,0 +1,135 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/plugins/lookup/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/plugins/lookup/password.py",
+      "lib/ansible/utils/encrypt.py",
+      "test/units/utils/test_encrypt.py",
+      "test/units/plugins/lookup/test_password.py"
+    ],
+    "style_test_file": "test/units/plugins/lookup/test_password.py"
+  },
+  "symbol_locations": [
+    "LookupModule: lib/ansible/plugins/lookup/config.py:118",
+    "LookupModule: lib/ansible/plugins/lookup/csvfile.py:121",
+    "LookupModule: lib/ansible/plugins/lookup/dict.py:62",
+    "_parse_parameters: lib/ansible/plugins/lookup/password.py:141",
+    "encrypt: lib/ansible/parsing/vault/__init__.py:587",
+    "encrypt: lib/ansible/parsing/vault/__init__.py:1206"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The `chars` option in the `LookupModule` must support both a list of strings and a comma-separated string format. When passed as a string, the value must be split on commas.\\n\\n- If the `chars` string contains the sequence `',,'`, it must be interpreted as a literal comma and preserved in the resulting character set.\\n\\n- If `chars` is not provided, it must default to `['ascii_letters', 'digits', '.,:-_']`.\\n\\n- The parsing logic for `chars` must only apply the splitting logic if the input is a string. If the value is already a list, it must be used as-is.\\n\\n- The `_parse_parameters` method must be implemented as an instance method inside the `LookupModule` class, replacing the previous global `_parse_parameters()` function.\\n\\n- `_parse_parameters` must only accept the expected keys (`length`, `encrypt`, `chars`, `ident`, `seed`) and reject others. Values given in the term take precedence, plugin options act as defaults, `length` must fall back to `20` if unspecified, and `seed` must ensure deterministic behavior when repeated with the same inputs.\\n\\n- If `_raw_params` is present during parsing, the file path must be reconstructed and the key-value parsing logic must validate that the full term string starts with the reconstructed path.\\n\\n- The `run()` method must call `self.set_options(var_options=variables, direct=kwargs)` before parameter parsing, and defaults inside `_parse_parameters` must be sourced via `self.get_option(...)` when the term does not provide a value.\\n\\n- The `run()` method must delegate term parsing to `self._parse_parameters()` instead of using the deleted global `_parse_parameters()` function.\\n\\n- Password candidate characters must be generated from the `chars` list by evaluating string module attributes (e.g., `ascii_letters`, `digits`) or using literal values.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/plugins/lookup/test_obligate_m4.py::test_parse_parameters_method_exists_as_instance_method": "O01",
+    "test/units/plugins/lookup/test_obligate_m4.py::test_seed_parameter_is_used_for_deterministic_output": "O01",
+    "test/units/plugins/lookup/test_obligate_m4.py::test_seed_parameter_is_respected_over_default_behavior": "O01",
+    "test/units/plugins/lookup/test_obligate_m4.py::test_chars_parameter_supports_comma_separated_string_format": "O01",
+    "test/units/plugins/lookup/test_obligate_m4.py::test_chars_parameter_handles_double_comma_literal_comma": "O01",
+    "test/units/plugins/lookup/test_obligate_m4.py::test_chars_parameter_defaults_to_expected_value_when_not_provided": "O01",
+    "test/units/plugins/lookup/test_obligate_m4.py::test_invalid_parameters_are_rejected": "O01",
+    "test/units/plugins/lookup/test_obligate_m4.py::test_length_falls_back_to_20_when_unspecified": "O01"
+  },
+  "fail_on_base": [
+    "test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_parse_parameters_method_exists_as_instance_method"
+  ],
+  "pass_on_base": [
+    "test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_chars_parameter_defaults_to_expected_value_when_not_provided",
+    "test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_chars_parameter_handles_double_comma_literal_comma",
+    "test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_chars_parameter_supports_comma_separated_string_format",
+    "test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_invalid_parameters_are_rejected",
+    "test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_length_falls_back_to_20_when_unspecified",
+    "test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_seed_parameter_is_respected_over_default_behavior",
+    "test/units/plugins/lookup/test_obligate_m4.py::TestObligateM4::test_seed_parameter_is_used_for_deterministic_output"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/parsing/vault/__init__.py",
+    "lib/ansible/plugins/lookup/config.py",
+    "lib/ansible/plugins/lookup/csvfile.py",
+    "lib/ansible/plugins/lookup/dict.py",
+    "lib/ansible/plugins/lookup/password.py",
+    "lib/ansible/utils/encrypt.py"
+  ],
+  "regression_changed_symbols": [
+    "LookupModule",
+    "_parse_parameters",
+    "encrypt"
+  ],
+  "regression_tests": [
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_encrypt_no_salt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_no_encrypt_no_salt",
+    "test/units/plugins/lookup/test_password.py::TestGenCandidateChars::test_gen_candidate_chars",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslib::test_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslib::test_password_already_created_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslibWrappedAlgo::test_encrypt_wrapped_crypt_algo",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_lock_been_held",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_lock_not_been_held",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_only_a",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_password_already_created_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test_empty_password_file",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test_with_salt",
+    "test/units/plugins/lookup/test_password.py::TestParseParameters::test_invalid_params",
+    "test/units/plugins/lookup/test_password.py::TestParseParameters::test_unrecognized_value",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_default",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_free_will",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_gen_password",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_just_a_common",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_seed",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_unicode",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_zero_length",
+    "test/units/plugins/lookup/test_password.py::TestReadPasswordFile::test_no_password_file",
+    "test/units/plugins/lookup/test_password.py::TestReadPasswordFile::test_with_password_file",
+    "test/units/plugins/lookup/test_password.py::TestWritePasswordFile::test_content_written",
+    "test/units/utils/test_encrypt.py::test_do_encrypt_no_passlib",
+    "test/units/utils/test_encrypt.py::test_do_encrypt_passlib"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_encrypt_no_salt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestFormatContent::test_no_encrypt_no_salt",
+    "test/units/plugins/lookup/test_password.py::TestGenCandidateChars::test_gen_candidate_chars",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslib::test_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslib::test_password_already_created_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithPasslibWrappedAlgo::test_encrypt_wrapped_crypt_algo",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_lock_been_held",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_lock_not_been_held",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_only_a",
+    "test/units/plugins/lookup/test_password.py::TestLookupModuleWithoutPasslib::test_password_already_created_no_encrypt",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test_empty_password_file",
+    "test/units/plugins/lookup/test_password.py::TestParseContent::test_with_salt",
+    "test/units/plugins/lookup/test_password.py::TestParseParameters::test",
+    "test/units/plugins/lookup/test_password.py::TestParseParameters::test_invalid_params",
+    "test/units/plugins/lookup/test_password.py::TestParseParameters::test_unrecognized_value",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_default",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_free_will",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_gen_password",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_just_a_common",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_seed",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_unicode",
+    "test/units/plugins/lookup/test_password.py::TestRandomPassword::test_zero_length",
+    "test/units/plugins/lookup/test_password.py::TestReadPasswordFile::test_no_password_file",
+    "test/units/plugins/lookup/test_password.py::TestReadPasswordFile::test_with_password_file",
+    "test/units/plugins/lookup/test_password.py::TestWritePasswordFile::test_content_written",
+    "test/units/utils/test_encrypt.py::test_do_encrypt_no_passlib"
+  ],
+  "tokens": {
+    "prompt_tokens": 17076,
+    "completion_tokens": 1758,
+    "total_tokens": 18834
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "change_type": "R2",
+  "semantic_intent": "Enforce strict pipe-delimited TOC serialization with exact whitespace and optional JSON metadata column to enable lossless round-trip parsing of authors, subtitle, and description fields.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "TocEntry.to_markdown() emits two leading spaces before the first '|' for level-0 entries (e.g., '  | title | pagenum'), violating the spec requiring exactly one leading space.",
+      "trigger": "TocEntry(level=0, title='Chapter 1', pagenum='1')",
+      "expected_behavior": "Must return exactly ' | Chapter 1 | 1' \u2014 no extra leading space before the first '|'.",
+      "must_not_break": [
+        "TocEntry(level=2, title='Chapter 1', pagenum='1').to_markdown() must still return '** | Chapter 1 | 1'"
+      ]
+    },
+    {
+      "bad_behavior": "TocEntry.to_markdown() omits optional metadata (authors/subtitle/description) entirely, causing round-trip loss.",
+      "trigger": "TocEntry(level=0, title='', authors=[{'name': 'Author 1'}])",
+      "expected_behavior": "Must return ' |  |  | {\"authors\": [{\"name\": \"Author 1\"}]}' \u2014 fourth JSON column with compact standard-library JSON encoding.",
+      "must_not_break": [
+        "Entries with no optional metadata must produce only three columns, e.g., ' | Just title | '"
+      ]
+    },
+    {
+      "bad_behavior": "TocEntry.from_markdown() ignores the optional fourth JSON column, discarding authors/subtitle/description during parsing.",
+      "trigger": "TocEntry.from_markdown(' | Just title |  | {\"authors\": [{\"name\": \"Author 1\"}]}')",
+      "expected_behavior": "Must return TocEntry(level=0, title='Just title', authors=[{'name': 'Author 1'}]) \u2014 all non-None extra fields restored from JSON.",
+      "must_not_break": [
+        "Lines without '|' must still parse as level-0 plain titles, e.g., TocEntry.from_markdown('Chapter missing pipe') \u2192 TocEntry(level=0, title='Chapter missing pipe')"
+      ]
+    },
+    {
+      "bad_behavior": "Level-and-label segment for level=0 + no label produces empty string but incorrectly inserts extra space before first '|', breaking spec's 'exactly one leading space' rule.",
+      "trigger": "TocEntry(level=0, title='Just title')",
+      "expected_behavior": "Must return ' | Just title | ' \u2014 the level-and-label segment is empty, so the line starts with exactly one space, then '|', then title.",
+      "must_not_break": [
+        "TocEntry(level=0, label='1.1', title='Apple').to_markdown() must return ' | 1.1 | Apple | ' (label preserved, single leading space)"
+      ]
+    }
+  ],
+  "root_files": [
+    "openlibrary/plugins/upstream/table_of_contents.py"
+  ],
+  "target_edits": [
+    {
+      "file": "openlibrary/plugins/upstream/table_of_contents.py",
+      "function": "from_markdown",
+      "action": "modify",
+      "description": "Modify from_markdown per formal spec requirements",
+      "suspicious_spans": [
+        {
+          "function": "TableOfContents.from_markdown",
+          "short_name": "from_markdown",
+          "owner": "TableOfContents",
+          "decl_start": 36,
+          "decl_end": 43,
+          "start": 36,
+          "end": 36
+        },
+        {
+          "function": "TocEntry.from_markdown",
+          "short_name": "from_markdown",
+          "owner": "TocEntry",
+          "decl_start": 81,
+          "decl_end": 115,
+          "start": 81,
+          "end": 81
+        }
+      ]
+    },
+    {
+      "file": "openlibrary/plugins/upstream/table_of_contents.py",
+      "function": "to_markdown",
+      "action": "modify",
+      "description": "Modify to_markdown per formal spec requirements",
+      "suspicious_spans": [
+        {
+          "function": "TableOfContents.to_markdown",
+          "short_name": "to_markdown",
+          "owner": "TableOfContents",
+          "decl_start": 45,
+          "decl_end": 46,
+          "start": 45,
+          "end": 45
+        },
+        {
+          "function": "TocEntry.to_markdown",
+          "short_name": "to_markdown",
+          "owner": "TocEntry",
+          "decl_start": 117,
+          "decl_end": 118,
+          "start": 117,
+          "end": 118
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "consistency_rules": [
+    "The level-and-label segment must be exactly '*' * level + (label if label else '') \u2014 no trailing space, no extra space before first '|'.",
+    "A level-0 entry with no label must serialize as ' | <title> | <pagenum>' \u2014 exactly one leading space before first '|'.",
+    "JSON metadata column must use json.dumps(..., separators=(',', ': ')) \u2014 space after each colon and comma, no extra whitespace.",
+    "from_markdown must treat any line with zero '|' as level-0 plain title, ignoring all other parsing logic."
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "TOC entry round-trip serialization is lossy and unstable due to inconsistent whitespace and omission of optional metadata; the fix enforces strict pipe-delimited layout and JSON-encoded metadata preservation.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "# Title Preserve Complex Table of Contents Metadata During Markdown Editing\n\n\n## Description\nTable of Contents entries can contain additional metadata, such as authors, subtitles, and descriptions. Converting these entries to their editable Markdown representation and parsing them again discards this metadata. The serialized representation also uses inconsistent whitespace, so a round trip is not stable or lossless.\n\nSimple entries still serialize, but the current layout does not keep extra fiel",
+  "requirements": "- `TocEntry.to_markdown()` must join its three base fields (the level-and-label segment, the title, and the page number) with exactly `\" | \"` (space, pipe, space). An empty title or page number must still occupy its column.\n\n- The level-and-label segment is that many `*` characters for the entry level, plus the label only when a label is present. When there is no label, no extra space is inserted between the asterisks and the first `\" | \"` separator.\n\n- For a level-0 entry with no label, the level-and-label segment is empty, so the serialized line begins with exactly one space before the first `|`. The line must not begin with two spaces.\n\n- When an entry has optional metadata (`authors`, `subtitle`, or `description` whose value is not `None`), `to_markdown()` must append a fourth column that is a JSON object of those fields, encoded with compact standard-library JSON (a space after each colon and each comma). Entries with no optional metadata must have only the three base columns.\n\n- `TocEntry.from_markdown()` must parse that same pipe layout, including an optional fourth JSON column, and restore the base fields plus any extra metadata keys from that JSON.\n\n- A line that contains no `|` must be treated as a plain title at level 0, with no label, page number, or extra metadata.\n\n- Optional metadata fields `authors`, `subtitle`, and `description` must be kept when loading Table of Contents entries from database records.\n\n- `TocEntry.to_markdown()` must separate its three base fields with exactly `\" | \"`.\n\n- `TocEntry(level=0, title=\"Chapter 1\", pagenum=\"1\").to_markdown()` must return `\" | Chapter 1 | 1\"`.\n\n- `TocEntry(level=2, title=\"Chapter 1\", pagenum=\"1\").to_markdown()` must return `\"** | Chapter 1 | 1\"`.\n\n- `TocEntry(level=0, title=\"Just title\").to_markdown()` must return `\" | Just title | \"`.\n\n- The single space produced by the `\" | \"` separator between the (possibly empty) level+label segment and the title segment is the ONLY leading whitespace before the first",
+  "interface_note": "- Path: `openlibrary/plugins/upstream/table_of_contents.py`\n\n- Name: `InfogamiThingEncoder`\n\n- Type: class\n\n- Input: NA\n\n- Output: NA\n\n- Description: Custom JSON encoder used when serializing TOC extra fields so that non-JSON-native values encountered there can be serialized.\n\n- Path: `openlibrary/p"
+}

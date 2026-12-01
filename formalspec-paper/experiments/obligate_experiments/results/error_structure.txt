@@ -1,0 +1,14 @@
+
+== Verified dev 92: tasks with >= 2 separating verdicts 33, verdicts 257, erroneous 134 (52%)
+  SameRejectedPatch    related pairs   992  both wrong   512  | N1 mean   439.1 ratio 1.17 p 0.001  | N2 mean   771.9 ratio 0.66 p 0.995
+  SameOutputPartition  related pairs  1006  both wrong   433  | N1 mean   392.3 ratio 1.10 p 0.003  | N2 mean   709.6 ratio 0.61 p 0.986
+  SameChangedLines     related pairs   424  both wrong   237  | N1 mean   187.3 ratio 1.27 p 0.001  | N2 mean   329.9 ratio 0.72 p 0.938
+  SameFailureSignature related pairs   766  both wrong   408  | N1 mean   338.2 ratio 1.21 p 0.001  | N2 mean   595.7 ratio 0.68 p 0.960
+
+== Pro dev 80: tasks with >= 2 separating verdicts 65, verdicts 1189, erroneous 696 (59%)
+  SameRejectedPatch    related pairs 12009  both wrong  5605  | N1 mean  5250.8 ratio 1.07 p 0.001  | N2 mean  9011.6 ratio 0.62 p 1.000
+  SameOutputPartition  related pairs  3193  both wrong  1117  | N1 mean  1011.6 ratio 1.10 p 0.001  | N2 mean  2244.0 ratio 0.50 p 1.000
+  SameChangedLines     no related pairs
+  SameFailureSignature related pairs  3022  both wrong  1254  | N1 mean  1047.6 ratio 1.20 p 0.001  | N2 mean  2257.4 ratio 0.56 p 1.000
+
+Continue to semantic analysis: NO

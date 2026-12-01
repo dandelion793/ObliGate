@@ -1,0 +1,166 @@
+[
+  {
+    "score": 0.8,
+    "checks_passed": 8,
+    "checks_total": 10,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(find_keys)",
+        "passed": true,
+        "detail": "'find_keys' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(MockStore.keys)",
+        "passed": true,
+        "detail": "'MockStore.keys' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(RequestCache.d)",
+        "passed": false,
+        "detail": "'RequestCache.d' NOT found in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(cached_property.g)",
+        "passed": false,
+        "detail": "'cached_property.g' NOT found in diff"
+      },
+      {
+        "rule": "SYNTAX(events.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(mock_infobase.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(events.py)",
+        "passed": true,
+        "detail": "-10 lines from 134 total (7%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(mock_infobase.py)",
+        "passed": true,
+        "detail": "-1 lines from 405 total (0%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['edition', 'key'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": true,
+        "detail": "matched keywords=['find_keys', 'key'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(find_keys)",
+        "passed": true,
+        "detail": "hunks [(62, 77)] overlap suspicious spans [(60, 66)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(MockStore.keys)",
+        "passed": true,
+        "detail": "hunks [(353, 359)] overlap suspicious spans [(352, 358)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.939,
+    "issues": [
+      "Target function 'RequestCache.d' not modified",
+      "Target function 'cached_property.g' not modified"
+    ]
+  },
+  {
+    "score": 0.8,
+    "checks_passed": 8,
+    "checks_total": 10,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(find_keys)",
+        "passed": true,
+        "detail": "'find_keys' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(MockStore.keys)",
+        "passed": true,
+        "detail": "'MockStore.keys' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(RequestCache.d)",
+        "passed": false,
+        "detail": "'RequestCache.d' NOT found in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(cached_property.g)",
+        "passed": false,
+        "detail": "'cached_property.g' NOT found in diff"
+      },
+      {
+        "rule": "SYNTAX(events.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(mock_infobase.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(events.py)",
+        "passed": true,
+        "detail": "-10 lines from 134 total (7%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(mock_infobase.py)",
+        "passed": true,
+        "detail": "-1 lines from 405 total (0%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['edition', 'key'] from obligation trigger/expected behavior"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(2)",
+        "passed": true,
+        "detail": "matched keywords=['find_keys', 'key'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(find_keys)",
+        "passed": true,
+        "detail": "hunks [(62, 77)] overlap suspicious spans [(60, 66)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(MockStore.keys)",
+        "passed": true,
+        "detail": "hunks [(353, 359)] overlap suspicious spans [(352, 358)]"
+      }
+    ],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.939,
+    "issues": [
+      "Target function 'RequestCache.d' not modified",
+      "Target function 'cached_property.g' not modified"
+    ]
+  }
+]

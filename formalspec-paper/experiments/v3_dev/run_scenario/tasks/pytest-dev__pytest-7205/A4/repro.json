@@ -1,0 +1,1 @@
+{"context": {"source_files": ["src/_pytest/setuponly.py", "src/_pytest/_io/saferepr.py", "src/_pytest/fixtures.py", "src/_pytest/python.py"], "style_test_file": "testing/io/test_saferepr.py"}, "symbol_locations": ["saferepr: src/_pytest/_io/saferepr.py:75"]}

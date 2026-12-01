@@ -1,0 +1,91 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.4.4, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.23.6
+asyncio: mode=Mode.STRICT
+collected 7 items
+
+openlibrary/utils/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRFR    [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+______________________ test_get_isbn_or_asin_O01_O02_O05 _______________________
+openlibrary/utils/tests/test_obligate_m4.py:10: in test_get_isbn_or_asin_O01_O02_O05
+    from openlibrary.core.models import get_isbn_or_asin
+E   ImportError: cannot import name 'get_isbn_or_asin' from 'openlibrary.core.models' (/app/openlibrary/core/models.py)
+_________________________ test_is_valid_identifier_O03 _________________________
+openlibrary/utils/tests/test_obligate_m4.py:32: in test_is_valid_identifier_O03
+    from openlibrary.core.models import is_valid_identifier
+E   ImportError: cannot import name 'is_valid_identifier' from 'openlibrary.core.models' (/app/openlibrary/core/models.py)
+__________________ test_get_identifier_forms_O04_O06_O07_O08 ___________________
+openlibrary/utils/tests/test_obligate_m4.py:56: in test_get_identifier_forms_O04_O06_O07_O08
+    from openlibrary.core.models import get_identifier_forms, get_isbn_or_asin
+E   ImportError: cannot import name 'get_identifier_forms' from 'openlibrary.core.models' (/app/openlibrary/core/models.py)
+_______ test_Edition_from_isbn_ASIN_handling_O01_O02_O03_O04_O06_O07_O08 _______
+openlibrary/utils/tests/test_obligate_m4.py:92: in test_Edition_from_isbn_ASIN_handling_O01_O02_O03_O04_O06_O07_O08
+    from openlibrary.core.models import get_isbn_or_asin, is_valid_identifier, get_identifier_forms
+E   ImportError: cannot import name 'get_isbn_or_asin' from 'openlibrary.core.models' (/app/openlibrary/core/models.py)
+____________________ test_Edition_from_isbn_edge_cases_O05 _____________________
+openlibrary/utils/tests/test_obligate_m4.py:115: in test_Edition_from_isbn_edge_cases_O05
+    from openlibrary.core.models import get_isbn_or_asin, get_identifier_forms
+E   ImportError: cannot import name 'get_isbn_or_asin' from 'openlibrary.core.models' (/app/openlibrary/core/models.py)
+__________________ test_Edition_from_isbn_ISBN_validation_O03 __________________
+openlibrary/utils/tests/test_obligate_m4.py:129: in test_Edition_from_isbn_ISBN_validation_O03
+    from openlibrary.core.models import is_valid_identifier
+E   ImportError: cannot import name 'is_valid_identifier' from 'openlibrary.core.models' (/app/openlibrary/core/models.py)
+______________ test_Edition_from_isbn_identifier_forms_order_O04 _______________
+openlibrary/utils/tests/test_obligate_m4.py:146: in test_Edition_from_isbn_identifier_forms_order_O04
+    from openlibrary.core.models import get_identifier_forms, get_isbn_or_asin
+E   ImportError: cannot import name 'get_identifier_forms' from 'openlibrary.core.models' (/app/openlibrary/core/models.py)
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/utils/tests/test_obligate_m4.py::test_get_isbn_or_asin_O01_O02_O05
+FAILED openlibrary/utils/tests/test_obligate_m4.py::test_is_valid_identifier_O03
+FAILED openlibrary/utils/tests/test_obligate_m4.py::test_get_identifier_forms_O04_O06_O07_O08
+FAILED openlibrary/utils/tests/test_obligate_m4.py::test_Edition_from_isbn_ASIN_handling_O01_O02_O03_O04_O06_O07_O08
+FAILED openlibrary/utils/tests/test_obligate_m4.py::test_Edition_from_isbn_edge_cases_O05
+FAILED openlibrary/utils/tests/test_obligate_m4.py::test_Edition_from_isbn_ISBN_validation_O03
+FAILED openlibrary/utils/tests/test_obligate_m4.py::test_Edition_from_isbn_identifier_forms_order_O04
+========================= 7 failed, 21 rerun in 0.19s ==========================
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-5de7de19211e71b29b2f2ba3b1dff2fe065d660f-v08d8e8889ec945ab821fb156c04c7' locally
+internetarchive.openlibrary-internetarchive__openlibrary-5de7de19211e71b29b2f2ba3b1dff2fe065d660f-v08d8e8889ec945ab821fb156c04c7: Pulling from jefzda/sweap-images
+01b5b2efb836: Already exists
+5dda314a937a: Already exists
+09f5525c15a3: Already exists
+99cdff813800: Already exists
+7648ab525d5f: Already exists
+df969da2534f: Already exists
+4f4fb700ef54: Already exists
+17378ed82675: Already exists
+978e7b85f79f: Already exists
+19217822426c: Already exists
+cffbaf9bbb34: Already exists
+098b7439d0fa: Already exists
+1fc52a488d29: Already exists
+6ff686a42f3a: Pulling fs layer
+92927fa1066c: Pulling fs layer
+53bd1a716a0e: Pulling fs layer
+500150f5d4e2: Pulling fs layer
+0aa60269a371: Pulling fs layer
+ca55aca79d6b: Pulling fs layer
+0aa60269a371: Waiting
+500150f5d4e2: Waiting
+ca55aca79d6b: Waiting
+6ff686a42f3a: Verifying Checksum
+92927fa1066c: Verifying Checksum
+92927fa1066c: Download complete
+6ff686a42f3a: Pull complete
+53bd1a716a0e: Verifying Checksum
+92927fa1066c: Pull complete
+500150f5d4e2: Verifying Checksum
+500150f5d4e2: Download complete
+0aa60269a371: Verifying Checksum
+0aa60269a371: Download complete
+53bd1a716a0e: Pull complete
+500150f5d4e2: Pull complete
+0aa60269a371: Pull complete
+ca55aca79d6b: Verifying Checksum
+ca55aca79d6b: Download complete
+ca55aca79d6b: Pull complete
+Digest: sha256:005ca2aa7abcbd7856954d82e02bb61259f775c8d0b4d620966aba12311ef108
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-5de7de19211e71b29b2f2ba3b1dff2fe065d660f-v08d8e8889ec945ab821fb156c04c7

@@ -1,0 +1,140 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/tests/solr/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/solr/update_work.py",
+      "openlibrary/solr/update_edition.py",
+      "openlibrary/solr/solrwriter.py",
+      "openlibrary/solr/db_load_authors.py"
+    ],
+    "style_test_file": "openlibrary/tests/solr/test_update_work.py"
+  },
+  "symbol_locations": [
+    "AddRequest: openlibrary/solr/update_work.py:1017",
+    "CommitRequest: openlibrary/solr/update_work.py:1048",
+    "DeleteRequest: openlibrary/solr/update_work.py:1034",
+    "SolrUpdateRequest: openlibrary/solr/update_work.py:1009",
+    "commit: openlibrary/plugins/upstream/addbook.py:138",
+    "commit: openlibrary/solr/solrwriter.py:70",
+    "key: openlibrary/solr/update_edition.py:36",
+    "keys: openlibrary/mocks/mock_infobase.py:350",
+    "keys: openlibrary/plugins/upstream/utils.py:129",
+    "solr_update: openlibrary/solr/update_work.py:1055",
+    "title: openlibrary/core/lists/model.py:461",
+    "title: openlibrary/solr/update_edition.py:40",
+    "top_subjects: openlibrary/core/lists/engine.py:100",
+    "type: openlibrary/core/lists/model.py:452",
+    "update_keys: openlibrary/solr/update_work.py:1389",
+    "update_keys: scripts/solr_updater.py:214",
+    "update_work: openlibrary/solr/update_work.py:1195"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "A class named `SolrUpdateState` should represent Solr update operations. It should include the fields `adds` (documents to add), `deletes` (keys to delete), `keys` (original input keys), and `commit` (boolean flag). It should also expose the methods `to_solr_requests_json(indent: str | None = None, sep=',') -> str`, `has_changes() -> bool`, and `clear_requests() -> None`. The `+` operator should be supported to merge two update states into a new one."
+    },
+    {
+      "id": "O02",
+      "text": "The function `solr_update()` should accept a `SolrUpdateState` instance as input and should serialize its contents using `to_solr_requests_json()` when performing Solr updates."
+    },
+    {
+      "id": "O03",
+      "text": "All previously defined request classes (`AddRequest`, `DeleteRequest`, `CommitRequest`, and `SolrUpdateRequest`) should be removed and replaced by the unified update structure provided by `SolrUpdateState`."
+    },
+    {
+      "id": "O04",
+      "text": "An abstract base class named `AbstractSolrUpdater` **should define a method `update_key(thing: dict) -> SolrUpdateState`, a method `key_test(key: str) -> bool`, and a method `preload_keys(keys: Iterable[str])` to support bulk document loading. Three subclasses should be implemented: `WorkSolrUpdater`, `AuthorSolrUpdater`, and `EditionSolrUpdater`."
+    },
+    {
+      "id": "O05",
+      "text": "The function `update_keys()` should group input keys by prefix (`/works/`, `/authors/`, `/books/`) and should route them to the appropriate updater class. The results from all updaters **should** be aggregated into a single `SolrUpdateState`."
+    },
+    {
+      "id": "O06",
+      "text": "When a document is of type `/type/delete` or `/type/redirect`, its key *should be added to the `deletes` list in the resulting update state. If a redirect points to another key, the redirected target should also be processed."
+    },
+    {
+      "id": "O07",
+      "text": "If an edition of type `/type/edition` does not contain a `works` field, a synthetic work document should be created. This document should use the edition\u2019s data to populate fields such as `key`, `type`, `title`, `editions`, and `authors`. If the title is missing, the synthetic work and work updates should serialize the `title` field as `\"__None__\"`."
+    },
+    {
+      "id": "O08",
+      "text": "Author updates should include derived fields such as `work_count` and `top_subjects`. These values should be computed using Solr facet queries based on the author\u2019s key. When no facet values are available, the fields should still be present with default empty list values."
+    },
+    {
+      "id": "O09",
+      "text": "The `to_solr_requests_json()` method should produce valid Solr command JSON with consistent handling of separators, indentation, and field ordering, as validated in tests."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O01_SolrUpdateState_basic_functionality": "O01",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O01_SolrUpdateState_methods_behavior": "O01",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O02_solr_update_accepts_SolrUpdateState": "O02",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O04_AbstractSolrUpdater_and_subclasses_exist": "O04",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O05_update_keys_routes_to_correct_updaters": "O05",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O06_delete_and_redirect_handling": "O06",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O07_synthetic_work_creation_for_editions_without_works": "O07",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O09_to_solr_requests_json_formatting": "O09"
+  },
+  "fail_on_base": [
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O01_SolrUpdateState_basic_functionality",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O01_SolrUpdateState_methods_behavior",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O02_solr_update_accepts_SolrUpdateState",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O04_AbstractSolrUpdater_and_subclasses_exist",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O05_update_keys_routes_to_correct_updaters",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O06_delete_and_redirect_handling",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O07_synthetic_work_creation_for_editions_without_works",
+    "openlibrary/tests/solr/test_obligate_m4.py::test_O09_to_solr_requests_json_formatting"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/core/lists/engine.py",
+    "openlibrary/core/lists/model.py",
+    "openlibrary/mocks/mock_infobase.py",
+    "openlibrary/plugins/upstream/addbook.py",
+    "openlibrary/plugins/upstream/utils.py",
+    "openlibrary/solr/solrwriter.py",
+    "openlibrary/solr/update_edition.py",
+    "openlibrary/solr/update_work.py",
+    "scripts/solr_updater.py"
+  ],
+  "regression_changed_symbols": [
+    "AddRequest",
+    "CommitRequest",
+    "DeleteRequest",
+    "SolrUpdateRequest",
+    "commit",
+    "key",
+    "keys",
+    "solr_update",
+    "title",
+    "top_subjects",
+    "type",
+    "update_keys",
+    "update_work"
+  ],
+  "regression_tests": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner",
+    "openlibrary/tests/core/test_lists_engine.py::test_reduce"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner",
+    "openlibrary/tests/core/test_lists_engine.py::test_reduce"
+  ],
+  "tokens": {
+    "prompt_tokens": 22335,
+    "completion_tokens": 6036,
+    "total_tokens": 28371
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "instance_id": "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "top_files": [
+    {
+      "file": "lib/ansible/plugins/lookup/password.py",
+      "score": 0.4778,
+      "tb_score": 0.45,
+      "content_score": 0.9,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3583,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/encrypt.py",
+      "score": 0.3018,
+      "tb_score": 0.0,
+      "content_score": 0.4,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/errors/__init__.py",
+      "score": 0.257,
+      "tb_score": 0.0,
+      "content_score": 0.5,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/utils/path.py",
+      "score": 0.2329,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/parsing/splitter.py",
+      "score": 0.2329,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/display.py",
+      "score": 0.1984,
+      "tb_score": 0.0,
+      "content_score": 0.1,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/parsing/yaml/objects.py",
+      "score": 0.1984,
+      "tb_score": 0.0,
+      "content_score": 0.1,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/module_utils/six/__init__.py",
+      "score": 0.191,
+      "tb_score": 0.0,
+      "content_score": 0.4,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.4225
+    },
+    {
+      "file": "lib/ansible/utils/color.py",
+      "score": 0.1834,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/errors/yaml_strings.py",
+      "score": 0.1789,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/plugins/lookup/__init__.py",
+      "score": 0.1743,
+      "tb_score": 0.0,
+      "content_score": 0.1,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3583,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/distro/_distro.py",
+      "score": 0.1694,
+      "tb_score": 0.0,
+      "content_score": 0.6,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/parsing/quoting.py",
+      "score": 0.164,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/config/manager.py",
+      "score": 0.1573,
+      "tb_score": 0.0,
+      "content_score": 0.3,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.0,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/module_utils/common/yaml.py",
+      "score": 0.1548,
+      "tb_score": 0.0,
+      "content_score": 0.2,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/utils/unsafe_proxy.py",
+      "score": 0.1489,
+      "tb_score": 0.0,
+      "content_score": 0.1,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/module_utils/parsing/convert_bool.py",
+      "score": 0.1451,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/module_utils/common/text/converters.py",
+      "score": 0.118,
+      "tb_score": 0.0,
+      "content_score": 0.1,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 0.65
+    },
+    {
+      "file": "lib/ansible/utils/singleton.py",
+      "score": 0.1145,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.3,
+      "expansion_bonus": 0.3025,
+      "penalty": 1.0
+    },
+    {
+      "file": "lib/ansible/utils/__init__.py",
+      "score": 0.11,
+      "tb_score": 0.0,
+      "content_score": 0.0,
+      "symbol_score": 0.0,
+      "caller_score": 0.0,
+      "stage1_score": 0.0,
+      "expansion_bonus": 0.55,
+      "penalty": 0.65
+    }
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "The _parse_content function fails to correctly extract salt and ident from stored password content when encryption identifiers are present, causing subsequent lookups to raise unhandled errors; the fix must enforce strict parsing using 'salt=' and 'ident=' delimiters and handle missing markers by returning None.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "formal_spec": {
+    "change_type": "R2",
+    "summary": "The _parse_content function fails to correctly extract salt and ident from stored password content when encryption identifiers are present, causing subsequent lookups to raise unhandled errors; the fix must enforce strict parsing using 'salt=' and 'ident=' delimiters and handle missing markers by returning None.",
+    "affected_functions": [
+      "_parse_content"
+    ],
+    "affected_classes": [],
+    "new_parameters": [],
+    "semantic_keywords": [
+      "salt",
+      "ident",
+      "encryption identifier",
+      "password file",
+      "lookup"
+    ]
+  },
+  "graph_stats": {
+    "node_count": 653,
+    "edge_count": 694
+  }
+}

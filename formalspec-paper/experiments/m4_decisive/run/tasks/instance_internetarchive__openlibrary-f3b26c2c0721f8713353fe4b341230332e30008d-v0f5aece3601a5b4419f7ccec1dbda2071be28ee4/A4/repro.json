@@ -1,0 +1,173 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/plugins/importapi/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/importapi/import_validator.py"
+    ],
+    "style_test_file": "openlibrary/plugins/importapi/tests/test_import_validator.py"
+  },
+  "symbol_locations": [
+    "at_least_one_valid_strong_identifier: openlibrary/plugins/importapi/import_validator.py:46",
+    "lccn: openlibrary/solr/updater/edition.py:200",
+    "lccn: openlibrary/solr/updater/work.py:387",
+    "publish_date: openlibrary/catalog/marc/parse.py:362",
+    "publish_date: openlibrary/solr/updater/edition.py:204",
+    "publish_date: openlibrary/solr/updater/work.py:353",
+    "publishers: openlibrary/plugins/worksearch/publishers.py:16",
+    "source_records: scripts/providers/import_wikisource.py:280",
+    "title: openlibrary/core/lists/model.py:535",
+    "title: openlibrary/solr/updater/edition.py:114",
+    "title: openlibrary/solr/updater/work.py:306",
+    "values: openlibrary/mocks/mock_infobase.py:408",
+    "values: openlibrary/plugins/upstream/utils.py:136"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "A new class `CompleteBook` must be implemented to represent a fully importable book record, containing at least the fields `title`, `authors`, `publishers`, `publish_date`, and `source_records`."
+    },
+    {
+      "id": "O02",
+      "text": "A new class `StrongIdentifierBook` must be implemented to represent a book with a title, a strong identifier, and `source_records`. The `title` field must be a non-empty string; empty strings are invalid and should result in a `ValidationError`. The `publish_date` field must be a string; integers, `None`, or missing values are invalid and should result in a `ValidationError`."
+    },
+    {
+      "id": "O03",
+      "text": "Lists such as `authors` and `source_records` must not be empty, and each element in the list must be a non-empty string; if a list is empty or contains an empty string, the record should fail validation."
+    },
+    {
+      "id": "O04",
+      "text": "Author entries must be dictionaries with a `\"name\"` key whose value is a string; any author not conforming to this structure should be treated as invalid and removed prior to validation."
+    },
+    {
+      "id": "O05",
+      "text": "A minimal complete record must include `title`, `authors`, `publishers`, `publish_date`, and `source_records` with valid non-empty values."
+    },
+    {
+      "id": "O06",
+      "text": "A minimal differentiable strong record must include `title`, `source_records`, and at least one strong identifier among `isbn_10`, `isbn_13`, or `lccn`; the strong identifier must be a non-empty list of non-empty strings."
+    },
+    {
+      "id": "O07",
+      "text": "Records with `publish_date` values in `[\"1900\", \"January 1, 1900\", \"1900-01-01\", \"01-01-1900\", \"????\"]` must have the `publish_date` removed prior to validation."
+    },
+    {
+      "id": "O08",
+      "text": "Records with author names in `[\"unknown\", \"n/a\"]` (case insensitive) must have those authors removed prior to validation."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_complete_book_class_exists": "O01",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_strong_identifier_book_class_exists": "O02",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_complete_book_requires_minimal_fields": "O05",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_strong_identifier_book_requires_strong_identifier": "O06",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_remove_invalid_dates_pre_validation": "O07",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_remove_invalid_authors_pre_validation": "O08",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_author_structure_validation": "O04",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_list_validation_rules": "O03"
+  },
+  "fail_on_base": [
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_author_structure_validation",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_complete_book_class_exists",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_complete_book_requires_minimal_fields",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_list_validation_rules",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_remove_invalid_authors_pre_validation",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_remove_invalid_dates_pre_validation",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_strong_identifier_book_class_exists",
+    "openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_strong_identifier_book_requires_strong_identifier"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-f3b26c2c0721f8713353fe4b341230332e30008d-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/marc/parse.py",
+    "openlibrary/core/lists/model.py",
+    "openlibrary/mocks/mock_infobase.py",
+    "openlibrary/plugins/importapi/import_validator.py",
+    "openlibrary/plugins/upstream/utils.py",
+    "openlibrary/plugins/worksearch/publishers.py",
+    "openlibrary/solr/updater/edition.py",
+    "openlibrary/solr/updater/work.py",
+    "scripts/providers/import_wikisource.py"
+  ],
+  "regression_changed_symbols": [
+    "at_least_one_valid_strong_identifier",
+    "lccn",
+    "publish_date",
+    "publishers",
+    "source_records",
+    "title",
+    "values"
+  ],
+  "regression_tests": [
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestLoadDataWithARev1PromiseItem::test_passing_edition_to_load_data_overwrites_edition_with_rec_data",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec0-expected0]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec1-expected1]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_future_publication_dates_are_deleted[2000-11-11-True]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_future_publication_dates_are_deleted[2026-True]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_future_publication_dates_are_deleted[2027-False]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_future_publication_dates_are_deleted[9999-01-01-False]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec0-expected0]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec1-expected1]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec2-expected2]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec3-expected3]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec4-expected4]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec5-expected5]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec6-expected6]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_author_from_700",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[coursepuremath00hardrich]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[roadstogreatness00gall]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[treatiseonhistor00dixo]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc_author",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc_fields",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc_reimport_modifications",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_missing_ocaid",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_add_description_to_work",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_add_identifiers_to_edition",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_add_subjects_to_work_deduplicates",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_adding_list_field_items_to_edition_deduplicates_input",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_build_pool",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_covers_are_added_to_edition",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_duplicate_ia_book",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_editions_matched"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestLoadDataWithARev1PromiseItem::test_passing_edition_to_load_data_overwrites_edition_with_rec_data",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec0-expected0]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec1-expected1]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_future_publication_dates_are_deleted[2000-11-11-True]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_future_publication_dates_are_deleted[2026-True]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_future_publication_dates_are_deleted[2027-False]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_future_publication_dates_are_deleted[9999-01-01-False]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec0-expected0]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec1-expected1]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec2-expected2]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec3-expected3]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec4-expected4]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec5-expected5]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_year_1900_removed_from_amz_and_bwb_promise_items[rec6-expected6]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_author_from_700",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[coursepuremath00hardrich]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[roadstogreatness00gall]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc[treatiseonhistor00dixo]",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc_author",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc_fields",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_from_marc_reimport_modifications",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::Test_From_MARC::test_missing_ocaid",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_add_description_to_work",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_add_identifiers_to_edition",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_add_subjects_to_work_deduplicates",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_adding_list_field_items_to_edition_deduplicates_input",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_build_pool",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_covers_are_added_to_edition",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_duplicate_ia_book",
+    "openlibrary/catalog/add_book/tests/test_add_book.py::test_editions_matched"
+  ],
+  "tokens": {
+    "prompt_tokens": 5068,
+    "completion_tokens": 2350,
+    "total_tokens": 7418
+  }
+}

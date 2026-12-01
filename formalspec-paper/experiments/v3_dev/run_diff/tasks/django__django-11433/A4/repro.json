@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/forms/formsets.py", "django/forms/models.py", "django/forms/forms.py", "django/db/models/base.py"], "style_test_file": "tests/model_formsets/tests.py"}, "symbol_locations": ["cleaned_data: django/forms/formsets.py:202"]}

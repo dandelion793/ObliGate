@@ -1,0 +1,116 @@
+--- a/openlibrary/plugins/upstream/table_of_contents.py
++++ b/openlibrary/plugins/upstream/table_of_contents.py
+@@ -33,17 +33,104 @@
+         return [r.to_dict() for r in self.entries]
+ 
+     @staticmethod
+-    def from_markdown(text: str) -> 'TableOfContents':
+-        return TableOfContents(
+-            [
+-                TocEntry.from_markdown(line)
+-                for line in text.splitlines()
+-                if line.strip(" |")
+-            ]
+-        )
++    def from_markdown(text: str) -> 'TocEntry':
++        # Handle lines with no '|' as level 0 plain title
++        if '|' not in text:
++            return TocEntry(level=0, title=text.strip(), pagenum="")
++
++        # Split by " | " to get columns
++        parts = [part.strip() for part in text.split(" | ")]
++
++        # Parse level-and-label segment (first part)
++        level_and_label = parts[0]
++        level = 0
++        label = None
++
++        # Count leading asterisks to determine level
++        if level_and_label.startswith('*'):
++            # Count consecutive asterisks at the beginning
++            asterisk_count = 0
++            for char in level_and_label:
++                if char == '*':
++                    asterisk_count += 1
++                else:
++                    break
++            level = asterisk_count
++            # Extract label if present (after asterisks and space)
++            remaining = level_and_label[asterisk_count:].strip()
++            if remaining and not remaining.startswith('|'):
++                label = remaining
++
++        # Get title and pagenum from remaining parts
++        title = parts[1] if len(parts) > 1 else ""
++        pagenum = parts[2] if len(parts) > 2 else ""
++
++        # Initialize with base fields
++        entry = TocEntry(
++            level=level,
++            label=label,
++            title=title,
++            pagenum=pagenum
++        )
++
++        # Parse optional metadata from fourth column if present
++        if len(parts) > 3:
++            import json
++            try:
++                metadata = json.loads(parts[3])
++                # Set optional fields that are present in metadata
++                if 'authors' in metadata:
++                    entry.authors = metadata['authors']
++                if 'subtitle' in metadata:
++                    entry.subtitle = metadata['subtitle']
++                if 'description' in metadata:
++                    entry.description = metadata['description']
++            except (json.JSONDecodeError, ValueError):
++                pass
++
++        return entry
+ 
+     def to_markdown(self) -> str:
+-        return "\n".join(r.to_markdown() for r in self.entries)
++        # Build level-and-label segment
++        level_segment = "*" * self.level
++        if self.label:
++            level_segment += " " + self.label
++
++        # For level 0 with no label, level_segment is empty string, so we need a single space before first |
++        if self.level == 0 and not self.label:
++            level_segment = ""
++            prefix = " "
++        else:
++            prefix = ""
++
++        # Build base columns: level-and-label, title, pagenum
++        columns = [level_segment, self.title or "", self.pagenum or ""]
++
++        # Add fourth JSON column if there's optional metadata
++        optional_fields = {}
++        if self.authors is not None:
++            optional_fields["authors"] = self.authors
++        if self.subtitle is not None:
++            optional_fields["subtitle"] = self.subtitle
++        if self.description is not None:
++            optional_fields["description"] = self.description
++
++        if optional_fields:
++            import json
++            json_str = json.dumps(optional_fields, separators=(',', ': '))
++            columns.append(json_str)
++
++        # Join columns with " | "
++        result = " | ".join(columns)
++
++        # Handle level 0 with no label: must start with exactly one space
++        if self.level == 0 and not self.label:
++            if result.startswith("| "):
++                result = " " + result
++            elif not result.startswith(" "):
++                result = " " + result
++
++        return result
+ 
+ 
+ class AuthorRecord(TypedDict, total=False):

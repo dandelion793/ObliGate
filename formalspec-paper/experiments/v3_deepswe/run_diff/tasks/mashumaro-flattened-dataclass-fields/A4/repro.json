@@ -1,0 +1,1 @@
+{"context": {"source_files": ["mashumaro/helper.py", "mashumaro/config.py", "mashumaro/types.py", "mashumaro/codecs/basic.py"], "style_test_file": "tests/test_common.py"}, "symbol_locations": ["field_options: mashumaro/helper.py:30"]}

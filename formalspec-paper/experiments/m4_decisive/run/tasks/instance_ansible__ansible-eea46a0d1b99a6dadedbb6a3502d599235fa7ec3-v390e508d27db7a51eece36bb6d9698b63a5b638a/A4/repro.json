@@ -1,0 +1,99 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/modules/network/netscaler/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/network/eric_eccli/eric_eccli_command.py",
+      "lib/ansible/module_utils/network/eric_eccli/eric_eccli.py",
+      "lib/ansible/plugins/cliconf/eric_eccli.py",
+      "lib/ansible/plugins/terminal/eric_eccli.py"
+    ],
+    "style_test_file": "test/units/modules/network/netscaler/test_netscaler_module_utils.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The eric_eccli_command module should accept a list of CLI commands and execute them on ECCLI devices, returning command output in both string and line-separated formats."
+    },
+    {
+      "id": "O02",
+      "text": "The module should support conditional waiting with wait_for parameters that evaluate command output against specified conditions before proceeding."
+    },
+    {
+      "id": "O03",
+      "text": "The module should implement retry logic with configurable retry counts and intervals when wait conditions are not immediately met."
+    },
+    {
+      "id": "O04",
+      "text": "The module should support both \"any\" and \"all\" matching modes when multiple wait conditions are specified, succeeding when the appropriate condition set is satisfied."
+    },
+    {
+      "id": "O05",
+      "text": "The module should detect configuration commands during check mode and skip their execution while providing appropriate warning messages to users."
+    },
+    {
+      "id": "O06",
+      "text": "The module should handle command execution failures gracefully and provide meaningful error messages when connection or execution issues occur."
+    },
+    {
+      "id": "O07",
+      "text": "The platform should integrate with Ansible's network_cli connection type to establish SSH connections and maintain interactive CLI sessions with ECCLI devices."
+    },
+    {
+      "id": "O08",
+      "text": "The terminal plugin should handle ECCLI-specific prompts and error patterns to ensure reliable command execution and response parsing."
+    },
+    {
+      "id": "O09",
+      "text": "The cliconf plugin should provide the standard network module interface for command execution and capability reporting specific to ECCLI devices."
+    }
+  ],
+  "test_obligations": {
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_eric_eccli_command_module_exists_and_imports": "O01",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_get_connection_function_exists": "O07",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_get_capabilities_function_exists": "O09",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_run_commands_function_exists": "O01",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_cliconf_plugin_exists": "O09",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_terminal_plugin_exists": "O08",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_module_utils_network_eric_eccli_exists": "O01",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_eric_eccli_command_main_function_signature": "O01",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_cliconf_get_method_exists": "O09",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_cliconf_run_commands_method_exists": "O09",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_terminal_module_prompt_handling": "O08",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_get_connection_returns_cached_connection": "O07",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::test_module_utils_functions_handle_missing_capabilities": "O06"
+  },
+  "fail_on_base": [
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_cliconf_get_method_exists",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_cliconf_plugin_exists",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_cliconf_run_commands_method_exists",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_eric_eccli_command_main_function_signature",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_eric_eccli_command_module_exists_and_imports",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_get_capabilities_function_exists",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_get_connection_function_exists",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_get_connection_returns_cached_connection",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_module_utils_functions_handle_missing_capabilities",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_module_utils_network_eric_eccli_exists",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_run_commands_function_exists",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_terminal_module_prompt_handling",
+    "test/units/modules/network/netscaler/test_obligate_m4.py::TestEricEccliObligations::test_terminal_plugin_exists"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 13,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-eea46a0d1b99a6dadedbb6a3502d599235fa7ec3-v390e508d27db7a51eece36bb6d9698b63a5b638a/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/network/eric_eccli/eric_eccli.py",
+    "lib/ansible/modules/network/eric_eccli/eric_eccli_command.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 4220,
+    "completion_tokens": 1703,
+    "total_tokens": 5923
+  }
+}

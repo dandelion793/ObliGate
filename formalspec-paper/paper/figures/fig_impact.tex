@@ -1,0 +1,17 @@
+% Decision impact of added elimination evidence: share of added separating verdicts that, added alone,
+% fix a wrong selection (correct elimination), break a correct one (false elimination), flip with mixed effect, or change nothing.
+% Data: generated/fig_impact.dat (make_numbers.py <- evidence_utility.json).
+\definecolor{vizA}{HTML}{2A78D6}\definecolor{vizB}{HTML}{EB6834}\definecolor{vizMix}{HTML}{8C8B85}\definecolor{vizNone}{HTML}{D9D8D2}
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=0.70\linewidth, height=3.6cm, bar width=9pt, xmin=0, xmax=100,
+  xlabel={share of added separating verdicts (\%)}, ymin=-0.6, ymax=2.6, ytick={0,1,2},
+  yticklabels={EFCS B2 ($n{=}\ImpactNBTwo$), EFCS B1 ($n{=}\ImpactNBOne$), diff-targeted ($n{=}\ImpactNSFour$)},
+  axis line style={gray}, tick style={gray}, label style={font=\footnotesize}, tick label style={font=\footnotesize},
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=4, draw=none}, legend cell align=left,
+  every axis plot/.append style={draw=white, line width=1pt}]
+  \addplot[fill=vizA] table[y=y, x=benef] {generated/fig_impact.dat}; \addlegendentry{fixes a wrong selection}
+  \addplot[fill=vizB] table[y=y, x=harm] {generated/fig_impact.dat}; \addlegendentry{breaks a correct selection}
+  \addplot[fill=vizMix] table[y=y, x=mixedflip] {generated/fig_impact.dat}; \addlegendentry{flips, mixed}
+  \addplot[fill=vizNone] table[y=y, x=nochange] {generated/fig_impact.dat}; \addlegendentry{no change}
+\end{axis}
+\end{tikzpicture}

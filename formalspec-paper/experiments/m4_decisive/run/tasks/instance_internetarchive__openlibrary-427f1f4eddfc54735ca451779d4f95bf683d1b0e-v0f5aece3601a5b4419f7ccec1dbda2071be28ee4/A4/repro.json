@@ -1,0 +1,136 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/plugins/worksearch/schemes/__init__.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/solr/updater/edition.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_add_book.py"
+  },
+  "symbol_locations": [
+    "convert_work_query_to_edition_query: openlibrary/plugins/worksearch/schemes/works.py:391",
+    "edition_key: openlibrary/solr/updater/work.py:345",
+    "key: openlibrary/solr/updater/author.py:67",
+    "key: openlibrary/solr/updater/edition.py:110",
+    "key: openlibrary/solr/updater/list.py:98",
+    "q_to_solr_params: openlibrary/plugins/worksearch/schemes/__init__.py:119",
+    "q_to_solr_params: openlibrary/plugins/worksearch/schemes/authors.py:45",
+    "q_to_solr_params: openlibrary/plugins/worksearch/schemes/subjects.py:38"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "`q_to_solr_params` should include a parameter named `userWorkQuery` (replacing `workQuery`) whose value is exactly the user\u2019s original query string."
+    },
+    {
+      "id": "O02",
+      "text": "`convert_work_query_to_edition_query` (and its plumbing into `q_to_solr_params`) should include a parameter named `userEdQuery` whose value is exactly the computed edition-level query."
+    },
+    {
+      "id": "O03",
+      "text": "Parsing of `edition_key` should accept bare IDs, quoted IDs, full paths, a single parenthesized ID, or a parenthesized OR list, and normalize them to a canonical filter that targets the `key` field using the book-path form, uses standard double quotes with no backslash-escaped quotes, and preserves grouping/OR semantics."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_user_work_query_parameter": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_user_ed_query_parameter": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_edition_key_parsing_canonical_form": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_edition_key_parsing_no_over_escaping": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_and_o02_both_parameters_present": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_multiple_edition_keys_or_list": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_edition_key_with_special_chars": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_original_query_preserved_exactly": "O01"
+  },
+  "fail_on_base": [],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": true,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-427f1f4eddfc54735ca451779d4f95bf683d1b0e-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/plugins/worksearch/schemes/__init__.py",
+    "openlibrary/plugins/worksearch/schemes/authors.py",
+    "openlibrary/plugins/worksearch/schemes/subjects.py",
+    "openlibrary/plugins/worksearch/schemes/works.py",
+    "openlibrary/solr/updater/author.py",
+    "openlibrary/solr/updater/edition.py",
+    "openlibrary/solr/updater/list.py",
+    "openlibrary/solr/updater/work.py"
+  ],
+  "regression_changed_symbols": [
+    "convert_work_query_to_edition_query",
+    "edition_key",
+    "key",
+    "q_to_solr_params"
+  ],
+  "regression_tests": [
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Author field]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Colons in field]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Colons in query]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Does not normalize ISBN stars]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Field aliases]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Fields are case-insensitive aliases]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[ISBN-like]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Invalid dashes]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: Noise left as is]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: multi-star with prefix]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: multi-star without prefix]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: prefix]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: quotes added if space present]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: quotes preserved]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: range]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: star added if no space]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: suffix]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Leading text]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Misc]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[No fields]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Normalizes ISBN]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Operators]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Quotes]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Spaced colons in query]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Spaces after fields]",
+    "openlibrary/tests/solr/updater/test_author.py::TestAuthorUpdater::test_workless_author",
+    "openlibrary/tests/solr/updater/test_edition.py::TestEditionSolrUpdater::test_deletes_old_orphans",
+    "openlibrary/tests/solr/updater/test_edition.py::TestEditionSolrUpdater::test_enqueues_orphans_as_works"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Author field]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Colons in field]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Colons in query]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Does not normalize ISBN stars]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Field aliases]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Fields are case-insensitive aliases]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[ISBN-like]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Invalid dashes]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: Noise left as is]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: multi-star with prefix]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: multi-star without prefix]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: prefix]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: quotes added if space present]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: quotes preserved]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: range]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: star added if no space]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: suffix]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Leading text]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Misc]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[No fields]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Normalizes ISBN]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Operators]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Quotes]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Spaced colons in query]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Spaces after fields]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_q_to_solr_params_edition_key[edition_key:\"/books/OL123M\"-+key:\\\\\"/books/OL123M\\\\\"]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_q_to_solr_params_edition_key[edition_key:\"OL123M\"-+key:\\\\\"/books/OL123M\\\\\"]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_q_to_solr_params_edition_key[edition_key:(OL123M OR OL456M)-+key:(\\\\\"/books/OL123M\\\\\" OR \\\\\"/books/OL456M\\\\\")]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_q_to_solr_params_edition_key[edition_key:(OL123M)-+key:(\\\\\"/books/OL123M\\\\\")]",
+    "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_q_to_solr_params_edition_key[edition_key:OL123M-+key:\\\\\"/books/OL123M\\\\\"]"
+  ],
+  "tokens": {
+    "prompt_tokens": 26329,
+    "completion_tokens": 4955,
+    "total_tokens": 31284
+  }
+}

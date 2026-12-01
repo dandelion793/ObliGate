@@ -1,0 +1,48 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 2,
+    "checks_total": 2,
+    "checks": [
+      {
+        "rule": "SYNTAX(sunos.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(sunos.py)",
+        "passed": true,
+        "detail": "-1 lines from 116 total (1%)"
+      }
+    ],
+    "structural_checks": [],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.983,
+    "issues": []
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 2,
+    "checks_total": 2,
+    "checks": [
+      {
+        "rule": "SYNTAX(sunos.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(sunos.py)",
+        "passed": true,
+        "detail": "-1 lines from 116 total (1%)"
+      }
+    ],
+    "structural_checks": [],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.983,
+    "issues": []
+  }
+]

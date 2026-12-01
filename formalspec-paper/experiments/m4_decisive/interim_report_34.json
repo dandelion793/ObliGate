@@ -1,0 +1,2303 @@
+{
+  "n_tasks_done": 34,
+  "n_primary": 34,
+  "qutebrowser_timeout_rate": 0.0,
+  "qutebrowser_excluded": false,
+  "summary": {
+    "A1_regression": {
+      "n_tasks": 34,
+      "auc": 0.4887,
+      "auc_ci": [
+        0.452,
+        0.5145
+      ],
+      "best4": 0.1062,
+      "abstain_rate": 0.265
+    },
+    "A2_n40": {
+      "n_tasks": 34,
+      "auc": 0.4998,
+      "auc_ci": [
+        0.4559,
+        0.5402
+      ],
+      "best4": 0.1174,
+      "abstain_rate": 0.0
+    },
+    "A3_n8": {
+      "n_tasks": 34,
+      "auc": 0.5034,
+      "auc_ci": [
+        0.4596,
+        0.5453
+      ],
+      "best4": 0.1181,
+      "abstain_rate": 0.0
+    },
+    "A4_obligate": {
+      "n_tasks": 34,
+      "auc": 0.5424,
+      "auc_ci": [
+        0.4797,
+        0.6034
+      ],
+      "best4": 0.1376,
+      "abstain_rate": 0.118
+    },
+    "A4_obligation_only": {
+      "n_tasks": 34,
+      "auc": 0.5397,
+      "auc_ci": [
+        0.4801,
+        0.5986
+      ],
+      "best4": 0.1383,
+      "abstain_rate": 0.176
+    },
+    "A5_obligate_d": {
+      "n_tasks": 34,
+      "auc": 0.5456,
+      "auc_ci": [
+        0.487,
+        0.6041
+      ],
+      "best4": 0.132,
+      "abstain_rate": 0.176
+    },
+    "A6a_no_grounding": {
+      "n_tasks": 34,
+      "auc": 0.5849,
+      "auc_ci": [
+        0.5179,
+        0.6491
+      ],
+      "best4": 0.1505,
+      "abstain_rate": 0.029
+    },
+    "A6b_no_failure_filter": {
+      "n_tasks": 34,
+      "auc": 0.5424,
+      "auc_ci": [
+        0.4797,
+        0.6034
+      ],
+      "best4": 0.1376,
+      "abstain_rate": 0.118
+    },
+    "A6c_no_pinning_filter": {
+      "n_tasks": 34,
+      "auc": 0.5392,
+      "auc_ci": [
+        0.4767,
+        0.6008
+      ],
+      "best4": 0.1361,
+      "abstain_rate": 0.118
+    },
+    "random": {
+      "n_tasks": 34,
+      "auc": 0.5,
+      "auc_ci": [
+        0.5,
+        0.5
+      ],
+      "best4": 0.1096,
+      "abstain_rate": 0.0
+    },
+    "stability_A2_n40_s2": {
+      "n_tasks": 5,
+      "auc": 0.4,
+      "auc_ci": [
+        0.2,
+        0.5
+      ],
+      "best4": 0.0767,
+      "abstain_rate": 0.0
+    },
+    "stability_A2_n40_s3": {
+      "n_tasks": 5,
+      "auc": 0.4,
+      "auc_ci": [
+        0.2,
+        0.5
+      ],
+      "best4": 0.0767,
+      "abstain_rate": 0.0
+    },
+    "stability_A3_n8_s2": {
+      "n_tasks": 5,
+      "auc": 0.4,
+      "auc_ci": [
+        0.2,
+        0.5
+      ],
+      "best4": 0.0767,
+      "abstain_rate": 0.0
+    },
+    "stability_A3_n8_s3": {
+      "n_tasks": 5,
+      "auc": 0.4,
+      "auc_ci": [
+        0.2,
+        0.5
+      ],
+      "best4": 0.0767,
+      "abstain_rate": 0.0
+    },
+    "stability_A4_s2": {
+      "n_tasks": 5,
+      "auc": 0.4875,
+      "auc_ci": [
+        0.35,
+        0.6125
+      ],
+      "best4": 0.083,
+      "abstain_rate": 0.0
+    },
+    "stability_A4_s3": {
+      "n_tasks": 5,
+      "auc": 0.45,
+      "auc_ci": [
+        0.3375,
+        0.525
+      ],
+      "best4": 0.0525,
+      "abstain_rate": 0.0
+    },
+    "paired_A4_minus_A2_auc": {
+      "mean": 0.0426,
+      "ci": [
+        -0.0162,
+        0.1023
+      ],
+      "n": 34
+    }
+  },
+  "decision": "PIVOT-controller",
+  "per_task": {
+    "instance_ansible__ansible-164881d871964aa64e0f911d03ae270acbad253c-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.75,
+        "best4": 0.27802197802197803,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.75,
+        "best4": 0.27802197802197803,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.875,
+        "best4": 0.3640109890109889,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.75,
+        "best4": 0.27802197802197803,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.75,
+        "best4": 0.27802197802197803,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5625,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5625,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.75,
+        "best4": 0.27802197802197803,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.3125,
+        "best4": 0.0027472527472527475,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.875,
+        "best4": 0.16385836385836386,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.8125,
+        "best4": 0.1512820512820514,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.9375,
+        "best4": 0.18534798534798536,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.875,
+        "best4": 0.16385836385836386,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.875,
+        "best4": 0.16385836385836386,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.3125,
+        "best4": 0.0027472527472527475,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.3125,
+        "best4": 0.0027472527472527475,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.8125,
+        "best4": 0.1512820512820514,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-1c06c46cc14324df35ac4f39a45fb3ccd602195d-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.4375,
+        "best4": 0.1,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.4375,
+        "best4": 0.1,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.4375,
+        "best4": 0.1,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.4375,
+        "best4": 0.1,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.4375,
+        "best4": 0.1,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-34db57a47f875d11c4068567b9ec7ace174ec4cf-v1055803c3a812189a1133297f7f5468579283f86": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.45,
+        "best4": 0.1428571428571432,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.45,
+        "best4": 0.1428571428571432,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.4875,
+        "best4": 0.025961538461538473,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.45,
+        "best4": 0.1428571428571432,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.45,
+        "best4": 0.1428571428571432,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.45,
+        "best4": 0.13937728937728977,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-3889ddeb4b780ab4bac9ca2e75f8c1991bcabe83-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.25,
+        "best4": 0.0007326007326007326,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.3125,
+        "best4": 0.0018315018315018315,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.25,
+        "best4": 0.0029304029304029304,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.25,
+        "best4": 0.0007326007326007326,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.25,
+        "best4": 0.0007326007326007326,
+        "abstain": false
+      },
+      "stability_A4_s2": {
+        "auc": 0.25,
+        "best4": 0.0007326007326007326,
+        "abstain": false
+      },
+      "stability_A4_s3": {
+        "auc": 0.25,
+        "best4": 0.0007326007326007326,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "stability_A2_n40_s2": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "stability_A2_n40_s3": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "stability_A3_n8_s2": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "stability_A3_n8_s3": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.3125,
+        "best4": 0.0018315018315018315,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-395e5e20fab9cad517243372fa3c3c5d9e09ab2a-v7eee2454f617569fd6889f2211f75bc02a35f9f8": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.671875,
+        "best4": 0.2692307692307692,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.671875,
+        "best4": 0.2692307692307692,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.7421875,
+        "best4": 0.24038461538461445,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.671875,
+        "best4": 0.2692307692307692,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.671875,
+        "best4": 0.2692307692307692,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.671875,
+        "best4": 0.2692307692307692,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-3b823d908e8a5d17674f8c26d337d3114b7493b1-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.5625,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.59375,
+        "best4": 0.18131868131868095,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.59375,
+        "best4": 0.18131868131868095,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.625,
+        "best4": 0.15384615384615424,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.59375,
+        "best4": 0.18131868131868095,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.59375,
+        "best4": 0.18131868131868095,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5625,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5625,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.59375,
+        "best4": 0.18131868131868095,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": true
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": true
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": true
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": true
+      },
+      "stability_A4_s2": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A4_s3": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A2_n40_s2": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A2_n40_s3": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A3_n8_s2": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A3_n8_s3": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": true
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-42355d181a11b51ebfc56f6f4b3d9c74e01cb13b-v1055803c3a812189a1133297f7f5468579283f86": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.4921875,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.4921875,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.6953125,
+        "best4": 0.2843406593406592,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.4921875,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.4921875,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "stability_A4_s2": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A4_s3": {
+        "auc": 0.4375,
+        "best4": 0.1,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A2_n40_s2": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A2_n40_s3": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A3_n8_s2": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A3_n8_s3": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.4921875,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-5640093f1ca63fd6af231cc8a7fb7d40e1907b8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.13333333333333372,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.13333333333333372,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.13333333333333372,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.13333333333333372,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.13333333333333372,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.13333333333333372,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.13333333333333372,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86": {
+      "A1_regression": {
+        "auc": 0.5546875,
+        "best4": 0.09935897435897452,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.6328125,
+        "best4": 0.13118131868131883,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.625,
+        "best4": 0.18131868131868104,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5546875,
+        "best4": 0.09935897435897452,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.6328125,
+        "best4": 0.13118131868131883,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.6328125,
+        "best4": 0.13118131868131883,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5546875,
+        "best4": 0.09935897435897452,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5546875,
+        "best4": 0.09935897435897452,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.625,
+        "best4": 0.18131868131868104,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-5e369604e1930b1a2e071fecd7ec5276ebd12cb1-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.5625,
+        "best4": 0.13333333333333358,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.6484375,
+        "best4": 0.11282051282051324,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.625,
+        "best4": 0.11217948717948756,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.8125,
+        "best4": 0.29487179487179416,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.6484375,
+        "best4": 0.11282051282051324,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.6484375,
+        "best4": 0.11282051282051324,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5625,
+        "best4": 0.13333333333333358,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5625,
+        "best4": 0.13333333333333358,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.6015625,
+        "best4": 0.11062271062271102,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-5f4e332e3762999d94af27746db29ff1729252c1-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.4375,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.4375,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-622a493ae03bd5e5cf517d336fc426e9d12208c7-v906c969b551b346ef54a2c0b41e04f632b7b73c2": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "stability_A4_s2": {
+        "auc": 0.6875,
+        "best4": 0.1494505494505498,
+        "abstain": false
+      },
+      "stability_A4_s3": {
+        "auc": 0.5,
+        "best4": 0.060439560439560315,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A2_n40_s2": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A2_n40_s3": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A3_n8_s2": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "stability_A3_n8_s3": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-709484969c8a4ffd74b839a673431a8c5caa6457-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.9765625,
+        "best4": 0.4047619047619048,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.9765625,
+        "best4": 0.4047619047619048,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.6875,
+        "best4": 0.15384615384615416,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.9765625,
+        "best4": 0.4047619047619048,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.9765625,
+        "best4": 0.4047619047619048,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 1.0,
+        "best4": 0.4047619047619048,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-748f534312f2073a25a87871f5bd05882891b8c4-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.7578125,
+        "best4": 0.10989010989011007,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.7578125,
+        "best4": 0.10989010989011007,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.8125,
+        "best4": 0.21794871794871704,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.7578125,
+        "best4": 0.10989010989011007,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.7578125,
+        "best4": 0.10989010989011007,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.75,
+        "best4": 0.10989010989011007,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.0625,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "stability_A4_s2": {
+        "auc": 0.5,
+        "best4": 0.07326007326007311,
+        "abstain": false
+      },
+      "stability_A4_s3": {
+        "auc": 0.5625,
+        "best4": 0.034432234432234456,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A2_n40_s2": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A2_n40_s3": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A3_n8_s2": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "stability_A3_n8_s3": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.0,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-811093f0225caa4dd33890933150a81c6a6d5226-v1055803c3a812189a1133297f7f5468579283f86": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.375,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.375,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.125,
+        "best4": 0.0,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.375,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.375,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.375,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-83fb24b923064d3576d473747ebbe62e4535c9e3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-9759e0ca494de1fd5fc2df2c5d11c57adbe6007c-v1055803c3a812189a1133297f7f5468579283f86": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.9375,
+        "best4": 0.45,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.9375,
+        "best4": 0.45,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.9375,
+        "best4": 0.45,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.9375,
+        "best4": 0.45,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.9375,
+        "best4": 0.45,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.9375,
+        "best4": 0.45,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.9375,
+        "best4": 0.45,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.9375,
+        "best4": 0.45,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-a02e22e902a69aeb465f16bf03f7f5a91b2cb828-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.15384615384615422,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-a1569ea4ca6af5480cf0b7b3135f5e12add28a44-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.6875,
+        "best4": 0.19835164835164748,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.6875,
+        "best4": 0.19835164835164748,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.6875,
+        "best4": 0.19835164835164748,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.6875,
+        "best4": 0.19835164835164748,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.6875,
+        "best4": 0.19835164835164748,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.6875,
+        "best4": 0.19835164835164748,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-b5e0293645570f3f404ad1dbbe5f006956ada0df-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.53125,
+        "best4": 0.05439560439560432,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.53125,
+        "best4": 0.05439560439560432,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.71875,
+        "best4": 0.2659340659340649,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.53125,
+        "best4": 0.05439560439560432,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.421875,
+        "best4": 0.00412087912087912,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5546875,
+        "best4": 0.02884615384615388,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-d2f80991180337e2be23d6883064a67dcbaeb662-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.2642857142857143,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.2642857142857143,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.625,
+        "best4": 0.15384615384615422,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.2642857142857143,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.2642857142857143,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.4375,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.4375,
+        "best4": 0.14285714285714343,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.07142857142857137,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-d58e69c82d7edd0583dd8e78d76b075c33c3151e-v173091e2e36d38c978002990795f66cfc0af30ad": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.4375,
+        "best4": 0.06868131868131849,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-deb54e4c5b32a346f1f0b0a14f1c713d2cc2e961-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-e22e103cdf8edc56ff7d9b848a58f94f1471a263-v1055803c3a812189a1133297f7f5468579283f86": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.13333333333333375,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.13333333333333375,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.13333333333333375,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.13333333333333375,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.13333333333333375,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-ecea15c508f0e081525be036cf76bbb56dbcdd9d-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "A1_regression": {
+        "auc": 0.4375,
+        "best4": 0.05238095238095239,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.4375,
+        "best4": 0.05238095238095239,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.875,
+        "best4": 0.18534798534798536,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.4375,
+        "best4": 0.05238095238095239,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.4375,
+        "best4": 0.05238095238095239,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.4375,
+        "best4": 0.05238095238095239,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.4375,
+        "best4": 0.05238095238095239,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-eea46a0d1b99a6dadedbb6a3502d599235fa7ec3-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": true
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.75,
+        "best4": 0.13553113553113552,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.625,
+        "best4": 0.0908424908424906,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    },
+    "instance_ansible__ansible-f86c58e2d235d8b96029d102c71ee2dfafd57997-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "A1_regression": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": true
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": {
+      "A1_regression": {
+        "auc": 0.625,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.625,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.625,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.625,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.625,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.625,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.625,
+        "best4": 0.1428571428571435,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.125,
+        "abstain": false
+      }
+    },
+    "instance_internetarchive__openlibrary-11838fad1028672eb975c79d8984f03348500173-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4": {
+      "A1_regression": {
+        "auc": 0.5625,
+        "best4": 0.07142857142857134,
+        "abstain": false
+      },
+      "A4_obligate": {
+        "auc": 0.3125,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "A4_obligation_only": {
+        "auc": 0.3125,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "A6a_no_grounding": {
+        "auc": 0.5625,
+        "best4": 0.07142857142857134,
+        "abstain": false
+      },
+      "A6b_no_failure_filter": {
+        "auc": 0.3125,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "A6c_no_pinning_filter": {
+        "auc": 0.3125,
+        "best4": 0.005128205128205127,
+        "abstain": false
+      },
+      "A2_n40": {
+        "auc": 0.5625,
+        "best4": 0.07142857142857134,
+        "abstain": false
+      },
+      "A3_n8": {
+        "auc": 0.5625,
+        "best4": 0.07142857142857134,
+        "abstain": false
+      },
+      "A5_obligate_d": {
+        "auc": 0.5,
+        "best4": 0.014652014652014652,
+        "abstain": false
+      },
+      "random": {
+        "auc": 0.5,
+        "best4": 0.06666666666666667,
+        "abstain": false
+      }
+    }
+  },
+  "meta": {
+    "instance_ansible__ansible-164881d871964aa64e0f911d03ae270acbad253c-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 3796.900000000001
+    },
+    "instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 1097.8999999999999
+    },
+    "instance_ansible__ansible-1c06c46cc14324df35ac4f39a45fb3ccd602195d-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 17,
+      "apply_fail": 0,
+      "seconds": 2887.8999999999996
+    },
+    "instance_ansible__ansible-34db57a47f875d11c4068567b9ec7ace174ec4cf-v1055803c3a812189a1133297f7f5468579283f86": {
+      "timeouts": 0,
+      "n": 19,
+      "apply_fail": 0,
+      "seconds": 1349.3
+    },
+    "instance_ansible__ansible-3889ddeb4b780ab4bac9ca2e75f8c1991bcabe83-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 1516.3
+    },
+    "instance_ansible__ansible-395e5e20fab9cad517243372fa3c3c5d9e09ab2a-v7eee2454f617569fd6889f2211f75bc02a35f9f8": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 3435.5999999999995
+    },
+    "instance_ansible__ansible-3b823d908e8a5d17674f8c26d337d3114b7493b1-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 1443.1
+    },
+    "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 1600.7999999999997
+    },
+    "instance_ansible__ansible-42355d181a11b51ebfc56f6f4b3d9c74e01cb13b-v1055803c3a812189a1133297f7f5468579283f86": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 2898.9999999999995
+    },
+    "instance_ansible__ansible-5640093f1ca63fd6af231cc8a7fb7d40e1907b8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 2939.7999999999993
+    },
+    "instance_ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 2334.1
+    },
+    "instance_ansible__ansible-5e369604e1930b1a2e071fecd7ec5276ebd12cb1-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 2291.7999999999993
+    },
+    "instance_ansible__ansible-5f4e332e3762999d94af27746db29ff1729252c1-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 3633.6999999999994
+    },
+    "instance_ansible__ansible-622a493ae03bd5e5cf517d336fc426e9d12208c7-v906c969b551b346ef54a2c0b41e04f632b7b73c2": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 3648.9000000000005
+    },
+    "instance_ansible__ansible-709484969c8a4ffd74b839a673431a8c5caa6457-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 3634.800000000001
+    },
+    "instance_ansible__ansible-748f534312f2073a25a87871f5bd05882891b8c4-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 3483.4
+    },
+    "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 1798.1999999999998
+    },
+    "instance_ansible__ansible-811093f0225caa4dd33890933150a81c6a6d5226-v1055803c3a812189a1133297f7f5468579283f86": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 1361.0
+    },
+    "instance_ansible__ansible-83fb24b923064d3576d473747ebbe62e4535c9e3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 1764.0999999999997
+    },
+    "instance_ansible__ansible-9759e0ca494de1fd5fc2df2c5d11c57adbe6007c-v1055803c3a812189a1133297f7f5468579283f86": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 2095.8
+    },
+    "instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 4156.4
+    },
+    "instance_ansible__ansible-a02e22e902a69aeb465f16bf03f7f5a91b2cb828-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 4263.7
+    },
+    "instance_ansible__ansible-a1569ea4ca6af5480cf0b7b3135f5e12add28a44-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 16,
+      "apply_fail": 0,
+      "seconds": 2160.7999999999997
+    },
+    "instance_ansible__ansible-b5e0293645570f3f404ad1dbbe5f006956ada0df-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 3299.399999999999
+    },
+    "instance_ansible__ansible-d2f80991180337e2be23d6883064a67dcbaeb662-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 12462.3
+    },
+    "instance_ansible__ansible-d58e69c82d7edd0583dd8e78d76b075c33c3151e-v173091e2e36d38c978002990795f66cfc0af30ad": {
+      "timeouts": 0,
+      "n": 16,
+      "apply_fail": 0,
+      "seconds": 4109.9
+    },
+    "instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+      "timeouts": 0,
+      "n": 16,
+      "apply_fail": 0,
+      "seconds": 3944.8999999999996
+    },
+    "instance_ansible__ansible-deb54e4c5b32a346f1f0b0a14f1c713d2cc2e961-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 2957.8000000000006
+    },
+    "instance_ansible__ansible-e22e103cdf8edc56ff7d9b848a58f94f1471a263-v1055803c3a812189a1133297f7f5468579283f86": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 2839.4999999999995
+    },
+    "instance_ansible__ansible-ecea15c508f0e081525be036cf76bbb56dbcdd9d-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 2587.4
+    },
+    "instance_ansible__ansible-eea46a0d1b99a6dadedbb6a3502d599235fa7ec3-v390e508d27db7a51eece36bb6d9698b63a5b638a": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 3131.9
+    },
+    "instance_ansible__ansible-f86c58e2d235d8b96029d102c71ee2dfafd57997-v0f01c69f1e2528b935359cfe578530722bca2c59": {
+      "timeouts": 0,
+      "n": 17,
+      "apply_fail": 0,
+      "seconds": 3997.900000000001
+    },
+    "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": {
+      "timeouts": 0,
+      "n": 22,
+      "apply_fail": 0,
+      "seconds": 3878.2
+    },
+    "instance_internetarchive__openlibrary-11838fad1028672eb975c79d8984f03348500173-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4": {
+      "timeouts": 0,
+      "n": 15,
+      "apply_fail": 0,
+      "seconds": 2033.8
+    }
+  }
+}

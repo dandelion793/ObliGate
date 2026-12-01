@@ -1,0 +1,113 @@
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.3.4, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, asyncio-0.25.0, rerunfailures-15.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collected 8 items
+
+openlibrary/plugins/importapi/tests/test_obligate_m4.py RRRFRRRFRRRFRRRF [ 50%]
+RRRFRRRFRRRFRRRF                                                         [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_complete_book_class_exists ________________________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:12: in test_complete_book_class_exists
+    from openlibrary.plugins.importapi.import_validator import CompleteBook
+E   ImportError: cannot import name 'CompleteBook' from 'openlibrary.plugins.importapi.import_validator' (/app/openlibrary/plugins/importapi/import_validator.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:15: in test_complete_book_class_exists
+    pytest.fail("CompleteBook class not found - O01 not implemented")
+E   Failed: CompleteBook class not found - O01 not implemented
+___________________ test_strong_identifier_book_class_exists ___________________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:21: in test_strong_identifier_book_class_exists
+    from openlibrary.plugins.importapi.import_validator import StrongIdentifierBook
+E   ImportError: cannot import name 'StrongIdentifierBook' from 'openlibrary.plugins.importapi.import_validator' (/app/openlibrary/plugins/importapi/import_validator.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:24: in test_strong_identifier_book_class_exists
+    pytest.fail("StrongIdentifierBook class not found - O02 not implemented")
+E   Failed: StrongIdentifierBook class not found - O02 not implemented
+__________________ test_complete_book_requires_minimal_fields __________________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:30: in test_complete_book_requires_minimal_fields
+    from openlibrary.plugins.importapi.import_validator import CompleteBook
+E   ImportError: cannot import name 'CompleteBook' from 'openlibrary.plugins.importapi.import_validator' (/app/openlibrary/plugins/importapi/import_validator.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:53: in test_complete_book_requires_minimal_fields
+    pytest.fail("CompleteBook class not found - O05 not implemented")
+E   Failed: CompleteBook class not found - O05 not implemented
+____________ test_strong_identifier_book_requires_strong_identifier ____________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:62: in test_strong_identifier_book_requires_strong_identifier
+    from openlibrary.plugins.importapi.import_validator import StrongIdentifierBook
+E   ImportError: cannot import name 'StrongIdentifierBook' from 'openlibrary.plugins.importapi.import_validator' (/app/openlibrary/plugins/importapi/import_validator.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:87: in test_strong_identifier_book_requires_strong_identifier
+    pytest.fail("StrongIdentifierBook class not found - O06 not implemented")
+E   Failed: StrongIdentifierBook class not found - O06 not implemented
+___________________ test_remove_invalid_dates_pre_validation ___________________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:95: in test_remove_invalid_dates_pre_validation
+    from openlibrary.plugins.importapi.import_validator import CompleteBook
+E   ImportError: cannot import name 'CompleteBook' from 'openlibrary.plugins.importapi.import_validator' (/app/openlibrary/plugins/importapi/import_validator.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:124: in test_remove_invalid_dates_pre_validation
+    pytest.fail("CompleteBook or remove_invalid_dates not found - O07 not implemented")
+E   Failed: CompleteBook or remove_invalid_dates not found - O07 not implemented
+__________________ test_remove_invalid_authors_pre_validation __________________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:132: in test_remove_invalid_authors_pre_validation
+    from openlibrary.plugins.importapi.import_validator import CompleteBook
+E   ImportError: cannot import name 'CompleteBook' from 'openlibrary.plugins.importapi.import_validator' (/app/openlibrary/plugins/importapi/import_validator.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:170: in test_remove_invalid_authors_pre_validation
+    pytest.fail("CompleteBook or remove_invalid_authors not found - O08 not implemented")
+E   Failed: CompleteBook or remove_invalid_authors not found - O08 not implemented
+_______________________ test_author_structure_validation _______________________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:178: in test_author_structure_validation
+    from openlibrary.plugins.importapi.import_validator import CompleteBook
+E   ImportError: cannot import name 'CompleteBook' from 'openlibrary.plugins.importapi.import_validator' (/app/openlibrary/plugins/importapi/import_validator.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:218: in test_author_structure_validation
+    pytest.fail("CompleteBook not found - O04 not implemented")
+E   Failed: CompleteBook not found - O04 not implemented
+__________________________ test_list_validation_rules __________________________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:226: in test_list_validation_rules
+    from openlibrary.plugins.importapi.import_validator import CompleteBook
+E   ImportError: cannot import name 'CompleteBook' from 'openlibrary.plugins.importapi.import_validator' (/app/openlibrary/plugins/importapi/import_validator.py)
+
+During handling of the above exception, another exception occurred:
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:261: in test_list_validation_rules
+    pytest.fail("CompleteBook not found - O03 not implemented")
+E   Failed: CompleteBook not found - O03 not implemented
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_complete_book_class_exists
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_strong_identifier_book_class_exists
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_complete_book_requires_minimal_fields
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_strong_identifier_book_requires_strong_identifier
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_remove_invalid_dates_pre_validation
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_remove_invalid_authors_pre_validation
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_author_structure_validation
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_list_validation_rules
+=================== 8 failed, 3 warnings, 24 rerun in 0.26s ====================

@@ -1,0 +1,22 @@
+{
+  "change_type": "R2",
+  "summary": "Import API rejects differentiable records with valid strong identifiers when other metadata is missing; validation must accept records that are either complete or differentiable.",
+  "affected_functions": [
+    "import_validator.validate"
+  ],
+  "affected_classes": [
+    "import_validator.CompleteBookPlus",
+    "import_validator.StrongIdentifierBookPlus"
+  ],
+  "new_parameters": [],
+  "semantic_keywords": [
+    "complete",
+    "differentiable",
+    "strong_identifier",
+    "isbn_10",
+    "isbn_13",
+    "lccn",
+    "source_records",
+    "title"
+  ]
+}

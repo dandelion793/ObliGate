@@ -1,0 +1,12 @@
+tasks evaluated 33 / 33; skipped []
+tasks with probe evidence: generic 25, union 32
+  Random          0.250
+  J               0.289
+  E_generic       0.279
+  F(E_generic,J)  0.295
+  E_union         0.341
+  F(E_union,J)    0.303
+H1: F(E_union,J) - Random: +0.053 [-0.018, +0.127] -> CONSISTENT
+H2: F(E_union,J) - J: +0.014 [-0.051, +0.076] -> CONSISTENT
+H3: F(E_generic,J) - Random: +0.045 [-0.013, +0.106] -> CONSISTENT
+also: E_union - Random +0.091 [+0.009, +0.178]

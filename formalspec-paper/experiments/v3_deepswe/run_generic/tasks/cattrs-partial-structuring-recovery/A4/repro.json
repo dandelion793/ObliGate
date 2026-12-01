@@ -1,0 +1,1 @@
+{"context": {"source_files": ["src/cattrs/converters.py", "src/cattrs/errors.py", "src/cattrs/gen/typeddicts.py"], "style_test_file": "tests/test_baseconverter.py"}, "symbol_locations": ["BaseConverter: src/cattrs/converters.py:170"]}

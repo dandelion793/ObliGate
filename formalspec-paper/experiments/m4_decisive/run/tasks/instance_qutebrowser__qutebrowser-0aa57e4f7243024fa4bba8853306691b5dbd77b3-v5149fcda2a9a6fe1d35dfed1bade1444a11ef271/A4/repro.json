@@ -1,0 +1,142 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/browser/webengine/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/webengine/darkmode.py",
+      "qutebrowser/browser/webengine/webenginesettings.py",
+      "qutebrowser/browser/webengine/webenginetab.py",
+      "qutebrowser/qt/webenginecore.py"
+    ],
+    "style_test_file": "tests/unit/browser/webengine/test_darkmode.py"
+  },
+  "symbol_locations": [
+    "text: qutebrowser/keyinput/keyutils.py:449",
+    "text: qutebrowser/misc/sql.py:107"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "Expose the public `colors.webpage.darkmode.threshold.foreground` option of type Int with default=256, so that its value controls the foreground inversion threshold in dark mode; it should be settable (e.g., `100`) and applied to the backend."
+    },
+    {
+      "id": "O02",
+      "text": "Accept existing `colors.webpage.darkmode.threshold.text` settings by mapping them to `colors.webpage.darkmode.threshold.foreground` for compatibility."
+    },
+    {
+      "id": "O03",
+      "text": "In Qt WebEngine < 6.4, translate `colors.webpage.darkmode.threshold.foreground` to the Chromium `TextBrightnessThreshold` key when building dark-mode settings."
+    },
+    {
+      "id": "O04",
+      "text": "In Qt WebEngine \u2265 6.4, translate `colors.webpage.darkmode.threshold.foreground` to `ForegroundBrightnessThreshold` when building dark-mode settings."
+    },
+    {
+      "id": "O05",
+      "text": "Automatically select the correct behavior based on the detected WebEngine version, applying the \u2265 6.4 logic where appropriate and the previous logic otherwise."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o01_expose_foreground_threshold_option": "O01",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o02_accept_text_threshold_compatibility": "O02",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o03_translate_to_text_brightness_threshold_qt5": "O03",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o04_translate_to_foreground_brightness_threshold_qt64": "O04",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o05_automatically_select_correct_behavior_qt64": "O05",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o05_automatically_select_correct_behavior_qt5": "O05",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o01_settable_foreground_threshold": "O01",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o02_backward_compatibility_text_threshold_still_works": "O02"
+  },
+  "fail_on_base": [
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o01_expose_foreground_threshold_option",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o01_settable_foreground_threshold",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o02_accept_text_threshold_compatibility",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o02_backward_compatibility_text_threshold_still_works",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o03_translate_to_text_brightness_threshold_qt5",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o04_translate_to_foreground_brightness_threshold_qt64",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o05_automatically_select_correct_behavior_qt5",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_obligation_o05_automatically_select_correct_behavior_qt64"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/webengine/darkmode.py",
+    "qutebrowser/browser/webengine/webenginesettings.py",
+    "qutebrowser/keyinput/keyutils.py",
+    "qutebrowser/misc/sql.py"
+  ],
+  "regression_changed_symbols": [
+    "text"
+  ],
+  "regression_tests": [
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings0-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings1-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings2-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-5.15.2-expected3]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-5.15.3-expected4]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-6.2.0-expected5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-5.15.2-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-5.15.3-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-6.2.0-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-5.15.2-expected6]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-5.15.3-expected7]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-6.2.0-expected8]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-5.15.2-expected9]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-5.15.3-expected10]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-6.2.0-expected11]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme_gentoo_workaround",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[contrast--0.5-Contrast--0.5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[grayscale.all-True-Grayscale-true]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[grayscale.images-0.5-ImageGrayscale-0.5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[policy.images-smart-ImagePolicy-2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[policy.page-smart-PagePolicy-1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[threshold.background-100-BackgroundBrightnessThreshold-100]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[threshold.text-100-TextBrightnessThreshold-100]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_options",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=key=equal=rights-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=key=value-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=one=1,two=2-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--enable-features=feat-expected3]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_qt_version_differences[5.15.2-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_qt_version_differences[5.15.3-expected1]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings0-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings1-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings2-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-5.15.2-expected3]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-5.15.3-expected4]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-6.2.0-expected5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-5.15.2-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-5.15.3-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-6.2.0-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-5.15.2-expected6]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-5.15.3-expected7]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-6.2.0-expected8]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-5.15.2-expected9]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-5.15.3-expected10]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-6.2.0-expected11]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme_gentoo_workaround",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[contrast--0.5-Contrast--0.5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[grayscale.all-True-Grayscale-true]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[grayscale.images-0.5-ImageGrayscale-0.5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[policy.images-smart-ImagePolicy-2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[policy.page-smart-PagePolicy-1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[threshold.background-100-BackgroundBrightnessThreshold-100]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[threshold.text-100-TextBrightnessThreshold-100]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_options",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=key=equal=rights-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=key=value-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=one=1,two=2-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--enable-features=feat-expected3]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_qt_version_differences[5.15.2-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_qt_version_differences[5.15.3-expected1]"
+  ],
+  "tokens": {
+    "prompt_tokens": 12713,
+    "completion_tokens": 1778,
+    "total_tokens": 14491
+  }
+}

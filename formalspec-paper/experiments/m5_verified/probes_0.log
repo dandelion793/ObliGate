@@ -1,0 +1,79 @@
+[task] astropy__astropy-14182
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] astropy__astropy-14539
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] astropy__astropy-8872
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11141
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] django__django-11239
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11490
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11964
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-12663
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13512
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'NO_OUTPUT', 'n_obs': 0}]
+[task] django__django-14140
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-14351
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-14725
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15503
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15695
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15973
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-16642
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] matplotlib__matplotlib-20676
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psf__requests-1142
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psf__requests-2317
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pydata__xarray-6599
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pylint-dev__pylint-8898
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] scikit-learn__scikit-learn-25102
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-10673
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-8595
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] sphinx-doc__sphinx-9461
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] sphinx-doc__sphinx-9711
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-14248
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-15976
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-18211
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] sympy__sympy-20916
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-22456
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]

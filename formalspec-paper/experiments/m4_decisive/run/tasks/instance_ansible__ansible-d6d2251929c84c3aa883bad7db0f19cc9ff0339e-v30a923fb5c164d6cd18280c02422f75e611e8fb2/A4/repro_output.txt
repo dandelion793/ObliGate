@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.3.3, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, forked-1.6.0, mock-3.14.0, rerunfailures-14.0, xdist-3.6.1
+collected 8 items
+
+test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py . [ 12%]
+RRRF......                                                               [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_obligate_m4_get_vars_signature ______________________
+test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py:124: in test_obligate_m4_get_vars_signature
+    result = plugin.get_vars(loader, "/tmp/inventory", host_entity)
+test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py:64: in get_vars
+    raise AnsibleParserError("Supplied entity must be Host or Group, got %s instead" % (type(entity)))
+E   ansible.errors.AnsibleParserError: Supplied entity must be Host or Group, got <class 'test_obligate_m4.test_obligate_m4_get_vars_signature.<locals>.MockEntity'> instead
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_require_enabled_count
+PASSED test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_debug_logging_summary
+PASSED test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_stateless_property
+PASSED test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_error_handling
+PASSED test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_path_processing
+PASSED test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_combine_vars_usage
+PASSED test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_cache_behavior
+FAILED test/integration/targets/old_style_vars_plugins/vars_plugins/test_obligate_m4.py::test_obligate_m4_get_vars_signature
+===================== 1 failed, 7 passed, 3 rerun in 1.20s =====================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-d6d2251929c84c3aa883bad7db0f19cc9ff0339e-v30a923fb5c164d6cd18280c02422f75e611e8fb2' locally
+ansible.ansible-ansible__ansible-d6d2251929c84c3aa883bad7db0f19cc9ff0339e-v30a923fb5c164d6cd18280c02422f75e611e8fb2: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+91e6593878cc: Already exists
+c229bae17638: Already exists
+befce1679853: Already exists
+63d3275d7266: Already exists
+4f4fb700ef54: Already exists
+9ed30f15a269: Already exists
+7518581969b2: Already exists
+f552d555b811: Already exists
+e1ed962424d4: Already exists
+30a97193b5f2: Already exists
+9595d055206d: Already exists
+a4ec074f0dc5: Already exists
+8bd5ed81310b: Already exists
+2453578b4260: Already exists
+Digest: sha256:b232fa3c61ec7a63e2da4106dd89fec1450c6945dea4fc791d32aaf08cb442d1
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-d6d2251929c84c3aa883bad7db0f19cc9ff0339e-v30a923fb5c164d6cd18280c02422f75e611e8fb2

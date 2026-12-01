@@ -1,0 +1,103 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/browser/webengine/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/webengine/webview.py"
+    ],
+    "style_test_file": "tests/unit/browser/webengine/test_webview.py"
+  },
+  "symbol_locations": [
+    "chooseFiles: qutebrowser/browser/webengine/webview.py:261"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "A new static method `extra_suffixes_workaround` should be added, which should accept a parameter `upstream_mimetypes` and return the additional file suffixes (i.e., only the missing ones) for mimetypes listed in `upstream_mimetypes`."
+    },
+    {
+      "id": "O02",
+      "text": "`extra_suffixes_workaround` should only run on affected Qt versions (greater than 6.2.2 and lower than 6.7.0); otherwise, it should return an empty set."
+    },
+    {
+      "id": "O03",
+      "text": "`extra_suffixes_workaround` should identify entries in `upstream_mimetypes` that are file suffixes (starting with `\".\"`) and entries that are mimetypes (containing `\"/\"`)."
+    },
+    {
+      "id": "O04",
+      "text": "`extra_suffixes_workaround` should use `mimetypes.guess_all_extensions` to derive suffixes for each mimetype in `upstream_mimetypes`."
+    },
+    {
+      "id": "O05",
+      "text": "`extra_suffixes_workaround` should return a set containing only the derived suffixes that are not already present among the suffix entries in `upstream_mimetypes`."
+    },
+    {
+      "id": "O06",
+      "text": "The `chooseFiles` method should invoke `extra_suffixes_workaround` with the list of accepted mimetypes at the beginning of its execution, and if extra suffixes are returned, it should extend the accepted mimetypes with them before proceeding with file selection."
+    },
+    {
+      "id": "O07",
+      "text": "The `chooseFiles` method should delegate to the base implementation, ensuring the call is made with the list of accepted mimetypes combined with any extra suffixes (without duplicates)."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O02_affected_qt_versions_only": "O02",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O01_static_method_exists_and_returns_set": "O01",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O03_identifies_suffixes_and_mimetypes": "O03",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O04_uses_guess_all_extensions": "O04",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O05_returns_only_missing_suffixes": "O05",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O06_chooseFiles_invokes_workaround": "O06",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_O07_chooseFiles_delegates_with_combined_mimetypes": "O07",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_mimetype_to_suffix_conversion": "O01",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_no_duplicate_suffixes_in_result": "O02"
+  },
+  "fail_on_base": [
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O01_static_method_exists_and_returns_set",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O02_affected_qt_versions_only[6.1.0-expected6]",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O02_affected_qt_versions_only[6.2.2-expected0]",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O02_affected_qt_versions_only[6.2.3-expected1]",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O02_affected_qt_versions_only[6.5.2-expected2]",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O02_affected_qt_versions_only[6.6.9-expected3]",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O02_affected_qt_versions_only[6.7.0-expected4]",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O02_affected_qt_versions_only[6.7.1-expected5]",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O03_identifies_suffixes_and_mimetypes",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O04_uses_guess_all_extensions",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O05_returns_only_missing_suffixes",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O06_chooseFiles_invokes_workaround",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestExtraSuffixesWorkaround::test_O07_chooseFiles_delegates_with_combined_mimetypes",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestMimetypeSuffixHandling::test_mimetype_to_suffix_conversion",
+    "tests/unit/browser/webengine/test_obligate_m4.py::TestMimetypeSuffixHandling::test_no_duplicate_suffixes_in_result"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 15,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-c0be28ebee3e1837aaf3f30ec534ccd6d038f129-v9f8e9d96c85c85a605e382f1510bd08563afc566/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/webengine/webview.py"
+  ],
+  "regression_changed_symbols": [
+    "chooseFiles"
+  ],
+  "regression_tests": [
+    "tests/unit/browser/webengine/test_webview.py::test_camel_to_snake[naming0-NavigationTypeLinkClicked-link_clicked]",
+    "tests/unit/browser/webengine/test_webview.py::test_camel_to_snake[naming1-NavigationTypeTyped-typed]",
+    "tests/unit/browser/webengine/test_webview.py::test_camel_to_snake[naming2-NavigationTypeBackForward-back_forward]",
+    "tests/unit/browser/webengine/test_webview.py::test_camel_to_snake[naming3-InfoMessageLevel-info]",
+    "tests/unit/browser/webengine/test_webview.py::test_enum_mappings[JavaScriptConsoleMessageLevel-naming0-mapping0]",
+    "tests/unit/browser/webengine/test_webview.py::test_enum_mappings[NavigationType-naming1-mapping1]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/browser/webengine/test_webview.py::test_camel_to_snake[naming0-NavigationTypeLinkClicked-link_clicked]",
+    "tests/unit/browser/webengine/test_webview.py::test_camel_to_snake[naming1-NavigationTypeTyped-typed]",
+    "tests/unit/browser/webengine/test_webview.py::test_camel_to_snake[naming2-NavigationTypeBackForward-back_forward]",
+    "tests/unit/browser/webengine/test_webview.py::test_camel_to_snake[naming3-InfoMessageLevel-info]",
+    "tests/unit/browser/webengine/test_webview.py::test_enum_mappings[JavaScriptConsoleMessageLevel-naming0-mapping0]",
+    "tests/unit/browser/webengine/test_webview.py::test_enum_mappings[NavigationType-naming1-mapping1]"
+  ],
+  "tokens": {
+    "prompt_tokens": 5876,
+    "completion_tokens": 2501,
+    "total_tokens": 8377
+  }
+}

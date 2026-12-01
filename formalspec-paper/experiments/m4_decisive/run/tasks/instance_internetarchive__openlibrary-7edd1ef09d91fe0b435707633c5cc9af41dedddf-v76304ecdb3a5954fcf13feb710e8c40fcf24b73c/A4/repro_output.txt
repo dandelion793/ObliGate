@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.3.2, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, asyncio-0.21.0, rerunfailures-15.1
+asyncio: mode=Mode.STRICT
+collected 8 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py RRRFRRRFRRRFRRRFR [ 62%]
+RRF.RRRFR                                                                [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_find_olid_in_string_O01 _________________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:11: in test_find_olid_in_string_O01
+    from openlibrary.utils import find_olid_in_string
+E   ImportError: cannot import name 'find_olid_in_string' from 'openlibrary.utils' (/app/openlibrary/utils/__init__.py)
+_____________________________ test_olid_to_key_O01 _____________________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:39: in test_olid_to_key_O01
+    from openlibrary.utils import olid_to_key
+E   ImportError: cannot import name 'olid_to_key' from 'openlibrary.utils' (/app/openlibrary/utils/__init__.py)
+______________________ test_autocomplete_class_exists_O01 ______________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:64: in test_autocomplete_class_exists_O01
+    from openlibrary.plugins.worksearch.autocomplete import autocomplete
+E   ImportError: cannot import name 'autocomplete' from 'openlibrary.plugins.worksearch.autocomplete' (/app/openlibrary/plugins/worksearch/autocomplete.py)
+____________________ test_works_autocomplete_uses_base_O01 _____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:77: in test_works_autocomplete_uses_base_O01
+    from openlibrary.plugins.worksearch.autocomplete import works_autocomplete, autocomplete
+E   ImportError: cannot import name 'autocomplete' from 'openlibrary.plugins.worksearch.autocomplete' (/app/openlibrary/plugins/worksearch/autocomplete.py)
+___________________ test_authors_autocomplete_uses_base_O01 ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:100: in test_authors_autocomplete_uses_base_O01
+    from openlibrary.plugins.worksearch.autocomplete import authors_autocomplete, autocomplete
+E   ImportError: cannot import name 'autocomplete' from 'openlibrary.plugins.worksearch.autocomplete' (/app/openlibrary/plugins/worksearch/autocomplete.py)
+_________________ test_autocomplete_default_query_behavior_O01 _________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:150: in test_autocomplete_default_query_behavior_O01
+    from openlibrary.plugins.worksearch.autocomplete import autocomplete
+E   ImportError: cannot import name 'autocomplete' from 'openlibrary.plugins.worksearch.autocomplete' (/app/openlibrary/plugins/worksearch/autocomplete.py)
+_____________________ test_autocomplete_fallback_hook_O01 ______________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:163: in test_autocomplete_fallback_hook_O01
+    from openlibrary.plugins.worksearch.autocomplete import autocomplete
+E   ImportError: cannot import name 'autocomplete' from 'openlibrary.plugins.worksearch.autocomplete' (/app/openlibrary/plugins/worksearch/autocomplete.py)
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_subjects_autocomplete_supports_type_O01
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_find_olid_in_string_O01
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_olid_to_key_O01
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_autocomplete_class_exists_O01
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_works_autocomplete_uses_base_O01
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_authors_autocomplete_uses_base_O01
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_autocomplete_default_query_behavior_O01
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_autocomplete_fallback_hook_O01
+=============== 7 failed, 1 passed, 1 warning, 21 rerun in 0.16s ===============

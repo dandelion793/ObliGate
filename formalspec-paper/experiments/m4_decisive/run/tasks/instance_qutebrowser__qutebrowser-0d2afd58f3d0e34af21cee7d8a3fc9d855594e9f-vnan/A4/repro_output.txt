@@ -1,0 +1,148 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.12, pytest-7.4.0, pluggy-1.2.0
+benchmark: 4.0.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt6 6.5.2 -- Qt runtime 6.5.2 -- Qt compiled 6.5.2
+backend: QtWebEngine 6.5.2, based on Chromium 108.0.5359.220 (from api)
+rootdir: /app
+configfile: pytest.ini
+plugins: bdd-6.1.1, hypothesis-6.82.4, rerunfailures-12.0, instafail-0.5.0, mock-3.11.1, xvfb-3.0.0, asyncio-0.21.1, benchmark-4.0.0, qt-4.2.0
+asyncio: mode=Mode.STRICT
+collected 12 items
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+_____________________________ test_qobj_repr_none ______________________________
+tests/unit/utils/test_obligate_m4.py:94: in test_qobj_repr_none
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+__________________________ test_qobj_repr_non_qobject __________________________
+tests/unit/utils/test_obligate_m4.py:100: in test_qobj_repr_non_qobject
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+___________________ test_qobj_repr_qobject_no_name_no_class ____________________
+tests/unit/utils/test_obligate_m4.py:111: in test_qobj_repr_qobject_no_name_no_class
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+_______________________ test_qobj_repr_qobject_with_name _______________________
+tests/unit/utils/test_obligate_m4.py:121: in test_qobj_repr_qobject_with_name
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+____________________ test_qobj_repr_qobject_with_class_name ____________________
+tests/unit/utils/test_obligate_m4.py:135: in test_qobj_repr_qobject_with_class_name
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+_______________ test_qobj_repr_qobject_with_both_name_and_class ________________
+tests/unit/utils/test_obligate_m4.py:156: in test_qobj_repr_qobject_with_both_name_and_class
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+________________ test_qobj_repr_qobject_custom_repr_no_brackets ________________
+tests/unit/utils/test_obligate_m4.py:184: in test_qobj_repr_qobject_custom_repr_no_brackets
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+______________________ test_qobj_repr_qobject_safe_access ______________________
+tests/unit/utils/test_obligate_m4.py:204: in test_qobj_repr_qobject_safe_access
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+______________________ test_qobj_repr_qobject_empty_name _______________________
+tests/unit/utils/test_obligate_m4.py:221: in test_qobj_repr_qobject_empty_name
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+____________________ test_qobj_repr_qobject_whitespace_name ____________________
+tests/unit/utils/test_obligate_m4.py:229: in test_qobj_repr_qobject_whitespace_name
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+_________________ test_qobj_repr_qobject_strip_single_brackets _________________
+tests/unit/utils/test_obligate_m4.py:237: in test_qobj_repr_qobject_strip_single_brackets
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+
+tests/unit/utils/test_obligate_m4.py R                                   [100%]R [100%]R [100%]F
+
+_________________ test_qobj_repr_qobject_no_brackets_original __________________
+tests/unit/utils/test_obligate_m4.py:255: in test_qobj_repr_qobject_no_brackets_original
+    from qutebrowser.utils.qtutils import qobj_repr
+E   ImportError: cannot import name 'qobj_repr' from 'qutebrowser.utils.qtutils' (/app/qutebrowser/utils/qtutils.py)
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_none - ImportErro...
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_non_qobject - Imp...
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_no_name_no_class
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_name
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_class_name
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_with_both_name_and_class
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_custom_repr_no_brackets
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_safe_access
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_empty_name
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_whitespace_name
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_strip_single_brackets
+FAILED tests/unit/utils/test_obligate_m4.py::test_qobj_repr_qobject_no_brackets_original
+========================= 12 failed, 36 rerun in 0.19s =========================
+Unable to find image 'jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-0d2afd58f3d0e34af21cee7d8a3fc9d855594e9f' locally
+qutebrowser.qutebrowser-qutebrowser__qutebrowser-0d2afd58f3d0e34af21cee7d8a3fc9d855594e9f: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+fa70febde0f6: Already exists
+9d545c45fb8c: Already exists
+09c4893e5320: Already exists
+bacd2ad49c38: Already exists
+4f4fb700ef54: Already exists
+fe15200e65ba: Already exists
+92453998a403: Already exists
+7b4a1e4771be: Already exists
+7534bcd2412c: Pulling fs layer
+4716be76fd87: Pulling fs layer
+fadc916d87b2: Pulling fs layer
+c5ed3f4f535f: Pulling fs layer
+45f61b58c36a: Pulling fs layer
+d7527a5aab31: Pulling fs layer
+c5ed3f4f535f: Waiting
+45f61b58c36a: Waiting
+d7527a5aab31: Waiting
+4716be76fd87: Verifying Checksum
+4716be76fd87: Download complete
+7534bcd2412c: Verifying Checksum
+c5ed3f4f535f: Download complete
+45f61b58c36a: Verifying Checksum
+45f61b58c36a: Download complete
+fadc916d87b2: Verifying Checksum
+fadc916d87b2: Download complete
+7534bcd2412c: Pull complete
+4716be76fd87: Pull complete
+fadc916d87b2: Pull complete
+c5ed3f4f535f: Pull complete
+d7527a5aab31: Verifying Checksum
+d7527a5aab31: Download complete
+45f61b58c36a: Pull complete
+d7527a5aab31: Pull complete
+Digest: sha256:48720cb7690dc4d21eeff8a756c3486cd5b44dd563d0ea9a4ee46107c771f5d7
+Status: Downloaded newer image for jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-0d2afd58f3d0e34af21cee7d8a3fc9d855594e9f

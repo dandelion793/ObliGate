@@ -1,0 +1,147 @@
+{
+  "change_type": "R3",
+  "semantic_intent": "Add get_locally_reachable_ips method to LinuxNetwork to parse and return IPv4 and IPv6 'local' route table entries from 'ip route show table local' output.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "LinuxNetwork lacks a method to retrieve locally reachable IPs from the kernel's local routing tables.",
+      "trigger": "Calling get_locally_reachable_ips(ip_path) on a LinuxNetwork instance.",
+      "expected_behavior": "Returns a dict with keys 'ipv4' and 'ipv6', each containing a list of address/prefix strings (second token) from lines starting with 'local' in the respective 'ip -4/-6 route show table local' command output; lines starting with 'broadcast', 'multicast', or other route types must be excluded.",
+      "must_not_break": [
+        "All existing LinuxNetwork methods (e.g., get_interfaces_info, get_default_interfaces) continue to function unchanged."
+      ]
+    }
+  ],
+  "root_files": [
+    "lib/ansible/module_utils/distro/_distro.py",
+    "lib/ansible/module_utils/facts/hardware/linux.py",
+    "lib/ansible/module_utils/facts/compat.py",
+    "lib/ansible/module_utils/basic.py"
+  ],
+  "target_edits": [
+    {
+      "file": "lib/ansible/module_utils/distro/_distro.py",
+      "function": "main",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify main \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "main",
+          "short_name": "main",
+          "owner": "",
+          "decl_start": 1400,
+          "decl_end": 1412,
+          "start": 1400,
+          "end": 1400
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/hardware/linux.py",
+      "function": "get_partition_uuid",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify get_partition_uuid \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "get_partition_uuid",
+          "short_name": "get_partition_uuid",
+          "owner": "",
+          "decl_start": 43,
+          "decl_end": 54,
+          "start": 43,
+          "end": 43
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/compat.py",
+      "function": "ansible_facts",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify ansible_facts \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "ansible_facts",
+          "short_name": "ansible_facts",
+          "owner": "",
+          "decl_start": 49,
+          "decl_end": 87,
+          "start": 49,
+          "end": 49
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/module_utils/facts/compat.py",
+      "function": "get_all_facts",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify get_all_facts \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "get_all_facts",
+          "short_name": "get_all_facts",
+          "owner": "",
+          "decl_start": 37,
+          "decl_end": 46,
+          "start": 37,
+          "end": 37
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/module_utils/basic.py",
+      "function": "get_all_subclasses",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify get_all_subclasses \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "get_all_subclasses",
+          "short_name": "get_all_subclasses",
+          "owner": "",
+          "decl_start": 292,
+          "decl_end": 294,
+          "start": 292,
+          "end": 292
+        }
+      ]
+    },
+    {
+      "file": "lib/ansible/module_utils/basic.py",
+      "function": "get_module_path",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify get_module_path \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "get_module_path",
+          "short_name": "get_module_path",
+          "owner": "",
+          "decl_start": 2147,
+          "decl_end": 2148,
+          "start": 2147,
+          "end": 2147
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ip_path",
+      "type": "str",
+      "default": null,
+      "valid_values": null,
+      "description": "Path to the 'ip' binary used to query local routing tables."
+    }
+  ],
+  "consistency_rules": [
+    "The method must call self.module.run_command exactly twice: once with ['-4', 'route', 'show', 'table', 'local'] and once with ['-6', 'route', 'show', 'table', 'local'], passing only the full command list as the sole positional argument.",
+    "Only lines whose first non-whitespace token is 'local' are included; lines starting with 'broadcast', 'multicast', 'unreachable', 'blackhole', etc. must be ignored.",
+    "The returned dictionary must always contain both 'ipv4' and 'ipv6' keys, each mapped to a list (possibly empty).",
+    "Order of entries in each list must match their order in the corresponding command's stdout."
+  ],
+  "classification": {
+    "primary": "R3",
+    "summary": "LinuxNetwork lacks a helper to parse locally reachable IPv4 and IPv6 routes from the Linux local routing tables, so a new method must be added to query and filter 'local' entries from 'ip route show table local' output.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "## Title Parse locally reachable IPv4 and IPv6 routes on Linux\n\n## Description\n\n`LinuxNetwork` does not provide a helper for retrieving locally reachable addresses and prefixes from the Linux local routing tables. A helper is needed to query the IPv4 and IPv6 local route tables and return their `local` entries separated by address family.",
+  "requirements": "- `LinuxNetwork` must provide a `get_locally_reachable_ips(ip_path)` method that returns a dictionary with `ipv4` and `ipv6` keys, each containing a list of locally reachable addresses and prefixes.\n\n- The method must call `self.module.run_command` with `[ip_path, '-4', 'route', 'show', 'table', 'local']` for IPv4 and `[ip_path, '-6', 'route', 'show', 'table', 'local']` for IPv6.\n\n- Each `run_command` invocation must receive only the command list as a single positional argument, without additional keyword arguments.\n\n- Only output lines whose first token is `local` must be included, using the second token as the address or prefix.\n\n- Lines beginning with other route types, including `broadcast` and `multicast`, must be excluded.\n\n- IPv4 entries must be returned in the `ipv4` list and IPv6 entries in the `ipv6` list, preserving their order in the command output.",
+  "interface_note": "- Path: `lib/ansible/module_utils/facts/network/linux.py`\n- Name: `LinuxNetwork.get_locally_reachable_ips`\n- Type: method\n- Input: `self`, `ip_path: str`\n- Output: `dict`\n- Description: Queries the IPv4 and IPv6 local routing tables and returns their locally reachable addresses and prefixes in separ"
+}

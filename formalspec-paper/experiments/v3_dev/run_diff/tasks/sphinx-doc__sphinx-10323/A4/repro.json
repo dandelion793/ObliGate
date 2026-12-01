@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/directives/code.py", "sphinx/ext/literalinclude.py", "sphinx/util/compat.py", "sphinx/util/__init__.py"], "style_test_file": "tests/test_environment_indexentries.py"}, "symbol_locations": ["append: sphinx/ext/autodoc/__init__.py:68"]}

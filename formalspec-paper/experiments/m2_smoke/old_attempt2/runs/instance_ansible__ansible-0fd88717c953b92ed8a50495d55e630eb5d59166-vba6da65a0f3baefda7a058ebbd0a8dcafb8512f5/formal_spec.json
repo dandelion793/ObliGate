@@ -1,0 +1,16 @@
+{
+  "change_type": "R2",
+  "summary": "The _parse_content function fails to correctly extract salt and ident from stored password content when encryption identifiers are present, causing credential reuse to fail; the fix must enforce strict parsing using 'salt=' and 'ident=' delimiters and handle missing markers by returning None.",
+  "affected_functions": [
+    "_parse_content"
+  ],
+  "affected_classes": [],
+  "new_parameters": [],
+  "semantic_keywords": [
+    "salt",
+    "ident",
+    "encryption identifier",
+    "password file",
+    "credential reuse"
+  ]
+}

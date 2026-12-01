@@ -1,0 +1,7 @@
+dev
+ total tests 200 {'discriminative_correct_all_pass_some_wrong_fail': '14.5% (29)', 'overstrict_all_fail': '43.0% (86)', 'overstrict_some_correct_fail': '23.5% (47)', 'weak_all_pass': '19.0% (38)'}
+test
+ total tests 441 {'discriminative_correct_all_pass_some_wrong_fail': '10.7% (47)', 'no_signal': '1.6% (7)', 'overstrict_all_fail': '57.4% (253)', 'overstrict_some_correct_fail': '13.8% (61)', 'weak_all_pass': '16.6% (73)'}
+  ansible 63 {'discriminative_correct_all_pass_some_wrong_fail': '10%', 'overstrict_all_fail': '51%', 'overstrict_some_correct_fail': '14%', 'weak_all_pass': '25%'}
+  openlibrary 147 {'discriminative_correct_all_pass_some_wrong_fail': '14%', 'overstrict_all_fail': '37%', 'overstrict_some_correct_fail': '24%', 'weak_all_pass': '24%'}
+  qutebrowser 231 {'discriminative_correct_all_pass_some_wrong_fail': '9%', 'no_signal': '3%', 'overstrict_all_fail': '72%', 'overstrict_some_correct_fail': '7%', 'weak_all_pass': '9%'}

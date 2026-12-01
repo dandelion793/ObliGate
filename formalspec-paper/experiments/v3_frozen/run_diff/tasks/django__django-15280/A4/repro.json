@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/query.py", "django/db/models/sql/compiler.py", "django/db/models/fields/related_descriptors.py", "django/db/models/prefetch.py"], "style_test_file": "tests/prefetch_related/tests.py"}, "symbol_locations": []}

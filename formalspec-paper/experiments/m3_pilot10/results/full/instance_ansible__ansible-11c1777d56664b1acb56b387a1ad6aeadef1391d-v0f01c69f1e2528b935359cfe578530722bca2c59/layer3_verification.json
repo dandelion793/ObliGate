@@ -1,0 +1,309 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 21,
+    "checks_total": 21,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(main)",
+        "passed": true,
+        "detail": "'main' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(get_partition_uuid)",
+        "passed": true,
+        "detail": "'get_partition_uuid' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(ansible_facts)",
+        "passed": true,
+        "detail": "'ansible_facts' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(get_all_facts)",
+        "passed": true,
+        "detail": "'get_all_facts' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(get_all_subclasses)",
+        "passed": true,
+        "detail": "'get_all_subclasses' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(get_module_path)",
+        "passed": true,
+        "detail": "'get_module_path' modified in diff"
+      },
+      {
+        "rule": "PARAM_EXISTS(ip_path)",
+        "passed": true,
+        "detail": "'ip_path' found in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(main,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of main() in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(get_partition_uuid,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of get_partition_uuid() in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(ansible_facts,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of ansible_facts() in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(get_all_subclasses,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of get_all_subclasses() in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(get_module_path,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of get_module_path() in diff"
+      },
+      {
+        "rule": "SYNTAX(_distro.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(linux.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(compat.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(basic.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(_distro.py)",
+        "passed": true,
+        "detail": "-2 lines from 1416 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(linux.py)",
+        "passed": true,
+        "detail": "-1 lines from 869 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(compat.py)",
+        "passed": true,
+        "detail": "-4 lines from 87 total (5%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(basic.py)",
+        "passed": true,
+        "detail": "-2 lines from 2148 total (0%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['ips', 'local'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(main)",
+        "passed": true,
+        "detail": "hunks [(1397, 1404)] overlap suspicious spans [(1397, 1403)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(get_partition_uuid)",
+        "passed": true,
+        "detail": "hunks [(40, 46)] overlap suspicious spans [(40, 46)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(ansible_facts)",
+        "passed": true,
+        "detail": "hunks [(42, 52), (60, 73)] overlap suspicious spans [(46, 52)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(get_all_facts)",
+        "passed": false,
+        "detail": "hunks [(42, 52), (60, 73)] miss suspicious spans [(34, 40)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(get_all_subclasses)",
+        "passed": true,
+        "detail": "hunks [(289, 295), (2144, 2148)] overlap suspicious spans [(289, 295)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(get_module_path)",
+        "passed": true,
+        "detail": "hunks [(289, 295), (2144, 2148)] overlap suspicious spans [(2144, 2150)]"
+      }
+    ],
+    "structural_score": 0.857,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.996,
+    "issues": [
+      "hunks [(42, 52), (60, 73)] miss suspicious spans [(34, 40)]"
+    ]
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 20,
+    "checks_total": 20,
+    "checks": [
+      {
+        "rule": "TARGET_FUNCTION(main)",
+        "passed": true,
+        "detail": "'main' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(get_partition_uuid)",
+        "passed": true,
+        "detail": "'get_partition_uuid' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(ansible_facts)",
+        "passed": true,
+        "detail": "'ansible_facts' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(get_all_facts)",
+        "passed": true,
+        "detail": "'get_all_facts' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(get_all_subclasses)",
+        "passed": true,
+        "detail": "'get_all_subclasses' modified in diff"
+      },
+      {
+        "rule": "TARGET_FUNCTION(get_module_path)",
+        "passed": true,
+        "detail": "'get_module_path' modified in diff"
+      },
+      {
+        "rule": "PARAM_EXISTS(ip_path)",
+        "passed": true,
+        "detail": "'ip_path' found in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(main,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of main() in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(get_partition_uuid,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of get_partition_uuid() in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(get_all_subclasses,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of get_all_subclasses() in diff"
+      },
+      {
+        "rule": "PARAM_IN_SIG(get_module_path,ip_path)",
+        "passed": true,
+        "detail": "'ip_path' in signature of get_module_path() in diff"
+      },
+      {
+        "rule": "SYNTAX(_distro.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(linux.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(compat.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(basic.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(_distro.py)",
+        "passed": true,
+        "detail": "-2 lines from 1416 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(linux.py)",
+        "passed": true,
+        "detail": "-1 lines from 869 total (0%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(compat.py)",
+        "passed": true,
+        "detail": "-3 lines from 87 total (3%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(basic.py)",
+        "passed": true,
+        "detail": "-2 lines from 2148 total (0%)"
+      },
+      {
+        "rule": "REPAIR_OBLIGATION(1)",
+        "passed": true,
+        "detail": "matched keywords=['ips', 'local'] from obligation trigger/expected behavior"
+      }
+    ],
+    "structural_checks": [
+      {
+        "rule": "ALLOWED_FILES_ONLY",
+        "passed": true,
+        "detail": "no extra files touched"
+      },
+      {
+        "rule": "SCOPE_SPAN(main)",
+        "passed": true,
+        "detail": "hunks [(1397, 1404)] overlap suspicious spans [(1397, 1403)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(get_partition_uuid)",
+        "passed": true,
+        "detail": "hunks [(40, 46)] overlap suspicious spans [(40, 46)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(ansible_facts)",
+        "passed": true,
+        "detail": "hunks [(42, 47), (60, 73)] overlap suspicious spans [(46, 52)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(get_all_facts)",
+        "passed": false,
+        "detail": "hunks [(42, 47), (60, 73)] miss suspicious spans [(34, 40)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(get_all_subclasses)",
+        "passed": true,
+        "detail": "hunks [(289, 295), (2144, 2148)] overlap suspicious spans [(289, 295)]"
+      },
+      {
+        "rule": "SCOPE_SPAN(get_module_path)",
+        "passed": true,
+        "detail": "hunks [(289, 295), (2144, 2148)] overlap suspicious spans [(2144, 2150)]"
+      }
+    ],
+    "structural_score": 0.857,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.996,
+    "issues": [
+      "hunks [(42, 47), (60, 73)] miss suspicious spans [(34, 40)]"
+    ]
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "elapsed_s": 319.3,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/utils/olcompress.py",
+      "openlibrary/utils/dateutil.py",
+      "openlibrary/core/helpers.py",
+      "openlibrary/core/olmarkdown.py",
+      "openlibrary/core/ia.py",
+      "openlibrary/utils/compress.py",
+      "openlibrary/core/middleware.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/utils/__init__.py",
+      "openlibrary/solr/updater/edition.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/upstream/__init__.py",
+      "openlibrary/core/__init__.py",
+      "openlibrary/core/cache.py",
+      "openlibrary/plugins/worksearch/publishers.py",
+      "openlibrary/utils/olmemcache.py",
+      "openlibrary/i18n/__init__.py",
+      "openlibrary/mocks/mock_memcache.py",
+      "openlibrary/plugins/upstream/adapter.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Fix Internet Archive publisher metadata parsing to correctly split locations and publishers using colon/semicolon semantics, bracket removal, 'Place of publication not identified' filtering, and malformed segment stopping behavior.",
+    "parameters": [],
+    "n_target_edits": 6,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "openlibrary/core/helpers.py",
+        "openlibrary/i18n/__init__.py"
+      ],
+      "1": [
+        "openlibrary/core/helpers.py",
+        "openlibrary/i18n/__init__.py"
+      ],
+      "debug_0": 5,
+      "debug_1": 5
+    }
+  },
+  "verification": {
+    "scores": [
+      0.643,
+      0.643,
+      0.688,
+      0.688,
+      0.562,
+      0.625
+    ],
+    "best_spec_score": 0.688
+  },
+  "selection": {
+    "variant": 2,
+    "patch": "--- a/openlibrary/core/helpers.py\n+++ b/openlibrary/core/helpers.py\n@@ -221,6 +221,8 @@\n \n def urlsafe(path):\n     \"\"\"Replaces the unsafe chars from path with underscores.\"\"\"\n+    if not isinstance(path, str):\n+        return \"\"\n     return _get_safepath_re().sub('_', path).strip('_')[:100]\n \n \n@@ -295,11 +297,17 @@\n     The value of the optional `key` parameter should be a function that takes\n     a single argument and returns a key to test the uniqueness.\n     \"\"\"\n+    if not values:\n+        return []\n     key = key or (lambda x: x)\n     s = set()\n     result = []\n     for v in values:\n-        k = key(v)\n+        try:\n+            k = key(v)\n+        except TypeError:\n+            # If key function fails, use the value itself as key\n+            k = v\n         if k not in s:\n             s.add(k)\n             result.append(v)\n--- a/openlibrary/plugins/upstream/utils.py\n+++ b/openlibrary/plugins/upstream/utils.py\n@@ -259,7 +259,7 @@\n             return False\n \n     def setvalue(data, k, v):\n-        if '--' in k:\n+        if separator in k:\n             k, k2 = k.split(separator, 1)\n             setvalue(data.setdefault(k, {}), k2, v)\n         else:\n@@ -271,7 +271,7 @@\n             if all(isint(k) for k in d):\n                 return [makelist(d[k]) for k in sorted(d, key=int)]\n             else:\n-                return web.storage((k, makelist(v)) for k, v in d.items())\n+                return {k: makelist(v) for k, v in d.items()}\n         else:\n             return d\n \n@@ -523,8 +523,11 @@\n @public\n def url_quote(text):\n     if isinstance(text, str):\n-        text = text.encode('utf8')\n-    return urllib.parse.quote_plus(text)\n+        return urllib.parse.quote_plus(text)\n+    elif isinstance(text, bytes):\n+        return urllib.parse.quote_plus(text)\n+    else:\n+        return urllib.parse.quote_plus(str(text))\n \n \n @public\n--- a/openlibrary/i18n/__init__.py\n+++ b/openlibrary/i18n/__init__.py\n@@ -192,9 +192,8 @@\n             catalog = read_po(open(po_path, 'rb'))\n             catalog.update(template)\n \n-            f = open(po_path, 'wb')\n-            write_po(f, catalog)\n-            f.close()\n+            with open(po_path, 'wb') as f:\n+                write_po(f, catalog)\n             print('updated', po_path)\n         else:\n             print(f\"ERROR: {po_path} does not exist...\")\n@@ -350,7 +349,12 @@\n \n def ungettext(s1, s2, _n, *a, **kw):\n     # Get the website locale from the global ctx.lang variable, set in i18n_loadhook\n-    translations = load_translations(web.ctx.lang)\n+    try:\n+        lang = web.ctx.lang\n+    except AttributeError:\n+        lang = 'en'\n+\n+    translations = load_translations(lang)\n     value = translations and translations.ungettext(s1, s2, _n)\n     if not value:\n         # fallback when translation is not provided\n",
+    "combined_score": 0.703,
+    "ftp_score": 0.833,
+    "spec_score": 0.688,
+    "sv_score": 0.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 5,
+    "fail_to_pass_total": 6,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Target function 'uniq' not modified",
+      "Target function 'unflatten' not modified",
+      "Target function 'update_translations' not modified",
+      "Repair obligation 3 not clearly reflected in patch",
+      "Repair obligation 4 not clearly reflected in patch"
+    ],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 78598,
+    "completion_tokens": 10422,
+    "total_tokens": 89020
+  },
+  "elapsed_seconds": 319.3
+}

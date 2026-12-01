@@ -1,0 +1,15 @@
+{
+  "change_type": "?",
+  "semantic_intent": "",
+  "root_files": [
+    "lib/ansible/module_utils/urls.py",
+    "lib/ansible/module_utils/common/text/converters.py",
+    "lib/ansible/errors/__init__.py",
+    "lib/ansible/module_utils/common/parameters.py",
+    "lib/ansible/module_utils/basic.py"
+  ],
+  "target_edits": [],
+  "parameters": [],
+  "consistency_rules": [],
+  "n_target_edits": 0
+}

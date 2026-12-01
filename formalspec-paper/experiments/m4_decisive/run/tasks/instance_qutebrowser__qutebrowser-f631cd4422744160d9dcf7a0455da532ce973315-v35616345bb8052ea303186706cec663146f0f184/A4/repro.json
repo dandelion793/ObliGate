@@ -1,0 +1,159 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/config/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/config/configfiles.py"
+    ],
+    "style_test_file": "tests/unit/config/test_configfiles.py"
+  },
+  "symbol_locations": [
+    "StateConfig: qutebrowser/config/configfiles.py:54"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "In `qutebrowser/config/configfiles.py`, a new enumeration class `VersionChange` should be introduced. It must define the values: `unknown`, `equal`, `downgrade`, `patch`, `minor`, and `major`."
+    },
+    {
+      "id": "O02",
+      "text": "In `qutebrowser/config/configfiles.py`, the `VersionChange` enum should provide a `matches_filter(filterstr: str) -> bool` method. It must return whether the version change matches a given `changelog_after_upgrade` filter value."
+    },
+    {
+      "id": "O03",
+      "text": "In `qutebrowser/config/configfiles.py`, the `StateConfig` class should determine version changes via a new private method `_set_changed_attributes`."
+    },
+    {
+      "id": "O04",
+      "text": "A new functionality `StateConfig._set_changed_attributes` should be defined to set `qt_version_changed`/`qutebrowser_version_changed` attributes."
+    },
+    {
+      "id": "O05",
+      "text": "In `_set_changed_attributes`, the attribute `self.qutebrowser_version_changed` should be set to a `VersionChange` value by comparing the old stored version against the current `qutebrowser.__version__`. It must distinguish between:"
+    },
+    {
+      "id": "O06",
+      "text": "`equal` (same version),"
+    },
+    {
+      "id": "O07",
+      "text": "`downgrade` (new version lower than old),"
+    },
+    {
+      "id": "O08",
+      "text": "`patch` (only patch number differs),"
+    },
+    {
+      "id": "O09",
+      "text": "`minor` (same major, different minor),"
+    },
+    {
+      "id": "O10",
+      "text": "`major` (different major version),"
+    },
+    {
+      "id": "O11",
+      "text": "`unknown` (unparsable or missing version)."
+    },
+    {
+      "id": "O12",
+      "text": "In `StateConfig._set_changed_attributes`, if the old version cannot be parsed, a warning should be logged and `self.qutebrowser_version_changed` should be set to `VersionChange.unknown`."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/config/test_obligate_m4.py::test_O01_VersionChange_enum_exists": "O01",
+    "tests/unit/config/test_obligate_m4.py::test_O02_VersionChange_matches_filter": "O02",
+    "tests/unit/config/test_obligate_m4.py::test_O11_VersionChange_unknown_for_unparsable_versions": "O11",
+    "tests/unit/config/test_obligate_m4.py::test_O03_O04_StateConfig_has__set_changed_attributes_method": "O03",
+    "tests/unit/config/test_obligate_m4.py::test_O05_O06_O07_O08_O09_O10_VersionChange_detection_logic": "O05",
+    "tests/unit/config/test_obligate_m4.py::test_O12_VersionChange_unknown_for_unparsable_old_version": "O12"
+  },
+  "fail_on_base": [
+    "tests/unit/config/test_obligate_m4.py::TestStateConfigVersionChangeDetection::test_O03_O04_StateConfig_has__set_changed_attributes_method",
+    "tests/unit/config/test_obligate_m4.py::TestStateConfigVersionChangeDetection::test_O05_O06_O07_O08_O09_O10_VersionChange_detection_logic",
+    "tests/unit/config/test_obligate_m4.py::TestStateConfigVersionChangeDetection::test_O12_VersionChange_unknown_for_unparsable_old_version",
+    "tests/unit/config/test_obligate_m4.py::TestVersionChange::test_O01_VersionChange_enum_exists",
+    "tests/unit/config/test_obligate_m4.py::TestVersionChange::test_O02_VersionChange_matches_filter",
+    "tests/unit/config/test_obligate_m4.py::TestVersionChange::test_O11_VersionChange_unknown_for_unparsable_versions"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 6,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-f631cd4422744160d9dcf7a0455da532ce973315-v35616345bb8052ea303186706cec663146f0f184/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/config/configfiles.py"
+  ],
+  "regression_changed_symbols": [
+    "StateConfig"
+  ],
+  "regression_tests": [
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_appending[content.user_stylesheets-style.css]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_appending[url.start_pages-https://www.python.org/]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_assertions",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind[config.bind(\",a\", \"message-info foo\")-normal]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind[config.bind(\",a\", \"message-info foo\", \"prompt\")-prompt]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind_duplicate_key",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind_freshly_defined_alias",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind_none",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind_nop",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_config_error[c.foo = 42]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_config_error[config.set('foo', 42)]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_config_val",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[c.colors.hints.fg-False]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[c.colors.hints.fg-True]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[config.get(\"colors.hints.fg\")-False]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[config.get(\"colors.hints.fg\")-True]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[config.get(\"colors.hints.fg\", pattern=None)-False]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[config.get(\"colors.hints.fg\", pattern=None)-True]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get_with_pattern",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get_with_pattern_no_match",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_getting_dirs[configdir]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_getting_dirs[datadir]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_keys[config.bind(\"<blub>\", \"nop\")]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_keys[config.bind(\"\\U00010000\", \"nop\")]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_keys[config.unbind(\"<blub>\")]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_keys[config.unbind(\"\\U00010000\")]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_pattern[config.get(\"content.images\", \"http://\")-While getting 'content.images' and parsing pattern]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_pattern[config.set(\"content.images\", False, \"http://\")-While setting 'content.images' and parsing pattern]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_pattern[with config.pattern(\"http://\"): pass-Unhandled exception]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_load_autoconfig_warning"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_appending[content.user_stylesheets-style.css]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_appending[url.start_pages-https://www.python.org/]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_assertions",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind[config.bind(\",a\", \"message-info foo\")-normal]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind[config.bind(\",a\", \"message-info foo\", \"prompt\")-prompt]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind_duplicate_key",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind_freshly_defined_alias",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind_none",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_bind_nop",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_config_error[c.foo = 42]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_config_error[config.set('foo', 42)]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_config_val",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[c.colors.hints.fg-False]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[c.colors.hints.fg-True]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[config.get(\"colors.hints.fg\")-False]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[config.get(\"colors.hints.fg\")-True]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[config.get(\"colors.hints.fg\", pattern=None)-False]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get[config.get(\"colors.hints.fg\", pattern=None)-True]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get_with_pattern",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_get_with_pattern_no_match",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_getting_dirs[configdir]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_getting_dirs[datadir]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_keys[config.bind(\"<blub>\", \"nop\")]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_keys[config.bind(\"\\U00010000\", \"nop\")]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_keys[config.unbind(\"<blub>\")]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_keys[config.unbind(\"\\U00010000\")]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_pattern[config.get(\"content.images\", \"http://\")-While getting 'content.images' and parsing pattern]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_pattern[config.set(\"content.images\", False, \"http://\")-While setting 'content.images' and parsing pattern]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_invalid_pattern[with config.pattern(\"http://\"): pass-Unhandled exception]",
+    "tests/unit/config/test_configfiles.py::TestConfigPy::test_load_autoconfig_warning"
+  ],
+  "tokens": {
+    "prompt_tokens": 6128,
+    "completion_tokens": 1888,
+    "total_tokens": 8016
+  }
+}

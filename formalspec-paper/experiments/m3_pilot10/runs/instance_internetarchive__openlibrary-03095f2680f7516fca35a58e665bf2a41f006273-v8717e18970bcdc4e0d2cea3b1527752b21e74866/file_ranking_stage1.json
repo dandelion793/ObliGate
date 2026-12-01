@@ -1,0 +1,2275 @@
+{
+  "run_dir": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_internetarchive__openlibrary-03095f2680f7516fca35a58e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+  "instance_id": "instance_internetarchive__openlibrary-03095f2680f7516fca35a58e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+  "total_covered_files": 121,
+  "top_k": 20,
+  "has_passing_coverage": false,
+  "weights": {
+    "alpha (trace_proximity)": 0.35,
+    "beta  (assertion_slice_density)": 0.25,
+    "gamma (spec_match)": 0.2,
+    "delta (failure_only_coverage)": 0.0,
+    "eps   (call_graph_convergence)": 0.1,
+    "zeta  (failure_path_density)": 0.1
+  },
+  "top_files": [
+    {
+      "file": "openlibrary/plugins/openlibrary/api.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/authors.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/borrow_home.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/code.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/connection.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/design.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/dev_instance.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/events.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/filters.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/home.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/infobase_hook.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/lists.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/opds.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/processors.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/readbooks.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/sentry.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/stats.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/status.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/support.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/actions.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    }
+  ],
+  "all_files": [
+    {
+      "file": "openlibrary/plugins/openlibrary/api.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/authors.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/borrow_home.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/code.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/connection.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/design.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/dev_instance.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/events.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/filters.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/home.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/infobase_hook.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/lists.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/opds.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/processors.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/readbooks.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/sentry.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/stats.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/status.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/support.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/actions.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/api.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/app.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/book_providers.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/code.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/config.py",
+      "composite_score": 0.2356,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/utils.py",
+      "composite_score": 0.2297,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.78
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/mocks/mock_infobase.py",
+      "composite_score": 0.1758,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5342,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 56
+    },
+    {
+      "file": "openlibrary/accounts/model.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/admin/code.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/admin/numbers.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/admin/stats.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/add_book/load_book.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/add_book/match.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/add_covers.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/amazon_to_arc.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/arc_index.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/arc_view.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/crawl.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/extract_amazon_fields.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/import.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/list_done.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/load_merge.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/other_editions.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/parse.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/amazon/read_serp.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/get_ia.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/importer/db_read.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/importer/olwrite.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/lang.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/marc/build_record.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/marc/cmdline.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/marc/fast_parse.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/marc/get_subjects.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/marc/html.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/marc/lang.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/catalog/marc/marc_base.py",
+      "composite_score": 0.1636,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/plugins/ol_infobase.py",
+      "composite_score": 0.1604,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4436,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 93
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/_dbstore/save.py",
+      "composite_score": 0.1403,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 1.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 51
+    },
+    {
+      "file": "openlibrary/olbase/events.py",
+      "composite_score": 0.1323,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.278,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 23
+    },
+    {
+      "file": "openlibrary/admin/utils.py",
+      "composite_score": 0.1276,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4722,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.5556,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.5556,
+        "structural_penalty": 0.78
+      },
+      "covered_line_count": 0
+    },
+    {
+      "file": "openlibrary/core/ia.py",
+      "composite_score": 0.1217,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2162,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 47
+    },
+    {
+      "file": "openlibrary/utils/dateutil.py",
+      "composite_score": 0.1142,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1718,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 25
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/client.py",
+      "composite_score": 0.1113,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.6906,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 184
+    },
+    {
+      "file": "openlibrary/core/cache.py",
+      "composite_score": 0.1109,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1525,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 98
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/server.py",
+      "composite_score": 0.0977,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5449,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 129
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/core.py",
+      "composite_score": 0.0961,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.5276,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 79
+    },
+    {
+      "file": "openlibrary/i18n/validators.py",
+      "composite_score": 0.0952,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.06,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 9
+    },
+    {
+      "file": "openlibrary/utils/isbn.py",
+      "composite_score": 0.0952,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.06,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 8
+    },
+    {
+      "file": "openlibrary/mocks/mock_memcache.py",
+      "composite_score": 0.095,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0586,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 12
+    },
+    {
+      "file": "openlibrary/utils/olmemcache.py",
+      "composite_score": 0.095,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0586,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 14
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/dbstore.py",
+      "composite_score": 0.0884,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4456,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 77
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/writequery.py",
+      "composite_score": 0.0872,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4323,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 34
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/markdown/markdown.py",
+      "composite_score": 0.0854,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4138,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 263
+    },
+    {
+      "file": "openlibrary/core/helpers.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 66
+    },
+    {
+      "file": "openlibrary/core/schema.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 6
+    },
+    {
+      "file": "openlibrary/mocks/mock_ia.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 5
+    },
+    {
+      "file": "openlibrary/utils/compress.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 8
+    },
+    {
+      "file": "openlibrary/utils/olcompress.py",
+      "composite_score": 0.085,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 8
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/infobase.py",
+      "composite_score": 0.0756,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.309,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 60
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/logreader.py",
+      "composite_score": 0.0753,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3049,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 50
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/readquery.py",
+      "composite_score": 0.0726,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.276,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 17
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/lru.py",
+      "composite_score": 0.0712,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.261,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 77
+    },
+    {
+      "file": "openlibrary/conftest.py",
+      "composite_score": 0.068,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 0.8
+      },
+      "covered_line_count": 18
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/_dbstore/schema.py",
+      "composite_score": 0.068,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2274,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 16
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/i18n.py",
+      "composite_score": 0.0668,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2147,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 45
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/account.py",
+      "composite_score": 0.0649,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1943,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 47
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/view.py",
+      "composite_score": 0.0637,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1816,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 118
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/storage.py",
+      "composite_score": 0.0622,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1656,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 30
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/template.py",
+      "composite_score": 0.0619,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1621,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 49
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/markdown/mdx_footnotes.py",
+      "composite_score": 0.0615,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1577,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 32
+    },
+    {
+      "file": "openlibrary/utils/__init__.py",
+      "composite_score": 0.0591,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2721,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 28
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/bootstrap.py",
+      "composite_score": 0.0574,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1137,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 11
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/_dbstore/read.py",
+      "composite_score": 0.0569,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1081,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 16
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/_dbstore/store.py",
+      "composite_score": 0.0569,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1081,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 30
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/common.py",
+      "composite_score": 0.0525,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2192,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.429
+      },
+      "covered_line_count": 30
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/_dbstore/sequence.py",
+      "composite_score": 0.0521,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0573,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 8
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/cache.py",
+      "composite_score": 0.0519,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0556,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 31
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/macro.py",
+      "composite_score": 0.0518,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0537,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 32
+    },
+    {
+      "file": "vendor/infogami/infogami/config.py",
+      "composite_score": 0.0468,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 21
+    },
+    {
+      "file": "vendor/infogami/infogami/core/diff.py",
+      "composite_score": 0.0468,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 4
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/_dbstore/indexer.py",
+      "composite_score": 0.0468,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 7
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/_json.py",
+      "composite_score": 0.0468,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 10
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/config.py",
+      "composite_score": 0.0468,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 16
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/context.py",
+      "composite_score": 0.0468,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 8
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/flash.py",
+      "composite_score": 0.0468,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 6
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/stats.py",
+      "composite_score": 0.0468,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.55
+      },
+      "covered_line_count": 8
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/utils.py",
+      "composite_score": 0.0449,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1154,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.429
+      },
+      "covered_line_count": 14
+    },
+    {
+      "file": "openlibrary/i18n/__init__.py",
+      "composite_score": 0.0422,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0512,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 46
+    },
+    {
+      "file": "openlibrary/olbase/__init__.py",
+      "composite_score": 0.0383,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 4
+    },
+    {
+      "file": "vendor/infogami/infogami/__init__.py",
+      "composite_score": 0.026,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1128,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.25
+      },
+      "covered_line_count": 31
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/__init__.py",
+      "composite_score": 0.0238,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.059,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.25
+      },
+      "covered_line_count": 17
+    },
+    {
+      "file": "openlibrary/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6,
+        "structural_penalty": 0.36
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "openlibrary/core/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "openlibrary/mocks/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "openlibrary/plugins/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.6,
+        "structural_penalty": 0.45
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "openlibrary/plugins/openlibrary/schema.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      },
+      "covered_line_count": 3
+    },
+    {
+      "file": "vendor/infogami/infogami/core/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.25
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "vendor/infogami/infogami/infobase/_dbstore/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.25
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.25
+      },
+      "covered_line_count": 1
+    },
+    {
+      "file": "vendor/infogami/infogami/utils/markdown/__init__.py",
+      "composite_score": 0.0,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.25
+      },
+      "covered_line_count": 1
+    }
+  ]
+}

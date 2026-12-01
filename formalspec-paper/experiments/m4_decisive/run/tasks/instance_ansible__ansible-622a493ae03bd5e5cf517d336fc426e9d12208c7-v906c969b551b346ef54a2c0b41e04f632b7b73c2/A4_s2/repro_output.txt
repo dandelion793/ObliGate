@@ -1,0 +1,93 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: f5-sdk-3.0.21, mock-3.14.1, anyio-4.10.0, forked-1.6.0, rerunfailures-15.1, xdist-3.8.0
+collected 8 items
+
+test/integration/targets/async/library/test_obligate_s2_m4.py RRRFRRRFRR [ 37%]
+RFRRRFRRRFRRRFRRRFRRRF                                                   [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_icx_ping_module_exists __________________________
+test/integration/targets/async/library/test_obligate_s2_m4.py:11: in test_icx_ping_module_exists
+    from ansible.modules.network.icx.icx_ping import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_ping'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/async/library/test_obligate_s2_m4.py:14: in test_icx_ping_module_exists
+    pytest.fail("icx_ping module not found - implementation required")
+E   Failed: icx_ping module not found - implementation required
+_______________________ test_build_ping_function_exists ________________________
+test/integration/targets/async/library/test_obligate_s2_m4.py:21: in test_build_ping_function_exists
+    from ansible.modules.network.icx.icx_ping import build_ping
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_ping'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/async/library/test_obligate_s2_m4.py:23: in test_build_ping_function_exists
+    pytest.fail("build_ping function not found in icx_ping module")
+E   Failed: build_ping function not found in icx_ping module
+_______________________ test_parse_ping_function_exists ________________________
+test/integration/targets/async/library/test_obligate_s2_m4.py:45: in test_parse_ping_function_exists
+    from ansible.modules.network.icx.icx_ping import parse_ping
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_ping'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/async/library/test_obligate_s2_m4.py:47: in test_parse_ping_function_exists
+    pytest.fail("parse_ping function not found in icx_ping module")
+E   Failed: parse_ping function not found in icx_ping module
+_______________________ test_parameter_validation_ranges _______________________
+test/integration/targets/async/library/test_obligate_s2_m4.py:77: in test_parameter_validation_ranges
+    from ansible.modules.network.icx.icx_ping import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_ping'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/async/library/test_obligate_s2_m4.py:79: in test_parameter_validation_ranges
+    pytest.fail("icx_ping module not found")
+E   Failed: icx_ping module not found
+____________________ test_state_validation_present_failure _____________________
+test/integration/targets/async/library/test_obligate_s2_m4.py:111: in test_state_validation_present_failure
+    from ansible.modules.network.icx.icx_ping import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_ping'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/async/library/test_obligate_s2_m4.py:113: in test_state_validation_present_failure
+    pytest.fail("icx_ping module not found")
+E   Failed: icx_ping module not found
+_____________________ test_state_validation_absent_failure _____________________
+test/integration/targets/async/library/test_obligate_s2_m4.py:130: in test_state_validation_absent_failure
+    from ansible.modules.network.icx.icx_ping import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_ping'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/async/library/test_obligate_s2_m4.py:132: in test_state_validation_absent_failure
+    pytest.fail("icx_ping module not found")
+E   Failed: icx_ping module not found
+_______________________ test_return_structure_formatting _______________________
+test/integration/targets/async/library/test_obligate_s2_m4.py:142: in test_return_structure_formatting
+    from ansible.modules.network.icx.icx_ping import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_ping'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/async/library/test_obligate_s2_m4.py:144: in test_return_structure_formatting
+    pytest.fail("icx_ping module not found")
+E   Failed: icx_ping module not found
+________________________ test_connection_error_handling ________________________
+test/integration/targets/async/library/test_obligate_s2_m4.py:160: in test_connection_error_handling
+    from ansible.modules.network.icx.icx_ping import main
+E   ModuleNotFoundError: No module named 'ansible.modules.network.icx.icx_ping'
+
+During handling of the above exception, another exception occurred:
+test/integration/targets/async/library/test_obligate_s2_m4.py:162: in test_connection_error_handling
+    pytest.fail("icx_ping module not found")
+E   Failed: icx_ping module not found
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/integration/targets/async/library/test_obligate_s2_m4.py::test_icx_ping_module_exists
+FAILED test/integration/targets/async/library/test_obligate_s2_m4.py::test_build_ping_function_exists
+FAILED test/integration/targets/async/library/test_obligate_s2_m4.py::test_parse_ping_function_exists
+FAILED test/integration/targets/async/library/test_obligate_s2_m4.py::test_parameter_validation_ranges
+FAILED test/integration/targets/async/library/test_obligate_s2_m4.py::test_state_validation_present_failure
+FAILED test/integration/targets/async/library/test_obligate_s2_m4.py::test_state_validation_absent_failure
+FAILED test/integration/targets/async/library/test_obligate_s2_m4.py::test_return_structure_formatting
+FAILED test/integration/targets/async/library/test_obligate_s2_m4.py::test_connection_error_handling
+========================= 8 failed, 24 rerun in 0.18s ==========================

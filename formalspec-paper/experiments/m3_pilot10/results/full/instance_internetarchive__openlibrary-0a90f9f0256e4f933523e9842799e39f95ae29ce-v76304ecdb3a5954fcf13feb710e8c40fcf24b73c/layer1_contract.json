@@ -1,0 +1,167 @@
+{
+  "change_type": "R2",
+  "semantic_intent": "Fix Internet Archive publisher metadata parsing to correctly split locations and publishers using colon/semicolon semantics, bracket removal, 'Place of publication not identified' filtering, and malformed segment stopping behavior.",
+  "repair_obligations": [
+    {
+      "bad_behavior": "get_location_and_publisher returns non-empty location list for '[Place of publication not identified] : Pearson' instead of empty list",
+      "trigger": "Input string contains 'Place of publication not identified' phrase before the first colon",
+      "expected_behavior": "Phrase must be removed before processing; resulting location entries that become empty after cleanup must be omitted from output",
+      "must_not_break": [
+        "Empty input returns ([], [])",
+        "Non-string input (e.g., list) returns ([], []) without exception"
+      ]
+    },
+    {
+      "bad_behavior": "get_location_and_publisher fails to stop at first segment with >1 colon, continuing to parse later segments and returning incorrect results",
+      "trigger": "Input like 'London : Wise ; Bury St. Edmunds : Exclusive Distributors : Music Sales' contains a segment with two colons",
+      "expected_behavior": "Parsing must halt at first malformed segment (containing >1 colon); only locations and publishers from prior well-formed segments should be returned",
+      "must_not_break": [
+        "Single 'location : publisher' returns correct tuple",
+        "Multiple semicolon-separated 'loc : pub' segments return all valid ones in order"
+      ]
+    },
+    {
+      "bad_behavior": "get_colon_only_loc_pub removes square brackets during trimming, violating spec which requires them to remain for caller handling",
+      "trigger": "Input like '[New York] : [Random House]' or '[New York], : Random House'",
+      "expected_behavior": "Only comma, single quote, double quote, and space characters must be stripped from ends; square brackets must be preserved in both location and publisher outputs",
+      "must_not_break": [
+        "'New York : Random House' \u2192 ('New York', 'Random House')",
+        "No colon \u2192 ('', trimmed_input)",
+        "Empty input \u2192 ('', '')"
+      ]
+    },
+    {
+      "bad_behavior": "get_ia_record uses outdated or incorrect publisher splitting logic instead of delegating to get_location_and_publisher as required",
+      "trigger": "IA metadata contains 'publisher' field with semicolon- and colon-separated locations and publishers (e.g., 'London ; New York : Penguin')",
+      "expected_behavior": "Must call openlibrary.plugins.upstream.utils.get_location_and_publisher on unparsed_publishers and assign result to 'publish_places' and 'publishers' keys, removing square brackets and omitting empty entries",
+      "must_not_break": [
+        "ISBN classification by length still works",
+        "Non-string publisher value produces no publish_places/publishers keys without exception"
+      ]
+    }
+  ],
+  "root_files": [
+    "openlibrary/core/helpers.py",
+    "openlibrary/plugins/upstream/utils.py",
+    "openlibrary/i18n/__init__.py"
+  ],
+  "target_edits": [
+    {
+      "file": "openlibrary/core/helpers.py",
+      "function": "uniq",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify uniq \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "uniq",
+          "short_name": "uniq",
+          "owner": "",
+          "decl_start": 292,
+          "decl_end": 306,
+          "start": 292,
+          "end": 292
+        }
+      ]
+    },
+    {
+      "file": "openlibrary/core/helpers.py",
+      "function": "urlsafe",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify urlsafe \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "urlsafe",
+          "short_name": "urlsafe",
+          "owner": "",
+          "decl_start": 222,
+          "decl_end": 224,
+          "start": 222,
+          "end": 222
+        }
+      ]
+    },
+    {
+      "file": "openlibrary/plugins/upstream/utils.py",
+      "function": "unflatten",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify unflatten \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "unflatten",
+          "short_name": "unflatten",
+          "owner": "",
+          "decl_start": 244,
+          "decl_end": 281,
+          "start": 244,
+          "end": 244
+        }
+      ]
+    },
+    {
+      "file": "openlibrary/plugins/upstream/utils.py",
+      "function": "url_quote",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify url_quote \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "url_quote",
+          "short_name": "url_quote",
+          "owner": "",
+          "decl_start": 524,
+          "decl_end": 527,
+          "start": 524,
+          "end": 524
+        }
+      ]
+    },
+    {
+      "file": "openlibrary/i18n/__init__.py",
+      "function": "ungettext",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify ungettext \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "ungettext",
+          "short_name": "ungettext",
+          "owner": "",
+          "decl_start": 351,
+          "decl_end": 367,
+          "start": 351,
+          "end": 351
+        }
+      ]
+    },
+    {
+      "file": "openlibrary/i18n/__init__.py",
+      "function": "update_translations",
+      "action": "modify",
+      "description": "CAUSAL TARGET (fail_overlap=100%, fallback): Modify update_translations \u2014 executed in 100% of failing tests",
+      "suspicious_spans": [
+        {
+          "function": "update_translations",
+          "short_name": "update_translations",
+          "owner": "",
+          "decl_start": 180,
+          "decl_end": 202,
+          "start": 180,
+          "end": 180
+        }
+      ]
+    }
+  ],
+  "parameters": [],
+  "consistency_rules": [
+    "All calls to get_location_and_publisher must originate from openlibrary.plugins.upstream.utils",
+    "All calls to get_isbn_10_and_13 in importapi code must import from openlibrary.utils.isbn, not openlibrary.plugins.upstream.utils",
+    "Square brackets must never be stripped by get_colon_only_loc_pub \u2014 only STRIP_CHARS (',\"\\' ') are allowed",
+    "Any segment containing more than one ':' must terminate parsing immediately; no values from that segment or subsequent segments may appear in output"
+  ],
+  "classification": {
+    "primary": "R2",
+    "summary": "ImportAPI incorrectly parses Internet Archive publisher metadata containing multiple locations and publishers separated by semicolons and colons, losing location data and failing to split publishers; the fix must enforce correct parsing semantics including bracket removal, 'Place of publication not identified' filtering, and multi-segment colon/semicolon handling.",
+    "spec_source": "localize_with_spec_v2"
+  },
+  "problem_summary": "# Title: ImportAPI does not correctly split `publishers` and `publish_places` when the `publisher` field contains multiple locations\n\n\n## Description\nEditions imported through `/api/import/ia` for an Internet Archive item that has no MARC record take their publisher information from the item's `publisher` metadata string. When that string carries one or more locations followed by a publisher name, with the locations separated by `;` and the publisher name following a `:`, the import stores the w",
+  "requirements": "- `get_location_and_publisher` must accept the Internet Archive `publisher` string and must return a tuple whose first element is the list of locations and whose second element is the list of publisher names.\n\n- When the value passed to `get_location_and_publisher` is empty or is not a string, for example a Python list, the function must return two empty lists and must not raise.\n\n- When the value passed to `get_location_and_publisher` contains at least one `:`, everything to the left of the `:` must be treated as location text and the text immediately to its right must be treated as a publisher name.\n\n- When the value passed to `get_location_and_publisher` contains several `;`-separated segments, the function must collect the locations and the publisher names of every well-formed segment in the order in which they appear in the input.\n\n- `get_location_and_publisher` must remove the square bracket characters `[` and `]` from every location and from every publisher name it returns.\n\n- When the value passed to `get_location_and_publisher` contains the phrase `Place of publication not identified`, the function must remove that phrase before any further processing.\n\n- After extraction and cleanup, `get_location_and_publisher` must omit from both returned lists any entry that has become an empty string.\n\n- When a `;`-separated segment contains more than one `:`, `get_location_and_publisher` must treat that segment as malformed and must stop extracting at it.\n\n- After it stops at a malformed segment, `get_location_and_publisher` must return only the locations and publisher names already extracted from earlier segments, and must produce no value from within the malformed segment or from any segment that follows it.\n\n- When the value passed to `get_location_and_publisher` contains no `:` at all, the function must report no locations and must return the whole remaining text as the one publisher name, trimmed of any leading or trailing comma, quote or space characters.\n\n- `ge",
+  "interface_note": "- Path: `openlibrary/plugins/upstream/utils.py`\n\n- Name: `utils.get_colon_only_loc_pub`\n\n- Type: function\n\n- Input: pair: str\n\n- Output: tuple[str, str]\n\n- Description: Splits a simple \"Location : Publisher\" string into location and publisher components, returning empty location if no single colon f"
+}

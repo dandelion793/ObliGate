@@ -1,0 +1,92 @@
+{
+  "instance_id": "instance_ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+  "elapsed_s": 221.6,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/utils/vars.py",
+      "lib/ansible/vars/manager.py",
+      "lib/ansible/vars/plugins.py",
+      "lib/ansible/inventory/helpers.py",
+      "lib/ansible/inventory/host.py",
+      "lib/ansible/inventory/group.py",
+      "lib/ansible/vars/clean.py",
+      "lib/ansible/plugins/loader.py",
+      "lib/ansible/utils/collection_loader/_collection_finder.py",
+      "lib/ansible/utils/display.py",
+      "lib/ansible/parsing/splitter.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/template/__init__.py",
+      "lib/ansible/config/manager.py",
+      "lib/ansible/module_utils/common/text/converters.py",
+      "lib/ansible/utils/listify.py",
+      "lib/ansible/vars/fact_cache.py",
+      "lib/ansible/utils/unsafe_proxy.py",
+      "lib/ansible/template/vars.py",
+      "lib/ansible/utils/plugin_docs.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Enable VarsWithSources to support right-hand union operator (|) with standard mappings in combine_vars under 'replace' mode, preventing TypeError and ensuring dict-like merged result.",
+    "parameters": [],
+    "n_target_edits": 2,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/utils/vars.py",
+        "lib/ansible/utils/display.py"
+      ],
+      "1": [
+        "lib/ansible/utils/vars.py",
+        "lib/ansible/utils/display.py"
+      ],
+      "debug_0": 1,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      0.857,
+      0.857,
+      0.4,
+      0.6,
+      0.4,
+      0.857
+    ],
+    "best_spec_score": 0.857
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/utils/vars.py b/lib/ansible/utils/vars.py\n--- a/lib/ansible/utils/vars.py\n+++ b/lib/ansible/utils/vars.py\n@@ -88,6 +88,8 @@\n     else:\n         # HASH_BEHAVIOUR == 'replace'\n         _validate_mutable_mappings(a, b)\n+        if hasattr(b, 'items') and not isinstance(b, dict):\n+            b = dict(b)\n         result = a | b\n         return result\n \n\ndiff --git a/lib/ansible/utils/display.py b/lib/ansible/utils/display.py\n--- a/lib/ansible/utils/display.py\n+++ b/lib/ansible/utils/display.py\n@@ -426,6 +426,8 @@\n             logger.log(lvl, msg2)\n \n     def v(self, msg: str, host: str | None = None) -> None:\n+        if host is not None and not isinstance(host, str):\n+            host = str(host)\n         return self.verbose(msg, host=host, caplevel=0)\n \n     def vv(self, msg: str, host: str | None = None) -> None:\n",
+    "combined_score": 0.934,
+    "ftp_score": 0.971,
+    "spec_score": 0.857,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 34,
+    "fail_to_pass_total": 35,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Repair obligation 1 not clearly reflected in patch"
+    ],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 41888,
+    "completion_tokens": 4719,
+    "total_tokens": 46607
+  },
+  "elapsed_seconds": 221.6
+}

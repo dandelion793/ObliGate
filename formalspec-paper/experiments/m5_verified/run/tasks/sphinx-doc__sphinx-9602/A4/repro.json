@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/ext/autodoc/__init__.py", "sphinx/domains/python.py", "sphinx/util/nodes.py", "sphinx/ext/autodoc/mock.py"], "style_test_file": "tests/roots/test-image-in-parsed-literal/conf.py"}, "symbol_locations": []}

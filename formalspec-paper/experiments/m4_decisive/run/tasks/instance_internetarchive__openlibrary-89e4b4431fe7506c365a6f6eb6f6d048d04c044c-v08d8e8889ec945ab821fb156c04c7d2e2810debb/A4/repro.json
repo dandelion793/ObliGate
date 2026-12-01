@@ -1,0 +1,129 @@
+{
+  "attempt": 2,
+  "test_path": "openlibrary/plugins/upstream/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/upstream/addbook.py"
+    ],
+    "style_test_file": "openlibrary/plugins/upstream/tests/test_merge_authors.py"
+  },
+  "symbol_locations": [
+    "Author: openlibrary/core/models.py:708",
+    "Author: openlibrary/plugins/importapi/import_validator.py:7",
+    "Author: openlibrary/plugins/upstream/models.py:481",
+    "Storage: openlibrary/plugins/admin/memory.py:11",
+    "key: openlibrary/solr/update_edition.py:36",
+    "make_author: openlibrary/plugins/upstream/addbook.py:72",
+    "make_author: scripts/partner_batch_imports.py:157",
+    "make_work: openlibrary/plugins/upstream/addbook.py:69",
+    "new: openlibrary/api.py:162",
+    "new: openlibrary/core/imports.py:27",
+    "new: openlibrary/core/lending.py:683"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "-\u00a0\u00a0\u00a0 The existing function `make_author` should be updated to declare `key` and `name` as strings and the return type as `Author`."
+    },
+    {
+      "id": "O02",
+      "text": "-\u00a0\u00a0\u00a0 The existing function `make_author` should build the path using the `\"/authors/\"` prefix concatenated with the key and call `web.ctx.site.new` with that path and the dictionary containing the key, type, and name."
+    },
+    {
+      "id": "O03",
+      "text": "-\u00a0\u00a0\u00a0 The function `make_author` should return exactly the object created by `web.ctx.site.new`."
+    },
+    {
+      "id": "O04",
+      "text": "-\u00a0\u00a0\u00a0 The existing function `make_work` should be updated to accept a dictionary as input and declare its return type as `web.Storage`."
+    },
+    {
+      "id": "O05",
+      "text": "-\u00a0\u00a0\u00a0 `make_work` should populate the `\"authors\"` field by iterating over the author keys and author names provided in the input document, creating each author using `make_author`."
+    },
+    {
+      "id": "O06",
+      "text": "-\u00a0\u00a0\u00a0 `make_work` should set the `\"authors\"` field to an empty list when the input document does not provide matching author keys and names."
+    },
+    {
+      "id": "O07",
+      "text": "-\u00a0\u00a0\u00a0 `make_work` should ensure the field `\"cover_url\"` is set to `\"/images/icons/avatar_book-sm.png\"` when it is not present in the input document."
+    },
+    {
+      "id": "O08",
+      "text": "-\u00a0\u00a0\u00a0 `make_work` should ensure the fields `\"ia\"` and `\"first_publish_year\"` are included in the result, defaulting to an empty list and `None` when not provided in the input document."
+    },
+    {
+      "id": "O09",
+      "text": "-\u00a0\u00a0\u00a0 `make_work` should return the fully constructed `web.Storage` object containing the preserved document fields together with the required defaults and the processed `\"authors\"`."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_no_author_fields_O06_O05": "O06",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_missing_author_key_O06": "O06",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_missing_author_name_O06": "O06",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_author_fields_O05": "O05",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_cover_url_default_O07": "O07",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_cover_url_preserved_O07": "O07",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_ia_default_O08": "O08",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_first_publish_year_default_O08": "O08",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_preserves_other_fields_O09": "O09",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_partial_author_lists_O06": "O06"
+  },
+  "fail_on_base": [
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_cover_url_default_O07",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_cover_url_preserved_O07",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_first_publish_year_default_O08",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_ia_default_O08",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_preserves_other_fields_O09",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_missing_author_key_O06",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_missing_author_name_O06",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_no_author_fields_O06_O05",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_partial_author_lists_O06"
+  ],
+  "pass_on_base": [
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_make_work_with_author_fields_O05"
+  ],
+  "wrong_reason": [],
+  "n_tests": 10,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-89e4b4431fe7506c365a6f6eb6f6d048d04c044c-v08d8e8889ec945ab821fb156c04c7d2e2810debb/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/api.py",
+    "openlibrary/core/imports.py",
+    "openlibrary/core/lending.py",
+    "openlibrary/core/models.py",
+    "openlibrary/plugins/admin/memory.py",
+    "openlibrary/plugins/importapi/import_validator.py",
+    "openlibrary/plugins/upstream/addbook.py",
+    "openlibrary/plugins/upstream/models.py",
+    "openlibrary/solr/update_edition.py",
+    "scripts/partner_batch_imports.py"
+  ],
+  "regression_changed_symbols": [
+    "Author",
+    "Storage",
+    "key",
+    "make_author",
+    "make_work",
+    "new"
+  ],
+  "regression_tests": [
+    "openlibrary/tests/core/test_lending.py::TestAddAvailability::test_handles_availability_none",
+    "openlibrary/tests/core/test_lending.py::TestAddAvailability::test_handles_ocaid_none",
+    "openlibrary/tests/core/test_lending.py::TestAddAvailability::test_reads_ocaids",
+    "openlibrary/tests/core/test_waitinglist.py::TestWaitingLoan::test_prune_expired"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/tests/core/test_lending.py::TestAddAvailability::test_handles_availability_none",
+    "openlibrary/tests/core/test_lending.py::TestAddAvailability::test_handles_ocaid_none",
+    "openlibrary/tests/core/test_lending.py::TestAddAvailability::test_reads_ocaids",
+    "openlibrary/tests/core/test_waitinglist.py::TestWaitingLoan::test_new",
+    "openlibrary/tests/core/test_waitinglist.py::TestWaitingLoan::test_prune_expired"
+  ],
+  "tokens": {
+    "prompt_tokens": 11172,
+    "completion_tokens": 3826,
+    "total_tokens": 14998
+  }
+}

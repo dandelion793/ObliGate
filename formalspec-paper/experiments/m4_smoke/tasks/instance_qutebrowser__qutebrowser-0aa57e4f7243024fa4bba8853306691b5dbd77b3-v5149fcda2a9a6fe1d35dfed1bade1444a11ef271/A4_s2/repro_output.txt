@@ -1,0 +1,200 @@
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+
+tests/unit/browser/webengine/test_obligate_s2_m4.py RRRF
+
+____ test_foreground_threshold_translation[5.15.3-TextBrightnessThreshold] _____
+tests/unit/browser/webengine/test_obligate_s2_m4.py:55: in test_foreground_threshold_translation
+    config_stub.val.colors.webpage.darkmode.threshold.foreground = 150
+qutebrowser/config/config.py:654: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:474: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:366: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'colors.webpage.darkmode.threshold.foreground' (did you mean 'colors.webpage.darkmode.threshold.background'?)
+------------------------------ Captured log call -------------------------------
+DEBUG    misc:version.py:756 PyQt5 >= 5.15.3, frozen False
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    misc:version.py:756 PyQt5 >= 5.15.3, frozen False
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    misc:version.py:756 PyQt5 >= 5.15.3, frozen False
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    misc:version.py:756 PyQt5 >= 5.15.3, frozen False
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+
+tests/unit/browser/webengine/test_obligate_s2_m4.py RRRF
+
+__ test_foreground_threshold_translation[6.2.0-ForegroundBrightnessThreshold] __
+tests/unit/browser/webengine/test_obligate_s2_m4.py:55: in test_foreground_threshold_translation
+    config_stub.val.colors.webpage.darkmode.threshold.foreground = 150
+qutebrowser/config/config.py:654: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:474: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:366: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'colors.webpage.darkmode.threshold.foreground' (did you mean 'colors.webpage.darkmode.threshold.background'?)
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+
+tests/unit/browser/webengine/test_obligate_s2_m4.py RRRF
+
+__ test_foreground_threshold_translation[6.4.0-ForegroundBrightnessThreshold] __
+tests/unit/browser/webengine/test_obligate_s2_m4.py:55: in test_foreground_threshold_translation
+    config_stub.val.colors.webpage.darkmode.threshold.foreground = 150
+qutebrowser/config/config.py:654: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:474: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:366: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'colors.webpage.darkmode.threshold.foreground' (did you mean 'colors.webpage.darkmode.threshold.background'?)
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+
+tests/unit/browser/webengine/test_obligate_s2_m4.py RRRF
+
+__ test_foreground_threshold_translation[6.5.0-ForegroundBrightnessThreshold] __
+tests/unit/browser/webengine/test_obligate_s2_m4.py:55: in test_foreground_threshold_translation
+    config_stub.val.colors.webpage.darkmode.threshold.foreground = 150
+qutebrowser/config/config.py:654: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:474: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:366: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'colors.webpage.darkmode.threshold.foreground' (did you mean 'colors.webpage.darkmode.threshold.background'?)
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+
+tests/unit/browser/webengine/test_obligate_s2_m4.py RRRF
+
+_____________ test_qt64_plus_uses_foreground_brightness_threshold ______________
+tests/unit/browser/webengine/test_obligate_s2_m4.py:79: in test_qt64_plus_uses_foreground_brightness_threshold
+    config_stub.val.colors.webpage.darkmode.threshold.foreground = 128
+qutebrowser/config/config.py:654: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:474: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:366: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'colors.webpage.darkmode.threshold.foreground' (did you mean 'colors.webpage.darkmode.threshold.background'?)
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+
+tests/unit/browser/webengine/test_obligate_s2_m4.py RRRF
+
+__________________ test_qt5153_uses_text_brightness_threshold __________________
+tests/unit/browser/webengine/test_obligate_s2_m4.py:98: in test_qt5153_uses_text_brightness_threshold
+    config_stub.val.colors.webpage.darkmode.threshold.foreground = 80
+qutebrowser/config/config.py:654: in __setattr__
+    self._config.set_obj(name, value, pattern=self._pattern)
+qutebrowser/config/config.py:474: in set_obj
+    opt = self.get_opt(name)
+qutebrowser/config/config.py:366: in get_opt
+    raise exception from None
+E   qutebrowser.config.configexc.NoOptionError: No option 'colors.webpage.darkmode.threshold.foreground' (did you mean 'colors.webpage.darkmode.threshold.background'?)
+------------------------------ Captured log call -------------------------------
+DEBUG    misc:version.py:756 PyQt5 >= 5.15.3, frozen False
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    misc:version.py:756 PyQt5 >= 5.15.3, frozen False
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    misc:version.py:756 PyQt5 >= 5.15.3, frozen False
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+------------------------------ Captured log call -------------------------------
+DEBUG    misc:version.py:756 PyQt5 >= 5.15.3, frozen False
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+
+tests/unit/browser/webengine/test_obligate_s2_m4.py RRRF
+
+__________________ test_default_foreground_threshold_applies ___________________
+tests/unit/browser/webengine/test_obligate_s2_m4.py:124: in test_default_foreground_threshold_applies
+    assert len(foreground_values) == 1, "ForegroundBrightnessThreshold should be present"
+E   AssertionError: ForegroundBrightnessThreshold should be present
+E   assert 0 == 1
+E    +  where 0 = len([])
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    init:darkmode.py:347 Darkmode variant: qt_63
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    init:darkmode.py:347 Darkmode variant: qt_63
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    init:darkmode.py:347 Darkmode variant: qt_63
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    init:darkmode.py:347 Darkmode variant: qt_63
+
+tests/unit/browser/webengine/test_obligate_s2_m4.py R                    [100%]R [100%]R [100%]F
+
+___________________ test_both_text_and_foreground_can_be_set ___________________
+tests/unit/browser/webengine/test_obligate_s2_m4.py:144: in test_both_text_and_foreground_can_be_set
+    assert len(foreground_values) == 1, "ForegroundBrightnessThreshold should be present when text threshold is set"
+E   AssertionError: ForegroundBrightnessThreshold should be present when text threshold is set
+E   assert 0 == 1
+E    +  where 0 = len([])
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.threshold.text = 90
+DEBUG    init:darkmode.py:347 Darkmode variant: qt_63
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.threshold.text = 90
+DEBUG    init:darkmode.py:347 Darkmode variant: qt_63
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.threshold.text = 90
+DEBUG    init:darkmode.py:347 Darkmode variant: qt_63
+------------------------------ Captured log call -------------------------------
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.enabled = True
+DEBUG    config:config.py:336 Config option changed: colors.webpage.darkmode.threshold.text = 90
+DEBUG    init:darkmode.py:347 Darkmode variant: qt_63
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_foreground_threshold_option_exposed
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_text_threshold_option_maps_to_foreground
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_foreground_threshold_translation[5.15.2-TextBrightnessThreshold]
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_foreground_threshold_translation[5.15.3-TextBrightnessThreshold]
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_foreground_threshold_translation[6.2.0-ForegroundBrightnessThreshold]
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_foreground_threshold_translation[6.4.0-ForegroundBrightnessThreshold]
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_foreground_threshold_translation[6.5.0-ForegroundBrightnessThreshold]
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_qt64_plus_uses_foreground_brightness_threshold
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_qt5153_uses_text_brightness_threshold
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_default_foreground_threshold_applies
+FAILED tests/unit/browser/webengine/test_obligate_s2_m4.py::test_both_text_and_foreground_can_be_set
+========================= 11 failed, 33 rerun in 0.88s =========================

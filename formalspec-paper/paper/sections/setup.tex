@@ -1,0 +1,68 @@
+\section{Study Design}
+\label{sec:setup}
+
+\subsection{Candidate Collections}
+\label{sec:collections}
+Table~\ref{tab:collections} lists the four collections.
+Each task has a container, an issue, and candidate patches labeled correct or incorrect by the benchmark's own verification; labels are used only for evaluation.
+
+\emph{Pro} uses SWE-bench Pro tasks from three Python repositories with candidates from SWEPatchTest~\cite{lu2026swepatchtest}, which collects patches from many agents.
+Per task we take a seeded balanced pool of up to eight correct and eight incorrect candidates and evaluate 120 seeded subsets of one correct and three incorrect candidates; probes are executed on every candidate available to the run (up to 22 per task), but only balanced-pool candidates enter evaluation.
+Pro provides requirement and interface text, which \ov{} uses.
+\emph{DeepSWE} takes all \DsweN{} Python DeepSWE tasks in SWEPatchTest with the identical pool and subset construction; the candidate source and labeling are the same as for Pro.
+DeepSWE has no requirement text, so \ov{} sees only the issue.
+\emph{Verified dev} is the setting of TestGRAD~\cite{he2026testgrad}: four leaderboard agents on SWE-bench Verified, restricted to the \VdevN{} tasks where one to three of the four are resolved, with the official resolution as label.
+\emph{Verified fresh} repeats this construction with four other leaderboard submissions, one per model family absent from the first pool, chosen by resolve count only, and keeps the \VfreshN{} contested tasks not in Verified dev.
+Both Verified collections are evaluated on their natural four-candidate pools, and \ov{} uses a requirement list generated from the issue by the same LLM.
+
+A consistency audit (in the artifact) checked the comparability of the collections.
+Pool files equal a fresh rescan of SWEPatchTest for all Pro and DeepSWE tasks; Pro, DeepSWE, and the Verified collections share no repository; Verified dev and Verified fresh share no task and no agent but draw on the same SWE-bench Verified repositories (all \RepoSharedN{} repositories of Verified dev recur, covering \RepoFreshInShared{} of the \VfreshN{} fresh tasks; maximum issue similarity \RepoMaxJacc{}), so Verified fresh tests transfer to new tasks and agents, not to new repositories; no pair of issues has token Jaccard similarity of 0.6 or more (\ColNearDup{} pairs); no patch carries both labels.
+DeepSWE tasks are feature-scale: median patch size is \ColDsweLinesC{} changed lines for correct candidates against \ColProLinesC{} on Pro.
+
+\begin{table}[t]
+\caption{Candidate collections. Role: dev = used while developing \ov{}; indep.\ = run once with the frozen method under a pre-registered plan. Lines: median changed lines of correct / incorrect candidates.}
+\label{tab:collections}
+\small\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lllrrll@{}}
+\toprule
+Collection & Role & Pools & Tasks & Repos & Lines & Requirements \\
+\midrule
+Pro & dev & 1+3 subsets & \ProN & \ColProRepos & \ColProLinesC\,/\,\ColProLinesW & given \\
+Verified dev & dev & natural 4 & \VdevN & \ColVdevRepos & \ColVdevLinesC\,/\,\ColVdevLinesW & generated \\
+Verified fresh & indep. & natural 4 & \VfreshN & \ColVfreshRepos & \ColVfreshLinesC\,/\,\ColVfreshLinesW & generated \\
+DeepSWE & indep. & 1+3 subsets & \DsweN & \ColDsweRepos & \ColDsweLinesC\,/\,\ColDsweLinesW & none \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Selectors}
+We report six selectors that share all intermediate results: \emph{Random}; review alone ($J$); generic probe evidence alone ($E_\text{generic}$) and fused with review ($F(E_\text{generic},J)$); evidence from both probe sets ($E_\text{union}$); and the frozen method $F(E_\text{union},J)$.
+As an external baseline we use our reimplementation of TestGRAD~\cite{he2026testgrad} with Qwen-Plus, which evolves tests until they separate candidates and lets a checker agent decide.
+On its own Verified setting the reimplementation reaches a Pass@1 of \TGFidPass{} against the paper's \TGFidPaper{}, which our pre-registered criterion classed as not faithful enough; we therefore report it only as ``our reimplementation''.
+
+\subsection{Metrics}
+A pool has four candidates, $k$ of them correct.
+\emph{Accuracy} (Acc) is the expected probability of selecting a correct candidate, ties counted in expectation; random selection achieves $k/4$.
+\emph{Lift} is Acc$-k/4$, and \emph{normalized lift} is Lift$/(1-k/4)$, the share of the headroom above random that the selector captures.
+On 1+3 subsets, task accuracy is the mean over the 120 subsets.
+\paragraph{Statistics.}
+All intervals are 95\% percentile intervals from a paired bootstrap over tasks (10{,}000 resamples, fixed seed); differences between selectors are computed per task first, so the pairing is preserved.
+The task is the resampling unit throughout: subsets, pools, and simulation draws within a task are averaged before resampling, because they share the same probes, verdicts, and reviews and are not independent.
+The confirmatory family consists of the six pre-registered hypotheses of the two independent checks (H1--H3 on each), each tested with a two-sided 95\% interval; all six intervals include zero, so a family-wise correction such as Holm's could not change any verdict. All other intervals are descriptive and uncorrected.
+
+\subsection{Three Kinds of Evidence}
+\label{sec:evidence-kinds}
+\emph{Observational} comparisons contrast collections or strata as they occur (RQ1, the funnels of RQ2, the Verified strata of RQ3); they show associations, since collections differ in more than one way.
+\emph{Controlled} comparisons change one factor on the same tasks with everything else fixed: pool composition (RQ3) and the requirement input (\S\ref{sec:discussion}); they support causal statements about that factor, conditional on the fixed evidence.
+\emph{Counterfactual simulations} inject synthetic eliminations into real decision states (RQ4); they say nothing about the error distribution of a real checker.
+
+\subsection{Protocol}
+\label{sec:protocol}
+Every experiment had a plan, committed before its first output, stating hypotheses, decision rules, and budget; deviations were recorded as dated amendments.
+The independent checks (Verified fresh, DeepSWE) froze the method's code, prompts, and settings before any output on their tasks, and were run once.
+Their hypotheses were H1: $F(E_\text{union},J)-$Random; H2: $F(E_\text{union},J)$ minus TestGRAD on Verified fresh and minus $J$ on DeepSWE; and H3: $F(E_\text{union},J)-F(E_\text{generic},J)$ on Verified fresh (does the diff-targeted set add value) and $F(E_\text{generic},J)-$Random on DeepSWE (does the earlier single-set method transfer).
+A hypothesis is \emph{confirmed} if its interval excludes zero in favour of \ov{}, \emph{consistent} if the mean is positive but the interval includes zero, and \emph{not confirmed} otherwise.
+All analyses of RQ2--RQ4 use existing runs, no additional LLM calls, and are exploratory: they explain results rather than confirm a method.
+The diff-targeted probe set was designed after Pro results were known, which is why Pro and Verified dev are labeled development collections.
+Two settings differ between collections by design: the requirement input (Table~\ref{tab:collections}) and the per-candidate truncation of the diff-targeted prompt (2{,}500 characters with up to 22 candidates on Pro and DeepSWE, 6{,}000 with four on Verified).
+All LLM calls use Qwen-Plus; costs are priced at \$0.40 and \$1.20 per million prompt and completion tokens.

@@ -1,0 +1,85 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-7.1.2, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.5.0, rerunfailures-10.2, mock-3.8.2, forked-1.4.0
+collected 8 items
+
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py R [ 12%]
+RRFRRRFRRRFRRRF.RRRFRRRFR                                                [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+____________________ test_manifest_control_dataclass_import ____________________
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:13: in test_manifest_control_dataclass_import
+    from ansible.galaxy.collection import ManifestControl
+E   ImportError: cannot import name 'ManifestControl' from 'ansible.galaxy.collection' (/app/lib/ansible/galaxy/collection/__init__.py)
+
+During handling of the above exception, another exception occurred:
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:19: in test_manifest_control_dataclass_import
+    pytest.fail("ManifestControl dataclass not found in ansible.galaxy.collection")
+E   Failed: ManifestControl dataclass not found in ansible.galaxy.collection
+__________________ test_manifest_control_post_init_dict_splat __________________
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:25: in test_manifest_control_post_init_dict_splat
+    from ansible.galaxy.collection import ManifestControl
+E   ImportError: cannot import name 'ManifestControl' from 'ansible.galaxy.collection' (/app/lib/ansible/galaxy/collection/__init__.py)
+
+During handling of the above exception, another exception occurred:
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:34: in test_manifest_control_post_init_dict_splat
+    pytest.fail("ManifestControl dataclass not found in ansible.galaxy.collection")
+E   Failed: ManifestControl dataclass not found in ansible.galaxy.collection
+_______________ test_build_files_manifest_accepts_manifest_param _______________
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:47: in test_build_files_manifest_accepts_manifest_param
+    assert 'manifest' in sig.parameters
+E   assert 'manifest' in mappingproxy(OrderedDict([('b_collection_path', <Parameter "b_collection_path">), ('namespace', <Parameter "namespace">), ('name', <Parameter "name">), ('ignore_patterns', <Parameter "ignore_patterns">)]))
+E    +  where mappingproxy(OrderedDict([('b_collection_path', <Parameter "b_collection_path">), ('namespace', <Parameter "namespace">), ('name', <Parameter "name">), ('ignore_patterns', <Parameter "ignore_patterns">)])) = <Signature (b_collection_path, namespace, name, ignore_patterns)>.parameters
+
+During handling of the above exception, another exception occurred:
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:54: in test_build_files_manifest_accepts_manifest_param
+    pytest.fail("_build_files_manifest exists but doesn't accept manifest parameter")
+E   Failed: _build_files_manifest exists but doesn't accept manifest parameter
+______ test_build_files_manifest_routes_to_distlib_when_manifest_provided ______
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:63: in test_build_files_manifest_routes_to_distlib_when_manifest_provided
+    with patch('ansible.galaxy.collection._build_files_manifest_distlib') as mock_distlib:
+/usr/lib/python3.9/unittest/mock.py:1405: in __enter__
+    original, local = self.get_original()
+/usr/lib/python3.9/unittest/mock.py:1378: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.galaxy.collection' from '/app/lib/ansible/galaxy/collection/__init__.py'> does not have the attribute '_build_files_manifest_distlib'
+_____________ test_manifest_directives_support_all_required_types ______________
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:92: in test_manifest_directives_support_all_required_types
+    from ansible.galaxy.collection import ManifestControl
+E   ImportError: cannot import name 'ManifestControl' from 'ansible.galaxy.collection' (/app/lib/ansible/galaxy/collection/__init__.py)
+
+During handling of the above exception, another exception occurred:
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:106: in test_manifest_directives_support_all_required_types
+    pytest.fail("ManifestControl dataclass not found in ansible.galaxy.collection")
+E   Failed: ManifestControl dataclass not found in ansible.galaxy.collection
+____________________ test_omit_default_directives_behavior _____________________
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:112: in test_omit_default_directives_behavior
+    from ansible.galaxy.collection import ManifestControl
+E   ImportError: cannot import name 'ManifestControl' from 'ansible.galaxy.collection' (/app/lib/ansible/galaxy/collection/__init__.py)
+
+During handling of the above exception, another exception occurred:
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:118: in test_omit_default_directives_behavior
+    pytest.fail("ManifestControl dataclass not found in ansible.galaxy.collection")
+E   Failed: ManifestControl dataclass not found in ansible.galaxy.collection
+____________ test_manifest_empty_directives_produces_valid_artifact ____________
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:124: in test_manifest_empty_directives_produces_valid_artifact
+    from ansible.galaxy.collection import ManifestControl
+E   ImportError: cannot import name 'ManifestControl' from 'ansible.galaxy.collection' (/app/lib/ansible/galaxy/collection/__init__.py)
+
+During handling of the above exception, another exception occurred:
+test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py:131: in test_manifest_empty_directives_produces_valid_artifact
+    pytest.fail("ManifestControl dataclass not found in ansible.galaxy.collection")
+E   Failed: ManifestControl dataclass not found in ansible.galaxy.collection
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py::test_distlib_dependency_requirement
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py::test_manifest_control_dataclass_import
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py::test_manifest_control_post_init_dict_splat
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py::test_build_files_manifest_accepts_manifest_param
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py::test_build_files_manifest_routes_to_distlib_when_manifest_provided
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py::test_manifest_directives_support_all_required_types
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py::test_omit_default_directives_behavior
+FAILED test/units/utils/collection_loader/fixtures/collections/ansible_collections/testns/testcoll/plugins/module_utils/test_obligate_nogr_m4.py::test_manifest_empty_directives_produces_valid_artifact
+==================== 7 failed, 1 passed, 21 rerun in 1.21s =====================

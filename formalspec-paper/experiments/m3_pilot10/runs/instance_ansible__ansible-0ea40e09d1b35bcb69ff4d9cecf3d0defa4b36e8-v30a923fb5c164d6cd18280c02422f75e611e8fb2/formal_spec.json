@@ -1,0 +1,17 @@
+{
+  "change_type": "R2",
+  "summary": "The union operator `|` between `dict` and `VarsWithSources` fails in `combine_vars` under 'replace' mode; `VarsWithSources` must support right-hand union with standard mappings.",
+  "affected_functions": [
+    "ansible.utils.vars.combine_vars"
+  ],
+  "affected_classes": [
+    "ansible.vars.manager.VarsWithSources"
+  ],
+  "new_parameters": [],
+  "semantic_keywords": [
+    "replace",
+    "DEFAULT_HASH_BEHAVIOUR",
+    "VarsWithSources",
+    "combine_vars"
+  ]
+}

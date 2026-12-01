@@ -1,0 +1,90 @@
+{
+  "instance_id": "instance_ansible__ansible-0fd88717c953b92ed8a50495d55e630eb5d59166-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+  "elapsed_s": 325.3,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/plugins/lookup/password.py",
+      "lib/ansible/utils/encrypt.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/parsing/splitter.py",
+      "lib/ansible/utils/path.py",
+      "lib/ansible/parsing/yaml/objects.py",
+      "lib/ansible/utils/display.py",
+      "lib/ansible/module_utils/six/__init__.py",
+      "lib/ansible/utils/color.py",
+      "lib/ansible/errors/yaml_strings.py",
+      "lib/ansible/plugins/lookup/__init__.py",
+      "lib/ansible/module_utils/distro/_distro.py",
+      "lib/ansible/parsing/quoting.py",
+      "lib/ansible/config/manager.py",
+      "lib/ansible/module_utils/common/yaml.py",
+      "lib/ansible/utils/unsafe_proxy.py",
+      "lib/ansible/module_utils/parsing/convert_bool.py",
+      "lib/ansible/module_utils/common/text/converters.py",
+      "lib/ansible/utils/singleton.py",
+      "lib/ansible/utils/__init__.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Fix _parse_content to correctly extract password, salt, and ident from stored content using strict 'salt=' and 'ident=' delimiters, returning None for missing markers and handling empty input safely.",
+    "parameters": [],
+    "n_target_edits": 1,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/plugins/lookup/password.py"
+      ],
+      "1": [
+        "lib/ansible/plugins/lookup/password.py"
+      ],
+      "debug_0": 1,
+      "debug_1": 1
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 3,
+    "patch": "--- a/lib/ansible/plugins/lookup/password.py\n+++ b/lib/ansible/plugins/lookup/password.py\n@@ -197,18 +197,72 @@\n     '''\n     password = content\n     salt = None\n-\n+    ident = None\n+\n+    # Handle empty content\n+    if not content:\n+        return '', None, None\n+\n+    # Look for ' salt=' first (must appear before ' ident=' per spec)\n     salt_slug = u' salt='\n-    try:\n-        sep = content.rindex(salt_slug)\n-    except ValueError:\n-        # No salt\n-        pass\n+    ident_slug = u' ident='\n+\n+    # Find salt position\n+    salt_pos = content.find(salt_slug)\n+    if salt_pos != -1:\n+        # Extract salt value (everything after ' salt=' until next space or end)\n+        salt_start = salt_pos + len(salt_slug)\n+        # Find end of salt value (space or end of string)\n+        salt_end = content.find(' ', salt_start)\n+        if salt_end == -1:\n+            salt_end = len(content)\n+        salt = content[salt_start:salt_end].strip()\n+\n+        # Password is everything before ' salt='\n+        password = content[:salt_pos].strip()\n     else:\n-        salt = password[sep + len(salt_slug):]\n-        password = content[:sep]\n-\n-    return password, salt\n+        # No salt found, password is the whole content\n+        password = content.strip()\n+\n+    # Now look for ' ident=' in the original content (not in the truncated password)\n+    ident_pos = content.find(ident_slug)\n+    if ident_pos != -1:\n+        # Extract ident value (everything after ' ident=' until next space or end)\n+        ident_start = ident_pos + len(ident_slug)\n+        ident_end = content.find(' ', ident_start)\n+        if ident_end == -1:\n+            ident_end = len(content)\n+        ident = content[ident_start:ident_end].strip()\n+\n+        # If we found ident but no salt, password should be everything before ' ident='\n+        if salt_pos == -1:\n+            password = content[:ident_pos].strip()\n+    else:\n+        # No ident found\n+        ident = None\n+\n+    # If we found both salt and ident, ensure password is correctly extracted\n+    # The spec says salt= comes before ident= in fixed order, so if both exist,\n+    # password is everything before salt=, salt is between salt= and ident=,\n+    # and ident is after ident=\n+    if salt_pos != -1 and ident_pos != -1 and ident_pos > salt_pos:\n+        # Extract salt as everything between ' salt=' and ' ident='\n+        salt_start = salt_pos + len(salt_slug)\n+        salt = content[salt_start:ident_pos].strip()\n+        # Password is everything before ' salt='\n+        password = content[:salt_pos].strip()\n+        # Ident is everything after ' ident='\n+        ident_start = ident_pos + len(ident_slug)\n+        ident = content[ident_start:].strip()\n+        # Remove any trailing whitespace or other characters after ident\n+        ident = ident.split()[0] if ident else ident\n+\n+    # Final stripping of all values\n+    password = password.strip() if password else ''\n+    salt = salt.strip() if salt else None\n+    ident = ident.strip() if ident else None\n+\n+    return password, salt, ident\n \n \n def _format_content(password, salt, encrypt=None, ident=None):\n",
+    "combined_score": 0.849,
+    "ftp_score": 0.853,
+    "spec_score": 0.8,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 29,
+    "fail_to_pass_total": 34,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Target function '_parse_content' not modified"
+    ],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 20454,
+    "completion_tokens": 5626,
+    "total_tokens": 26080
+  },
+  "elapsed_seconds": 325.3
+}

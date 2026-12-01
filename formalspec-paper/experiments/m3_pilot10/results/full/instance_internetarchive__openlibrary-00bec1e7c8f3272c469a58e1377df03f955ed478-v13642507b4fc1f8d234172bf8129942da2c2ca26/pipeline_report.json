@@ -1,0 +1,88 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "elapsed_s": 211.6,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/importapi/import_validator.py",
+      "openlibrary/utils/isbn.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/catalog/add_book/match.py",
+      "openlibrary/utils/lccn.py",
+      "openlibrary/utils/olcompress.py",
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/core/ia.py",
+      "openlibrary/plugins/worksearch/schemes/editions.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/catalog/utils/__init__.py",
+      "openlibrary/plugins/worksearch/search.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/core/bookshelves.py",
+      "openlibrary/utils/__init__.py",
+      "openlibrary/solr/updater/work.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R2",
+    "semantic_intent": "Modify the import validator to accept records that are either complete (all core metadata present) or differentiable (title, source_records, and at least one strong identifier), instead of rejecting differentiable records missing non-essential fields.",
+    "parameters": [],
+    "n_target_edits": 1,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "openlibrary/plugins/importapi/import_validator.py"
+      ],
+      "1": [
+        "openlibrary/plugins/importapi/import_validator.py"
+      ],
+      "debug_0": 1,
+      "debug_1": 1
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/openlibrary/plugins/importapi/import_validator.py b/openlibrary/plugins/importapi/import_validator.py\n--- a/openlibrary/plugins/importapi/import_validator.py\n+++ b/openlibrary/plugins/importapi/import_validator.py\n@@ -29,8 +29,11 @@\n         \"\"\"\n \n         try:\n-            Book.model_validate(data)\n-        except ValidationError as e:\n-            raise e\n+            CompleteBookPlus.model_validate(data)\n+        except ValidationError as e1:\n+            try:\n+                StrongIdentifierBookPlus.model_validate(data)\n+            except ValidationError:\n+                raise e1\n \n         return True\n",
+    "combined_score": 0.756,
+    "ftp_score": 0.857,
+    "spec_score": 1.0,
+    "sv_score": 0.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 30,
+    "fail_to_pass_total": 35,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 21405,
+    "completion_tokens": 3388,
+    "total_tokens": 24793
+  },
+  "elapsed_seconds": 211.6
+}

@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.8.10, pytest-6.1.2, py-1.9.0, pluggy-1.5.0
+benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.2 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+rootdir: /app, configfile: pytest.ini
+plugins: benchmark-3.2.3, forked-1.3.0, xvfb-2.0.0, xdist-2.1.0, bdd-4.0.1, repeat-0.9.1, clarity-0.3.0a0, hypothesis-5.41.4, icdiff-0.5, instafail-0.4.2, rerunfailures-9.1.1, cov-2.10.1, qt-3.3.0, mock-3.3.1
+collected 8 items
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+_____________ TestParseDuration.test_parse_duration_plain_integer ______________
+tests/unit/utils/test_obligate_m4.py:34: in test_parse_duration_plain_integer
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+______________ TestParseDuration.test_parse_duration_seconds_unit ______________
+tests/unit/utils/test_obligate_m4.py:41: in test_parse_duration_seconds_unit
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+______________ TestParseDuration.test_parse_duration_minutes_unit ______________
+tests/unit/utils/test_obligate_m4.py:48: in test_parse_duration_minutes_unit
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+_______________ TestParseDuration.test_parse_duration_hours_unit _______________
+tests/unit/utils/test_obligate_m4.py:54: in test_parse_duration_hours_unit
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+_____ TestParseDuration.test_parse_duration_combinations_order_independent _____
+tests/unit/utils/test_obligate_m4.py:60: in test_parse_duration_combinations_order_independent
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+________ TestParseDuration.test_parse_duration_invalid_negative_values _________
+tests/unit/utils/test_obligate_m4.py:71: in test_parse_duration_invalid_negative_values
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py RRRF
+
+________ TestParseDuration.test_parse_duration_invalid_duplicate_units _________
+tests/unit/utils/test_obligate_m4.py:78: in test_parse_duration_invalid_duplicate_units
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+
+tests/unit/utils/test_obligate_m4.py R                                   [100%]R [100%]R [100%]F
+
+_______ TestParseDuration.test_parse_duration_invalid_fractional_values ________
+tests/unit/utils/test_obligate_m4.py:85: in test_parse_duration_invalid_fractional_values
+    from qutebrowser.utils.utils import parse_duration
+E   ImportError: cannot import name 'parse_duration' from 'qutebrowser.utils.utils' (/app/qutebrowser/utils/utils.py)
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_parse_duration_plain_integer
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_parse_duration_seconds_unit
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_parse_duration_minutes_unit
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_parse_duration_hours_unit
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_parse_duration_combinations_order_independent
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_parse_duration_invalid_negative_values
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_parse_duration_invalid_duplicate_units
+FAILED tests/unit/utils/test_obligate_m4.py::TestParseDuration::test_parse_duration_invalid_fractional_values
+========================= 8 failed, 24 rerun in 0.11s ==========================

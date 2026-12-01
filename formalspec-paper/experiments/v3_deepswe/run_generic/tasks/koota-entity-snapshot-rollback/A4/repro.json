@@ -1,0 +1,1 @@
+{"context": {"source_files": ["src/ecs/world.ts", "src/ecs/entity.ts", "src/ecs/registry.ts", "src/ecs/snapshot.ts"], "style_test_file": "src/ecs/__tests__/world.test.ts"}, "symbol_locations": []}

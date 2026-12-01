@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/core/mod.py", "sympy/core/expr.py", "sympy/core/numbers.py", "sympy/core/sympify.py"], "style_test_file": "sympy/core/tests/test_arit.py"}, "symbol_locations": []}

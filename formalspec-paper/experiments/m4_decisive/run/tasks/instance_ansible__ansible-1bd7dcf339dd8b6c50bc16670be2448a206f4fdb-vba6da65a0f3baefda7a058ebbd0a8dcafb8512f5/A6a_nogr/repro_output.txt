@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-6.2.4, py-1.10.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.6.1, forked-1.3.0, xdist-2.2.1, rerunfailures-9.1.1
+collected 8 items
+
+test/ansible_test/unit/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRFRRRFRRRF [ 75%]
+.R                                                                       [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+______________ test_bcrypt_ident_parameter_backward_compatibility ______________
+test/ansible_test/unit/test_obligate_nogr_m4.py:17: in test_bcrypt_ident_parameter_backward_compatibility
+    assert result.startswith("$2a$")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x7980237032d0>('$2a$')
+E    +    where <built-in method startswith of str object at 0x7980237032d0> = '$2b$12$wHEhwOo9dpbtQY3P8nI4je/9kwsETdnUcRCYqQtD31q/RU6dl8FWa'.startswith
+_______________ test_bcrypt_ident_parameter_accepts_valid_values _______________
+test/ansible_test/unit/test_obligate_nogr_m4.py:24: in test_bcrypt_ident_parameter_accepts_valid_values
+    result = get_encrypted_password("password", "blowfish", ident=ident)
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+______________ test_bcrypt_ident_parameter_rejects_invalid_values ______________
+test/ansible_test/unit/test_obligate_nogr_m4.py:33: in test_bcrypt_ident_parameter_rejects_invalid_values
+    get_encrypted_password("password", "blowfish", ident="2c")
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+________ test_bcrypt_ident_parameter_no_effect_on_non_bcrypt_algorithms ________
+test/ansible_test/unit/test_obligate_nogr_m4.py:42: in test_bcrypt_ident_parameter_no_effect_on_non_bcrypt_algorithms
+    result_sha512 = get_encrypted_password("password", "sha512", ident="2b")
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+__________________ test_bcrypt_ident_parameter_default_is_2a ___________________
+test/ansible_test/unit/test_obligate_nogr_m4.py:54: in test_bcrypt_ident_parameter_default_is_2a
+    assert result.startswith("$2a$")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x798023636180>('$2a$')
+E    +    where <built-in method startswith of str object at 0x798023636180> = '$2b$12$hMA5DWp6OZC4pk/bUUn2HucEa1w9mnCEiBCJA1bHr2k28CG1bKBc.'.startswith
+_____ test_bcrypt_ident_parameter_propagates_to_underlying_implementation ______
+test/ansible_test/unit/test_obligate_nogr_m4.py:61: in test_bcrypt_ident_parameter_propagates_to_underlying_implementation
+    result_with_ident = get_encrypted_password("password", "blowfish", ident="2b", salt=salt, rounds=12)
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+__________ test_bcrypt_ident_parameter_composes_with_salt_and_rounds ___________
+test/ansible_test/unit/test_obligate_nogr_m4.py:102: in test_bcrypt_ident_parameter_composes_with_salt_and_rounds
+    result = get_encrypted_password("password", "blowfish", ident="2a", salt=salt, rounds=rounds)
+E   TypeError: get_encrypted_password() got an unexpected keyword argument 'ident'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/ansible_test/unit/test_obligate_nogr_m4.py::test_bcrypt_ident_parameter_works_with_passlib_and_crypt_backends
+FAILED test/ansible_test/unit/test_obligate_nogr_m4.py::test_bcrypt_ident_parameter_backward_compatibility
+FAILED test/ansible_test/unit/test_obligate_nogr_m4.py::test_bcrypt_ident_parameter_accepts_valid_values
+FAILED test/ansible_test/unit/test_obligate_nogr_m4.py::test_bcrypt_ident_parameter_rejects_invalid_values
+FAILED test/ansible_test/unit/test_obligate_nogr_m4.py::test_bcrypt_ident_parameter_no_effect_on_non_bcrypt_algorithms
+FAILED test/ansible_test/unit/test_obligate_nogr_m4.py::test_bcrypt_ident_parameter_default_is_2a
+FAILED test/ansible_test/unit/test_obligate_nogr_m4.py::test_bcrypt_ident_parameter_propagates_to_underlying_implementation
+FAILED test/ansible_test/unit/test_obligate_nogr_m4.py::test_bcrypt_ident_parameter_composes_with_salt_and_rounds
+==================== 7 failed, 1 passed, 21 rerun in 1.58s =====================

@@ -1,0 +1,146 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.1.0, forked-1.1.3, rerunfailures-9.0, xdist-1.32.0
+collected 9 items
+
+test/units/galaxy/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRFRRRFRRRFRRRFR [ 88%]
+RRFR                                                                     [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ TestObligateNoGrM4.test_install_both_roles_and_collections_with_default_paths[requirements.yml] _
+test/units/galaxy/test_obligate_nogr_m4.py:146: in test_install_both_roles_and_collections_with_default_paths
+    display.set_verbosity(0)
+E   AttributeError: 'Display' object has no attribute 'set_verbosity'
+_ TestObligateNoGrM4.test_install_both_roles_and_collections_with_default_paths[requirements.yaml] _
+test/units/galaxy/test_obligate_nogr_m4.py:146: in test_install_both_roles_and_collections_with_default_paths
+    display.set_verbosity(0)
+E   AttributeError: 'Display' object has no attribute 'set_verbosity'
+_ TestObligateNoGrM4.test_install_with_custom_path_skips_collections_and_warns _
+test/units/galaxy/test_obligate_nogr_m4.py:191: in test_install_with_custom_path_skips_collections_and_warns
+    assert len(warning_calls) > 0
+E   assert 0 > 0
+E    +  where 0 = len([])
+_ TestObligateNoGrM4.test_role_install_subcommand_skips_collections_and_warns __
+test/units/galaxy/test_obligate_nogr_m4.py:220: in test_role_install_subcommand_skips_collections_and_warns
+    assert len(warning_calls) > 0
+E   assert 0 > 0
+E    +  where 0 = len([])
+_ TestObligateNoGrM4.test_collection_install_subcommand_skips_roles_and_warns __
+/usr/lib/python3.9/urllib/request.py:1346: in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+/usr/lib/python3.9/http/client.py:1257: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/usr/lib/python3.9/http/client.py:1303: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/usr/lib/python3.9/http/client.py:1252: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/usr/lib/python3.9/http/client.py:1012: in _send_output
+    self.send(msg)
+/usr/lib/python3.9/http/client.py:952: in send
+    self.connect()
+lib/ansible/module_utils/urls.py:417: in connect
+    sock = socket.create_connection((self.host, self.port), self.timeout, self.source_address)
+/usr/lib/python3.9/socket.py:822: in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+/usr/lib/python3.9/socket.py:953: in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+E   socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+lib/ansible/galaxy/api.py:195: in _call_galaxy
+    resp = open_url(to_native(url), data=args, validate_certs=self.validate_certs, headers=headers,
+lib/ansible/module_utils/urls.py:1377: in open_url
+    return Request().open(method, url, data=data, headers=headers, use_proxy=use_proxy,
+lib/ansible/module_utils/urls.py:1288: in open
+    return urllib_request.urlopen(request, None, timeout)
+/usr/lib/python3.9/urllib/request.py:214: in urlopen
+    return opener.open(url, data, timeout)
+/usr/lib/python3.9/urllib/request.py:517: in open
+    response = self._open(req, data)
+/usr/lib/python3.9/urllib/request.py:534: in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+/usr/lib/python3.9/urllib/request.py:494: in _call_chain
+    result = func(*args)
+lib/ansible/module_utils/urls.py:443: in https_open
+    return self.do_open(
+/usr/lib/python3.9/urllib/request.py:1349: in do_open
+    raise URLError(err)
+E   urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+
+During handling of the above exception, another exception occurred:
+test/units/galaxy/test_obligate_nogr_m4.py:237: in test_collection_install_subcommand_skips_roles_and_warns
+    call_galaxy_collection_cli(['-r', str(requirements_file)])
+test/units/galaxy/test_obligate_nogr_m4.py:55: in call_galaxy_collection_cli
+    GalaxyCLI(args=['ansible-galaxy', 'collection', 'install'] + args).run()
+lib/ansible/cli/galaxy.py:486: in run
+    context.CLIARGS['func']()
+lib/ansible/cli/galaxy.py:1003: in execute_install
+    install_collections(requirements, output_path, self.api_servers, (not ignore_certs), ignore_errors,
+lib/ansible/galaxy/collection.py:613: in install_collections
+    dependency_map = _build_dependency_map(collections, existing_collections, b_temp_path, apis,
+lib/ansible/galaxy/collection.py:1037: in _build_dependency_map
+    _get_collection_info(dependency_map, existing_collections, name, version, source, b_temp_path, apis,
+lib/ansible/galaxy/collection.py:1110: in _get_collection_info
+    collection_info = CollectionRequirement.from_name(collection, apis, requirement, force, parent=parent,
+lib/ansible/galaxy/collection.py:462: in from_name
+    resp = api.get_collection_version_metadata(namespace, name, requirement)
+lib/ansible/galaxy/api.py:55: in wrapped
+    data = self._call_galaxy(n_url, method='GET', error_context_msg=error_context_msg)
+lib/ansible/galaxy/api.py:200: in _call_galaxy
+    raise AnsibleError("Unknown error when attempting to call Galaxy at '%s': %s" % (url, to_native(e)))
+E   ansible.errors.AnsibleError: Unknown error when attempting to call Galaxy at 'https://galaxy.ansible.com/api/': <urlopen error [Errno -3] Temporary failure in name resolution>
+__________ TestObligateNoGrM4.test_skip_install_no_requirements_found __________
+test/units/galaxy/test_obligate_nogr_m4.py:263: in test_skip_install_no_requirements_found
+    assert len(display_calls) > 0
+E   assert 0 > 0
+E    +  where 0 = len([])
+______ TestObligateNoGrM4.test_reject_invalid_requirements_file_extension ______
+test/units/galaxy/test_obligate_nogr_m4.py:274: in test_reject_invalid_requirements_file_extension
+    call_galaxy_cli(['-r', str(invalid_req_file)])
+test/units/galaxy/test_obligate_nogr_m4.py:37: in call_galaxy_cli
+    GalaxyCLI(args=['ansible-galaxy', 'install'] + args).run()
+lib/ansible/cli/galaxy.py:486: in run
+    context.CLIARGS['func']()
+lib/ansible/cli/galaxy.py:1022: in execute_install
+    raise AnsibleError("Invalid role requirements file, it must end with a .yml or .yaml extension")
+E   ansible.errors.AnsibleError: Invalid role requirements file, it must end with a .yml or .yaml extension
+
+During handling of the above exception, another exception occurred:
+test/units/galaxy/test_obligate_nogr_m4.py:274: in test_reject_invalid_requirements_file_extension
+    call_galaxy_cli(['-r', str(invalid_req_file)])
+E   AssertionError: Pattern 'Requirements file.*must end with.*\\.yml.*\\.yaml' does not match 'Invalid role requirements file, it must end with a .yml or .yaml extension'
+_____ TestObligateNoGrM4.test_implicit_install_treated_as_roles_subcommand _____
+test/units/galaxy/test_obligate_nogr_m4.py:300: in test_implicit_install_treated_as_roles_subcommand
+    assert mock_install_collections.called
+E   AssertionError: assert False
+E    +  where False = <MagicMock name='install_collections' id='128965800075472'>.called
+_____ TestObligateNoGrM4.test_requirements_file_with_yaml_extension_works ______
+test/units/galaxy/test_obligate_nogr_m4.py:322: in test_requirements_file_with_yaml_extension_works
+    assert mock_install_collections.called
+E   AssertionError: assert False
+E    +  where False = <MagicMock name='install_collections' id='128965799750144'>.called
+----------------------------- Captured stderr call -----------------------------
+[WARNING]: Meta file /root/.ansible/roles/geerlingguy.docker is empty. Skipping
+dependencies.
+[WARNING]: Meta file /root/.ansible/roles/geerlingguy.java is empty. Skipping
+dependencies.
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/dist-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/dist-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_install_both_roles_and_collections_with_default_paths[requirements.yml]
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_install_both_roles_and_collections_with_default_paths[requirements.yaml]
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_install_with_custom_path_skips_collections_and_warns
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_role_install_subcommand_skips_collections_and_warns
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_collection_install_subcommand_skips_roles_and_warns
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_skip_install_no_requirements_found
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_reject_invalid_requirements_file_extension
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_implicit_install_treated_as_roles_subcommand
+FAILED test/units/galaxy/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_requirements_file_with_yaml_extension_works
+==================== 9 failed, 1 warning, 27 rerun in 1.69s ====================

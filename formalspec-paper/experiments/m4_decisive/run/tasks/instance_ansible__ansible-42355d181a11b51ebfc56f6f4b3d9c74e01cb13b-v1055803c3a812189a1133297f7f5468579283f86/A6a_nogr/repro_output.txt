@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.2.2, pluggy-1.0.0
+rootdir: /app
+plugins: forked-1.6.0, cov-4.0.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+collected 7 items
+
+test/units/vars/test_obligate_nogr_m4.py RRRF.RRRFRRRFRRRFRRRFR          [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+___ TestObligateNoGrM4.test_O01_delegate_to_resolved_before_loop_iterations ____
+test/units/vars/test_obligate_nogr_m4.py:84: in test_O01_delegate_to_resolved_before_loop_iterations
+    result = executor.run()
+lib/ansible/executor/task_executor.py:107: in run
+    display.debug("in run() - task %s" % self._task._uuid)
+/usr/local/lib/python3.9/unittest/mock.py:630: in __getattr__
+    raise AttributeError("Mock object has no attribute %r" % name)
+E   AttributeError: Mock object has no attribute '_uuid'
+_ TestObligateNoGrM4.test_O03_variable_manager_provides_delegated_vars_and_hostname _
+test/units/vars/test_obligate_nogr_m4.py:148: in test_O03_variable_manager_provides_delegated_vars_and_hostname
+    assert hasattr(var_manager, 'get_delegated_vars_and_hostname')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.vars.manager.VariableManager object at 0x79b1daeccfa0>, 'get_delegated_vars_and_hostname')
+__________ TestObligateNoGrM4.test_O04_task_provides_get_play_method ___________
+test/units/vars/test_obligate_nogr_m4.py:177: in test_O04_task_provides_get_play_method
+    assert hasattr(task, 'get_play')
+E   AssertionError: assert False
+E    +  where False = hasattr(TASK: None, 'get_play')
+_ TestObligateNoGrM4.test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default _
+test/units/vars/test_obligate_nogr_m4.py:219: in test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default
+    pytest.fail("include_delegate_to parameter defaults to True, should be False or deprecated")
+E   Failed: include_delegate_to parameter defaults to True, should be False or deprecated
+_______ TestObligateNoGrM4.test_O06_no_internal_loop_caching_mechanisms ________
+test/units/vars/test_obligate_nogr_m4.py:286: in test_O06_no_internal_loop_caching_mechanisms
+    pytest.fail("_ansible_loop_cache mechanism still present in _get_loop_items")
+E   Failed: _ansible_loop_cache mechanism still present in _get_loop_items
+_ TestObligateNoGrM4.test_O01_and_O06_combined_loop_and_delegate_to_single_evaluation _
+test/units/vars/test_obligate_nogr_m4.py:352: in test_O01_and_O06_combined_loop_and_delegate_to_single_evaluation
+    result = executor.run()
+lib/ansible/executor/task_executor.py:107: in run
+    display.debug("in run() - task %s" % self._task._uuid)
+/usr/local/lib/python3.9/unittest/mock.py:630: in __getattr__
+    raise AttributeError("Mock object has no attribute %r" % name)
+E   AttributeError: Mock object has no attribute '_uuid'
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/vars/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O02_task_executor_has_variable_manager_access
+FAILED test/units/vars/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_delegate_to_resolved_before_loop_iterations
+FAILED test/units/vars/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O03_variable_manager_provides_delegated_vars_and_hostname
+FAILED test/units/vars/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O04_task_provides_get_play_method
+FAILED test/units/vars/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O05_variable_retrieval_no_longer_includes_delegation_resolution_by_default
+FAILED test/units/vars/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O06_no_internal_loop_caching_mechanisms
+FAILED test/units/vars/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_and_O06_combined_loop_and_delegate_to_single_evaluation
+==================== 6 failed, 1 passed, 18 rerun in 0.69s =====================

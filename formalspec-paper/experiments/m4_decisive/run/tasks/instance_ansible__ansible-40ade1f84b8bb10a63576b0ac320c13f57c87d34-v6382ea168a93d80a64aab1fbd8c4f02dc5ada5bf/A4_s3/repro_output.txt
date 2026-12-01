@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-8.3.3, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, rerunfailures-14.0, xdist-3.6.1
+collected 6 items
+
+test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py RRRF [ 16%]
+RRRFRRRFRRRFRRRFRRRF                                                     [100%]
+
+=================================== FAILURES ===================================
+__________________ test_get_mount_facts_includes_gpfs_mounts ___________________
+test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py:60: in test_get_mount_facts_includes_gpfs_mounts
+    assert 'ansible_mounts' in mount_facts
+E   AssertionError: assert 'ansible_mounts' in {'mounts': [{'device': '/dev/nvme0n1p3', 'dump': 0, 'fstype': 'ext4', 'mount': '/repro', ...}, {'device': '/dev/sda1',...t4', 'mount': '/etc/hostname', ...}, {'device': '/dev/sda1', 'dump': 0, 'fstype': 'ext4', 'mount': '/etc/hosts', ...}]}
+___________ test_get_mount_facts_excludes_non_gpfs_non_slash_devices ___________
+test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py:117: in test_get_mount_facts_excludes_non_gpfs_non_slash_devices
+    mounts = mount_facts['ansible_mounts']
+E   KeyError: 'ansible_mounts'
+___________________ test_get_mount_facts_handles_empty_mtab ____________________
+test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py:156: in test_get_mount_facts_handles_empty_mtab
+    assert 'ansible_mounts' in mount_facts
+E   AssertionError: assert 'ansible_mounts' in {'mounts': [{'device': '/dev/nvme0n1p3', 'dump': 0, 'fstype': 'ext4', 'mount': '/repro', ...}, {'device': '/dev/sda1',...t4', 'mount': '/etc/hostname', ...}, {'device': '/dev/sda1', 'dump': 0, 'fstype': 'ext4', 'mount': '/etc/hosts', ...}]}
+___________ test_get_mount_facts_includes_other_special_filesystems ____________
+test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py:192: in test_get_mount_facts_includes_other_special_filesystems
+    mounts = mount_facts['ansible_mounts']
+E   KeyError: 'ansible_mounts'
+_____ test_get_mount_facts_preserves_existing_behavior_for_standard_mounts _____
+test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py:237: in test_get_mount_facts_preserves_existing_behavior_for_standard_mounts
+    mounts = mount_facts['ansible_mounts']
+E   KeyError: 'ansible_mounts'
+__________ test_get_mount_facts_handles_mtab_with_colon_slash_pattern __________
+test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py:279: in test_get_mount_facts_handles_mtab_with_colon_slash_pattern
+    mounts = mount_facts['ansible_mounts']
+E   KeyError: 'ansible_mounts'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py::test_get_mount_facts_includes_gpfs_mounts
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py::test_get_mount_facts_excludes_non_gpfs_non_slash_devices
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py::test_get_mount_facts_handles_empty_mtab
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py::test_get_mount_facts_includes_other_special_filesystems
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py::test_get_mount_facts_preserves_existing_behavior_for_standard_mounts
+FAILED test/units/module_utils/facts/hardware/linux/test_obligate_s3_m4.py::test_get_mount_facts_handles_mtab_with_colon_slash_pattern
+========================= 6 failed, 18 rerun in 5.09s ==========================

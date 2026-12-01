@@ -1,0 +1,41 @@
+case,category,notes
+L01,CHECKER_WRONG,Probe checks dataclass or frozen markers; requirements visible do not mandate this form.
+L02,UNSURE,TypeError from constructing ListChangeset with mocks; cause not visible.
+L03,PROBE_INVALID,Mocked QProcess breaks the error-code comparison so the new branch never runs.
+L04,PATCH_WRONG,ManifestControl is specified as a dataclass but is a plain class.
+L05,PROBE_INVALID,Text search of source for deprecated and delegate is not a behavior check.
+L06,CHECKER_WRONG,Requirement covers s.n.; mixed case s.N. is not mandated.
+L07,PROBE_INVALID,Imports a module-level function; requirement describes methods and patch provides classmethods.
+L08,CHECKER_WRONG,Behavior for argspec None is not specified.
+L09,CHECKER_WRONG,type=Path with nargs=* is a valid argparse design for list of Path.
+L10,PROBE_INVALID,Compares line positions in source text.
+L11,CHECKER_WRONG,Adding smart-simple is required; existing values still work.
+L12,CHECKER_WRONG,Immutability not visible in requirements.
+L13,PROBE_INVALID,Passes version as a string; AttributeError comes from the probe input.
+L14,PATCH_WRONG,Importing the patched module raises ImportError for get_interface_family.
+L15,PROBE_INVALID,Uses old origin= keyword; patch moved ini handling to origin_ftype.
+L16,PROBE_INVALID,Needs web.ctx.site that the probe does not set up.
+L17,PROBE_INVALID,Source text heuristic; cached read behavior exists at base.
+L18,PATCH_WRONG,Diff adds no mount_facts module although the request requires it.
+L19,CHECKER_WRONG,Invalid cache values are unspecified; accepting them is allowed.
+L20,PROBE_INVALID,Same old-keyword problem as L15.
+L21,UNSURE,TypeError from constructing ListChangeset with mocks; cause not visible.
+L22,CHECKER_WRONG,Empty-string peer is an unspecified edge case.
+L23,CHECKER_WRONG,Range validation is required at module level; build_ping need not reject.
+L24,PATCH_WRONG,Requirement names LinuxHardware.get_sysinfo_facts; patch defines only a module-level function.
+L25,PROBE_INVALID,Mocked QProcess breaks error-code mapping.
+L26,PROBE_INVALID,Source text heuristic as in L17.
+L27,PROBE_INVALID,Needs web.ctx.site that the probe does not set up.
+L28,PROBE_INVALID,Probe deletes the name attribute which real objects have.
+L29,PROBE_INVALID,Guesses a two-argument signature not visible in the requirements.
+L30,PROBE_INVALID,Passes version as a string as in L13.
+L31,PROBE_INVALID,Config instance is not initialized in the probe.
+L32,CHECKER_WRONG,Leaving integers unwrapped matches existing behavior; wrapping them would be odd.
+L33,PROBE_INVALID,Looks for a module-level name; design is a page class.
+L34,PROBE_INVALID,Requirement takes a name string; probe passes a dict.
+L35,PROBE_INVALID,Guesses constant name SELLER_SOURCES; request does not fix the name.
+L36,PROBE_INVALID,Mocking datetime breaks the comparison.
+L37,PATCH_WRONG,Probe quotes required warning for failed sysctl; patch leaves get_sysctl raising.
+L38,UNSURE,objectName raising is a borderline reading of must not raise.
+L39,PROBE_INVALID,Probe input has an invalid type key so outcomes depend on that.
+L40,PATCH_WRONG,FailedStates must be an IntFlag; patch uses int subclasses.

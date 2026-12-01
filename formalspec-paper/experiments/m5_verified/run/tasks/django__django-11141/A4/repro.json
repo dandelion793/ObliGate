@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/core/management/commands/migrate.py", "django/db/migrations/loader.py", "django/db/migrations/recorder.py", "django/utils/module_loading.py"], "style_test_file": "tests/admin_autodiscover/tests.py"}, "symbol_locations": []}

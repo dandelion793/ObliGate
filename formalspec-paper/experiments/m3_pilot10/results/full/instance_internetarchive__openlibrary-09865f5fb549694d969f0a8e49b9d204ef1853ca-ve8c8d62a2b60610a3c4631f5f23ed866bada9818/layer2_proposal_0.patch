@@ -1,0 +1,18 @@
+diff --git a/openlibrary/plugins/upstream/table_of_contents.py b/openlibrary/plugins/upstream/table_of_contents.py
+--- a/openlibrary/plugins/upstream/table_of_contents.py
++++ b/openlibrary/plugins/upstream/table_of_contents.py
+@@ -38,12 +38,12 @@
+             [
+                 TocEntry.from_markdown(line)
+                 for line in text.splitlines()
+-                if line.strip(" |")
++                if line.strip()
+             ]
+         )
+ 
+     def to_markdown(self) -> str:
+-        return "\n".join(r.to_markdown() for r in self.entries)
++        return "\n".join(r.to_markdown() for r in self.entries if r.to_markdown().strip())
+ 
+ 
+ class AuthorRecord(TypedDict, total=False):

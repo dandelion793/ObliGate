@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-7.1.2, pluggy-1.0.0
+rootdir: /app
+plugins: xdist-2.5.0, rerunfailures-10.2, mock-3.8.2, cov-3.0.0, forked-1.4.0
+collected 8 items
+
+test/units/executor/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRFRRRF.RRRFR  [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+____ TestObligateNoGrM4.test_O01_dedicated_handlers_phase_and_failed_states ____
+test/units/executor/test_obligate_nogr_m4.py:37: in test_O01_dedicated_handlers_phase_and_failed_states
+    assert hasattr(IteratingStates, 'HANDLERS')
+E   AssertionError: assert False
+E    +  where False = hasattr(IteratingStates, 'HANDLERS')
+________ TestObligateNoGrM4.test_O01_host_state_tracks_handlers_fields _________
+test/units/executor/test_obligate_nogr_m4.py:58: in test_O01_host_state_tracks_handlers_fields
+    assert hasattr(hs, 'handlers')
+E   AssertionError: assert False
+E    +  where False = hasattr(HostState([]), 'handlers')
+_ TestObligateNoGrM4.test_O01_play_iterator_exposes_host_states_and_get_state_for_host _
+test/units/executor/test_obligate_nogr_m4.py:99: in test_O01_play_iterator_exposes_host_states_and_get_state_for_host
+    assert hasattr(pi, 'host_states')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.executor.play_iterator.PlayIterator object at 0x76d66807a160>, 'host_states')
+______ TestObligateNoGrM4.test_O01_block_get_tasks_returns_flattened_list ______
+test/units/executor/test_obligate_nogr_m4.py:129: in test_O01_block_get_tasks_returns_flattened_list
+    tasks = block.get_tasks()
+E   AttributeError: 'Block' object has no attribute 'get_tasks'
+____ TestObligateNoGrM4.test_O01_handler_remove_host_clears_notified_hosts _____
+test/units/executor/test_obligate_nogr_m4.py:154: in test_O01_handler_remove_host_clears_notified_hosts
+    assert hasattr(handler, 'remove_host')
+E   AssertionError: assert False
+E    +  where False = hasattr(HANDLER: None, 'remove_host')
+____ TestObligateNoGrM4.test_O01_play_iterator_has_clear_host_errors_method ____
+test/units/executor/test_obligate_nogr_m4.py:197: in test_O01_play_iterator_has_clear_host_errors_method
+    assert hasattr(pi, 'clear_host_errors')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.executor.play_iterator.PlayIterator object at 0x76d663e5cc40>, 'clear_host_errors')
+____ TestObligateNoGrM4.test_O01_host_state_eq_includes_all_required_fields ____
+test/units/executor/test_obligate_nogr_m4.py:220: in test_O01_host_state_eq_includes_all_required_fields
+    assert hs1 != hs2
+E   assert HostState([]) != HostState([])
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/executor/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_task_copy_preserves_uuid
+FAILED test/units/executor/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_dedicated_handlers_phase_and_failed_states
+FAILED test/units/executor/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_host_state_tracks_handlers_fields
+FAILED test/units/executor/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_play_iterator_exposes_host_states_and_get_state_for_host
+FAILED test/units/executor/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_block_get_tasks_returns_flattened_list
+FAILED test/units/executor/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_handler_remove_host_clears_notified_hosts
+FAILED test/units/executor/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_play_iterator_has_clear_host_errors_method
+FAILED test/units/executor/test_obligate_nogr_m4.py::TestObligateNoGrM4::test_O01_host_state_eq_includes_all_required_fields
+==================== 7 failed, 1 passed, 21 rerun in 0.47s =====================

@@ -1,0 +1,1 @@
+{"context": {"source_files": ["pylint/checkers/similar.py", "pylint/config/option.py", "pylint/lint/pylinter.py", "pylint/checkers/__init__.py"], "style_test_file": "tests/checkers/unittest_similar.py"}, "symbol_locations": []}

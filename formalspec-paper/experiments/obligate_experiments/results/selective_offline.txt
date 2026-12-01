@@ -1,0 +1,22 @@
+
+== Verified 92 (dev) (tasks 92, items 92)
+   overall: F 0.612  J 0.569
+   F conf C1 margin       acc@100 0.612 @75 0.602 @50 0.558 @25 0.443  AURC 0.455  @50-@100 -0.054 [-0.149, +0.034]
+   F conf C2 evidence     acc@100 0.612 @75 0.604 @50 0.586 @25 0.652  AURC 0.377  @50-@100 -0.026 [-0.107, +0.058]
+   F conf C3 E-J agree    acc@100 0.612 @75 0.594 @50 0.564 @25 0.478  AURC 0.448  @50-@100 -0.049 [-0.128, +0.035]
+   J conf J-margin        acc@100 0.569 @75 0.553 @50 0.522 @25 0.500  AURC 0.516  @50-@100 -0.047 [-0.125, +0.046]
+   objective rejections 5: precision (incorrect share among rejected) 0.600 vs pool incorrect share 0.451; tasks covered 3/92
+   selection: E_obj alone 0.551  Lex(E_obj,F) 0.612  vs F 0.612
+   Lex(E_obj,F) - F: +0.000 [+0.000, +0.000]
+   on items with objective evidence (3): E_obj 0.556  F 0.667
+
+== Pro test 80 (dev) (tasks 80, items 9600)
+   overall: F 0.392  J 0.350
+   F conf C1 margin       acc@100 0.392 @75 0.431 @50 0.446 @25 0.453  AURC 0.562  @50-@100 +0.054 [+0.025, +0.084]
+   F conf C2 evidence     acc@100 0.392 @75 0.394 @50 0.382 @25 0.421  AURC 0.614  @50-@100 -0.011 [-0.070, +0.055]
+   F conf C3 E-J agree    acc@100 0.392 @75 0.432 @50 0.561 @25 0.615  AURC 0.484  @50-@100 +0.169 [+0.123, +0.213]
+   J conf J-margin        acc@100 0.350 @75 0.371 @50 0.414 @25 0.462  AURC 0.581  @50-@100 +0.064 [+0.029, +0.104]
+   objective rejections 307: precision (incorrect share among rejected) 0.498 vs pool incorrect share 0.553; tasks covered 19/80
+   selection: E_obj alone 0.238  Lex(E_obj,F) 0.373  vs F 0.392
+   Lex(E_obj,F) - F: -0.019 [-0.048, -0.000]
+   on items with objective evidence (1720): E_obj 0.182  F 0.339

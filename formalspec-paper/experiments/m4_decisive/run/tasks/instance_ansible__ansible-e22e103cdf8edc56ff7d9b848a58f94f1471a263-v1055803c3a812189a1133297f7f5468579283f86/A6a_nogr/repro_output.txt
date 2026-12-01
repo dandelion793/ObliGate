@@ -1,0 +1,108 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.2.0, cov-2.10.0, forked-1.2.0, xdist-1.33.0, rerunfailures-9.0
+collected 8 items
+
+test/units/plugins/connection/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRFR [ 62%]
+RRFRRRFRRRFR                                                             [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+________ TestConnectionWinRMKinitArgs.test_kinit_args_option_available _________
+test/units/plugins/connection/test_obligate_nogr_m4.py:31: in test_kinit_args_option_available
+    conn = winrm.Connection(MagicMock(), MagicMock())
+lib/ansible/plugins/connection/winrm.py:203: in __init__
+    super(Connection, self).__init__(*args, **kwargs)
+lib/ansible/plugins/connection/__init__.py:88: in __init__
+    self._shell = get_shell_plugin(shell_type=shell_type, executable=self._play_context.executable)
+lib/ansible/plugins/loader.py:100: in get_shell_plugin
+    raise AnsibleError("Could not find the shell plugin required (%s)." % shell_type)
+E   ansible.errors.AnsibleError: Could not find the shell plugin required (<MagicMock name='mock.shell' id='130607848422608'>).
+__ TestConnectionWinRMKinitArgs.test_kinit_args_used_in_command_construction ___
+test/units/plugins/connection/test_obligate_nogr_m4.py:52: in test_kinit_args_used_in_command_construction
+    conn = winrm.Connection(MagicMock(), MagicMock())
+lib/ansible/plugins/connection/winrm.py:203: in __init__
+    super(Connection, self).__init__(*args, **kwargs)
+lib/ansible/plugins/connection/__init__.py:88: in __init__
+    self._shell = get_shell_plugin(shell_type=shell_type, executable=self._play_context.executable)
+lib/ansible/plugins/loader.py:100: in get_shell_plugin
+    raise AnsibleError("Could not find the shell plugin required (%s)." % shell_type)
+E   ansible.errors.AnsibleError: Could not find the shell plugin required (<MagicMock name='mock.shell' id='130607857273680'>).
+_ TestConnectionWinRMKinitArgs.test_kinit_args_replaces_default_delegation_flag _
+test/units/plugins/connection/test_obligate_nogr_m4.py:94: in test_kinit_args_replaces_default_delegation_flag
+    conn = winrm.Connection(MagicMock(), MagicMock())
+lib/ansible/plugins/connection/winrm.py:203: in __init__
+    super(Connection, self).__init__(*args, **kwargs)
+lib/ansible/plugins/connection/__init__.py:88: in __init__
+    self._shell = get_shell_plugin(shell_type=shell_type, executable=self._play_context.executable)
+lib/ansible/plugins/loader.py:100: in get_shell_plugin
+    raise AnsibleError("Could not find the shell plugin required (%s)." % shell_type)
+E   ansible.errors.AnsibleError: Could not find the shell plugin required (<MagicMock name='mock.shell' id='130607857842736'>).
+_ TestConnectionWinRMKinitArgs.test_kinit_args_with_delegation_false_uses_no_flags _
+test/units/plugins/connection/test_obligate_nogr_m4.py:129: in test_kinit_args_with_delegation_false_uses_no_flags
+    conn = winrm.Connection(MagicMock(), MagicMock())
+lib/ansible/plugins/connection/winrm.py:203: in __init__
+    super(Connection, self).__init__(*args, **kwargs)
+lib/ansible/plugins/connection/__init__.py:88: in __init__
+    self._shell = get_shell_plugin(shell_type=shell_type, executable=self._play_context.executable)
+lib/ansible/plugins/loader.py:100: in get_shell_plugin
+    raise AnsibleError("Could not find the shell plugin required (%s)." % shell_type)
+E   ansible.errors.AnsibleError: Could not find the shell plugin required (<MagicMock name='mock.shell' id='130607848639696'>).
+_ TestConnectionWinRMKinitArgs.test_kinit_args_with_delegation_false_and_no_kinit_args_uses_no_flags _
+test/units/plugins/connection/test_obligate_nogr_m4.py:160: in test_kinit_args_with_delegation_false_and_no_kinit_args_uses_no_flags
+    conn = winrm.Connection(MagicMock(), MagicMock())
+lib/ansible/plugins/connection/winrm.py:203: in __init__
+    super(Connection, self).__init__(*args, **kwargs)
+lib/ansible/plugins/connection/__init__.py:88: in __init__
+    self._shell = get_shell_plugin(shell_type=shell_type, executable=self._play_context.executable)
+lib/ansible/plugins/loader.py:100: in get_shell_plugin
+    raise AnsibleError("Could not find the shell plugin required (%s)." % shell_type)
+E   ansible.errors.AnsibleError: Could not find the shell plugin required (<MagicMock name='mock.shell' id='130607849595136'>).
+_ TestConnectionWinRMKinitArgs.test_kinit_args_parsed_correctly_with_multiple_spaces _
+test/units/plugins/connection/test_obligate_nogr_m4.py:191: in test_kinit_args_parsed_correctly_with_multiple_spaces
+    conn = winrm.Connection(MagicMock(), MagicMock())
+lib/ansible/plugins/connection/winrm.py:203: in __init__
+    super(Connection, self).__init__(*args, **kwargs)
+lib/ansible/plugins/connection/__init__.py:88: in __init__
+    self._shell = get_shell_plugin(shell_type=shell_type, executable=self._play_context.executable)
+lib/ansible/plugins/loader.py:100: in get_shell_plugin
+    raise AnsibleError("Could not find the shell plugin required (%s)." % shell_type)
+E   ansible.errors.AnsibleError: Could not find the shell plugin required (<MagicMock name='mock.shell' id='130607848839920'>).
+_____ TestConnectionWinRMKinitArgs.test_kinit_args_works_with_pexpect_path _____
+test/units/plugins/connection/test_obligate_nogr_m4.py:229: in test_kinit_args_works_with_pexpect_path
+    conn = winrm.Connection(MagicMock(), MagicMock())
+lib/ansible/plugins/connection/winrm.py:203: in __init__
+    super(Connection, self).__init__(*args, **kwargs)
+lib/ansible/plugins/connection/__init__.py:88: in __init__
+    self._shell = get_shell_plugin(shell_type=shell_type, executable=self._play_context.executable)
+lib/ansible/plugins/loader.py:100: in get_shell_plugin
+    raise AnsibleError("Could not find the shell plugin required (%s)." % shell_type)
+E   ansible.errors.AnsibleError: Could not find the shell plugin required (<MagicMock name='mock.shell' id='130607849514320'>).
+_ TestConnectionWinRMKinitArgs.test_kinit_args_precedence_over_delegation_flag _
+test/units/plugins/connection/test_obligate_nogr_m4.py:267: in test_kinit_args_precedence_over_delegation_flag
+    conn = winrm.Connection(MagicMock(), MagicMock())
+lib/ansible/plugins/connection/winrm.py:203: in __init__
+    super(Connection, self).__init__(*args, **kwargs)
+lib/ansible/plugins/connection/__init__.py:88: in __init__
+    self._shell = get_shell_plugin(shell_type=shell_type, executable=self._play_context.executable)
+lib/ansible/plugins/loader.py:100: in get_shell_plugin
+    raise AnsibleError("Could not find the shell plugin required (%s)." % shell_type)
+E   ansible.errors.AnsibleError: Could not find the shell plugin required (<MagicMock name='mock.shell' id='130607848080336'>).
+=============================== warnings summary ===============================
+/usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417
+  /usr/local/lib/python3.9/site-packages/_pytest/junitxml.py:417: PytestDeprecationWarning: The 'junit_family' default value will change to 'xunit2' in pytest 6.0.
+  Add 'junit_family=xunit1' to your pytest.ini file to keep the current format in future versions of pytest and silence this warning.
+    _issue_warning_captured(deprecated.JUNIT_XML_DEFAULT_FAMILY, config.hook, 2)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/plugins/connection/test_obligate_nogr_m4.py::TestConnectionWinRMKinitArgs::test_kinit_args_option_available
+FAILED test/units/plugins/connection/test_obligate_nogr_m4.py::TestConnectionWinRMKinitArgs::test_kinit_args_used_in_command_construction
+FAILED test/units/plugins/connection/test_obligate_nogr_m4.py::TestConnectionWinRMKinitArgs::test_kinit_args_replaces_default_delegation_flag
+FAILED test/units/plugins/connection/test_obligate_nogr_m4.py::TestConnectionWinRMKinitArgs::test_kinit_args_with_delegation_false_uses_no_flags
+FAILED test/units/plugins/connection/test_obligate_nogr_m4.py::TestConnectionWinRMKinitArgs::test_kinit_args_with_delegation_false_and_no_kinit_args_uses_no_flags
+FAILED test/units/plugins/connection/test_obligate_nogr_m4.py::TestConnectionWinRMKinitArgs::test_kinit_args_parsed_correctly_with_multiple_spaces
+FAILED test/units/plugins/connection/test_obligate_nogr_m4.py::TestConnectionWinRMKinitArgs::test_kinit_args_works_with_pexpect_path
+FAILED test/units/plugins/connection/test_obligate_nogr_m4.py::TestConnectionWinRMKinitArgs::test_kinit_args_precedence_over_delegation_flag
+==================== 8 failed, 1 warning, 24 rerun in 1.61s ====================

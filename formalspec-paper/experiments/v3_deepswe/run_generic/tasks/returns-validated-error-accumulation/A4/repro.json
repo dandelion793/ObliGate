@@ -1,0 +1,1 @@
+{"context": {"source_files": ["returns/validated.py", "returns/interfaces/specific/validated.py", "returns/pointfree/__init__.py", "returns/converters.py"], "style_test_file": "tests/test_result/test_result_value_or.py"}, "symbol_locations": []}

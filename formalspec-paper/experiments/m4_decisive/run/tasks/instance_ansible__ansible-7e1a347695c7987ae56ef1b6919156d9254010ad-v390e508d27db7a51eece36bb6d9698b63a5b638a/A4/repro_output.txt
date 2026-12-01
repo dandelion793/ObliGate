@@ -1,0 +1,183 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 22 items
+
+test/units/modules/cloud/xenserver/test_obligate_m4.py RRRFRRRFRRRFRRRFR [ 22%]
+RRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRFRRRF  [100%]
+
+=================================== FAILURES ===================================
+____________ TestICXLinkAggModule.test_range_to_members_single_port ____________
+test/units/modules/cloud/xenserver/test_obligate_m4.py:41: in test_range_to_members_single_port
+    result = range_to_members("ethernet 1/1/1")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+____________ TestICXLinkAggModule.test_range_to_members_port_range _____________
+test/units/modules/cloud/xenserver/test_obligate_m4.py:47: in test_range_to_members_port_range
+    result = range_to_members("ethernet 1/1/4 to ethernet 1/1/7")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+____________ TestICXLinkAggModule.test_range_to_members_with_prefix ____________
+test/units/modules/cloud/xenserver/test_obligate_m4.py:53: in test_range_to_members_with_prefix
+    result = range_to_members("1/1/4 to 1/1/7", prefix="ethernet ")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_________ TestICXLinkAggModule.test_range_to_members_ethe_abbreviation _________
+test/units/modules/cloud/xenserver/test_obligate_m4.py:59: in test_range_to_members_ethe_abbreviation
+    result = range_to_members("ethe 1/1/1 to ethe 1/1/3")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+________ TestICXLinkAggModule.test_map_config_to_obj_parses_lag_entries ________
+test/units/modules/cloud/xenserver/test_obligate_m4.py:75: in test_map_config_to_obj_parses_lag_entries
+    result = map_config_to_obj(mock_module)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_____ TestICXLinkAggModule.test_is_member_returns_true_for_existing_member _____
+test/units/modules/cloud/xenserver/test_obligate_m4.py:92: in test_is_member_returns_true_for_existing_member
+    assert is_member("ethernet 1/1/2", members) is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+______________ TestICXLinkAggModule.test_is_member_handles_ranges ______________
+test/units/modules/cloud/xenserver/test_obligate_m4.py:99: in test_is_member_handles_ranges
+    assert is_member("ethernet 1/1/2", members) is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+___ TestICXLinkAggModule.test_map_obj_to_commands_generates_correct_commands ___
+test/units/modules/cloud/xenserver/test_obligate_m4.py:115: in test_map_obj_to_commands_generates_correct_commands
+    commands = map_obj_to_commands((want, have), mock_module)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+__ TestICXLinkAggModule.test_map_obj_to_commands_generates_deletion_commands ___
+test/units/modules/cloud/xenserver/test_obligate_m4.py:133: in test_map_obj_to_commands_generates_deletion_commands
+    commands = map_obj_to_commands((want, have), mock_module)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+______ TestICXLinkAggModule.test_map_obj_to_commands_handles_modification ______
+test/units/modules/cloud/xenserver/test_obligate_m4.py:149: in test_map_obj_to_commands_handles_modification
+    commands = map_obj_to_commands((want, have), mock_module)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+______ TestICXLinkAggModule.test_search_obj_in_list_finds_matching_group _______
+test/units/modules/cloud/xenserver/test_obligate_m4.py:157: in test_search_obj_in_list_finds_matching_group
+    result = search_obj_in_list("1", lst)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_ TestICXLinkAggModule.test_search_obj_in_list_returns_none_for_missing_group __
+test/units/modules/cloud/xenserver/test_obligate_m4.py:164: in test_search_obj_in_list_returns_none_for_missing_group
+    result = search_obj_in_list("3", lst)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_ TestICXLinkAggModule.test_map_params_to_obj_supports_aggregate_configuration _
+test/units/modules/cloud/xenserver/test_obligate_m4.py:179: in test_map_params_to_obj_supports_aggregate_configuration
+    result = map_params_to_obj(mock_module)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+____ TestICXLinkAggModule.test_map_params_to_obj_normalizes_group_to_string ____
+test/units/modules/cloud/xenserver/test_obligate_m4.py:197: in test_map_params_to_obj_normalizes_group_to_string
+    result = map_params_to_obj(mock_module)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+____ TestICXLinkAggModule.test_main_calls_exec_command_with_skip_parameter _____
+test/units/modules/cloud/xenserver/test_obligate_m4.py:207: in test_main_calls_exec_command_with_skip_parameter
+    assert main is not None  # Basic existence check
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   assert None is not None
+__ TestICXLinkAggModule.test_map_obj_to_commands_supports_purge_functionality __
+test/units/modules/cloud/xenserver/test_obligate_m4.py:225: in test_map_obj_to_commands_supports_purge_functionality
+    commands = map_obj_to_commands((want, have), mock_module)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_______ TestICXLinkAggModule.test_map_config_to_obj_handles_disable_line _______
+test/units/modules/cloud/xenserver/test_obligate_m4.py:237: in test_map_config_to_obj_handles_disable_line
+    result = map_config_to_obj(mock_module)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_ TestICXLinkAggModule.test_map_obj_to_commands_generates_correct_lag_creation_format _
+test/units/modules/cloud/xenserver/test_obligate_m4.py:250: in test_map_obj_to_commands_generates_correct_lag_creation_format
+    commands = map_obj_to_commands((want, have), mock_module)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_ TestICXLinkAggModule.test_map_obj_to_commands_generates_correct_lag_deletion_format _
+test/units/modules/cloud/xenserver/test_obligate_m4.py:262: in test_map_obj_to_commands_generates_correct_lag_deletion_format
+    commands = map_obj_to_commands((want, have), mock_module)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_ TestICXLinkAggModule.test_map_obj_to_commands_generates_correct_ports_commands _
+test/units/modules/cloud/xenserver/test_obligate_m4.py:274: in test_map_obj_to_commands_generates_correct_ports_commands
+    commands = map_obj_to_commands((want, have), mock_module)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_ TestICXLinkAggModule.test_map_obj_to_commands_generates_correct_no_ports_commands _
+test/units/modules/cloud/xenserver/test_obligate_m4.py:287: in test_map_obj_to_commands_generates_correct_no_ports_commands
+    commands = map_obj_to_commands((want, have), mock_module)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+___ TestICXLinkAggModule.test_mode_parameter_accepts_choices_dynamic_static ____
+test/units/modules/cloud/xenserver/test_obligate_m4.py:295: in test_mode_parameter_accepts_choices_dynamic_static
+    assert range_to_members is not None
+E   assert None is not None
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_range_to_members_single_port
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_range_to_members_port_range
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_range_to_members_with_prefix
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_range_to_members_ethe_abbreviation
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_config_to_obj_parses_lag_entries
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_is_member_returns_true_for_existing_member
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_is_member_handles_ranges
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_generates_correct_commands
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_generates_deletion_commands
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_handles_modification
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_search_obj_in_list_finds_matching_group
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_search_obj_in_list_returns_none_for_missing_group
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_params_to_obj_supports_aggregate_configuration
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_params_to_obj_normalizes_group_to_string
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_main_calls_exec_command_with_skip_parameter
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_supports_purge_functionality
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_config_to_obj_handles_disable_line
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_generates_correct_lag_creation_format
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_generates_correct_lag_deletion_format
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_generates_correct_ports_commands
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_generates_correct_no_ports_commands
+FAILED test/units/modules/cloud/xenserver/test_obligate_m4.py::TestICXLinkAggModule::test_mode_parameter_accepts_choices_dynamic_static
+========================= 22 failed, 66 rerun in 0.33s =========================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a' locally
+ansible.ansible-ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a: Pulling from jefzda/sweap-images
+dad67da3f26b: Already exists
+799440a7bae7: Already exists
+9596beeb5a6d: Already exists
+15658014cd85: Already exists
+b75063028f86: Already exists
+4f4fb700ef54: Already exists
+24a9fdf3fcd9: Already exists
+d175d2b37079: Already exists
+f9ad864be7fa: Already exists
+87010654fb6e: Pulling fs layer
+755a20a4b30f: Pulling fs layer
+2cb521e6c165: Pulling fs layer
+13db22a5c0a6: Pulling fs layer
+c0b3d4190bc2: Pulling fs layer
+8f39a5428599: Pulling fs layer
+13db22a5c0a6: Waiting
+c0b3d4190bc2: Waiting
+8f39a5428599: Waiting
+755a20a4b30f: Verifying Checksum
+755a20a4b30f: Download complete
+87010654fb6e: Verifying Checksum
+87010654fb6e: Download complete
+2cb521e6c165: Verifying Checksum
+2cb521e6c165: Download complete
+c0b3d4190bc2: Download complete
+8f39a5428599: Verifying Checksum
+8f39a5428599: Download complete
+13db22a5c0a6: Verifying Checksum
+13db22a5c0a6: Download complete
+87010654fb6e: Pull complete
+755a20a4b30f: Pull complete
+2cb521e6c165: Pull complete
+13db22a5c0a6: Pull complete
+c0b3d4190bc2: Pull complete
+8f39a5428599: Pull complete
+Digest: sha256:111c7c43ff4070836f5db9ac5435ddcc63ab226365462a1e8c6c88a0afb5bdc9
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a

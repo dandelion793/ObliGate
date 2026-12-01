@@ -1,0 +1,69 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-6.2.1, py-1.10.0, pluggy-0.13.1
+benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.2 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+rootdir: /app, configfile: pytest.ini
+plugins: benchmark-3.2.3, forked-1.3.0, xvfb-2.0.0, repeat-0.9.1, bdd-4.0.2, clarity-0.3.0a0, xdist-2.2.0, icdiff-0.5, instafail-0.4.2, rerunfailures-9.1.1, cov-2.10.1, qt-3.3.0, mock-3.5.1, hypothesis-6.0.0
+collected 7 items
+
+tests/end2end/features/test_obligate_m4.py RRRE
+
+_____________ ERROR at setup of test_disable_features_command_line _____________
+tests/end2end/features/test_obligate_m4.py:36: in reset_config
+    config.init()
+E   AttributeError: module 'qutebrowser.config.config' has no attribute 'init'
+
+tests/end2end/features/test_obligate_m4.py RRRE
+
+_________ ERROR at setup of test_enable_and_disable_features_together __________
+tests/end2end/features/test_obligate_m4.py:36: in reset_config
+    config.init()
+E   AttributeError: module 'qutebrowser.config.config' has no attribute 'init'
+
+tests/end2end/features/test_obligate_m4.py RRRE
+
+_____________ ERROR at setup of test_single_enable_features_entry ______________
+tests/end2end/features/test_obligate_m4.py:36: in reset_config
+    config.init()
+E   AttributeError: module 'qutebrowser.config.config' has no attribute 'init'
+
+tests/end2end/features/test_obligate_m4.py RRRE
+
+________ ERROR at setup of test_disable_features_propagated_unmodified _________
+tests/end2end/features/test_obligate_m4.py:36: in reset_config
+    config.init()
+E   AttributeError: module 'qutebrowser.config.config' has no attribute 'init'
+
+tests/end2end/features/test_obligate_m4.py RRRE
+
+______ ERROR at setup of test_equivalent_behavior_command_line_vs_config _______
+tests/end2end/features/test_obligate_m4.py:36: in reset_config
+    config.init()
+E   AttributeError: module 'qutebrowser.config.config' has no attribute 'init'
+
+tests/end2end/features/test_obligate_m4.py RRRE
+
+_____________ ERROR at setup of test_feature_flag_prefix_constants _____________
+tests/end2end/features/test_obligate_m4.py:36: in reset_config
+    config.init()
+E   AttributeError: module 'qutebrowser.config.config' has no attribute 'init'
+
+tests/end2end/features/test_obligate_m4.py R                             [100%]R [100%]R [100%]E
+
+____________ ERROR at setup of test_comma_separated_lists_handling _____________
+tests/end2end/features/test_obligate_m4.py:36: in reset_config
+    config.init()
+E   AttributeError: module 'qutebrowser.config.config' has no attribute 'init'
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR tests/end2end/features/test_obligate_m4.py::test_disable_features_command_line
+ERROR tests/end2end/features/test_obligate_m4.py::test_enable_and_disable_features_together
+ERROR tests/end2end/features/test_obligate_m4.py::test_single_enable_features_entry
+ERROR tests/end2end/features/test_obligate_m4.py::test_disable_features_propagated_unmodified
+ERROR tests/end2end/features/test_obligate_m4.py::test_equivalent_behavior_command_line_vs_config
+ERROR tests/end2end/features/test_obligate_m4.py::test_feature_flag_prefix_constants
+ERROR tests/end2end/features/test_obligate_m4.py::test_comma_separated_lists_handling
+========================= 7 errors, 21 rerun in 0.89s ==========================
+XIO:  fatal IO error 0 (Success) on X server ":0"
+      after 32 requests (32 known processed) with 0 events remaining.

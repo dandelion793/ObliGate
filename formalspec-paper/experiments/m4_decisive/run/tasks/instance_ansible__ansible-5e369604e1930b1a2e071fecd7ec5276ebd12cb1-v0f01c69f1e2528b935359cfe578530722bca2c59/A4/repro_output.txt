@@ -1,0 +1,72 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.1.2, pluggy-1.0.0
+rootdir: /app
+plugins: anyio-4.10.0, rerunfailures-10.2, mock-3.7.0
+collected 8 items
+
+test/units/utils/display/test_obligate_m4.py RRRFRRRFRRRFRRRFRRRFRRRF.R  [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_display_has_lock_attribute ________________________
+test/units/utils/display/test_obligate_m4.py:19: in test_display_has_lock_attribute
+    assert hasattr(d, '_lock')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.utils.display.Display object at 0x7640144bcfd0>, '_lock')
+______________________ test_display_has_final_q_attribute ______________________
+test/units/utils/display/test_obligate_m4.py:26: in test_display_has_final_q_attribute
+    assert hasattr(d, '_final_q')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ansible.utils.display.Display object at 0x7640144bcfd0>, '_final_q')
+____________ test_display_set_queue_raises_runtime_error_in_parent _____________
+test/units/utils/display/test_obligate_m4.py:34: in test_display_set_queue_raises_runtime_error_in_parent
+    d.set_queue(MagicMock())
+E   AttributeError: 'Display' object has no attribute 'set_queue'
+
+During handling of the above exception, another exception occurred:
+test/units/utils/display/test_obligate_m4.py:39: in test_display_set_queue_raises_runtime_error_in_parent
+    assert False, f"Expected RuntimeError but got {type(e).__name__}: {e}"
+E   AssertionError: Expected RuntimeError but got AttributeError: 'Display' object has no attribute 'set_queue'
+E   assert False
+___________________ test_display_display_uses_lock_in_parent ___________________
+test/units/utils/display/test_obligate_m4.py:49: in test_display_display_uses_lock_in_parent
+    d._lock.acquire = mock_acquire
+E   AttributeError: 'Display' object has no attribute '_lock'
+_____________ test_display_display_sends_to_queue_when_final_q_set _____________
+/usr/local/lib/python3.11/site-packages/pytest_mock/plugin.py:414: in assert_wrapper
+    __wrapped_mock_method__(*args, **kwargs)
+/usr/local/lib/python3.11/unittest/mock.py:950: in assert_called_once_with
+    raise AssertionError(msg)
+E   AssertionError: Expected 'send_display' to be called once. Called 0 times.
+
+During handling of the above exception, another exception occurred:
+test/units/utils/display/test_obligate_m4.py:86: in test_display_display_sends_to_queue_when_final_q_set
+    mock_final_q.send_display.assert_called_once_with('test message', color='red', stderr=True, screen_only=False, log_only=True, newline=False)
+E   AssertionError: Expected 'send_display' to be called once. Called 0 times.
+________________ test_display_set_queue_sets_final_q_in_worker _________________
+test/units/utils/display/test_obligate_m4.py:101: in test_display_set_queue_sets_final_q_in_worker
+    assert d._final_q is None
+E   AssertionError: assert <MagicMock id='130017571226064'> is None
+E    +  where <MagicMock id='130017571226064'> = <ansible.utils.display.Display object at 0x7640144bcfd0>._final_q
+__________________ test_display_cleanup_flushes_stdout_stderr __________________
+/usr/local/lib/python3.11/site-packages/pytest_mock/plugin.py:414: in assert_wrapper
+    __wrapped_mock_method__(*args, **kwargs)
+/usr/local/lib/python3.11/unittest/mock.py:918: in assert_called_once
+    raise AssertionError(msg)
+E   AssertionError: Expected 'flush' to have been called once. Called 0 times.
+
+During handling of the above exception, another exception occurred:
+test/units/utils/display/test_obligate_m4.py:177: in test_display_cleanup_flushes_stdout_stderr
+    mock_stdout.flush.assert_called_once()
+E   AssertionError: Expected 'flush' to have been called once. Called 0 times.
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/utils/display/test_obligate_m4.py::test_display_send_display_signature_matches_display
+FAILED test/units/utils/display/test_obligate_m4.py::test_display_has_lock_attribute
+FAILED test/units/utils/display/test_obligate_m4.py::test_display_has_final_q_attribute
+FAILED test/units/utils/display/test_obligate_m4.py::test_display_set_queue_raises_runtime_error_in_parent
+FAILED test/units/utils/display/test_obligate_m4.py::test_display_display_uses_lock_in_parent
+FAILED test/units/utils/display/test_obligate_m4.py::test_display_display_sends_to_queue_when_final_q_set
+FAILED test/units/utils/display/test_obligate_m4.py::test_display_set_queue_sets_final_q_in_worker
+FAILED test/units/utils/display/test_obligate_m4.py::test_display_cleanup_flushes_stdout_stderr
+==================== 7 failed, 1 passed, 21 rerun in 6.91s =====================

@@ -1,0 +1,42 @@
+diff --git a/lib/ansible/utils/vars.py b/lib/ansible/utils/vars.py
+--- a/lib/ansible/utils/vars.py
++++ b/lib/ansible/utils/vars.py
+@@ -253,6 +253,24 @@
+     return True
+ 
+ 
++def _isidentifier_PY2(ident):
++    if not isinstance(ident, string_types):
++        return False
++
++    if not ident.isalnum():
++        return False
++
++    if not ident[0].isalpha() and ident[0] != '_':
++        return False
++
++    if ident in keyword.kwlist or ident in ADDITIONAL_PY2_KEYWORDS:
++        return False
++
++    return True
++
++
++# Use Python 3 identifier validation for both Python 2 and 3
++# since we want consistent behavior across versions
+ isidentifier = _isidentifier_PY3
+ 
+ 
+
+diff --git a/lib/ansible/vars/plugins.py b/lib/ansible/vars/plugins.py
+--- a/lib/ansible/vars/plugins.py
++++ b/lib/ansible/vars/plugins.py
+@@ -91,7 +91,8 @@
+         elif has_stage and plugin.get_option('stage') not in ('all', stage):
+             continue
+ 
+-        data = combine_vars(data, get_plugin_vars(loader, plugin, path, entities))
++        plugin_data = get_plugin_vars(loader, plugin, path, entities)
++        data = combine_vars(data, plugin_data)
+ 
+     return data
+ 

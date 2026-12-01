@@ -1,0 +1,137 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/api/config.py",
+      "qutebrowser/browser/webengine/__init__.py",
+      "qutebrowser/browser/pdfjs.py",
+      "qutebrowser/app.py"
+    ],
+    "style_test_file": "tests/unit/test_qutebrowser.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "A configuration setting named `qt.workarounds.disable_accelerated_2d_canvas` must exist. It must accept the values `always`, `never`, and `auto` (default), require a restart, and apply only when using the `QtWebEngine` backend."
+    },
+    {
+      "id": "O02",
+      "text": "If the setting value is `always`, the browser must disable the accelerated 2D canvas feature."
+    },
+    {
+      "id": "O03",
+      "text": "If the setting value is `never`, the browser must leave the accelerated 2D canvas feature enabled."
+    },
+    {
+      "id": "O04",
+      "text": "If the setting value is `auto`, the browser must disable the accelerated 2D canvas feature only when running with Qt 6 and a Chromium major version below 111; otherwise, it must keep the feature enabled. The value must be determined at runtime based on the detected Qt and Chromium versions."
+    },
+    {
+      "id": "O05",
+      "text": "The effect of this setting must be observable in page rendering on affected sites."
+    },
+    {
+      "id": "O06",
+      "text": "When the backend is not `QtWebEngine`, this setting must have no effect."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/test_obligate_m4.py::test_o01_setting_exists_with_correct_defaults": "O01",
+    "tests/unit/test_obligate_m4.py::test_o01_setting_only_applies_to_qtwebengine_backend": "O01",
+    "tests/unit/test_obligate_m4.py::test_o02_always_disables_accelerated_2d_canvas": "O02",
+    "tests/unit/test_obligate_m4.py::test_o03_never_keeps_accelerated_2d_canvas_enabled": "O03",
+    "tests/unit/test_obligate_m4.py::test_o04_auto_disables_based_on_qt6_and_chromium_version": "O04",
+    "tests/unit/test_obligate_m4.py::test_o05_effect_observable_in_page_rendering": "O05",
+    "tests/unit/test_obligate_m4.py::test_o06_no_effect_when_backend_is_not_qtwebengine": "O06"
+  },
+  "fail_on_base": [
+    "tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o01_setting_exists_with_correct_defaults",
+    "tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o01_setting_only_applies_to_qtwebengine_backend",
+    "tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o02_always_disables_accelerated_2d_canvas",
+    "tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o03_never_keeps_accelerated_2d_canvas_enabled",
+    "tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o04_auto_disables_based_on_qt6_and_chromium_version",
+    "tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o05_effect_observable_in_page_rendering",
+    "tests/unit/test_obligate_m4.py::TestDisableAccelerated2DCanvasConfig::test_o06_no_effect_when_backend_is_not_qtwebengine"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 7,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-f8e7fea0becae25ae20606f1422068137189fe9e/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/api/config.py",
+    "qutebrowser/browser/webengine/__init__.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[foobar]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tab]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabs.]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabss]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[confirm_quit]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs.show]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[False]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[True]",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_non_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig[False]",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig[True]",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig_default",
+    "tests/unit/config/test_config.py::TestConfig::test_get",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value0]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_dict_benchmark",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[False-expected1]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[foobar]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tab]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabs.]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabss]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[confirm_quit]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs.show]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[False]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[True]",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_non_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig[False]",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig[True]",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig_default",
+    "tests/unit/config/test_config.py::TestConfig::test_get",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value0]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_dict_benchmark",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[False-expected1]"
+  ],
+  "tokens": {
+    "prompt_tokens": 7603,
+    "completion_tokens": 2201,
+    "total_tokens": 9804
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "probe_mr1_qt_compatibility": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request states that key sequences 'must be handled consistently across different versions' and 'ensuring identical behavior regardless of the environment', but it does not explicitly require that the *string representations via QKeySequence(...).toString()* must match for Qt5- and Qt6-created KeyInfo instances. The requirement is about consistent *handling* and *behavior*, not about equivalence of string serialization. The assertion introduces a specific test condition (QKeySequence(...).toString() matching) that is not mentioned, implied, or unambiguously required in the text. The phrase 'identical behavior' is vague and could refer to semantic equivalence in parsing, matching, or dispatch\u2014not necessarily identical toString() output. Furthermore, the change request does not mention QKeySequence.toString() at all, nor does it specify any observable output format or serialization invariant."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request explicitly requires consistent handling and identical behavior across Qt versions, and specifies that `to_qt()` returns an `int` for Qt5 and a `QKeyCombination` for Qt6. However, it does not explicitly state the specific invariant that constructing a `KeyInfo` from a Qt5 int and converting it back via `to_qt()` must yield a result whose string representation matches that of a `KeyInfo` constructed from a Qt6 `QKeyCombination` and converted back. The claim asserts a specific cross-version equivalence test involving string representations (via `QKeySequence(...).toString()`), which goes beyond the general requirement of 'identical behavior' and 'consistent handling' stated in the quote. The return type of `to_qt()` itself is a `Union[int, QKeyCombination]`, meaning the actual returned types will differ across versions, making the strict equivalence of their string representations a plausible but not explicitly stated invariant."
+  }
+ },
+ "probe_mr2_stripped_modifiers_idempotence": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request states that 'stripping modifiers' must 'function correctly with this new structured representation', and defines the method `with_stripped_modifiers` to return a new `KeyInfo` with specified modifiers removed. However, it does not explicitly state or unambiguously require idempotence \u2014 i.e., it never says that applying `with_stripped_modifiers(m)` twice is equivalent to applying it once, nor does it define equality semantics for `KeyInfo`, specify behavior when attempting to strip already-absent modifiers, or mention repeated application. The claimed relation is plausible and even likely for a well-designed implementation, but it is not *explicitly stated* or *unambiguously required* in the text."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request states that operations like stripping modifiers 'must function correctly with this new structured representation,' but it does not explicitly define what 'correctly' entails, nor does it unambiguously require the idempotence property (k.with_stripped_modifiers(m).with_stripped_modifiers(m) == k.with_stripped_modifiers(m)). Idempotence is a plausible and conventional expectation for a method named 'with_stripped_modifiers', but it is not explicitly stated in the provided text."
+  }
+ },
+ "probe_mr3_to_qt_roundtrip": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request states the system 'must provide a reliable and unambiguous way to convert between different key representations', including 'raw Qt key events, string formats, and the new internal structured format'. However, it does not explicitly state or unambiguously require that the specific round-trip `KeyInfo.from_qt(k.to_qt()) == k` holds for all valid `k`. The requirement is general and high-level; it does not specify which conversions must be invertible, nor does it define equality semantics (e.g., structural vs. identity), nor does it mention `from_qt()` at all \u2014 that method is not defined in the provided text. The claimed relation introduces a specific method (`from_qt`) and a precise equality assertion that are absent from the change request. Thus, the round-trip consistency claim is not explicitly stated."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request states that the system must provide a reliable and unambiguous way to convert between different key representations, but it does not explicitly state that a round-trip conversion (KeyInfo.from_qt(k.to_qt()) == k) must preserve the exact original instance or that it must equal the original key and modifiers for all valid k. While round-trip consistency is a plausible implication of 'reliable and unambiguous', the requirement itself does not explicitly mandate this specific relation or assertion."
+  }
+ }
+}

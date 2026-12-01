@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sympy/printing/pretty/pretty.py", "sympy/printing/pretty/stringpict.py", "sympy/printing/pretty/tests/test_pretty.py", "sympy/printing/pretty/tests/test_pretty_unicode.py"], "style_test_file": "sympy/printing/pretty/tests/test_pretty_unicode.py"}, "symbol_locations": []}

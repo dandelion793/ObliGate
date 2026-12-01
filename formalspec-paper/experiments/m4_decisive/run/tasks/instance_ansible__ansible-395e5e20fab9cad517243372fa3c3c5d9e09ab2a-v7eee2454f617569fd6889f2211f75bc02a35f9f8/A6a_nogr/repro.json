@@ -1,0 +1,78 @@
+{
+  "attempt": 1,
+  "test_path": "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/executor/play_iterator.py",
+      "lib/ansible/plugins/strategy/__init__.py",
+      "lib/ansible/plugins/strategy/linear.py",
+      "lib/ansible/executor/playbook_executor.py"
+    ],
+    "style_test_file": "test/lib/ansible_test/_internal/cli/commands/integration/__init__.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The module `lib/ansible/executor/play_iterator.py` must expose two public enumerations: IteratingStates with members `SETUP`, `TASKS`, `RESCUE`, `ALWAYS`, and `COMPLETE`, and `FailedStates` as an `IntFlag` with members `NONE`, `SETUP`, `TASKS`, `RESCUE`, and `ALWAYS`. These enumerations must represent valid execution states and combinable failure states for hosts during play iteration."
+    },
+    {
+      "id": "O02",
+      "text": "All logic across the modified files must use the `IteratingStates` and `FailedStates` enumerations instead of legacy integer constants for state transitions, comparisons, and assignments. This includes usage within `run_state`, `fail_state`, and related control structures in `play_iterator.py`, `strategy/__init__.py`, and `strategy/linear.py`."
+    },
+    {
+      "id": "O03",
+      "text": "Attribute access using legacy constants such as `PlayIterator.ITERATING_TASKS` must remain functional. The `PlayIterator` class must redirect these accesses to the corresponding members of `IteratingStates` or `FailedStates`, and a deprecation warning must be issued upon access."
+    },
+    {
+      "id": "O04",
+      "text": "Attribute access at the instance level using deprecated constants must also resolve to the appropriate enum members and emit deprecation warnings, preserving compatibility with third-party code that references instance-level constants."
+    },
+    {
+      "id": "O05",
+      "text": "State descriptions produced by `HostState.__str__()` must reflect the names of the new enum members directly, preserving clear and consistent textual output."
+    },
+    {
+      "id": "O06",
+      "text": "Logic that determines whether hosts are in `SETUP`, `TASKS`, `RESCUE`, `ALWAYS`, or `COMPLETE` states must correctly evaluate the corresponding values of `IteratingStates`. All comparisons and transitions involving failure conditions must respect the bitwise semantics of `FailedStates`."
+    }
+  ],
+  "test_obligations": {
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_iterating_states_enum_exists": "O01",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_failed_states_enum_exists": "O01",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_playiterator_legacy_attributes_redirect_with_warnings": "O03",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_hoststate_str_output_uses_enum_names": "O05",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_strategy_plugins_use_enum_members": "O02",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_instance_level_legacy_access_with_warnings": "O04",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_hoststate_comparison_with_enum_values": "O06",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_playiterator_metaclass_intercepts_legacy_access": "O03"
+  },
+  "fail_on_base": [
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_failed_states_enum_exists",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_hoststate_comparison_with_enum_values",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_instance_level_legacy_access_with_warnings",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_iterating_states_enum_exists",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_playiterator_legacy_attributes_redirect_with_warnings",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_strategy_plugins_use_enum_members"
+  ],
+  "pass_on_base": [
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_hoststate_str_output_uses_enum_names",
+    "test/lib/ansible_test/_internal/cli/commands/integration/test_obligate_nogr_m4.py::test_playiterator_metaclass_intercepts_legacy_access"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-395e5e20fab9cad517243372fa3c3c5d9e09ab2a-v7eee2454f617569fd6889f2211f75bc02a35f9f8/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/executor/play_iterator.py",
+    "lib/ansible/plugins/strategy/__init__.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 17894,
+    "completion_tokens": 1943,
+    "total_tokens": 19837
+  }
+}

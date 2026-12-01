@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-6.2.2, py-1.10.0, pluggy-0.13.1
+benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+PyQt5 5.15.2 -- Qt runtime 5.15.2 -- Qt compiled 5.15.2
+rootdir: /app, configfile: pytest.ini
+plugins: benchmark-3.2.3, hypothesis-6.0.3, cov-2.11.1, forked-1.3.0, xvfb-2.0.0, repeat-0.9.1, bdd-4.0.2, clarity-0.3.0a0, xdist-2.2.0, icdiff-0.5, instafail-0.4.2, rerunfailures-9.1.1, qt-3.3.0, mock-3.5.1
+collected 6 items
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+_____________ TestVersionChange.test_O01_VersionChange_enum_exists _____________
+tests/unit/config/test_obligate_m4.py:32: in test_O01_VersionChange_enum_exists
+    from qutebrowser.config.configfiles import VersionChange
+E   ImportError: cannot import name 'VersionChange' from 'qutebrowser.config.configfiles' (/app/qutebrowser/config/configfiles.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+___________ TestVersionChange.test_O02_VersionChange_matches_filter ____________
+tests/unit/config/test_obligate_m4.py:43: in test_O02_VersionChange_matches_filter
+    from qutebrowser.config.configfiles import VersionChange
+E   ImportError: cannot import name 'VersionChange' from 'qutebrowser.config.configfiles' (/app/qutebrowser/config/configfiles.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+___ TestVersionChange.test_O11_VersionChange_unknown_for_unparsable_versions ___
+tests/unit/config/test_obligate_m4.py:78: in test_O11_VersionChange_unknown_for_unparsable_versions
+    from qutebrowser.config.configfiles import VersionChange
+E   ImportError: cannot import name 'VersionChange' from 'qutebrowser.config.configfiles' (/app/qutebrowser/config/configfiles.py)
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+_ TestStateConfigVersionChangeDetection.test_O03_O04_StateConfig_has__set_changed_attributes_method _
+tests/unit/config/test_obligate_m4.py:92: in test_O03_O04_StateConfig_has__set_changed_attributes_method
+    assert hasattr(StateConfig, '_set_changed_attributes')
+E   AssertionError: assert False
+E    +  where False = hasattr(StateConfig, '_set_changed_attributes')
+
+tests/unit/config/test_obligate_m4.py RRRF
+
+_ TestStateConfigVersionChangeDetection.test_O05_O06_O07_O08_O09_O10_VersionChange_detection_logic _
+tests/unit/config/test_obligate_m4.py:97: in test_O05_O06_O07_O08_O09_O10_VersionChange_detection_logic
+    from qutebrowser.config.configfiles import StateConfig, VersionChange
+E   ImportError: cannot import name 'VersionChange' from 'qutebrowser.config.configfiles' (/app/qutebrowser/config/configfiles.py)
+
+tests/unit/config/test_obligate_m4.py R                                  [100%]R [100%]R [100%]F
+
+_ TestStateConfigVersionChangeDetection.test_O12_VersionChange_unknown_for_unparsable_old_version _
+tests/unit/config/test_obligate_m4.py:170: in test_O12_VersionChange_unknown_for_unparsable_old_version
+    from qutebrowser.config.configfiles import StateConfig, VersionChange
+E   ImportError: cannot import name 'VersionChange' from 'qutebrowser.config.configfiles' (/app/qutebrowser/config/configfiles.py)
+                                                                         [100%]
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED tests/unit/config/test_obligate_m4.py::TestVersionChange::test_O01_VersionChange_enum_exists
+FAILED tests/unit/config/test_obligate_m4.py::TestVersionChange::test_O02_VersionChange_matches_filter
+FAILED tests/unit/config/test_obligate_m4.py::TestVersionChange::test_O11_VersionChange_unknown_for_unparsable_versions
+FAILED tests/unit/config/test_obligate_m4.py::TestStateConfigVersionChangeDetection::test_O03_O04_StateConfig_has__set_changed_attributes_method
+FAILED tests/unit/config/test_obligate_m4.py::TestStateConfigVersionChangeDetection::test_O05_O06_O07_O08_O09_O10_VersionChange_detection_logic
+FAILED tests/unit/config/test_obligate_m4.py::TestStateConfigVersionChangeDetection::test_O12_VersionChange_unknown_for_unparsable_old_version
+========================= 6 failed, 18 rerun in 0.17s ==========================

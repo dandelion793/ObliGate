@@ -1,0 +1,93 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-6.2.4, py-1.10.0, pluggy-0.13.1
+rootdir: /app
+plugins: mock-3.6.1, forked-1.3.0, xdist-2.2.1, rerunfailures-10.0
+collected 8 items
+
+test/integration/targets/module_defaults/library/test_obligate_m4.py RRR [ 12%]
+FRRRFRRRFRRRFRRRFRRRFRRRFR                                               [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_________ test_gather_facts_module_defaults_applied_via_redirect_list __________
+test/integration/targets/module_defaults/library/test_obligate_m4.py:110: in test_gather_facts_module_defaults_applied_via_redirect_list
+    action_module = GatherFactsActionModule(task, connection=MockConnection(), play_context=PlayContext(), loader=DataLoader(), shared_loader_obj=type('loader', (), {'module_loader': module_loader})(), task_queue_manager=TaskQueueManager(inventory=InventoryManager(), variable_manager=VariableManager(), loader=DataLoader()))
+E   TypeError: __init__() missing 1 required positional argument: 'loader'
+----------------------------- Captured stderr call -----------------------------
+[WARNING]: No inventory was parsed, only implicit localhost is available
+_____________ test_gather_facts_smart_mode_preserves_configuration _____________
+test/integration/targets/module_defaults/library/test_obligate_m4.py:140: in test_gather_facts_smart_mode_preserves_configuration
+    action_module = GatherFactsActionModule(task, connection=MockConnection(), play_context=PlayContext(), loader=DataLoader(), shared_loader_obj=type('loader', (), {'module_loader': module_loader})(), task_queue_manager=TaskQueueManager(inventory=InventoryManager(), variable_manager=VariableManager(), loader=DataLoader()))
+E   TypeError: __init__() missing 1 required positional argument: 'loader'
+____________ test_gather_facts_resolves_network_os_module_correctly ____________
+test/integration/targets/module_defaults/library/test_obligate_m4.py:166: in test_gather_facts_resolves_network_os_module_correctly
+    action_module = GatherFactsActionModule(task, connection=MockConnection(), play_context=PlayContext(), loader=DataLoader(), shared_loader_obj=type('loader', (), {'module_loader': module_loader})(), task_queue_manager=TaskQueueManager(inventory=InventoryManager(), variable_manager=VariableManager(), loader=DataLoader()))
+E   TypeError: __init__() missing 1 required positional argument: 'loader'
+____________ test_package_module_defaults_applied_via_redirect_list ____________
+test/integration/targets/module_defaults/library/test_obligate_m4.py:203: in test_package_module_defaults_applied_via_redirect_list
+    action_module = PackageActionModule(task, connection=MockConnection(), play_context=PlayContext(), loader=DataLoader(), shared_loader_obj=type('loader', (), {'module_loader': module_loader})(), task_queue_manager=TaskQueueManager(inventory=InventoryManager(), variable_manager=VariableManager(), loader=DataLoader()))
+E   TypeError: __init__() missing 1 required positional argument: 'loader'
+____________ test_service_module_defaults_applied_via_redirect_list ____________
+test/integration/targets/module_defaults/library/test_obligate_m4.py:244: in test_service_module_defaults_applied_via_redirect_list
+    action_module = ServiceActionModule(task, connection=MockConnection(), play_context=PlayContext(), loader=DataLoader(), shared_loader_obj=type('loader', (), {'module_loader': module_loader})(), task_queue_manager=TaskQueueManager(inventory=InventoryManager(), variable_manager=VariableManager(), loader=DataLoader()))
+E   TypeError: __init__() missing 1 required positional argument: 'loader'
+________ test_module_defaults_fqcn_only_applied_when_invoked_with_fqcn _________
+test/integration/targets/module_defaults/library/test_obligate_m4.py:285: in test_module_defaults_fqcn_only_applied_when_invoked_with_fqcn
+    action_module = GatherFactsActionModule(task, connection=MockConnection(), play_context=PlayContext(), loader=DataLoader(), shared_loader_obj=type('loader', (), {'module_loader': module_loader})(), task_queue_manager=TaskQueueManager(inventory=InventoryManager(), variable_manager=VariableManager(), loader=DataLoader()))
+E   TypeError: __init__() missing 1 required positional argument: 'loader'
+_________ test_get_action_args_with_defaults_combines_redirected_names _________
+test/integration/targets/module_defaults/library/test_obligate_m4.py:328: in test_get_action_args_with_defaults_combines_redirected_names
+    assert final_args.get('state') == 'latest'  # from dnf defaults
+E   AssertionError: assert None == 'latest'
+E    +  where None = <built-in method get of dict object at 0x75d9db37ec80>('state')
+E    +    where <built-in method get of dict object at 0x75d9db37ec80> = {'name': 'httpd'}.get
+____ test_gather_facts_action_plugin_vs_underlying_module_defaults_priority ____
+test/integration/targets/module_defaults/library/test_obligate_m4.py:345: in test_gather_facts_action_plugin_vs_underlying_module_defaults_priority
+    action_module = GatherFactsActionModule(task, connection=MockConnection(), play_context=PlayContext(), loader=DataLoader(), shared_loader_obj=type('loader', (), {'module_loader': module_loader})(), task_queue_manager=TaskQueueManager(inventory=InventoryManager(), variable_manager=VariableManager(), loader=DataLoader()))
+E   TypeError: __init__() missing 1 required positional argument: 'loader'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/integration/targets/module_defaults/library/test_obligate_m4.py::test_gather_facts_module_defaults_applied_via_redirect_list
+FAILED test/integration/targets/module_defaults/library/test_obligate_m4.py::test_gather_facts_smart_mode_preserves_configuration
+FAILED test/integration/targets/module_defaults/library/test_obligate_m4.py::test_gather_facts_resolves_network_os_module_correctly
+FAILED test/integration/targets/module_defaults/library/test_obligate_m4.py::test_package_module_defaults_applied_via_redirect_list
+FAILED test/integration/targets/module_defaults/library/test_obligate_m4.py::test_service_module_defaults_applied_via_redirect_list
+FAILED test/integration/targets/module_defaults/library/test_obligate_m4.py::test_module_defaults_fqcn_only_applied_when_invoked_with_fqcn
+FAILED test/integration/targets/module_defaults/library/test_obligate_m4.py::test_get_action_args_with_defaults_combines_redirected_names
+FAILED test/integration/targets/module_defaults/library/test_obligate_m4.py::test_gather_facts_action_plugin_vs_underlying_module_defaults_priority
+========================= 8 failed, 24 rerun in 1.01s ==========================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-5640093f1ca63fd6af231cc8a7fb7d40e1907b8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5' locally
+ansible.ansible-ansible__ansible-5640093f1ca63fd6af231cc8a7fb7d40e1907b8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5: Pulling from jefzda/sweap-images
+e573979f5081: Already exists
+e17d505d4cc0: Already exists
+4f4fb700ef54: Already exists
+c2035ac32571: Already exists
+01ac6d3e14df: Already exists
+a04297268f17: Already exists
+f339b58bcf2e: Pulling fs layer
+80c3825c9528: Pulling fs layer
+73dfa7a948f9: Pulling fs layer
+7718da3413c4: Pulling fs layer
+94d2f0742ad1: Pulling fs layer
+f43ca460b70c: Pulling fs layer
+7718da3413c4: Waiting
+94d2f0742ad1: Waiting
+f43ca460b70c: Waiting
+80c3825c9528: Verifying Checksum
+80c3825c9528: Download complete
+f339b58bcf2e: Verifying Checksum
+f339b58bcf2e: Download complete
+73dfa7a948f9: Verifying Checksum
+73dfa7a948f9: Download complete
+7718da3413c4: Verifying Checksum
+7718da3413c4: Download complete
+94d2f0742ad1: Download complete
+f43ca460b70c: Verifying Checksum
+f43ca460b70c: Download complete
+f339b58bcf2e: Pull complete
+80c3825c9528: Pull complete
+73dfa7a948f9: Pull complete
+7718da3413c4: Pull complete
+94d2f0742ad1: Pull complete
+f43ca460b70c: Pull complete
+Digest: sha256:b19ffa8f396db02e4b52902992b1e8314d33c60b93b3877ba557c3a69ae24104
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-5640093f1ca63fd6af231cc8a7fb7d40e1907b8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5

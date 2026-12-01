@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collected 8 items
+
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py RRRFRRRFRRRFRR [ 50%]
+RFRRRFRRRFRRRFRRRF                                                       [100%]
+
+=================================== FAILURES ===================================
+____________ TestIcxLinkaggModule.test_range_to_members_single_port ____________
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py:21: in test_range_to_members_single_port
+    from lib.ansible.modules.network.icx.icx_linkagg import range_to_members
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_linkagg'
+____________ TestIcxLinkaggModule.test_range_to_members_port_range _____________
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py:31: in test_range_to_members_port_range
+    from lib.ansible.modules.network.icx.icx_linkagg import range_to_members
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_linkagg'
+____________ TestIcxLinkaggModule.test_range_to_members_with_prefix ____________
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py:41: in test_range_to_members_with_prefix
+    from lib.ansible.modules.network.icx.icx_linkagg import range_to_members
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_linkagg'
+________ TestIcxLinkaggModule.test_map_config_to_obj_parses_lag_entries ________
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py:48: in test_map_config_to_obj_parses_lag_entries
+    from lib.ansible.modules.network.icx.icx_linkagg import map_config_to_obj
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_linkagg'
+_________________ TestIcxLinkaggModule.test_is_member_function _________________
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py:80: in test_is_member_function
+    from lib.ansible.modules.network.icx.icx_linkagg import is_member, range_to_members
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_linkagg'
+__________ TestIcxLinkaggModule.test_map_obj_to_commands_creates_lag ___________
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py:92: in test_map_obj_to_commands_creates_lag
+    from lib.ansible.modules.network.icx.icx_linkagg import map_obj_to_commands
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_linkagg'
+__________ TestIcxLinkaggModule.test_map_obj_to_commands_deletes_lag ___________
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py:120: in test_map_obj_to_commands_deletes_lag
+    from lib.ansible.modules.network.icx.icx_linkagg import map_obj_to_commands
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_linkagg'
+________ TestIcxLinkaggModule.test_map_obj_to_commands_modifies_members ________
+test/units/modules/cloud/xenserver/test_obligate_s3_m4.py:146: in test_map_obj_to_commands_modifies_members
+    from lib.ansible.modules.network.icx.icx_linkagg import map_obj_to_commands
+E   ModuleNotFoundError: No module named 'lib.ansible.modules.network.icx.icx_linkagg'
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED test/units/modules/cloud/xenserver/test_obligate_s3_m4.py::TestIcxLinkaggModule::test_range_to_members_single_port
+FAILED test/units/modules/cloud/xenserver/test_obligate_s3_m4.py::TestIcxLinkaggModule::test_range_to_members_port_range
+FAILED test/units/modules/cloud/xenserver/test_obligate_s3_m4.py::TestIcxLinkaggModule::test_range_to_members_with_prefix
+FAILED test/units/modules/cloud/xenserver/test_obligate_s3_m4.py::TestIcxLinkaggModule::test_map_config_to_obj_parses_lag_entries
+FAILED test/units/modules/cloud/xenserver/test_obligate_s3_m4.py::TestIcxLinkaggModule::test_is_member_function
+FAILED test/units/modules/cloud/xenserver/test_obligate_s3_m4.py::TestIcxLinkaggModule::test_map_obj_to_commands_creates_lag
+FAILED test/units/modules/cloud/xenserver/test_obligate_s3_m4.py::TestIcxLinkaggModule::test_map_obj_to_commands_deletes_lag
+FAILED test/units/modules/cloud/xenserver/test_obligate_s3_m4.py::TestIcxLinkaggModule::test_map_obj_to_commands_modifies_members
+========================= 8 failed, 24 rerun in 0.09s ==========================

@@ -1,0 +1,89 @@
+/usr/local/lib/python3.11/site-packages/pytest_asyncio/plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.3.2, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, rerunfailures-14.0, asyncio-0.24.0, cov-4.1.0
+asyncio: mode=Mode.STRICT, default_loop_scope=None
+collected 10 items
+
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py .RRRFRRRFRRRFR [ 50%]
+RRF.RRRFRRRFRRRFRRRF                                                     [100%]
+
+=================================== FAILURES ===================================
+______ TestLeakfreeRepro.test_to_markdown_level_and_label_segment_format _______
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:21: in test_to_markdown_level_and_label_segment_format
+    assert result.startswith("** | ")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x7bc45fe6d570>('** | ')
+E    +    where <built-in method startswith of str object at 0x7bc45fe6d570> = '**  | Chapter 1 | 1'.startswith
+______ TestLeakfreeRepro.test_to_markdown_level_0_no_label_leading_space _______
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:37: in test_to_markdown_level_0_no_label_leading_space
+    assert result.startswith(" | ")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x7bc45fe6d980>(' | ')
+E    +    where <built-in method startswith of str object at 0x7bc45fe6d980> = '  | Chapter 1 | 1'.startswith
+_ TestLeakfreeRepro.test_to_markdown_includes_fourth_json_column_for_optional_metadata _
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:47: in test_to_markdown_includes_fourth_json_column_for_optional_metadata
+    assert result.count(" | ") == 3  # Four columns means three separators
+E   AssertionError: assert 2 == 3
+E    +  where 2 = <built-in method count of str object at 0x7bc45fe6faf0>(' | ')
+E    +    where <built-in method count of str object at 0x7bc45fe6faf0> = '  | Chapter 1 | 1'.count
+_ TestLeakfreeRepro.test_from_markdown_parses_fourth_json_column_and_restores_metadata _
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:63: in test_from_markdown_parses_fourth_json_column_and_restores_metadata
+    assert entry.pagenum == ""
+E   assert '| {"authors"..."Author 1"}]}' == ''
+E     
+E     + | {"authors": [{"name": "Author 1"}]}
+_ TestLeakfreeRepro.test_to_markdown_level_0_title_only_returns_exactly_one_leading_space _
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:84: in test_to_markdown_level_0_title_only_returns_exactly_one_leading_space
+    assert result == " | Just title | "
+E   AssertionError: assert '  | Just title | ' == ' | Just title | '
+E     
+E     -  | Just title | 
+E     +   | Just title | 
+E     ? +
+_ TestLeakfreeRepro.test_to_markdown_level_0_empty_title_returns_exactly_one_leading_space _
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:91: in test_to_markdown_level_0_empty_title_returns_exactly_one_leading_space
+    assert result == expected
+E   assert '  |  | ' == ' |  |  | {"a..."Author 1"}]}'
+E     
+E     -  |  |  | {"authors": [{"name": "Author 1"}]}
+E     +   |  |
+_____________ TestLeakfreeRepro.test_round_trip_preserves_metadata _____________
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:111: in test_round_trip_preserves_metadata
+    assert reconstructed.authors == original.authors
+E   AssertionError: assert None == [{'name': 'Author 1'}]
+E    +  where None = TocEntry(level=1, label='ch1', title='Chapter 1', pagenum='1', authors=None, subtitle=None, description=None).authors
+E    +  and   [{'name': 'Author 1'}] = TocEntry(level=1, label='ch1', title='Chapter 1', pagenum='1', authors=[{'name': 'Author 1'}], subtitle='Important Chapter', description='This chapter covers key concepts').authors
+____ TestLeakfreeRepro.test_to_markdown_examples_match_exact_specification _____
+openlibrary/plugins/upstream/tests/test_leakfree_repro.py:119: in test_to_markdown_examples_match_exact_specification
+    assert entry1.to_markdown() == " | Chapter 1 | 1"
+E   AssertionError: assert '  | Chapter 1 | 1' == ' | Chapter 1 | 1'
+E     
+E     -  | Chapter 1 | 1
+E     +   | Chapter 1 | 1
+E     ? +
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/babel/messages/checkers.py:160
+  /usr/local/lib/python3.11/site-packages/babel/messages/checkers.py:160: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import working_set
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_joins_base_fields_with_exactly_space_pipe_space
+PASSED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_from_markdown_handles_line_without_pipes_as_plain_title
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_level_and_label_segment_format
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_level_0_no_label_leading_space
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_includes_fourth_json_column_for_optional_metadata
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_from_markdown_parses_fourth_json_column_and_restores_metadata
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_level_0_title_only_returns_exactly_one_leading_space
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_level_0_empty_title_returns_exactly_one_leading_space
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_round_trip_preserves_metadata
+FAILED openlibrary/plugins/upstream/tests/test_leakfree_repro.py::TestLeakfreeRepro::test_to_markdown_examples_match_exact_specification
+=============== 8 failed, 2 passed, 1 warning, 24 rerun in 0.15s ===============

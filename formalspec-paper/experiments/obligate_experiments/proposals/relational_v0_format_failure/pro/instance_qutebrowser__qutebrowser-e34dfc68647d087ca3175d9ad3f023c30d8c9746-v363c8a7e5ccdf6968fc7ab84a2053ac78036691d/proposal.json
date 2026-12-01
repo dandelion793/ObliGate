@@ -1,0 +1,10 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "dataset": "pro",
+ "relations": {},
+ "functions": [
+  "probe_mr1_empty_whitespace_rejection",
+  "probe_mr2_open_base_url_with_prefix",
+  "probe_mr3_fuzzy_url_exception_consistency"
+ ]
+}

@@ -1,0 +1,103 @@
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.3.4, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, asyncio-0.25.0, rerunfailures-15.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collected 8 items
+
+openlibrary/catalog/add_book/tests/test_obligate_m4.py .RRRFRRRFss..s    [100%]
+
+=================================== FAILURES ===================================
+____________________ test_O01_external_identifiers_accepted ____________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:50: in test_O01_external_identifiers_accepted
+    result = import_author(author_with_remote_ids)
+openlibrary/catalog/add_book/load_book.py:246: in import_author
+    if existing := find_entity(author):
+openlibrary/catalog/add_book/load_book.py:185: in find_entity
+    things = find_author(author)
+openlibrary/catalog/add_book/load_book.py:166: in find_author
+    if reply := list(web.ctx.site.things(query)):
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+_______________________ test_O02_priority_based_matching _______________________
+openlibrary/catalog/add_book/tests/test_obligate_m4.py:69: in test_O02_priority_based_matching
+    result = import_author(author_with_key)
+openlibrary/catalog/add_book/load_book.py:246: in import_author
+    if existing := find_entity(author):
+openlibrary/catalog/add_book/load_book.py:185: in find_entity
+    things = find_author(author)
+openlibrary/catalog/add_book/load_book.py:166: in find_author
+    if reply := list(web.ctx.site.things(query)):
+E   AttributeError: 'ThreadedDict' object has no attribute 'site'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligate_m4
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O05_create_new_author_with_identifiers
+PASSED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O06_deterministic_tie_breaking
+SKIPPED [1] openlibrary/catalog/add_book/tests/test_obligate_m4.py:86: AuthorRemoteIdConflictError not yet implemented
+SKIPPED [1] openlibrary/catalog/add_book/tests/test_obligate_m4.py:127: merge_remote_ids not yet implemented
+SKIPPED [1] openlibrary/catalog/add_book/tests/test_obligate_m4.py:219: SUSPECT_DATE_EXEMPT_SOURCES not yet defined
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O01_external_identifiers_accepted
+FAILED openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_O02_priority_based_matching
+========= 2 failed, 3 passed, 3 skipped, 3 warnings, 6 rerun in 0.13s ==========
+Unable to find image 'jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-4b7ea2977be2747496ba792a678940baa985f7ea-v0f5aece3601a5b4419f7ccec1dbda' locally
+internetarchive.openlibrary-internetarchive__openlibrary-4b7ea2977be2747496ba792a678940baa985f7ea-v0f5aece3601a5b4419f7ccec1dbda: Pulling from jefzda/sweap-images
+8a1e25ce7c4f: Already exists
+1103112ebfc4: Already exists
+e71929d49167: Already exists
+c529235f83c8: Already exists
+a47354887c31: Already exists
+dcc68f45bc6f: Already exists
+4f4fb700ef54: Already exists
+a45e3761a997: Already exists
+d4b7d6fc8b43: Already exists
+a4796643e69e: Already exists
+ad12ea682dfc: Already exists
+f0644953e12c: Pulling fs layer
+8cdc7e0e8565: Pulling fs layer
+ddeb63629421: Pulling fs layer
+0d41bd7063fd: Pulling fs layer
+38fc7bd2032e: Pulling fs layer
+e5351ce8e167: Pulling fs layer
+0d41bd7063fd: Waiting
+38fc7bd2032e: Waiting
+e5351ce8e167: Waiting
+8cdc7e0e8565: Verifying Checksum
+8cdc7e0e8565: Download complete
+f0644953e12c: Verifying Checksum
+f0644953e12c: Download complete
+f0644953e12c: Pull complete
+8cdc7e0e8565: Pull complete
+0d41bd7063fd: Verifying Checksum
+0d41bd7063fd: Download complete
+38fc7bd2032e: Verifying Checksum
+38fc7bd2032e: Download complete
+ddeb63629421: Verifying Checksum
+ddeb63629421: Download complete
+ddeb63629421: Pull complete
+0d41bd7063fd: Pull complete
+38fc7bd2032e: Pull complete
+e5351ce8e167: Verifying Checksum
+e5351ce8e167: Download complete
+e5351ce8e167: Pull complete
+Digest: sha256:6b4115f3eb0128b5df732a2e5b75a2fbe34dddd5d818561408692bc9a79abef7
+Status: Downloaded newer image for jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-4b7ea2977be2747496ba792a678940baa985f7ea-v0f5aece3601a5b4419f7ccec1dbda

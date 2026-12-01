@@ -1,0 +1,1 @@
+{"context": {"source_files": ["pylint/config/arguments_manager.py", "pylint/config/option.py", "pylint/config/option_parser.py", "pylint/config/option_groups.py"], "style_test_file": "tests/checkers/base/unittest_base.py"}, "symbol_locations": []}

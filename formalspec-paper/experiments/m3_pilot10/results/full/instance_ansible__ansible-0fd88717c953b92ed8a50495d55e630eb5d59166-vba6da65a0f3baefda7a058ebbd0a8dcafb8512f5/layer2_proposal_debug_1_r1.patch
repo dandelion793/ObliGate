@@ -1,0 +1,85 @@
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -197,18 +197,72 @@
+     '''
+     password = content
+     salt = None
+-
++    ident = None
++
++    # Handle empty content
++    if not content:
++        return '', None, None
++
++    # Look for ' salt=' first (must appear before ' ident=' per spec)
+     salt_slug = u' salt='
+-    try:
+-        sep = content.rindex(salt_slug)
+-    except ValueError:
+-        # No salt
+-        pass
++    ident_slug = u' ident='
++
++    # Find salt position
++    salt_pos = content.find(salt_slug)
++    if salt_pos != -1:
++        # Extract salt value (everything after ' salt=' until next space or end)
++        salt_start = salt_pos + len(salt_slug)
++        # Find end of salt value (space or end of string)
++        salt_end = content.find(' ', salt_start)
++        if salt_end == -1:
++            salt_end = len(content)
++        salt = content[salt_start:salt_end].strip()
++
++        # Password is everything before ' salt='
++        password = content[:salt_pos].strip()
+     else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++        # No salt found, password is the whole content
++        password = content.strip()
++
++    # Now look for ' ident=' in the original content (not in the truncated password)
++    ident_pos = content.find(ident_slug)
++    if ident_pos != -1:
++        # Extract ident value (everything after ' ident=' until next space or end)
++        ident_start = ident_pos + len(ident_slug)
++        ident_end = content.find(' ', ident_start)
++        if ident_end == -1:
++            ident_end = len(content)
++        ident = content[ident_start:ident_end].strip()
++
++        # If we found ident but no salt, password should be everything before ' ident='
++        if salt_pos == -1:
++            password = content[:ident_pos].strip()
++    else:
++        # No ident found
++        ident = None
++
++    # If we found both salt and ident, ensure password is correctly extracted
++    # The spec says salt= comes before ident= in fixed order, so if both exist,
++    # password is everything before salt=, salt is between salt= and ident=,
++    # and ident is after ident=
++    if salt_pos != -1 and ident_pos != -1 and ident_pos > salt_pos:
++        # Extract salt as everything between ' salt=' and ' ident='
++        salt_start = salt_pos + len(salt_slug)
++        salt = content[salt_start:ident_pos].strip()
++        # Password is everything before ' salt='
++        password = content[:salt_pos].strip()
++        # Ident is everything after ' ident='
++        ident_start = ident_pos + len(ident_slug)
++        ident = content[ident_start:].strip()
++        # Remove any trailing whitespace or other characters after ident
++        ident = ident.split()[0] if ident else ident
++
++    # Final stripping of all values
++    password = password.strip() if password else ''
++    salt = salt.strip() if salt else None
++    ident = ident.strip() if ident else None
++
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

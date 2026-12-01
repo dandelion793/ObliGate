@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/fields/__init__.py", "django/utils/translation/__init__.py", "django/db/models/enums.py", "django/db/models/fields/related.py"], "style_test_file": "tests/model_fields/test_charfield.py"}, "symbol_locations": []}

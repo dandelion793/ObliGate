@@ -1,0 +1,545 @@
+  [docker-runner] repo=ansible/ansible  tests=6  xvfb=False
+  [docker-runner] running before_repo_set_cmd...
+  [docker-runner] running test/units/module_utils/urls/test_leakfree_repro.py::test_multipart_encoding_applies_only_to_filename_parts
+    outcome=failed  cov_files=34
+  [docker-runner] running test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_7or8bit_encoder_sets_correct_headers_and_leaves_payload_unencoded
+    outcome=failed  cov_files=34
+  [docker-runner] running test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_base64_encoder_sets_headers_and_encodes_payload
+    outcome=failed  cov_files=34
+  [docker-runner] running test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_function_exists_and_returns_callable
+    outcome=failed  cov_files=34
+  [docker-runner] running test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_raises_valueerror_for_unsupported_type
+    outcome=failed  cov_files=34
+  [docker-runner] running test/units/module_utils/urls/test_leakfree_repro.py::test_set_multipart_encoding_supports_base64_and_7or8bit
+    outcome=failed  cov_files=34
+  [docker-runner] summary written  cov_files=34
+  [docker-runner] building import index...
+  [docker-runner] import index: 1376 files
+{
+  "full_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-106909db8b730480615f4a33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59/trace_graph.full.json",
+  "hierarchical_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-106909db8b730480615f4a33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59/trace_graph.hierarchical.json",
+  "node_count": 370,
+  "edge_count": 2514,
+  "hierarchical_node_count": 410,
+  "hierarchical_edge_count": 420
+}
+{
+  "output": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-106909db8b730480615f4a33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59/file_ranking_stage1.json",
+  "total_covered_files": 34,
+  "top_k": 20,
+  "has_passing_coverage": false,
+  "top_files": [
+    {
+      "rank": 1,
+      "file": "lib/ansible/module_utils/urls.py",
+      "composite_score": 0.34,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 1.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 1.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 2,
+      "file": "lib/ansible/plugins/filter/urls.py",
+      "composite_score": 0.2945,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.85,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 1.0,
+        "failure_path_density": 0.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 3,
+      "file": "lib/ansible/module_utils/common/process.py",
+      "composite_score": 0.1895,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.8596,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 4,
+      "file": "lib/ansible/module_utils/common/_utils.py",
+      "composite_score": 0.1725,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.7376,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 5,
+      "file": "lib/ansible/module_utils/common/text/converters.py",
+      "composite_score": 0.1483,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2308,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.6667,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 6,
+      "file": "lib/ansible/module_utils/distro/_distro.py",
+      "composite_score": 0.147,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3647,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 7,
+      "file": "lib/ansible/module_utils/common/parameters.py",
+      "composite_score": 0.1332,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4554,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 8,
+      "file": "lib/ansible/module_utils/parsing/convert_bool.py",
+      "composite_score": 0.1154,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.179,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 9,
+      "file": "lib/ansible/module_utils/compat/selinux.py",
+      "composite_score": 0.1137,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1689,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 10,
+      "file": "lib/ansible/module_utils/errors.py",
+      "composite_score": 0.1137,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1689,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 11,
+      "file": "lib/ansible/module_utils/common/validation.py",
+      "composite_score": 0.1123,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3058,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 12,
+      "file": "lib/ansible/module_utils/common/arg_spec.py",
+      "composite_score": 0.1008,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2234,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 13,
+      "file": "lib/ansible/module_utils/basic.py",
+      "composite_score": 0.0989,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2456,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.78
+      }
+    },
+    {
+      "rank": 14,
+      "file": "lib/ansible/modules/set_fact.py",
+      "composite_score": 0.0982,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2833,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.3333,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.3333,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 15,
+      "file": "lib/ansible/modules/set_stats.py",
+      "composite_score": 0.0982,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2833,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.3333,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.3333,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 16,
+      "file": "lib/ansible/plugins/action/set_fact.py",
+      "composite_score": 0.0982,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2833,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.3333,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.3333,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 17,
+      "file": "lib/ansible/plugins/action/set_stats.py",
+      "composite_score": 0.0982,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.2833,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.3333,
+        "failure_path_density": 0.0,
+        "test_target_match": 0.3333,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 18,
+      "file": "lib/ansible/module_utils/common/locale.py",
+      "composite_score": 0.0944,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1775,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 19,
+      "file": "lib/ansible/module_utils/common/text/formatters.py",
+      "composite_score": 0.094,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1746,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 20,
+      "file": "lib/ansible/module_utils/common/file.py",
+      "composite_score": 0.0938,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.1731,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    }
+  ]
+}
+[localize] Extracting formal spec via LLM...
+  change_type:        R3
+  summary:            The URI module lacks control over multipart encoding type, causing OpenSearch upload failures; the f
+  affected_functions: ['prepare_multipart', 'set_multipart_encoding']
+  new_parameters:     ['multipart_encoding']
+  semantic_keywords:  ['form-multipart', 'OpenSearch', 'Content-Transfer-Encoding', 'base64', '7or8bit']
+
+[Layer 1] Computing traceback scores...
+  [P2] fused call_depth_from_test for 2 files
+  [P0.2] loaded Stage1 signals for 34 files
+  [P1.1] SpecMatch re-scoring with 7 semantic tokens
+  [P1.1]  0.500  lib/ansible/plugins/filter/urls.py
+  [P1.1]  0.300  lib/ansible/module_utils/urls.py
+  [P1.1]  0.300  lib/ansible/module_utils/common/process.py
+  [P1.1]  0.300  lib/ansible/module_utils/common/_utils.py
+  [P1.1]  0.300  lib/ansible/module_utils/common/text/converters.py
+  0.450  lib/ansible/module_utils/urls.py
+  0.300  lib/ansible/module_utils/common/text/converters.py
+
+[Layer 2] Content search in repo source (graph files)...
+  0.600  lib/ansible/module_utils/urls.py
+  0.350  lib/ansible/module_utils/six/__init__.py
+  0.117  lib/ansible/module_utils/basic.py
+  0.117  lib/ansible/module_utils/common/text/converters.py
+  0.117  lib/ansible/module_utils/distro/_distro.py
+
+[Layer 2b] Repo-wide path-keyword search...
+
+[Layer 2c] Symbol-based file search (git grep)...
+  0.570  lib/ansible/errors/__init__.py
+  0.120  lib/ansible/galaxy/api.py
+  0.120  lib/ansible/modules/uri.py
+  0.120  hacking/azp/download.py
+  0.120  lib/ansible/_internal/_encryption/_crypt.py
+  [weights] change_type=R3  tb=0.12 content=0.48 path=0.15 sym=0.25 caller=0.00
+
+[Layer 3] Import-graph expansion...
+  +0.550  lib/ansible/modules/unarchive.py
+  +0.550  lib/ansible/modules/uri.py
+  +0.550  lib/ansible/modules/apt_repository.py
+  +0.550  lib/ansible/galaxy/role.py
+  +0.550  lib/ansible/galaxy/token.py
+
+=================================================================
+TOP 20 FILES
+=================================================================
+   1. [0.327]  lib/ansible/module_utils/urls.py
+       tb=0.450  content=0.600  expand=0.550  penalty=0.65
+   2. [0.194]  lib/ansible/module_utils/common/text/converters.py
+       tb=0.300  content=0.117  expand=0.550  penalty=0.65
+   3. [0.186]  lib/ansible/errors/__init__.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+   4. [0.175]  lib/ansible/module_utils/common/parameters.py
+       tb=0.000  content=0.117  expand=0.550  penalty=0.65
+   5. [0.155]  lib/ansible/module_utils/basic.py
+       tb=0.000  content=0.117  expand=0.550  penalty=0.46
+   6. [0.145]  lib/ansible/module_utils/common/collections.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+   7. [0.145]  lib/ansible/module_utils/parsing/convert_bool.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+   8. [0.145]  lib/ansible/module_utils/common/validation.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+   9. [0.145]  lib/ansible/module_utils/common/text/formatters.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+  10. [0.145]  lib/ansible/module_utils/common/locale.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+  11. [0.145]  lib/ansible/module_utils/compat/selinux.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+  12. [0.145]  lib/ansible/module_utils/common/arg_spec.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+  13. [0.145]  lib/ansible/module_utils/common/warnings.py
+       tb=0.000  content=0.000  expand=0.550  penalty=0.65
+  14. [0.135]  lib/ansible/cli/arguments/option_helpers.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+  15. [0.135]  lib/ansible/plugins/loader.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+  16. [0.135]  lib/ansible/executor/interpreter_discovery.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+  17. [0.135]  lib/ansible/executor/powershell/module_manifest.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+  18. [0.135]  lib/ansible/executor/module_common.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+  19. [0.135]  lib/ansible/plugins/filter/urlsplit.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+  20. [0.135]  lib/ansible/galaxy/api.py
+       tb=0.000  content=0.000  expand=0.550  penalty=1.00
+
+======================================================================
+INSTANCE: 33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59
+  GT files (0): []
+  Fail-to-pass tests: 6
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=330, filtered=201):
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule.__init__
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._apply_operation_to_mode
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._check_locale
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._clean_args
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._get_octal_mode_from_symbolic_perms
+
+[LAYER 1] Building patch contract from requirements + interface...
+  Change type: R3
+  Intent: Introduce configurable multipart encoding for URI module's form-multipart payloa
+  Root files: ['lib/ansible/module_utils/urls.py']
+  Target edits (1):
+    • lib/ansible/module_utils/urls.py::prepare_multipart  [modify]
+      Modify prepare_multipart to read 'multipart_encoding' from each file mapping, default to '
+  Parameters (0): []
+  Consistency rules (4):
+    • The encoder returned by set_multipart_encoding('base64') must set Content-Transfer-Encodin
+    • The encoder returned by set_multipart_encoding('7or8bit') must set Content-Transfer-Encodi
+    • set_multipart_encoding must raise ValueError with message containing the unsupported encod
+    • For all file-backed parts, the final serialized part must have headers in strict order: Co
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 4 candidate verifiers — validating...
+  [SPEC-VERIFIER] ✗ verify_1 discarded (passes on base)
+  [SPEC-VERIFIER] ✓ verify_2 discriminates
+  [SPEC-VERIFIER] ✓ verify_3 discriminates
+  [SPEC-VERIFIER] ✗ verify_4 discarded (passes on base)
+  2/4 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2-plan] prepare_multipart: type=modify_logic anchor='if isinstance(value, str):'
+  [L2-caller] prepare_multipart: found caller context
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/module_utils/urls.py'] failed=[]
+  Proposal 1: files_patched=['lib/ansible/module_utils/urls.py'] failed=[]
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (5/5 checks)  struct=1.00(2) issues=[none]
+  Proposal 1: score=1.000 (5/5 checks)  struct=1.00(2) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=4/9  sv=2/2
+    [fail] test_set_multipart_encoding_7or8bit_encoder_sets_correct_headers_and_leaves_payload_unencoded
+      platform linux -- Python 3.11.13, pytest-8.3.4, pluggy-1.5.0
+      rootdir: /app
+      configfile: pyproject.toml
+      plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-15.0
+      collected 1 item
+      
+      test/units/module_utils/urls/test_urls.py .                              [100%]
+      
+      ============================== 1 passed in 0.04s ===============================
+      PASS:test/units/module_utils/urls/test_urls.py::test_unix_socket_patch_httpconnection_connect
+  Proposal 1: apply=OK  FTP=4/9  sv=2/2
+    [fail] test_set_multipart_encoding_7or8bit_encoder_sets_correct_headers_and_leaves_payload_unencoded
+      platform linux -- Python 3.11.13, pytest-8.3.4, pluggy-1.5.0
+      rootdir: /app
+      configfile: pyproject.toml
+      plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-15.0
+      collected 1 item
+      
+      test/units/module_utils/urls/test_urls.py .                              [100%]
+      
+      ============================== 1 passed in 0.04s ===============================
+      PASS:test/units/module_utils/urls/test_urls.py::test_unix_socket_patch_httpconnection_connect
+
+[DEBUG ROUND 1/2] Best so far: FTP=4/9. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/urls/test_leakfree_repro.py::test_set_multi
+    [debug] variant 0: files_patched=1 failed=0
+    [debug] variant 1: files_patched=1 failed=0
+  Debug variant debug_0: apply=OK  FTP=7/9  spec=0.800
+  Debug variant debug_1: apply=OK  FTP=7/9  spec=0.800
+  After debug round 1: best FTP=7/9
+
+[DEBUG ROUND 2/2] Best so far: FTP=7/9. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/urls/test_leakfree_repro.py::test_multipart
+  Spec issues to fix: ["Target function 'prepare_multipart' not modified"]
+    [debug] variant 0: files_patched=1 failed=0
+    [debug] variant 1: files_patched=1 failed=0
+  Debug variant debug_0: apply=OK  FTP=7/9  spec=0.800
+  Debug variant debug_1: apply=OK  FTP=7/9  spec=0.800
+  After debug round 2: best FTP=7/9
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: R3 change, 1 target edits, 0 params, 4 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v2): FTP=7/9 spec=0.800 struct=1.000 min=0.500 combined=0.799
+  Resolved: NO ✗
+  Elapsed: 242.3s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/full/instance_ansible__ansible-106909db8b730480615f4a33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59
+======================================================================
+

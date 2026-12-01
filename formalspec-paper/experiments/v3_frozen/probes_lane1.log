@@ -1,0 +1,41 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[task] django__django-11728 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11728 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-12965 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-12965 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13346 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] django__django-13346 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13568 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13568 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] matplotlib__matplotlib-24149 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] matplotlib__matplotlib-24149 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] pydata__xarray-6721 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pydata__xarray-6721 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] scikit-learn__scikit-learn-12973 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] scikit-learn__scikit-learn-12973 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] scikit-learn__scikit-learn-14983 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] scikit-learn__scikit-learn-14983 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-13091 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-13091 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-20801 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-20801 diff
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]

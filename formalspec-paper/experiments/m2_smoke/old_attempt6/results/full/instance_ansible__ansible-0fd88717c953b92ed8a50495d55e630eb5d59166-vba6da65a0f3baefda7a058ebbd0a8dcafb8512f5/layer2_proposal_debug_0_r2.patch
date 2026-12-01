@@ -1,0 +1,48 @@
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -197,18 +197,38 @@
+     '''
+     password = content
+     salt = None
+-
++    ident = None
++
++    # Look for ' salt=' first, then ' ident=' after it
+     salt_slug = u' salt='
++    ident_slug = u' ident='
++
++    # Find salt position
+     try:
+-        sep = content.rindex(salt_slug)
++        salt_pos = content.rindex(salt_slug)
+     except ValueError:
+-        # No salt
++        # No salt found
+         pass
+     else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++        # Extract salt value (everything after ' salt=')
++        salt = content[salt_pos + len(salt_slug):]
++        # Password is everything before ' salt='
++        password = content[:salt_pos]
++
++        # Now look for ' ident=' in the remaining part (after salt=)
++        # But only search in the part after salt_slug to ensure order
++        remaining_after_salt = content[salt_pos + len(salt_slug):]
++        try:
++            ident_pos_in_remaining = remaining_after_salt.rindex(ident_slug)
++            # ident starts after ' ident=' in the remaining part
++            ident = remaining_after_salt[ident_pos_in_remaining + len(ident_slug):]
++            # Also update salt to be only up to the ' ident=' marker
++            salt = remaining_after_salt[:ident_pos_in_remaining]
++        except ValueError:
++            # No ident found after salt
++            pass
++
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

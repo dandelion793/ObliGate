@@ -1,0 +1,10 @@
+B1 django__django-14534 probe_b1g0_02_id_fallback_when_missing: rejected ['c0', 'c1', 'c2'] (labels [1, 1, 1]); leader ['c1'] -> ['w0']; acc 1.000 -> 0.000
+B1 django__django-14534 probe_b1g0_05_backward_compatibility_no_id: rejected ['c0', 'c1', 'c2'] (labels [1, 1, 1]); leader ['c1'] -> ['w0']; acc 1.000 -> 0.000
+B1 django__django-14534 probe_b1g0_08_boundwidget_with_empty_attrs_dict: rejected ['c0', 'c1', 'c2'] (labels [1, 1, 1]); leader ['c1'] -> ['w0']; acc 1.000 -> 0.000
+B1 django__django-14534 probe_b1g0_13_boundwidget_id_for_label_direct_call: rejected ['c0', 'c1', 'c2'] (labels [1, 1, 1]); leader ['c1'] -> ['w0']; acc 1.000 -> 0.000
+B1 pylint-dev__pylint-7080 probe_b1g0_16_ignore_paths_symlink_resolution: rejected ['c0'] (labels [1]); leader ['c0'] -> ['w1', 'w2']; acc 1.000 -> 0.000
+B1 sympy__sympy-23950 probe_b1g1_16_contains_as_set_docstring: rejected ['c1'] (labels [1]); leader ['c0', 'c1'] -> ['c0']; acc 1.000 -> 1.000
+B2 django__django-14534 probe_efcs_s0_r1_id_for_label_with_complex_name: rejected ['c0', 'c1', 'c2'] (labels [1, 1, 1]); leader ['c1'] -> ['w0']; acc 1.000 -> 0.000
+B2 django__django-14534 probe_efcs_s1_r2_id_from_attrs_empty_string: rejected ['c0', 'c1', 'c2'] (labels [1, 1, 1]); leader ['c1'] -> ['w0']; acc 1.000 -> 0.000
+B2 django__django-14534 probe_efcs_s2_r1_id_fallback_with_missing_attrs_key: rejected ['c0', 'c1', 'c2'] (labels [1, 1, 1]); leader ['c1'] -> ['w0']; acc 1.000 -> 0.000
+B2 psf__requests-1921 probe_efcs_s2_r2_merge_setting_case_insensitive_none_removal: rejected ['c0'] (labels [1]); leader ['c0'] -> ['c2']; acc 1.000 -> 1.000

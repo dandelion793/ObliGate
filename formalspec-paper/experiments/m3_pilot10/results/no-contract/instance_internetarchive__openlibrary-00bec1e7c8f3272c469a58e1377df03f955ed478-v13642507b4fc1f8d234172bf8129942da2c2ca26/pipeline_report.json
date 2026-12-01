@@ -1,0 +1,59 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "elapsed_s": 526.5,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/catalog/add_book/__init__.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/importapi/import_validator.py",
+      "openlibrary/utils/isbn.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/core/vendors.py",
+      "openlibrary/catalog/add_book/match.py",
+      "openlibrary/utils/lccn.py",
+      "openlibrary/utils/olcompress.py",
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/core/ia.py",
+      "openlibrary/plugins/worksearch/schemes/editions.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/catalog/utils/__init__.py",
+      "openlibrary/plugins/worksearch/search.py",
+      "openlibrary/plugins/upstream/models.py",
+      "openlibrary/core/bookshelves.py",
+      "openlibrary/utils/__init__.py",
+      "openlibrary/solr/updater/work.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 0,
+    "n_total_with_debug": 0,
+    "debug_rounds": 0,
+    "files_coverage": {}
+  },
+  "verification": {
+    "scores": [],
+    "best_spec_score": 0
+  },
+  "selection": null,
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 23490,
+    "completion_tokens": 23298,
+    "total_tokens": 46788
+  },
+  "elapsed_seconds": 526.5
+}

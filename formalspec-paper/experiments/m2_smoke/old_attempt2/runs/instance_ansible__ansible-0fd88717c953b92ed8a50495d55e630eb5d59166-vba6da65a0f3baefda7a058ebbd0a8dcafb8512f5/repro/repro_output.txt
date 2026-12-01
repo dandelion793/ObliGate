@@ -1,0 +1,85 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.5, pytest-7.2.2, pluggy-1.0.0
+rootdir: /app
+plugins: forked-1.6.0, xdist-3.2.1, rerunfailures-11.1.2, mock-3.10.0
+collected 8 items
+
+test/units/module_utils/basic/test_leakfree_repro.py .RRRFRRRFRRRFRRRFRR [ 75%]
+RFRRRFR                                                                  [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+_ test_parse_content_uses_literal_slug_salt_equals_and_ident_equals_in_fixed_order _
+test/units/module_utils/basic/test_leakfree_repro.py:24: in test_parse_content_uses_literal_slug_salt_equals_and_ident_equals_in_fixed_order
+    password, salt, ident = _parse_content('12345678 salt=87654321 ident=2a')
+E   ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/basic/test_leakfree_repro.py:30: in test_parse_content_uses_literal_slug_salt_equals_and_ident_equals_in_fixed_order
+    pytest.fail("Current _parse_content does not return three values (password, salt, ident)")
+E   Failed: Current _parse_content does not return three values (password, salt, ident)
+______ test_parse_content_returns_none_for_salt_when_salt_marker_omitted _______
+test/units/module_utils/basic/test_leakfree_repro.py:38: in test_parse_content_returns_none_for_salt_when_salt_marker_omitted
+    password, salt, ident = _parse_content('12345678')
+E   ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/basic/test_leakfree_repro.py:42: in test_parse_content_returns_none_for_salt_when_salt_marker_omitted
+    pytest.fail("Current _parse_content does not return three values (password, salt, ident)")
+E   Failed: Current _parse_content does not return three values (password, salt, ident)
+_____ test_parse_content_returns_none_for_ident_when_ident_marker_omitted ______
+test/units/module_utils/basic/test_leakfree_repro.py:49: in test_parse_content_returns_none_for_ident_when_ident_marker_omitted
+    password, salt, ident = _parse_content('12345678 salt=87654321')
+E   ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/basic/test_leakfree_repro.py:53: in test_parse_content_returns_none_for_ident_when_ident_marker_omitted
+    pytest.fail("Current _parse_content does not return three values (password, salt, ident)")
+E   Failed: Current _parse_content does not return three values (password, salt, ident)
+_ test_parse_content_reports_empty_password_with_no_salt_and_no_ident_given_empty_content _
+test/units/module_utils/basic/test_leakfree_repro.py:59: in test_parse_content_reports_empty_password_with_no_salt_and_no_ident_given_empty_content
+    password, salt, ident = _parse_content('')
+E   ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/basic/test_leakfree_repro.py:64: in test_parse_content_reports_empty_password_with_no_salt_and_no_ident_given_empty_content
+    pytest.fail("Current _parse_content does not return three values (password, salt, ident)")
+E   Failed: Current _parse_content does not return three values (password, salt, ident)
+_ test_parse_content_reports_correct_values_given_content_salt_equals_ident_equals _
+test/units/module_utils/basic/test_leakfree_repro.py:70: in test_parse_content_reports_correct_values_given_content_salt_equals_ident_equals
+    password, salt, ident = _parse_content('12345678 salt=87654321 ident=2a')
+E   ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/basic/test_leakfree_repro.py:75: in test_parse_content_reports_correct_values_given_content_salt_equals_ident_equals
+    pytest.fail("Current _parse_content does not return three values (password, salt, ident)")
+E   Failed: Current _parse_content does not return three values (password, salt, ident)
+_____ test_parse_content_handles_salt_marker_before_ident_marker_correctly _____
+test/units/module_utils/basic/test_leakfree_repro.py:82: in test_parse_content_handles_salt_marker_before_ident_marker_correctly
+    password, salt, ident = _parse_content('secret salt=abc123 ident=2y')
+E   ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/basic/test_leakfree_repro.py:87: in test_parse_content_handles_salt_marker_before_ident_marker_correctly
+    pytest.fail("Current _parse_content does not return three values (password, salt, ident)")
+E   Failed: Current _parse_content does not return three values (password, salt, ident)
+_________ test_parse_content_handles_ident_marker_without_salt_marker __________
+test/units/module_utils/basic/test_leakfree_repro.py:94: in test_parse_content_handles_ident_marker_without_salt_marker
+    password, salt, ident = _parse_content('secret ident=2b')
+E   ValueError: not enough values to unpack (expected 3, got 2)
+
+During handling of the above exception, another exception occurred:
+test/units/module_utils/basic/test_leakfree_repro.py:99: in test_parse_content_handles_ident_marker_without_salt_marker
+    pytest.fail("Current _parse_content does not return three values (password, salt, ident)")
+E   Failed: Current _parse_content does not return three values (password, salt, ident)
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_returns_three_values_in_order_password_salt_ident
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_uses_literal_slug_salt_equals_and_ident_equals_in_fixed_order
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_returns_none_for_salt_when_salt_marker_omitted
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_returns_none_for_ident_when_ident_marker_omitted
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_reports_empty_password_with_no_salt_and_no_ident_given_empty_content
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_reports_correct_values_given_content_salt_equals_ident_equals
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_handles_salt_marker_before_ident_marker_correctly
+FAILED test/units/module_utils/basic/test_leakfree_repro.py::test_parse_content_handles_ident_marker_without_salt_marker
+==================== 7 failed, 1 passed, 21 rerun in 0.52s =====================

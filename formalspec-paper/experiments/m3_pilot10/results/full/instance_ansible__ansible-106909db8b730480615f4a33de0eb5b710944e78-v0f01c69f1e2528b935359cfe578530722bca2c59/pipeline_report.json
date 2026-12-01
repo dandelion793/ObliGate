@@ -1,0 +1,90 @@
+{
+  "instance_id": "instance_ansible__ansible-106909db8b730480615f4a33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59",
+  "elapsed_s": 242.3,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/module_utils/urls.py",
+      "lib/ansible/module_utils/common/text/converters.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/module_utils/common/parameters.py",
+      "lib/ansible/module_utils/basic.py",
+      "lib/ansible/module_utils/common/collections.py",
+      "lib/ansible/module_utils/parsing/convert_bool.py",
+      "lib/ansible/module_utils/common/validation.py",
+      "lib/ansible/module_utils/common/text/formatters.py",
+      "lib/ansible/module_utils/common/locale.py",
+      "lib/ansible/module_utils/compat/selinux.py",
+      "lib/ansible/module_utils/common/arg_spec.py",
+      "lib/ansible/module_utils/common/warnings.py",
+      "lib/ansible/cli/arguments/option_helpers.py",
+      "lib/ansible/plugins/loader.py",
+      "lib/ansible/executor/interpreter_discovery.py",
+      "lib/ansible/executor/powershell/module_manifest.py",
+      "lib/ansible/executor/module_common.py",
+      "lib/ansible/plugins/filter/urlsplit.py",
+      "lib/ansible/galaxy/api.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "R3",
+    "semantic_intent": "Introduce configurable multipart encoding for URI module's form-multipart payloads, enabling 'base64' (default) and '7or8bit' encodings via set_multipart_encoding and respecting multipart_encoding per-file in prepare_multipart.",
+    "parameters": [],
+    "n_target_edits": 1,
+    "n_rules": 4,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/module_utils/urls.py"
+      ],
+      "1": [
+        "lib/ansible/module_utils/urls.py"
+      ],
+      "debug_0": 1,
+      "debug_1": 1
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 2,
+    "patch": "--- a/lib/ansible/module_utils/urls.py\n+++ b/lib/ansible/module_utils/urls.py\n@@ -1066,9 +1066,15 @@\n                 part = email.mime.application.MIMEApplication(f.read())\n                 del part['Content-Type']\n                 part.add_header('Content-Type', '%s/%s' % (main_type, sub_type))\n+\n+                # Apply multipart_encoding if specified, otherwise default to base64\n+                multipart_encoding = value.get('multipart_encoding', 'base64')\n+                encoder = set_multipart_encoding(multipart_encoding)\n+                encoder(part)\n         else:\n             part = email.mime.nonmultipart.MIMENonMultipart(main_type, sub_type)\n             part.set_payload(to_bytes(content))\n+            # Content parts (supplied via 'content') remain unencoded as before\n \n         part.add_header('Content-Disposition', 'form-data')\n         del part['MIME-Version']\n@@ -1100,6 +1106,39 @@\n         parser(headers)['content-type'],  # Message converts to native strings\n         b_content\n     )\n+\n+\n+def set_multipart_encoding(encoding_type):\n+    \"\"\"Return an encoder function for the given encoding type.\"\"\"\n+    if encoding_type == 'base64':\n+        def encoder(msg):\n+            msg['Content-Transfer-Encoding'] = 'base64'\n+            payload = msg.get_payload()\n+            if isinstance(payload, str):\n+                payload = payload.encode('utf-8')\n+            encoded_payload = base64.b64encode(payload).decode('ascii')\n+            msg.set_payload(encoded_payload)\n+        return encoder\n+    elif encoding_type == '7or8bit':\n+        def encoder(msg):\n+            payload = msg.get_payload()\n+            if isinstance(payload, str):\n+                payload = payload.encode('utf-8')\n+\n+            # Check if payload is pure ASCII\n+            try:\n+                payload.decode('ascii')\n+                msg['Content-Transfer-Encoding'] = '7bit'\n+                # Keep payload as-is (unencoded)\n+                msg.set_payload(payload.decode('ascii'))\n+            except UnicodeDecodeError:\n+                msg['Content-Transfer-Encoding'] = '8bit'\n+                # For non-ASCII, email.Message defaults to latin-1 decode, so keep as bytes\n+                # But set_payload expects string for text parts, so decode as latin-1\n+                msg.set_payload(payload.decode('latin-1'))\n+        return encoder\n+    else:\n+        raise ValueError(\"Unsupported multipart encoding type: %s\" % encoding_type)\n \n \n #\n",
+    "combined_score": 0.799,
+    "ftp_score": 0.778,
+    "spec_score": 0.8,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 7,
+    "fail_to_pass_total": 9,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Target function 'prepare_multipart' not modified"
+    ],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 27227,
+    "completion_tokens": 8918,
+    "total_tokens": 36145
+  },
+  "elapsed_seconds": 242.3
+}

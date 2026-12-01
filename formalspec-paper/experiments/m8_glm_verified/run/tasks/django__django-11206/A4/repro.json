@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/utils/numberformat.py"], "style_test_file": "tests/utils_tests/test_numberformat.py"}, "symbol_locations": ["format: django/utils/dateformat.py:29", "format: django/utils/dateformat.py:358", "format: django/utils/log.py:167"]}

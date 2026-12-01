@@ -1,0 +1,50 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/module_utils/urls/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/module_utils/urls.py",
+      "lib/ansible/modules/uri.py",
+      "lib/ansible/plugins/action/uri.py",
+      "lib/ansible/galaxy/api.py"
+    ],
+    "style_test_file": "test/units/module_utils/urls/test_urls.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The `publish_collection` method in `lib/ansible/galaxy/api.py` should support structured multipart/form-data payloads using the `prepare_multipart` utility. \\n\\n- The function `prepare_multipart` should be present in `lib/ansible/module_utils/urls.py` and capable of generating multipart/form-data bodies and `Content-Type` headers from dictionaries that include text fields and files. \\n\\n- File metadata such as `filename`, `content`, and `mime_type` should be supported in all multipart payloads, including those used in Galaxy publishing and the `uri` module. \\n\\n- The `body_format` option in `lib/ansible/modules/uri.py` should accept `form-multipart`, and its handling should rely on `prepare_multipart` for serialization. \\n\\n- When `body_format` is `form-multipart` in `lib/ansible/plugins/action/uri.py`, the plugin should check that `body` is a `Mapping` and raise an `AnsibleActionFail` with a type-specific message if it's not. \\n\\n- For any `body` field with a `filename` and no `content`, the plugin should resolve the file using `_find_needle`, transfer it to the remote system, and update the `filename` to point to the remote path. Errors during resolution should raise `AnsibleActionFail` with the appropriate message. \\n\\n- All multipart functionality, including `prepare_multipart`, should work with both Python 2 and Python 3 environments. \\n\\n- The `prepare_multipart` function should check that `fields` is of type Mapping. If it's not, it should raise a `TypeError` with an appropriate message. \\n\\n- In the `prepare_multipart` function, if the values in `fields` are not string types, bytes, or a Mapping, it should raise a `TypeError` with an appropriate message. \\n\\n- If a field value is a Mapping, it must contain at least a `\\\"filename\\\"` or a `\\\"content\\\"` key. If only `filename` is present, the file should be read from disk. If neither is present, raise a `ValueError`.\\n\\n- If the MIME type for a file cannot be determined or causes an error, the function should default to `\\\"application/octet-stream\\\"` as the content type.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_exists": "O01",
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_type_check_mapping": "O01",
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_type_check_field_values": "O01",
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_mapping_field_requirements": "O01",
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_returns_tuple": "O01",
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_file_support": "O01",
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_mime_type_fallback": "O01",
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_python23_compatibility": "O01"
+  },
+  "fail_on_base": [
+    "test/units/module_utils/urls/test_obligate_nogr_m4.py::test_prepare_multipart_exists"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 1,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-b748edea457a4576847a10275678127895d2f02f-v1055803c3a812189a1133297f7f5468579283f86/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/urls.py",
+    "lib/ansible/modules/uri.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 16211,
+    "completion_tokens": 1866,
+    "total_tokens": 18077
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "score": 1.0,
+    "checks_passed": 4,
+    "checks_total": 4,
+    "checks": [
+      {
+        "rule": "SYNTAX(converters.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(__init__.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(converters.py)",
+        "passed": true,
+        "detail": "-2 lines from 316 total (1%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(__init__.py)",
+        "passed": true,
+        "detail": "-2 lines from 388 total (1%)"
+      }
+    ],
+    "structural_checks": [],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.989,
+    "issues": []
+  },
+  {
+    "score": 1.0,
+    "checks_passed": 4,
+    "checks_total": 4,
+    "checks": [
+      {
+        "rule": "SYNTAX(converters.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "SYNTAX(__init__.py)",
+        "passed": true,
+        "detail": "syntax OK"
+      },
+      {
+        "rule": "NO_TRUNCATION(converters.py)",
+        "passed": true,
+        "detail": "-2 lines from 316 total (1%)"
+      },
+      {
+        "rule": "NO_TRUNCATION(__init__.py)",
+        "passed": true,
+        "detail": "-19 lines from 388 total (5%)"
+      }
+    ],
+    "structural_checks": [],
+    "structural_score": 1.0,
+    "static_checks": [],
+    "static_score": 1.0,
+    "minimality": 0.936,
+    "issues": []
+  }
+]

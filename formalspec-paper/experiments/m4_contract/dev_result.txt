@@ -1,0 +1,31 @@
+tasks 34; probes queried 224; answered by contract 84
+group          incorrect share                contract                  forced                 checker            preservation
+ALL                      0.604  0.698 n=  398 tasks=17  0.700 n=  477 tasks=17  0.758 n= 1056 tasks=25  0.706 n=   68 tasks= 9
+ansible                  0.602  0.698 n=  398 tasks=17  0.700 n=  477 tasks=17  0.774 n=  983 tasks=23  0.706 n=   68 tasks= 9
+openlibrary              0.640  0.000 n=    0 tasks= 0  0.000 n=    0 tasks= 0  0.534 n=   73 tasks= 2  0.000 n=    0 tasks= 0
+
+precision contract - checker -0.059 [-0.160, +0.062]
+contract rejection on 17/25 tasks with checker evidence = 68%
+
+arm          AUC                    selection
+A4           0.542 [0.480, 0.603]   
+J            0.622 [0.549, 0.694]   0.383 [0.301, 0.472]
+E_contract   0.542 [0.483, 0.602]   
+E_forced     0.536 [0.472, 0.600]   
+E_checker    0.656 [0.583, 0.728]   
+F(A4,J)      0.633 [0.548, 0.711]   0.407 [0.322, 0.492]
+F(Ec,J)      0.648 [0.564, 0.728]   0.419 [0.327, 0.516]
+F(Ef,J)      0.638 [0.553, 0.721]   0.411 [0.317, 0.511]
+F(Echk,J)    0.713 [0.636, 0.785]   0.494 [0.405, 0.588]
+
+paired differences:
+  F(Ec,J)      - F(Echk,J)    -0.064 [-0.125, -0.012]
+  F(Ec,J)      - F(A4,J)      +0.015 [-0.041, +0.067]
+  F(Ec,J)      - J            +0.026 [-0.006, +0.063]
+  E_contract   - E_checker    -0.114 [-0.181, -0.055]
+  E_contract   - E_forced     +0.007 [-0.016, +0.033]
+
+per repository AUC:
+  ALL            n=34  J 0.622  F(A4,J) 0.633  F(Echk,J) 0.713  F(Ec,J) 0.648
+  ansible        n=32  J 0.628  F(A4,J) 0.640  F(Echk,J) 0.729  F(Ec,J) 0.655
+  openlibrary    n= 2  J 0.539  F(A4,J) 0.523  F(Echk,J) 0.449  F(Ec,J) 0.539

@@ -1,0 +1,150 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/browser/webengine/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/webengine/darkmode.py",
+      "qutebrowser/browser/webengine/webenginesettings.py",
+      "qutebrowser/browser/webengine/webenginesettings.py",
+      "qutebrowser/browser/webengine/darkmode.py"
+    ],
+    "style_test_file": "tests/unit/browser/webengine/test_darkmode.py"
+  },
+  "symbol_locations": [
+    "WebEngineSettings: qutebrowser/browser/webengine/webenginesettings.py:99",
+    "_Definition: qutebrowser/browser/webengine/darkmode.py:224"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "A new variant \"qt_67\" should be present in the Variant enum to represent support for QtWebEngine 6.7+ features, including runtime toggling of dark mode. The variant must ensure that \"blink-settings\" are removed from the settings and only \"dark-mode-settings\" are used for this version."
+    },
+    {
+      "id": "O02",
+      "text": "When initializing `_DEFINITIONS`, the \"qt_67\" variant should be derived by copying the settings from \"qt_66\" and removing the \"enabled\" setting using a `copy_remove_setting` method."
+    },
+    {
+      "id": "O03",
+      "text": "A new method `copy_remove_setting(name: str)` should be implemented in `_Definition` to create a modified instance excluding a specified setting by name. It must raise a `ValueError` if the setting does not exist. The removal must affect the exported settings as well."
+    },
+    {
+      "id": "O04",
+      "text": "The `_variant()` function must detect if the QtWebEngine version is 6.7+ and if the `ForceDarkMode` attribute exists in `QWebEngineSettings.WebAttribute`. If both conditions are met, it should return `Variant.qt_67`; otherwise, it should return the appropriate variant for the version."
+    },
+    {
+      "id": "O05",
+      "text": "When using Qt 6, the `WebEngineSettings` class must register `colors.webpage.darkmode.enabled` as a dynamic setting using `QWebEngineSettings.WebAttribute.ForceDarkMode`, if the attribute is available. This registration should be performed using try/except blocks to handle compatibility with earlier Qt versions that do not expose this attribute."
+    },
+    {
+      "id": "O06",
+      "text": "The `WebEngineSettings` attribute registration must use try/except blocks to check for the availability of `QWebEngineSettings.WebAttribute.ForceDarkMode`, ensuring compatibility with earlier Qt versions that do not expose this attribute."
+    },
+    {
+      "id": "O07",
+      "text": "The `_Definition.copy_with(attr, value)` method must be removed if it is no longer used in the codebase."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_variant_detection_qt67_plus": "O04",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_variant_detection_qt66_fallback": "O04",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_qt67_variant_definition_exists": "O01",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_qt67_definition_derived_from_qt66": "O02",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_copy_remove_setting_method": "O03",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_webenginesettings_registers_forcedarkmode": "O05",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_webenginesettings_no_forcedarkmode_fallback": "O05",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_copy_with_method_removed": "O07"
+  },
+  "fail_on_base": [
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_copy_with_method_removed",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_qt67_definition_derived_from_qt66",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_qt67_variant_definition_exists",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_variant_detection_qt66_fallback",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_variant_detection_qt67_plus",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_webenginesettings_no_forcedarkmode_fallback",
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_webenginesettings_registers_forcedarkmode"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [
+    "tests/unit/browser/webengine/test_obligate_m4.py::test_copy_remove_setting_method"
+  ],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-99029144b5109bb1b2a53964a7c129e009980cd9-va0fd88aac89cde702ec1ba84877234da33adce8a/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/webengine/darkmode.py",
+    "qutebrowser/browser/webengine/webenginesettings.py"
+  ],
+  "regression_changed_symbols": [
+    "WebEngineSettings",
+    "_Definition"
+  ],
+  "regression_tests": [
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings0-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings1-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings2-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-5.15.2-expected3]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-5.15.3-expected4]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-6.2.0-expected5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-5.15.2-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-5.15.3-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-6.2.0-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-5.15.2-expected6]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-5.15.3-expected7]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-6.2.0-expected8]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-5.15.2-expected9]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-5.15.3-expected10]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-6.2.0-expected11]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme_gentoo_workaround",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[contrast--0.5-Contrast--0.5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[policy.images-smart-ImagePolicy-2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[policy.page-smart-PagePolicy-1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[threshold.background-100-BackgroundBrightnessThreshold-100]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[threshold.foreground-100-TextBrightnessThreshold-100]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.5.3-policy.images-smart-expected4]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.5.3-policy.images-smart-simple-expected5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.6.1-policy.images-always-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.6.1-policy.images-never-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.6.1-policy.images-smart-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.6.1-policy.images-smart-simple-expected3]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_options",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=key=equal=rights-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=key=value-expected0]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings0-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings1-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_basics[settings2-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-5.15.2-expected3]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-5.15.3-expected4]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[None-6.2.0-expected5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-5.15.2-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-5.15.3-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[auto-6.2.0-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-5.15.2-expected6]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-5.15.3-expected7]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[dark-6.2.0-expected8]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-5.15.2-expected9]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-5.15.3-expected10]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme[light-6.2.0-expected11]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_colorscheme_gentoo_workaround",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[contrast--0.5-Contrast--0.5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[policy.images-smart-ImagePolicy-2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[policy.page-smart-PagePolicy-1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[threshold.background-100-BackgroundBrightnessThreshold-100]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_customization[threshold.foreground-100-TextBrightnessThreshold-100]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.5.3-policy.images-smart-expected4]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.5.3-policy.images-smart-simple-expected5]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.6.1-policy.images-always-expected0]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.6.1-policy.images-never-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.6.1-policy.images-smart-expected2]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_image_policy[6.6.1-policy.images-smart-simple-expected3]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_options",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=key=equal=rights-expected1]",
+    "tests/unit/browser/webengine/test_darkmode.py::test_pass_through_existing_settings[--blink-settings=key=value-expected0]"
+  ],
+  "tokens": {
+    "prompt_tokens": 15921,
+    "completion_tokens": 1594,
+    "total_tokens": 17515
+  }
+}

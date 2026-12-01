@@ -1,0 +1,62 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/modules/network/icx/icx_linkagg.py"
+    ],
+    "style_test_file": "test/units/modules/cloud/xenserver/FakeAnsibleModule.py"
+  },
+  "symbol_locations": [
+    "get_config: contrib/inventory/gce.py:183",
+    "get_config: contrib/inventory/openshift.py:57",
+    "get_config: contrib/inventory/ssh_config.py:63"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "-The implementation must create an icx_linkagg module that manages link aggregation groups on Ruckus ICX devices. -The module must support creation and deletion of LAG groups with group, name, mode and state parameters. -The range_to_members function must convert port range strings to individual member list format. -The map_config_to_obj function must parse current device configuration and convert it to object structure. -The map_obj_to_commands function must generate necessary configuration commands based on differences between current and desired state. -The module must support the purge parameter to remove LAGs not defined in the desired configuration. -The module must allow specifying port member lists and manage their addition and removal from the LAG. -The module must support aggregate configuration to manage multiple LAGs in a single operation. -The is_member function must verify if a specific port is already a member of a port list. -The module must support the check_running_config parameter to compare against device running configuration. -The map_config_to_obj function must return a dictionary with group IDs as keys. -Commands must use 'exit' to terminate LAG configuration context. -Mode parameter must accept choices ['dynamic', 'static']. -The exec_command with 'skip' parameter must be called before processing. -LAG configuration commands must follow the format 'lag <name> <mode> id <group>' for creation and 'no lag <name> <mode> id <group>' for deletion. -Port configuration commands must use format 'ports <member_list>' for adding members and 'no ports <member>' for removing individual members. -The module must support ethernet port naming format 'ethernet <slot>/<port>/<subport>' and range format 'ethernet <start> to <end>'. -The module must handle port naming variations including 'ethe' abbreviation in device configuration parsing. -When check_running_config is True, the module must parse fixture-style configuration with LAG entries containing 'ports' and 'disable' lines. -The module must handle LAG modification by generating separate 'no ports' commands for members being removed and 'ports' commands for members being added. -The purge functionality must generate 'no lag' commands for LAGs present in current configuration but not in desired aggregate list."
+    }
+  ],
+  "test_obligations": {
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::test_range_to_members_single_port": "O01",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::test_map_config_to_obj_parsing": "O01",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::test_map_params_to_obj_aggregate_support": "O01",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::test_is_member_functionality": "O01",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::test_map_obj_to_commands_generation": "O01",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::test_purge_functionality": "O01",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::test_mode_parameter_validation": "O01",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::test_exec_command_skip_called": "O01"
+  },
+  "fail_on_base": [
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_exec_command_skip_called",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_is_member_functionality",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_map_config_to_obj_parsing",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_map_obj_to_commands_generation",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_map_params_to_obj_aggregate_support",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_mode_parameter_validation",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_purge_functionality",
+    "test/units/modules/cloud/xenserver/test_obligate_s2_m4.py::TestICXLinkAggModule::test_range_to_members_single_port"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a/A4_s2/repro.patch",
+  "regression_source_files": [
+    "contrib/inventory/gce.py",
+    "contrib/inventory/openshift.py",
+    "contrib/inventory/ssh_config.py",
+    "lib/ansible/modules/network/icx/icx_linkagg.py"
+  ],
+  "regression_changed_symbols": [
+    "get_config"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 3957,
+    "completion_tokens": 2522,
+    "total_tokens": 6479
+  }
+}

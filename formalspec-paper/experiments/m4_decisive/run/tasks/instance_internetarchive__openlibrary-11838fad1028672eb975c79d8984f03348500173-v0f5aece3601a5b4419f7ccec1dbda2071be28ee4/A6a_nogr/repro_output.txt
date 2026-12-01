@@ -1,0 +1,121 @@
+/usr/local/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.3.4, pluggy-1.5.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, asyncio-0.25.0, rerunfailures-15.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None
+collected 8 items
+
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py RRRFRRRFRRRFRRRF [ 50%]
+RRRFRRRFRRRFRRRF                                                         [100%]
+
+=================================== FAILURES ===================================
+__ TestObligateNogrM4.test_O01_no_contributions_key_when_100_and_700_present ___
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:50: in test_O01_no_contributions_key_when_100_and_700_present
+    element = create_marc_xml_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:30: in create_marc_xml_record
+    return etree.fromstring(xml, parser=lxml.etree.XMLParser(resolve_entities=False))
+src/lxml/etree.pyx:3264: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1911: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+____ TestObligateNogrM4.test_O01_no_contributions_key_when_only_700_present ____
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:72: in test_O01_no_contributions_key_when_only_700_present
+    element = create_marc_xml_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:30: in create_marc_xml_record
+    return etree.fromstring(xml, parser=lxml.etree.XMLParser(resolve_entities=False))
+src/lxml/etree.pyx:3264: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1911: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+______ TestObligateNogrM4.test_O01_no_contributions_key_when_no_creators _______
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:88: in test_O01_no_contributions_key_when_no_creators
+    element = create_marc_xml_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:30: in create_marc_xml_record
+    return etree.fromstring(xml, parser=lxml.etree.XMLParser(resolve_entities=False))
+src/lxml/etree.pyx:3264: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1911: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+__________ TestObligateNogrM4.test_O01_role_preserves_trailing_period __________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:106: in test_O01_role_preserves_trailing_period
+    element = create_marc_xml_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:30: in create_marc_xml_record
+    return etree.fromstring(xml, parser=lxml.etree.XMLParser(resolve_entities=False))
+src/lxml/etree.pyx:3264: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1911: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+______ TestObligateNogrM4.test_O01_personal_name_omitted_when_equals_name ______
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:122: in test_O01_personal_name_omitted_when_equals_name
+    element = create_marc_xml_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:30: in create_marc_xml_record
+    return etree.fromstring(xml, parser=lxml.etree.XMLParser(resolve_entities=False))
+src/lxml/etree.pyx:3264: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1911: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+_________ TestObligateNogrM4.test_O01_880_linkage_for_alternate_script _________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:142: in test_O01_880_linkage_for_alternate_script
+    element = create_marc_xml_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:30: in create_marc_xml_record
+    return etree.fromstring(xml, parser=lxml.etree.XMLParser(resolve_entities=False))
+src/lxml/etree.pyx:3264: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1911: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+___________ TestObligateNogrM4.test_O01_all_creator_types_collected ____________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:168: in test_O01_all_creator_types_collected
+    element = create_marc_xml_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:30: in create_marc_xml_record
+    return etree.fromstring(xml, parser=lxml.etree.XMLParser(resolve_entities=False))
+src/lxml/etree.pyx:3264: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1911: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+_________ TestObligateNogrM4.test_O01_read_author_person_880_handling __________
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:260: in test_O01_read_author_person_880_handling
+    element = create_marc_xml_record(fields)
+openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py:30: in create_marc_xml_record
+    return etree.fromstring(xml, parser=lxml.etree.XMLParser(resolve_entities=False))
+src/lxml/etree.pyx:3264: in lxml.etree.fromstring
+    ???
+src/lxml/parser.pxi:1911: in lxml.etree._parseMemoryDocument
+    ???
+E   ValueError: Unicode strings with encoding declaration are not supported. Please use bytes input or XML fragments without declaration.
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_no_contributions_key_when_100_and_700_present
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_no_contributions_key_when_only_700_present
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_no_contributions_key_when_no_creators
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_role_preserves_trailing_period
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_personal_name_omitted_when_equals_name
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_880_linkage_for_alternate_script
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_all_creator_types_collected
+FAILED openlibrary/catalog/marc/tests/test_obligate_nogr_m4.py::TestObligateNogrM4::test_O01_read_author_person_880_handling
+=================== 8 failed, 3 warnings, 24 rerun in 0.18s ====================

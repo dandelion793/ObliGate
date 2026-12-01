@@ -1,0 +1,32 @@
+{
+ "probe_mr1_user_work_query": {
+  "qwen-plus": {
+   "explicit": true,
+   "reason": "The Requirements section explicitly states: 'q_to_solr_params should include a parameter named `userWorkQuery` (replacing `workQuery`) whose value is exactly the user\u2019s original query string.' The phrase '(replacing `workQuery`)' unambiguously requires that `workQuery` must not appear in the output, and `userWorkQuery` must appear with the exact original query string as its value. This directly mandates output equality (i.e., the pair ('userWorkQuery', <original_query>) must be present and ('workQuery', ...) must be absent) for each invocation, given the input is a valid work search query string \u2014 which is satisfied by the provided examples ('author:Smith' and 'title:Hamlet')."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request explicitly states that `userWorkQuery` should replace `workQuery` and that its value should be exactly the user's original query string. However, it does not explicitly state the strict output equality assertion that the returned parameter list must contain *exactly one* `userWorkQuery` pair and *no* `workQuery` pair. While this assertion is a plausible and logical consequence of replacing `workQuery` with `userWorkQuery`, the specific constraints on the exact count of parameters and the explicit absence of the old parameter in the output are not unambiguously stated in the change request's own words."
+  }
+ },
+ "probe_mr2_user_ed_query": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request states that 'convert_work_query_to_edition_query (and its plumbing into q_to_solr_params) should include a parameter named `userEdQuery` whose value is exactly the computed edition-level query' \u2014 but it does not explicitly state or unambiguously require that the value of `userEdQuery` *must equal* the output of `convert_work_query_to_edition_query(<original_query>)` for each input. It prescribes a naming convention and semantic intent ('exactly the computed edition-level query'), but does not define what 'computed edition-level query' means operationally in terms of function application to inputs, nor does it specify that `userEdQuery` must be *derived by calling* `convert_work_query_to_edition_query` on the original query. The relation described in the claim \u2014 an output equality tied to a specific function call on the input \u2014 is not spelled out; it is plausible and likely intended, but not explicit in the text. The requirements describe *what* `userEdQuery` should contain (a value), not *how* it must be produced (e.g., via direct invocation of that function on the input)."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request explicitly states that a parameter named `userEdQuery` should be included and that its value should be 'exactly the computed edition-level query'. However, it does not explicitly state the 'output equality' relation as defined in the claim, which asserts that the value must match the output of `convert_work_query_to_edition_query(<original_query>)` for any valid input. The change request does not explicitly define the function signature, its exact input arguments (e.g., whether it takes the original query or some other intermediate value), or unambiguously require that the `userEdQuery` value is strictly equal to the return value of `convert_work_query_to_edition_query` applied to the original query for all valid inputs. The claimed relation makes an assumption about the exact functional mapping and equality that is not explicitly stated in the change request's own words."
+  }
+ },
+ "probe_mr3_edition_key_normalization": {
+  "qwen-plus": {
+   "explicit": true,
+   "reason": "The Requirements section explicitly states that parsing of `edition_key` must 'normalize them to a canonical filter that targets the `key` field using the book-path form, uses standard double quotes with no backslash-escaped quotes, and preserves grouping/OR semantics'. The claim asserts identical output (`key:\"/books/OL123M\"`) for two syntactically distinct but semantically equivalent inputs \u2014 which is precisely what 'canonical equivalence' means in this context. The requirement unambiguously mandates that all accepted forms (including `\"OL123M\"` and `(OL123M)`) produce the *same* normalized filter in the *same* form: targeting `key`, using book-path (`/books/OL123M`), standard double quotes, no backslash escaping. This is not merely plausible or conventional \u2014 it is directly prescribed as a normalization rule."
+  },
+  "glm-5.1": {
+   "explicit": true,
+   "reason": "The change request explicitly states that parsing of `edition_key` should accept various forms (including 'quoted IDs' and 'a single parenthesized ID') and 'normalize them to a canonical filter'. By definition, normalizing multiple accepted forms to a single 'canonical filter' unambiguously requires that the output for all those accepted forms must be identical (i.e., canonically equivalent). The quote provided in the claim is taken verbatim from the Requirements section and directly dictates this exact relation."
+  }
+ }
+}

@@ -1,0 +1,56 @@
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -197,18 +197,46 @@
+     '''
+     password = content
+     salt = None
+-
++    ident = None
++
++    # First, try to find 'ident=' marker
++    ident_slug = u' ident='
++    ident_pos = -1
++    try:
++        ident_pos = content.rindex(ident_slug)
++    except ValueError:
++        # No ident marker
++        pass
++
++    # Then, try to find 'salt=' marker
+     salt_slug = u' salt='
++    salt_pos = -1
+     try:
+-        sep = content.rindex(salt_slug)
++        salt_pos = content.rindex(salt_slug)
+     except ValueError:
+-        # No salt
++        # No salt marker
+         pass
++
++    # Parse in order: first salt, then ident (as specified in requirements)
++    # The format requires salt= before ident= in fixed left-to-right order
++    if salt_pos != -1:
++        # Extract salt value
++        salt_end = len(content)
++        # If ident exists and comes after salt, use it to limit salt extraction
++        if ident_pos != -1 and ident_pos > salt_pos:
++            salt_end = ident_pos
++        salt = content[salt_pos + len(salt_slug):salt_end]
++        password = content[:salt_pos]
++
++        # Now check for ident if salt was found
++        if ident_pos != -1 and ident_pos > salt_pos:
++            ident = content[ident_pos + len(ident_slug):]
+     else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++        # No salt marker, so no ident should be parsed either (per requirements)
++        # ident remains None
++        pass
++
++    return password, salt, ident
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

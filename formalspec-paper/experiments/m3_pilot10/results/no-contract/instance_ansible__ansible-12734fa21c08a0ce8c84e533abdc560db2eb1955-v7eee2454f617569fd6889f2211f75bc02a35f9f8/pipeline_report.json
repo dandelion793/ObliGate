@@ -1,0 +1,88 @@
+{
+  "instance_id": "instance_ansible__ansible-12734fa21c08a0ce8c84e533abdc560db2eb1955-v7eee2454f617569fd6889f2211f75bc02a35f9f8",
+  "elapsed_s": 803.1,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/plugins/filter/core.py",
+      "lib/ansible/template/vars.py",
+      "lib/ansible/template/__init__.py",
+      "lib/ansible/vars/manager.py",
+      "lib/ansible/utils/collection_loader/_collection_finder.py",
+      "lib/ansible/parsing/yaml/dumper.py",
+      "lib/ansible/utils/listify.py",
+      "lib/ansible/utils/unsafe_proxy.py",
+      "lib/ansible/utils/encrypt.py",
+      "lib/ansible/vars/hostvars.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/vars/clean.py",
+      "lib/ansible/vars/fact_cache.py",
+      "lib/ansible/template/safe_eval.py",
+      "lib/ansible/inventory/host.py",
+      "lib/ansible/plugins/loader.py",
+      "lib/ansible/utils/display.py",
+      "lib/ansible/vars/plugins.py",
+      "lib/ansible/utils/unicode.py",
+      "lib/ansible/utils/vars.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/template/vars.py"
+      ],
+      "1": [
+        "lib/ansible/template/vars.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/template/vars.py b/lib/ansible/template/vars.py\n--- a/lib/ansible/template/vars.py\n+++ b/lib/ansible/template/vars.py\n@@ -97,7 +97,7 @@\n             try:\n                 value = self._templar.template(variable)\n             except AnsibleUndefinedVariable as e:\n-                raise AnsibleUndefinedVariable(\"%s: %s\" % (to_native(variable), e.message))\n+                raise AnsibleUndefinedVariable(\"%s: %s\" % (to_native(variable), to_native(e)))\n             except Exception as e:\n                 msg = getattr(e, 'message', None) or to_native(e)\n                 raise AnsibleError(\"An unhandled exception occurred while templating '%s'. \"\n",
+    "combined_score": 0.83,
+    "ftp_score": 0.788,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 26,
+    "fail_to_pass_total": 33,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 45290,
+    "completion_tokens": 30040,
+    "total_tokens": 75330
+  },
+  "elapsed_seconds": 803.1
+}

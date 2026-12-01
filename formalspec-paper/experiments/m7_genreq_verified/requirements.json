@@ -1,0 +1,830 @@
+{
+ "astropy__astropy-14182": {
+  "requirements": "- `RST` class in `astropy/io/ascii/rst.py` should accept a `header_rows` parameter in its `__init__` method when instantiated\n- `RST` class in `astropy/io/ascii/rst.py` should pass the `header_rows` parameter to its parent `FixedWidth.__init__` method\n- `SimpleRSTHeader` class in `astropy/io/ascii/rst.py` should inherit the `header_rows` attribute from `FixedWidthHeader` and use it for header generation\n- `RST` class in `astropy/io/ascii/rst.py` should maintain backward compatibility by defaulting `header_rows` to `[\"name\"]` when not specified\n- The RST writer should generate appropriate reStructuredText table headers when `header_rows=[\"name\", \"unit\"]` is specified, similar to how `ascii.fixed_width` does it\n- The RST writer should preserve existing behavior when `header_rows` is not specified (i.e., only show column names in the header)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 40587,
+   "completion": 764
+  }
+ },
+ "astropy__astropy-14369": {
+  "requirements": "- `Unit` class in `astropy/units/core.py` should correctly parse CDS format composite units like `10+3J/m/s/kpc2` to produce the equivalent of `1e3 * J / (m * s * kpc**2)` when `format='cds'` is specified;\n- `Unit` class in `astropy/units/core.py` should correctly parse CDS format composite units like `10-7J/s/kpc2` to produce the equivalent of `1e-7 * J / (s * kpc**2)` when `format='cds'` is specified;\n- The CDS unit parser should maintain left-to-right division order for composite units (i.e., `a/b/c` should be parsed as `a/(b*c)`, not `(a/b)/c`);\n- Existing CDS unit parsing for simple units (like `J`, `m`, `s`, `kpc`) must continue to work correctly;\n- Existing CDS unit parsing for prefixed units (like `10+3J`, `10-7J`) must continue to work correctly;\n- The `CdsHeader` class in `astropy/io/ascii/cds.py` should continue to use `Unit(unit, format='cds', parse_strict='warn')` for unit parsing without modification;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 34979,
+   "completion": 832
+  }
+ },
+ "astropy__astropy-8707": {
+  "requirements": "- `Header.fromstring` in `astropy/io/fits/header.py` should accept both `str` and `bytes` objects as the `data` parameter when creating a header from string data.\n- `Card.fromstring` in `astropy/io/fits/card.py` should accept both `str` and `bytes` objects as the `image` parameter when constructing a card from a string.\n- `Header.fromstring` in `astropy/io/fits/header.py` should preserve existing behavior for `str` input (including ASCII encoding assumptions that currently work).\n- `Card.fromstring` in `astropy/io/fits/card.py` should preserve existing behavior for `str` input.\n- `Header.fromstring` in `astropy/io/fits/header.py` should convert `bytes` input to `str` using UTF-8 encoding when processing the data, since FITS headers are ASCII-compatible.\n- `Card.fromstring` in `astropy/io/fits/card.py` should convert `bytes` input to `str` using UTF-8 encoding when processing the image, since FITS headers are ASCII-compatible.\n- `Header.fromstring` in `astropy/io/fits/header.py` should raise a `UnicodeDecodeError` when `bytes` input cannot be decoded as UTF-8, preserving Python's standard error handling for encoding issues.\n- `Card.fromstring` in `astropy/io/fits/card.py` should raise a `UnicodeDecodeError` when `bytes` input cannot be decoded as UTF-8, preserving Python's standard error handling for encoding issues.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 36769,
+   "completion": 906
+  }
+ },
+ "astropy__astropy-14539": {
+  "requirements": "- `TableDataDiff._diff` in `astropy/io/fits/diff.py` should not report differences when comparing identical VLA columns (columns with format containing 'P' or 'Q')\n- `TableDataDiff._diff` in `astropy/io/fits/diff.py` should use appropriate comparison logic for VLA columns that correctly identifies identical VLAs as identical\n- `FITSDiff` in `astropy/io/fits/diff.py` should return `True` for the `identical` attribute when comparing a FITS file to itself, even when it contains VLA columns\n- `TableDataDiff._diff` in `astropy/io/fits/diff.py` should preserve existing behavior for non-VLA columns (columns without 'P' or 'Q' in format)\n- `TableDataDiff._diff` in `astropy/io/fits/diff.py` should preserve existing behavior for VLA columns when they actually contain different data\n- The comparison logic for VLA columns in `TableDataDiff._diff` should handle the 'QD' format correctly as demonstrated in the reproduction case",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 51695,
+   "completion": 1281
+  }
+ },
+ "astropy__astropy-14365": {
+  "requirements": "- `_line_type` in `astropy/io/ascii/qdp.py` should match QDP commands case-insensitively when parsing lines like 'read serr 1 2' or 'READ SERR 1 2'\n- `_line_type` in `astropy/io/ascii/qdp.py` should match 'NO' commands case-insensitively when parsing lines like 'no no no' or 'NO NO NO'\n- `_line_type` in `astropy/io/ascii/qdp.py` should continue to raise `ValueError` with message 'Unrecognized QDP line: {line}' for truly unrecognized lines that don't match any QDP pattern\n- `_line_type` in `astropy/io/ascii/qdp.py` should preserve existing behavior for uppercase commands (e.g., 'READ SERR 1 2' should still be recognized as 'command')\n- `_line_type` in `astropy/io/ascii/qdp.py` should preserve existing behavior for data lines and comments",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 45992,
+   "completion": 1472
+  }
+ },
+ "astropy__astropy-14598": {
+  "requirements": "- `_parse_value` in `astropy/io/fits/card.py` should preserve double single-quotes (`''`) as literal content when they appear in FITS string values, not convert them to single single-quotes (`'`) when parsing from string representation;\n- `_parse_value` in `astropy/io/fits/card.py` should correctly handle the FITS string escape sequence where `''` represents a single quote character within a string, but only for escaped quotes, not for literal `''` sequences;\n- `Card.fromstring` in `astropy/io/fits/card.py` should produce a card with identical `.value` property as the original card when round-tripping through `str(card)` and `Card.fromstring(str(card))`, including cases where the value contains `''` as literal content;\n- The existing behavior for valid FITS string escape sequences must be preserved: when `''` appears as part of a properly formatted FITS string (e.g., `'It''s a test'`), it should be converted to `'It's a test'`;\n- The existing behavior for non-string values (booleans, numbers, complex numbers) must be preserved;\n- The existing behavior for commentary cards (COMMENT, HISTORY, etc.) must be preserved;\n- The existing behavior for empty strings and null strings must be preserved; specifically, a FITS string value of `''` (empty string) should remain an empty string after parsing, not become a single quote character;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 57312,
+   "completion": 1247
+  }
+ },
+ "django__django-10973": {
+  "requirements": "- `runshell_db` in `django/db/backends/postgresql/client.py` should use `subprocess.run()` instead of `subprocess.check_call()` when executing the psql command\n- `runshell_db` in `django/db/backends/postgresql/client.py` should set the `PGPASSWORD` environment variable to the connection password value when a password is present in `conn_params`\n- `runshell_db` in `django/db/backends/postgresql/client.py` should preserve the existing behavior when no password is present (i.e., no `PGPASSWORD` environment variable should be set)\n- `runshell_db` in `django/db/backends/postgresql/client.py` should preserve the existing signal handling behavior for SIGINT\n- `runshell_db` in `django/db/backends/postgresql/client.py` should preserve the existing behavior for all connection parameter combinations (host, port, user, database, password)\n- `runshell_db` in `django/db/backends/postgresql/client.py` should not create or use temporary `.pgpass` files when `PGPASSWORD` is used instead",
+  "interface": "None",
+  "tool_calls": 7,
+  "tokens": {
+   "prompt": 11968,
+   "completion": 851
+  }
+ },
+ "django__django-10097": {
+  "requirements": "- URLValidator in django/core/validators.py should reject URLs with unencoded ':' characters in the username or password field when validating\n- URLValidator in django/core/validators.py should reject URLs with unencoded '@' characters in the username or password field when validating\n- URLValidator in django/core/validators.py should reject URLs with unencoded '/' characters in the username or password field when validating\n- URLValidator in django/core/validators.py should continue to accept valid URLs with encoded characters like 'http://userid%3Apassword@example.com' when validating\n- URLValidator in django/core/validators.py should continue to accept valid URLs without username/password like 'http://example.com/' when validating\n- URLValidator in django/core/validators.py should continue to accept valid URLs with username only like 'http://userid@example.com' when validating\n- URLValidator in django/core/validators.py should continue to accept valid URLs with username and password like 'http://userid:password@example.com' when validating\n- URLValidator in django/core/validators.py should continue to accept valid URLs with port numbers like 'http://userid:password@example.com:8080' when validating\n- URLValidator in django/core/validators.py should continue to accept valid URLs with paths like 'http://userid:password@example.com/path' when validating\n- URLValidator in django/core/validators.py should continue to accept valid URLs with query strings like 'http://userid:password@example.com?param=value' when validating",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 38790,
+   "completion": 1048
+  }
+ },
+ "astropy__astropy-8872": {
+  "requirements": "- `Quantity.__new__` in `astropy/units/quantity.py` should preserve `np.float16` dtype when creating a Quantity from a `np.float16` value, so `(np.float16(1) * u.km).dtype` should be `dtype('float16')`;\n- `Quantity.__new__` in `astropy/units/quantity.py` should preserve `np.float32` dtype when creating a Quantity from a `np.float32` value, so `(np.float32(1) * u.km).dtype` should be `dtype('float32')`;\n- `Quantity.__new__` in `astropy/units/quantity.py` should preserve `np.float64` dtype when creating a Quantity from a `np.float64` value, so `(np.float64(1) * u.km).dtype` should be `dtype('float64')`;\n- `Quantity.__new__` in `astropy/units/quantity.py` should preserve `np.float128` dtype when creating a Quantity from a `np.float128` value, so `(np.float128(1) * u.km).dtype` should be `dtype('float128')`;\n- `Quantity.__new__` in `astropy/units/quantity.py` should preserve `np.float` and `np.float_` dtypes when creating a Quantity from these values, so `(np.float(1) * u.km).dtype` and `(np.float_(1) * u.km).dtype` should both be `dtype('float64')`;\n- `Quantity.__new__` in `astropy/units/quantity.py` should continue to cast integer and boolean dtypes to float64 when `dtype` is not explicitly specified, preserving existing behavior for non-floating point numeric types;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 47363,
+   "completion": 1338
+  }
+ },
+ "django__django-11141": {
+  "requirements": "- `load_disk` method in `django/db/migrations/loader.py` should not skip apps with migrations modules that have no `__file__` attribute (namespace packages) when loading migrations from disk;\n- `load_disk` method in `django/db/migrations/loader.py` should continue to process apps with migrations modules that have a `__file__` attribute (regular packages) as before;\n- `load_disk` method in `django/db/migrations/loader.py` should use `pkgutil.iter_modules(module.__path__)` to discover migrations in namespace packages (packages without `__file__` but with `__path__`);\n- `ask_initial` method in `django/db/migrations/questioner.py` should continue to work correctly for both regular packages and namespace packages, using the existing fallback logic that checks `__path__` when `__file__` is not available;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 18933,
+   "completion": 1190
+  }
+ },
+ "django__django-11239": {
+  "requirements": "- `runshell_db` in `django/db/backends/postgresql/client.py` should include SSL certificate and key parameters from connection options when building the psql command-line arguments\n- `runshell_db` in `django/db/backends/postgresql/client.py` should add `-c sslmode=...` argument when `sslmode` is present in connection parameters\n- `runshell_db` in `django/db/backends/postgresql/client.py` should add `-c sslrootcert=...` argument when `sslrootcert` is present in connection parameters\n- `runshell_db` in `django/db/backends/postgresql/client.py` should add `-c sslcert=...` argument when `sslcert` is present in connection parameters\n- `runshell_db` in `django/db/backends/postgresql/client.py` should add `-c sslkey=...` argument when `sslkey` is present in connection parameters\n- `runshell_db` in `django/db/backends/postgresql/client.py` should preserve existing behavior for all non-SSL connection parameters (host, port, database, user, password)\n- `runshell_db` in `django/db/backends/postgresql/client.py` should preserve existing behavior for error handling and signal handling",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 23674,
+   "completion": 744
+  }
+ },
+ "django__django-11149": {
+  "requirements": "- `has_add_permission` in `django/contrib/admin/options.py` should return `False` when `self.opts.auto_created` is `True` and the user has only view permission (not change permission) for the related model\n- `has_change_permission` in `django/contrib/admin/options.py` should return `False` when `self.opts.auto_created` is `True` and the user has only view permission (not change permission) for the related model\n- `has_delete_permission` in `django/contrib/admin/options.py` should return `False` when `self.opts.auto_created` is `True` and the user has only view permission (not change permission) for the related model\n- `has_view_permission` in `django/contrib/admin/options.py` should continue to return `True` when `self.opts.auto_created` is `True` and the user has view or change permission for the related model, preserving existing behavior for users with change permission\n- The inline admin for auto-created ManyToManyField models should be read-only (no add/change/delete functionality) when the user has only view permission for the related model\n- The inline admin for auto-created ManyToManyField models should remain fully editable when the user has change permission for the related model\n- Existing behavior for non-auto-created inlines must be preserved",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 41466,
+   "completion": 1437
+  }
+ },
+ "django__django-11206": {
+  "requirements": "- `format` in `django/utils/numberformat.py` should return '0.00' when called with `Decimal('1e-200')`, '.', and `decimal_pos=2` (instead of '1.00e-200')\n- `format` in `django/utils/numberformat.py` should return '0.00000000' when called with `Decimal('1e-9')`, '.', and `decimal_pos=8`\n- `format` in `django/utils/numberformat.py` should return '0.00' when called with `Decimal('9e-19')`, '.', and `decimal_pos=2`\n- `format` in `django/utils/numberformat.py` should preserve existing behavior for all cases where `decimal_pos` is `None`\n- `format` in `django/utils/numberformat.py` should preserve existing behavior for non-Decimal numbers (int, float, strings)\n- `format` in `django/utils/numberformat.py` should preserve existing behavior for cases where exponential notation is appropriate (e.g., when `decimal_pos` is `None` and the number is very small/large)",
+  "interface": "None",
+  "tool_calls": 6,
+  "tokens": {
+   "prompt": 22919,
+   "completion": 1396
+  }
+ },
+ "django__django-11265": {
+  "requirements": "- `split_exclude` in `django/db/models/sql/query.py` should preserve annotated FilteredRelation expressions when creating the new query object during exclude operations;\n- `build_filter` in `django/db/models/sql/query.py` should resolve FilteredRelation annotation names correctly when processing exclude conditions;\n- The `exclude()` method on QuerySet with annotated FilteredRelation should work without raising FieldError for the annotation name;\n- Existing `filter()` operations with annotated FilteredRelation must continue to work as before;\n- The behavior of `exclude()` with regular field lookups (not FilteredRelation annotations) must be preserved;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 34657,
+   "completion": 608
+  }
+ },
+ "django__django-11433": {
+  "requirements": "- `full_clean` in `django/forms/forms.py` should populate `self.cleaned_data` with values from `cleaned_data` even for fields not present in the submitted data when those fields have default values in the model, after the change.\n- `_clean_fields` in `django/forms/forms.py` should not skip setting `self.cleaned_data[name]` for fields that are not in the submitted data but have been set in `cleaned_data` by custom clean methods, after the change.\n- `clean` method in `django/forms/forms.py` should allow returning a `cleaned_data` dictionary that includes fields not present in the original form submission, and these fields should be preserved in `self.cleaned_data`, after the change.\n- `construct_instance` in `django/forms/models.py` should use values from `form.cleaned_data` for fields that are present in `cleaned_data` even if they were not in the original form submission data, when those fields have model defaults, after the change.\n- `BaseModelForm` in `django/forms/models.py` should preserve existing behavior for fields that are in the submitted data and have model defaults (they should be processed normally), after the change.\n- `BaseModelForm` in `django/forms/models.py` should preserve existing behavior for fields that are not in `cleaned_data` and not in the submitted data (they should retain their model default values), after the change.\n- `BaseModelForm` in `django/forms/models.py` should preserve existing behavior for fields that are in the submitted data but have no model defaults (they should be processed normally), after the change.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 47254,
+   "completion": 891
+  }
+ },
+ "django__django-11490": {
+  "requirements": "- `set_values` in `django/db/models/sql/query.py` should update `values_select` and select fields when called multiple times on the same query object, even for composed queries like union()\n- `as_sql` in `django/db/models/sql/compiler.py` should use the current `values_select` from each compiler's query when generating SQL for composed queries, not retain the first values_select set\n- Composed queries (union, intersection, difference) should allow different `values_list()` calls with different column lists to produce different SQL SELECT clauses\n- The behavior of single queries (non-composed) using `values_list()` must be preserved - they should continue to work as before\n- When `qs1.union(qs1).values_list('name', 'order').get()` is called, it should return `('a', 2)`\n- When `qs1.union(qs1).values_list('order').get()` is called, it should return `(2,)` not `('a', 2)`\n- The fix should not break existing functionality for non-composed queries or other composed query operations",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 23693,
+   "completion": 787
+  }
+ },
+ "django__django-12193": {
+  "requirements": "- SplitArrayWidget in django/contrib/postgres/forms/array.py should not modify the attrs dictionary passed to widget.get_context() when rendering subwidgets, to prevent CheckboxInput's get_context() from affecting subsequent widgets;\n- SplitArrayWidget in django/contrib/postgres/forms/array.py should create a fresh copy of final_attrs for each subwidget instead of reusing the same dictionary object;\n- SplitArrayWidget in django/contrib/postgres/forms/array.py should preserve existing behavior for all non-CheckboxInput widgets and all cases where the initial data doesn't contain True values;\n- CheckboxInput in django/forms/widgets.py should continue to set 'checked': True in its attrs dictionary as currently implemented, but this should not affect other widgets in SplitArrayWidget context;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 23877,
+   "completion": 699
+  }
+ },
+ "django__django-11885": {
+  "requirements": "- `delete` method in `django/db/models/deletion.py` should combine multiple fast delete querysets targeting the same model into a single query using OR conditions in the WHERE clause when processing `self.fast_deletes`\n- `delete` method in `django/db/models/deletion.py` should preserve existing behavior for non-fast delete operations (regular `self.data` processing) when combining fast delete queries\n- `delete` method in `django/db/models/deletion.py` should preserve existing behavior for single fast delete querysets (no combination needed when only one queryset exists for a model)\n- `delete` method in `django/db/models/deletion.py` should preserve the existing `qs._raw_delete(using=self.using)` call pattern but apply it to combined querysets instead of individual ones\n- `collect` method in `django/db/models/deletion.py` should continue to append individual querysets to `self.fast_deletes` as it does currently, without changing the collection logic",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 34553,
+   "completion": 1004
+  }
+ },
+ "django__django-11964": {
+  "requirements": "- `__str__` method of TextChoices enum members in `django/db/models/enums.py` should return the enum value (e.g., 'first') instead of the enum representation (e.g., 'MyChoice.FIRST_CHOICE') when called on field values\n- The `TextChoices` class in `django/db/models/enums.py` should ensure its enum members have proper `__str__` behavior that returns the value\n- The `IntegerChoices` class in `django/db/models/enums.py` should ensure its enum members have proper `__str__` behavior that returns the value\n- Existing behavior for non-enum choices must be preserved - regular tuples/lists of choices should continue to work as before\n- Field accessors (like `DeferredAttribute`) should return the enum value's string representation, not the enum member's default string representation",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37488,
+   "completion": 925
+  }
+ },
+ "django__django-12273": {
+  "requirements": "- `save` in `django/db/models/base.py` should treat a child model instance with `pk = None` as a new object and perform an INSERT operation instead of UPDATE when saving;\n- `_save_table` in `django/db/models/base.py` should check the primary key value of the current model instance (not just the parent) to determine whether to perform INSERT or UPDATE;\n- When a child model instance has its primary key set to `None`, the `_state.adding` flag should be set to `True` before saving to ensure INSERT behavior;\n- The existing behavior for non-inherited models must be preserved: setting `pk = None` on a regular model should still result in INSERT behavior;\n- The existing behavior for inherited models with non-None primary keys must be preserved: they should continue to perform UPDATE operations;\n- The `reset` method in the example should work correctly for child models, setting `self.uid = None` and then `save()` should create a new record instead of updating the existing one;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 43743,
+   "completion": 893
+  }
+ },
+ "django__django-11790": {
+  "requirements": "- `UsernameField` in `django/contrib/auth/forms.py` should include `maxlength` HTML attribute in widget attributes when `max_length` is set, by calling `super().widget_attrs(widget)` and preserving its `maxlength` handling.\n- `AuthenticationForm` in `django/contrib/auth/forms.py` should render its username field with `maxlength` HTML attribute equal to `UserModel._meta.get_field(UserModel.USERNAME_FIELD).max_length` or `254` when the username field's `max_length` is set in `__init__`.\n- `UsernameField` in `django/contrib/auth/forms.py` should preserve existing `autocapitalize='none'` and `autocomplete='username'` HTML attributes in widget attributes.\n- The `maxlength` HTML attribute should be rendered in the username field's HTML output when `AuthenticationForm` is rendered as a form.\n- Existing behavior must be preserved: `AuthenticationForm` should continue to set `self.fields['username'].max_length = self.username_field.max_length or 254` in its `__init__` method.\n- Existing behavior must be preserved: `UsernameField` should continue to set `autocapitalize='none'` and `autocomplete='username'` in widget attributes.",
+  "interface": "None",
+  "tool_calls": 8,
+  "tokens": {
+   "prompt": 20228,
+   "completion": 2081
+  }
+ },
+ "django__django-12663": {
+  "requirements": "- IntegerField in django/db/models/fields/__init__.py should handle SimpleLazyObject values by calling int() on the wrapped object when get_prep_value() is called\n- IntegerField in django/db/models/fields/__init__.py should handle SimpleLazyObject values by calling int() on the wrapped object when to_python() is called\n- SimpleLazyObject in django/utils/functional.py should support __int__ magic method to delegate to the wrapped object's __int__ method\n- Existing behavior for non-SimpleLazyObject values must be preserved (int() conversion should work as before for regular values)\n- SimpleLazyObject should continue to support all existing magic methods (__str__, __bool__, __bytes__, etc.) as currently implemented",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 38167,
+   "completion": 1067
+  }
+ },
+ "django__django-13512": {
+  "requirements": "- `get_prep_value` in `django/db/models/fields/json.py` should use `json.dumps(value, cls=self.encoder, ensure_ascii=False)` when serializing JSONField values for database storage and admin display to preserve Unicode characters as readable UTF-8 instead of ASCII escape sequences.\n- `prepare_value` in `django/forms/fields.py` should use `json.dumps(value, cls=self.encoder, ensure_ascii=False)` when preparing JSONField values for form rendering to preserve Unicode characters as readable UTF-8 instead of ASCII escape sequences.\n- `from_db_value` in `django/db/models/fields/json.py` should continue to work with both ASCII-escaped and UTF-8 encoded JSON strings to maintain backward compatibility with existing database content.\n- The `JSONField` class in `django/db/models/fields/json.py` should maintain all existing behavior for non-Unicode cases and edge cases (None values, invalid JSON, etc.).\n- The admin display of JSONField values in `django/contrib/admin/utils.py` should show Unicode characters like Chinese characters as readable text (e.g., '\u4e2d\u56fd') rather than ASCII escape sequences (e.g., '\\u4e2d\\u56fd').",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 31464,
+   "completion": 935
+  }
+ },
+ "django__django-13344": {
+  "requirements": "- The `_get_response_async` method in `django/core/handlers/base.py` should ensure that all middleware's `process_response` methods receive an `HttpResponse` object (not a coroutine) as their `response` parameter, regardless of middleware position in the `MIDDLEWARE` setting.\n- The first middleware in the `MIDDLEWARE` list should receive an `HttpResponse` object in its `process_response` method when using ASGI, not a coroutine.\n- All subsequent middlewares in the `MIDDLEWARE` list should continue to receive an `HttpResponse` object in their `process_response` methods (existing behavior must be preserved).\n- The `process_response` method signature and behavior for synchronous middleware should remain unchanged.\n- The fix should not break existing synchronous WSGI middleware behavior.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33945,
+   "completion": 800
+  }
+ },
+ "django__django-13023": {
+  "requirements": "- `to_python` method in `django/db/models/fields/__init__.py` should raise `ValidationError` with code 'invalid' and message '\u201c%(value)s\u201d value must be a decimal number.' when called with a dictionary value, instead of raising `TypeError`\n- `to_python` method in `django/db/models/fields/__init__.py` should continue to raise `ValidationError` with code 'invalid' and the same message when called with other invalid values that cause `decimal.InvalidOperation` (existing behavior must be preserved)\n- `to_python` method in `django/db/models/fields/__init__.py` should continue to return the converted `decimal.Decimal` instance for valid inputs (existing behavior must be preserved)\n- `to_python` method in `django/db/models/fields/__init__.py` should continue to handle `None` values by returning `None` (line 1498-1499, existing behavior must be preserved)\n- `to_python` method in `django/db/models/fields/__init__.py` should continue to handle `float` values by using `self.context.create_decimal_from_float(value)` (line 1500-1501, existing behavior must be preserved)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33494,
+   "completion": 1314
+  }
+ },
+ "django__django-13925": {
+  "requirements": "- `_check_default_pk` in `django/db/models/base.py` should not raise models.W042 when the model inherits a primary key from a parent class that has `primary_key=True` explicitly set;\n- `_check_default_pk` in `django/db/models/base.py` should only raise models.W042 when the primary key is auto-created and not inherited from a parent class;\n- `_check_default_pk` in `django/db/models/base.py` should preserve existing behavior for models that do not inherit from other models (i.e., models with manually defined primary keys should still trigger W042 if they are auto-created);\n- `_check_default_pk` in `django/db/models/base.py` should preserve existing behavior for models that have no explicitly defined primary key (i.e., should still trigger W042 for auto-created default primary keys);",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 36773,
+   "completion": 1015
+  }
+ },
+ "django__django-14053": {
+  "requirements": "- `post_process` in `django/contrib/staticfiles/storage.py` should yield each original filename exactly once when processing files with nested references, regardless of the number of internal processing passes performed;\n- `post_process` in `django/contrib/staticfiles/storage.py` should preserve the current behavior of performing multiple internal passes to handle nested references between files;\n- `post_process` in `django/contrib/staticfiles/storage.py` should preserve the current behavior of yielding `(name, hashed_name, processed)` tuples where `name` is the original filename, `hashed_name` is the post-processed filename, and `processed` indicates whether the file was actually processed;\n- `post_process` in `django/contrib/staticfiles/storage.py` should preserve the current behavior of raising `RuntimeError('Max post-process passes exceeded.')` when the maximum number of passes is exceeded;\n- `post_process` in `django/contrib/staticfiles/storage.py` should preserve the current behavior of the `dry_run` parameter, where no processing occurs and nothing is yielded when `dry_run=True`;\n- `post_process` in `django/contrib/staticfiles/storage.py` should preserve the current behavior of the `max_post_process_passes` class attribute (default value 5) controlling the maximum number of internal processing passes;\n- `post_process` in `django/contrib/staticfiles/storage.py` should preserve the current behavior of the `keep_intermediate_files` class attribute (default value `True`) controlling whether intermediate files are kept;\n- The `ManifestStaticFilesStorage` class in `django/contrib/staticfiles/storage.py` should continue to inherit from `ManifestFilesMixin` and `StaticFilesStorage` and work correctly with the fixed `post_process` method;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 54149,
+   "completion": 1220
+  }
+ },
+ "django__django-14140": {
+  "requirements": "- `deconstruct` method in `django/db/models/query_utils.py` should not raise `TypeError` when called on a `Q` object containing a single non-subscriptable child (like `Exists`) when the child is not a `Q` instance;\n- `deconstruct` method in `django/db/models/query_utils.py` should preserve existing behavior for single-child `Q` objects where the child is a subscriptable 2-element object (like tuples or lists) by continuing to return the child's first element as key and second element as value in `kwargs`;\n- `deconstruct` method in `django/db/models/query_utils.py` should preserve existing behavior for multi-child `Q` objects by continuing to return all children in `args`;\n- `deconstruct` method in `django/db/models/query_utils.py` should preserve existing behavior for empty `Q` objects by continuing to return empty `args` and appropriate `kwargs`;\n- `deconstruct` method in `django/db/models/query_utils.py` should preserve existing behavior for `Q` objects with `_connector` or `_negated` parameters by continuing to include them in `kwargs` when appropriate;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44091,
+   "completion": 1211
+  }
+ },
+ "django__django-14170": {
+  "requirements": "- `YearLookup.as_sql` in `django/db/models/lookups.py` should not apply the BETWEEN optimization when the lookup is for 'iso_year' (i.e., when `self.lookup_name` is 'iso_year') and should instead use the parent class implementation;\n- `YearExact` in `django/db/models/lookups.py` should preserve its current behavior for regular 'year' lookups but should not be used for 'iso_year' lookups;\n- The `ExtractIsoYear` class in `django/db/models/functions/datetime.py` should continue to work correctly with EXTRACT operations for ISO year filtering;\n- Filtering with `field__iso_year=2020` should generate SQL with EXTRACT('isoyear' FROM field) rather than BETWEEN clauses;\n- Filtering with `field__year=2020` should continue to use the optimized BETWEEN clause as before;\n- The `ExtractIsoYear.register_lookup(YearExact)` registration in `django/db/models/functions/datetime.py` line 167 should be removed or modified so that YearExact is not applied to iso_year lookups;\n- The `year_lookup_bounds` methods in database backend operations should remain unchanged since they are only used for regular year lookups;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 28628,
+   "completion": 1076
+  }
+ },
+ "django__django-14351": {
+  "requirements": "- `get_columns` method in `django/db/models/sql/query.py` should return only the primary key column when processing `__in` lookups in Q objects within OR conditions, not all model fields\n- The `set_select` method in `django/db/models/sql/query.py` should select only the appropriate field (typically the primary key) for `__in` lookups in subqueries, not all fields from the model\n- When a Q object with `agent__property_groups__in=property_groups` is used in an OR condition with another Q object, the generated SQL subquery should select only the primary key column (e.g., `U0.\"id\"`) not all model columns\n- The behavior for `agent__property_groups__id__in=property_groups.values_list(\"id\", flat=True)` must be preserved and continue to work correctly\n- The ProgrammingError \"subquery must return only one column\" must be fixed for OR conditions with `__in` lookups\n- The column selection logic should distinguish between `__in` lookups (which need only the primary key) and other lookups that might need multiple columns",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 57731,
+   "completion": 852
+  }
+ },
+ "django__django-14404": {
+  "requirements": "- `catch_all_view` in `django/contrib/admin/sites.py` should use `request.path` instead of `request.path_info` when constructing the redirect path on line 423\n- `catch_all_view` in `django/contrib/admin/sites.py` should preserve existing behavior for cases where `FORCE_SCRIPT_NAME` is not set (normal operation)\n- `catch_all_view` in `django/contrib/admin/sites.py` should continue to return `HttpResponsePermanentRedirect` with the corrected path when the resolved path matches a view that should append slash\n- `catch_all_view` in `django/contrib/admin/sites.py` should continue to raise `Http404` when no matching view is found",
+  "interface": "None",
+  "tool_calls": 7,
+  "tokens": {
+   "prompt": 16031,
+   "completion": 961
+  }
+ },
+ "django__django-14349": {
+  "requirements": "- URLValidator.__call__ in django/core/validators.py should raise ValidationError when value contains '\\n', '\\r', or '\\t' characters anywhere in the string.\n- URLValidator.__call__ in django/core/validators.py should perform this control character validation before the existing scheme validation (line 105) and regex validation (line 111).\n- URLValidator.__call__ in django/core/validators.py should preserve all existing behavior for strings that do not contain '\\n', '\\r', or '\\t' characters.\n- The test cases at lines 230-231 in tests/validators/tests.py (value='http://www.djangoproject.com/\\n' and value='http://[::ffff:192.9.5.5]\\n') should raise ValidationError.",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 43335,
+   "completion": 1531
+  }
+ },
+ "django__django-14534": {
+  "requirements": "- BoundWidget.id_for_label in django/forms/boundfield.py should return self.data['attrs']['id'] when self.data['attrs'] contains an 'id' key\n- BoundWidget.id_for_label in django/forms/boundfield.py should preserve the existing behavior of returning 'id_%s_%s' % (self.data['name'], self.data['index']) when self.data['attrs'] does not contain an 'id' key\n- The change should not affect BoundField.id_for_label behavior\n- The change should not affect the behavior of widgets that don't use subwidgets (like regular TextInput)\n- The change should maintain backward compatibility for cases where the 'id' is not set in self.data['attrs']",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 25295,
+   "completion": 899
+  }
+ },
+ "django__django-15503": {
+  "requirements": "- `has_key` lookup in `django/db/models/lookups.py` should handle numeric keys correctly on SQLite backend when the JSONField contains numeric string keys like '1111'\n- `has_keys` lookup in `django/db/models/lookups.py` should handle numeric keys correctly on SQLite backend when the JSONField contains numeric string keys\n- `has_any_keys` lookup in `django/db/models/lookups.py` should handle numeric keys correctly on SQLite backend when the JSONField contains numeric string keys\n- `has_key` lookup in `django/db/backends/sqlite3/operations.py` should generate SQL that properly handles numeric string keys for JSON containment checks\n- `has_key` lookup in `django/db/backends/mysql/operations.py` should generate SQL that properly handles numeric string keys for JSON containment checks\n- `has_key` lookup in `django/db/backends/oracle/operations.py` should generate SQL that properly handles numeric string keys for JSON containment checks\n- The existing behavior for string keys (like 'foo') must be preserved and continue to work correctly on all backends\n- The fix must not break existing functionality for PostgreSQL backend, which already works correctly with numeric keys",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 4706,
+   "completion": 636
+  }
+ },
+ "django__django-14725": {
+  "requirements": "- `BaseModelFormSet` in `django/forms/models.py` should prevent creation of new objects when an `edit_only` parameter is set to `True`\n- `BaseModelFormSet.save_new_objects` in `django/forms/models.py` should skip saving new objects when `edit_only=True`\n- `BaseModelFormSet._construct_form` in `django/forms/models.py` should not construct forms for new objects when `edit_only=True` (only construct forms for existing objects)\n- `BaseModelFormSet.total_form_count` in `django/forms/formsets.py` should return only the initial form count when `edit_only=True` (not include extra forms)\n- `BaseModelFormSet` should preserve existing behavior when `edit_only=False` or not specified\n- `BaseModelFormSet` should still allow editing and deletion of existing objects when `edit_only=True`\n- `BaseModelFormSet` should still validate uniqueness constraints when `edit_only=True`",
+  "interface": "BaseModelFormSet.__init__ should accept an `edit_only` boolean parameter",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37908,
+   "completion": 746
+  }
+ },
+ "django__django-15127": {
+  "requirements": "- `Message.level_tag` in `django/contrib/messages/storage/base.py` should return the correct tag value based on current `settings.MESSAGE_TAGS` when using `@override_settings(MESSAGE_TAGS=...)`\n- `Message.level_tag` in `django/contrib/messages/storage/base.py` should return the default tag (e.g., 'info', 'warning', 'error') for standard message levels when no custom `MESSAGE_TAGS` is set\n- `Message.level_tag` in `django/contrib/messages/storage/base.py` should return an empty string when the message level has no corresponding tag in either `DEFAULT_TAGS` or `settings.MESSAGE_TAGS`\n- The `LEVEL_TAGS` variable in `django/contrib/messages/storage/base.py` should be updated dynamically to reflect changes to `settings.MESSAGE_TAGS` made via `@override_settings`\n- Existing behavior for message tags must be preserved for all cases not involving `@override_settings(MESSAGE_TAGS=...)`",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 23593,
+   "completion": 1084
+  }
+ },
+ "django__django-15022": {
+  "requirements": "- `get_search_results` in `django/contrib/admin/options.py` should combine all search terms into a single filter operation instead of applying separate `filter()` calls for each word when `search_term` contains multiple words;\n- `get_search_results` in `django/contrib/admin/options.py` should preserve existing behavior for single-word searches (no change in behavior);\n- `get_search_results` in `django/contrib/admin/options.py` should preserve existing behavior for empty search terms (no change in behavior);\n- `get_search_results` in `django/contrib/admin/options.py` should preserve existing behavior for search fields with lookups (e.g., '^', '=', '@' prefixes);\n- `get_search_results` in `django/contrib/admin/options.py` should preserve existing behavior for handling duplicates (the `may_have_duplicates` calculation must remain unchanged);\n- `get_search_results` in `django/contrib/admin/options.py` should preserve existing behavior for field lookup construction including relationship traversal (e.g., 'clientoffice__name');\n- `get_search_results` in `django/contrib/admin/options.py` should preserve existing behavior for quoted search terms (handling of '\"' and \"'\" characters);\n- The fix should eliminate unnecessary JOINs in the generated SQL query when searching across related fields with multiple search terms;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 40575,
+   "completion": 1284
+  }
+ },
+ "django__django-15563": {
+  "requirements": "- `update` method in `django/db/models/query.py` should update fields on the correct model table when called on a queryset of a model with multiple inheritance, using the primary key of that specific model rather than a parent model's primary key\n- `add_update_values` method in `django/db/models/sql/subqueries.py` should correctly identify which model owns each field being updated and use that model's primary key for the WHERE clause when building the UPDATE query\n- `add_update_values` method in `django/db/models/sql/subqueries.py` should not incorrectly route updates to ancestor models when the field belongs to the concrete model being queried\n- The `get_related_updates` method in `django/db/models/sql/subqueries.py` should only generate related updates for fields that actually belong to ancestor models, not for fields belonging to the concrete model\n- Existing single-inheritance queryset update behavior must be preserved - updates on models with single inheritance should continue to work exactly as before\n- Updates on fields that belong to the concrete model (not ancestors) should target the concrete model's table and use its primary key in the WHERE clause\n- The bug where `Child.objects.update(field_otherbase=55)` updates `OtherBase` table using `Base` primary keys instead of `Child`/`OtherBase` primary keys must be fixed",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 30139,
+   "completion": 769
+  }
+ },
+ "django__django-15554": {
+  "requirements": "- `add_filtered_relation` in `django/db/models/sql/query.py` should store multiple FilteredRelation objects with the same relation_name but different aliases in `self._filtered_relations` when called with different alias arguments;\n- `add_filtered_relation` in `django/db/models/sql/query.py` should not overwrite existing FilteredRelation objects in `self._filtered_relations` when called with different alias arguments;\n- Multiple FilteredRelation objects with the same relation_name but different aliases (e.g., `relation_zone` and `relation_all` for `myrelation__nested`) should each generate separate SQL JOIN clauses in the final query;\n- The existing behavior of FilteredRelation with unique aliases must be preserved (each FilteredRelation with a unique alias should work as before);\n- The existing behavior of FilteredRelation with the same alias should be preserved (overwriting the previous FilteredRelation with the same alias should still work as before);\n- The `FilteredRelation` class in `django/db/models/query_utils.py` should maintain its current interface and behavior for single instances;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 28606,
+   "completion": 849
+  }
+ },
+ "django__django-15695": {
+  "requirements": "- `RenameIndex.database_backwards` in `django/db/migrations/operations/models.py` should restore the original auto-generated name when `old_fields` is used and the index is unnamed, so that re-applying `database_forwards` does not crash with 'relation already exists' error on PostgreSQL;\n- `RenameIndex.database_backwards` in `django/db/migrations/operations/models.py` should handle the case where an unnamed index (created via `old_fields`) is renamed backward and then forward again without creating duplicate indexes;\n- `RenameIndex.database_forwards` in `django/db/migrations/operations/models.py` should continue to work correctly for named indexes (when `old_name` is provided) as before;\n- `RenameIndex.database_forwards` in `django/db/migrations/operations/models.py` should continue to work correctly for unnamed indexes (when `old_fields` is provided) as before;\n- The behavior of `RenameIndex.database_backwards` when `old_fields` is used should be modified to properly handle the case where the index name was auto-generated and needs to be restored to its original state for subsequent forward operations;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37669,
+   "completion": 754
+  }
+ },
+ "django__django-15732": {
+  "requirements": "- `alter_unique_together` method in `django/db/backends/postgresql/schema.py` should handle the case where a field has multiple unique constraints (e.g., primary key and unique_together) when dropping a unique_together constraint on that field.\n- `alter_unique_together` method in `django/db/backends/postgresql/schema.py` should not assume there is only one unique constraint per column when identifying which constraint to drop.\n- `alter_unique_together` method in `django/db/backends/postgresql/schema.py` should preserve existing behavior for cases where there is only one unique constraint per column.\n- The migration should successfully drop a `unique_together` constraint that duplicates an existing unique constraint (like a primary key) without raising an exception.\n- The `AlterUniqueTogether` operation in `django/db/migrations/operations/models.py` should work correctly when the target `unique_together` value is empty (to remove the constraint) even when the field has other unique constraints.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 27471,
+   "completion": 761
+  }
+ },
+ "django__django-16560": {
+  "requirements": "- BaseConstraint in django/db/models/constraints.py should accept a violation_error_code parameter in its __init__ method when initializing constraint instances.\n- BaseConstraint in django/db/models/constraints.py should store the violation_error_code parameter as an instance attribute when provided.\n- BaseConstraint in django/db/models/constraints.py should use the stored violation_error_code as the code parameter when raising ValidationError in validate methods.\n- CheckConstraint.validate in django/db/models/constraints.py should raise ValidationError with the violation_error_code as the code parameter when constraint validation fails.\n- UniqueConstraint.validate in django/db/models/constraints.py should raise ValidationError with the violation_error_code as the code parameter when constraint validation fails.\n- BaseConstraint.get_violation_error_message in django/db/models/constraints.py should continue to return only the formatted error message string without changing its current behavior.\n- Existing constraint validation behavior with violation_error_message should be preserved when violation_error_code is not provided.\n- The default violation_error_code should be None to maintain backward compatibility with existing ValidationError behavior.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 31413,
+   "completion": 805
+  }
+ },
+ "django__django-15916": {
+  "requirements": "- `modelform_factory` in `django/forms/models.py` should use the `formfield_callback` from the base form's `Meta` class when the `formfield_callback` parameter is `None` (the default value) and the base form has a `Meta.formfield_callback` attribute.\n- `modelform_factory` in `django/forms/models.py` should preserve the existing behavior when an explicit `formfield_callback` parameter is provided (non-None value), using that callback instead of the base form's Meta callback.\n- `modelform_factory` in `django/forms/models.py` should not change the behavior when no base form `Meta` class exists or when the base form's `Meta` class does not have a `formfield_callback` attribute (should continue to use `None`).\n- `modelform_factory` in `django/forms/models.py` should maintain backward compatibility for all existing use cases where the `formfield_callback` parameter is explicitly provided.\n- The `ModelFormMetaclass` in `django/forms/models.py` should continue to work as before, with its current logic for inheriting `formfield_callback` from parent classes.\n- When `modelform_factory` creates the new `Meta` class, it should inherit the `formfield_callback` from the base form's `Meta` class if the `formfield_callback` parameter is `None`, rather than only setting it when the parameter is truthy.\n- The `modelform_factory` function should not break existing functionality where `formfield_callback=None` is explicitly passed - this should still result in `None` being used, not the base form's Meta callback.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 45378,
+   "completion": 1160
+  }
+ },
+ "django__django-15973": {
+  "requirements": "- `ManyToManyRel.__init__` in `django/db/models/fields/reverse_related.py` should set `self.through` to the resolved model class (not a string) when `through` is a string reference like `'fonte_variavel.FonteVariavelModel'`\n- `create_model` method in `django/db/backends/base/schema.py` should handle the case where `field.remote_field.through` is a string by resolving it to the actual model class before accessing `_meta.auto_created`\n- The `through` attribute of `ManyToManyRel` instances must be a model class (with `_meta` attribute) rather than a string when the ManyToManyField is used with a cross-app through model reference\n- Existing behavior must be preserved: when `through` is already a model class (not a string), the code should continue to work as before\n- Existing behavior must be preserved: when `through` is a string reference to a model in the same app, the code should continue to work as before",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44166,
+   "completion": 989
+  }
+ },
+ "django__django-16938": {
+  "requirements": "- `handle_m2m_field` in `django/core/serializers/python.py` should not call `.only(\"pk\")` on a RelatedManager that already has select_related applied when serializing m2m relations;\n- `handle_m2m_field` in `django/core/serializers/python.py` should preserve existing behavior for normal cases where no custom manager with select_related is used;\n- `handle_m2m_field` in `django/core/serializers/python.py` should handle the case where the RelatedManager's queryset already has select_related applied by avoiding conflicting query optimizations (select_related + only);\n- The serialization of m2m relations should work correctly when the related model has a custom manager that uses select_related in its get_queryset method;\n- Existing serialization behavior for m2m relations without custom managers using select_related must be preserved;",
+  "interface": "None",
+  "tool_calls": 13,
+  "tokens": {
+   "prompt": 22326,
+   "completion": 819
+  }
+ },
+ "django__django-16454": {
+  "requirements": "- CommandParser in django/core/management/base.py should preserve the missing_args_message and called_from_command_line arguments when creating subparsers via add_subparsers().add_parser() so that missing required arguments to subparsers show human-readable usage messages instead of stack traces.\n- CommandParser in django/core/management/base.py should continue to work with existing management commands that don't use subparsers, preserving all current behavior for those cases.\n- CommandParser in django/core/management/base.py should continue to raise CommandError with the 'Error: ' prefix when called programmatically (called_from_command_line=False) and missing arguments occur in subparsers.\n- CommandParser in django/core/management/base.py should continue to call super().error() when called from command line (called_from_command_line=True) and missing arguments occur in subparsers, so the standard argparse usage message is displayed.\n- The subparser creation mechanism should maintain backward compatibility with all existing Django management commands that use subparsers.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 39786,
+   "completion": 938
+  }
+ },
+ "django__django-16950": {
+  "requirements": "- `BaseInlineFormSet._construct_form` in `django/forms/models.py` should set UUIDField default values on the form instance when the field has a callable default like `uuid.uuid4` and no value is provided in the form data\n- `BaseInlineFormSet._construct_form` in `django/forms/models.py` should preserve existing behavior for non-UUID fields and fields with non-callable defaults\n- `BaseInlineFormSet._construct_form` in `django/forms/models.py` should not override explicitly provided values in form data for UUID fields\n- The admin inline form handling should use the model field's `default` attribute to populate missing UUIDField values before form validation\n- The behavior must be preserved for existing cases where UUIDField has `default=uuid.uuid4` and is used in regular ModelForms (not inlines)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33530,
+   "completion": 722
+  }
+ },
+ "matplotlib__matplotlib-24870": {
+  "requirements": "- `_process_contour_level_args` in `lib/matplotlib/contour.py` should set `self.levels` to `[0.5]` when the input array `z` contains only boolean values (dtype == bool) and no `levels` parameter is explicitly provided;\n- `_process_contour_level_args` in `lib/matplotlib/contour.py` should preserve existing behavior for all non-boolean arrays, using the default levels calculation;\n- `_process_contour_level_args` in `lib/matplotlib/contour.py` should preserve existing behavior when `levels` parameter is explicitly provided, regardless of the input array's dtype;\n- The contour function in `lib/matplotlib/axes/_axes.py` should continue to work with the same signature and behavior for all existing use cases;\n- Contour plots with boolean arrays should produce a single contour line at level 0.5 by default, matching the behavior of `contour(boolean_array, levels=[0.5])`;\n- Contour plots with boolean arrays should maintain the same visual appearance as `contour(boolean_array, levels=[0.5])` including line styles, colors, and other styling parameters;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37024,
+   "completion": 817
+  }
+ },
+ "matplotlib__matplotlib-20676": {
+  "requirements": "- `SpanSelector` in `lib/matplotlib/widgets.py` should not modify the axes xlimits when `interactive=True` and the initial data range does not include 0 (e.g., xdata=[10, 20] should keep xlimits around (10, 20) with margins)\n- `SpanSelector` in `lib/matplotlib/widgets.py` should preserve existing behavior for non-interactive mode (where axes limits are not forced to include 0)\n- `SpanSelector` in `lib/matplotlib/widgets.py` should maintain backward compatibility with the deprecated `span_stays` parameter which was equivalent to `interactive`\n- The `_draw_shape` method in `SpanSelector` class should not call `ax.set_xlim` or `ax.set_ylim` that would force inclusion of 0\n- The interactive handle setup in `SpanSelector.__init__` should not trigger automatic axis limit adjustments",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 43792,
+   "completion": 684
+  }
+ },
+ "psf__requests-1142": {
+  "requirements": "- `prepare_content_length` in `requests/models.py` should not set the 'Content-Length' header when the request method is 'GET' or 'HEAD' and there is no request body;\n- The existing behavior for POST, PUT, PATCH, and other methods that typically have request bodies must be preserved;\n- When a GET or HEAD request has no data/files/body, the 'Content-Length' header should not be present in the final request headers;\n- When a GET or HEAD request has data/files/body (which is unusual but possible), the 'Content-Length' header should still be set correctly;\n- The `requests.get` function in `requests/api.py` should continue to work as before for all valid use cases;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 48246,
+   "completion": 657
+  }
+ },
+ "matplotlib__matplotlib-25775": {
+  "requirements": "- `Text` class in `lib/matplotlib/text.py` should have a `set_antialiased` method that accepts a boolean parameter and stores the antialiasing state when called;\n- `Text` class in `lib/matplotlib/text.py` should have a `get_antialiased` method that returns the stored antialiasing state when called;\n- `Text` class in `lib/matplotlib/text.py` should initialize its antialiasing state to `None` in `__init__` and use `mpl.rcParams['text.antialiased']` as fallback when `get_antialiased()` is called and no value has been set;\n- The `draw_text` method in `lib/matplotlib/backends/backend_agg.py` should use `text.get_antialiased()` instead of `mpl.rcParams['text.antialiased']` when rendering text;\n- The `draw_text` method in `lib/matplotlib/backends/backend_cairo.py` should use `text.get_antialiased()` instead of `mpl.rcParams['text.antialiased']` when rendering text;\n- The `Annotation` class (which inherits from `Text`) should inherit the `set_antialiased` and `get_antialiased` methods and behavior;\n- Existing code that relies on `mpl.rcParams['text.antialiased']` for global text antialiasing should continue to work when no per-text antialiasing is set; the per-text setting should only override the rcParam when explicitly set.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 28932,
+   "completion": 873
+  }
+ },
+ "django__django-16642": {
+  "requirements": "- `set_headers` method in `django/http/response.py` should map \"compress\" encoding to \"application/x-compress\" content type when `mimetypes.guess_type(filename)` returns `(\"compress\", None)` for files ending in \".Z\".\n- `set_headers` method in `django/http/response.py` should map \"br\" encoding to \"application/octet-stream\" content type when `mimetypes.guess_type(filename)` returns `(\"br\", None)` for files ending in \".br\".\n- `set_headers` method in `django/http/response.py` should preserve existing mappings for \"bzip2\", \"gzip\", and \"xz\" encodings to \"application/x-bzip\", \"application/gzip\", and \"application/x-xz\" respectively.\n- Files with unknown extensions or encodings should continue to use \"application/octet-stream\" as the fallback content type.\n- The `FileResponse` class in `django/http/response.py` should not set content type to \"text/html\" for files with \".Z\" or \".br\" extensions.",
+  "interface": "None",
+  "tool_calls": 8,
+  "tokens": {
+   "prompt": 24566,
+   "completion": 2309
+  }
+ },
+ "psf__requests-6028": {
+  "requirements": "- `get_auth_from_url` in `requests/utils.py` should extract username and password from proxy URLs correctly for all Python versions, including Python 3.8.12, when the proxy URL contains authentication credentials in the format `http://user:pass@proxyhost:port`\n- `proxy_headers` method in `requests/adapters.py` should set the `Proxy-Authorization` header using the extracted credentials when a proxy URL contains authentication information\n- `HTTPProxyAuth` class in `requests/auth.py` should continue to set the `Proxy-Authorization` header with Basic authentication credentials as before\n- The behavior of proxy authentication must be preserved for all existing use cases where proxy URLs contain authentication credentials\n- The fix must ensure that proxy authentication works correctly with Python 3.8.12 specifically, addressing the 407 Proxy Authentication Required error that occurs only in this Python version",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37147,
+   "completion": 886
+  }
+ },
+ "psf__requests-2317": {
+  "requirements": "- `request` method in `requests/sessions.py` should decode bytes method parameter to string using UTF-8 encoding when the method parameter is of type bytes, before calling `builtin_str`\n- `request` method in `requests/sessions.py` should preserve existing behavior for string method parameters (both str and unicode in Python 2, str in Python 3)\n- `request` method in `requests/sessions.py` should preserve existing behavior for None and other non-string/non-bytes method parameters\n- The method parameter handling should work correctly with binary strings like `b'GET'` to produce `'GET'` instead of `'b\\'GET\\''`\n- The change should not break existing functionality for normal string method parameters like `'GET'` or `'POST'`",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 34771,
+   "completion": 805
+  }
+ },
+ "pydata__xarray-4687": {
+  "requirements": "- `where` in `xarray/core/computation.py` should preserve attributes from the input DataArray when called with DataArray arguments by passing `keep_attrs=True` to `apply_ufunc`\n- `where` in `xarray/core/computation.py` should preserve attributes from the input Dataset when called with Dataset arguments by passing `keep_attrs=True` to `apply_ufunc`\n- `where` in `xarray/core/computation.py` should preserve attributes from the input Variable when called with Variable arguments by passing `keep_attrs=True` to `apply_ufunc`\n- `where` in `xarray/core/computation.py` should maintain backward compatibility for non-DataArray/Variable/Dataset inputs (scalars, numpy arrays) where attributes don't apply\n- The existing behavior of `where` for Dataset, DataArray, and Variable inputs must be preserved except for attribute preservation\n- The `where` function should not change the dtype preservation behavior beyond what's necessary for attribute handling (the dtype issue mentioned in the bug report is noted but not part of this requirement since it's identified as potentially a numpy issue)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 55610,
+   "completion": 880
+  }
+ },
+ "psf__requests-1921": {
+  "requirements": "- `merge_setting` in `requests/sessions.py` should remove keys from the merged dictionary when the session_setting has a None value for that key, when merging headers\n- `merge_setting` in `requests/sessions.py` should preserve existing behavior where request_setting being None returns request_setting (line 41-45)\n- `merge_setting` in `requests/sessions.py` should preserve existing behavior where request_setting having None values removes those keys from the merged dictionary (lines 58-60)\n- `Session.headers` in `requests/sessions.py` should allow setting a header value to None to remove that header from being sent in requests\n- Setting `session.headers['Accept-Encoding'] = None` should prevent the Accept-Encoding header from being sent in subsequent requests, not send 'Accept-Encoding: None'",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 40941,
+   "completion": 1076
+  }
+ },
+ "psf__requests-1724": {
+  "requirements": "- `Request` class in `requests/models.py` should convert unicode method names to byte strings (str) using UTF-8 encoding when preparing the request, to prevent UnicodeDecodeError in Python 2.7\n- `Session.prepare_request` method in `requests/sessions.py` should ensure the method parameter is a byte string before passing it to `PreparedRequest.prepare()`, to prevent UnicodeDecodeError in Python 2.7\n- `Session.request` method in `requests/sessions.py` should convert unicode method names to byte strings (str) using UTF-8 encoding before creating the `Request` object, to prevent UnicodeDecodeError in Python 2.7\n- The `prepare_method` method in `PreparedRequest` class in `requests/models.py` should convert unicode method names to byte strings (str) using UTF-8 encoding before calling `.upper()`, to prevent UnicodeDecodeError in Python 2.7\n- Existing behavior with byte string method names (e.g., `'POST'`) must be preserved and continue to work without modification\n- Unicode method names (e.g., `u'POST'`) must be handled gracefully and converted to proper byte strings for HTTP transmission\n- The fix must work in both Python 2.7 and Python 3.x environments\n- The HTTP method must remain uppercase after conversion (e.g., `u'post'` should become `'POST'` as a byte string)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 53874,
+   "completion": 1288
+  }
+ },
+ "pylint-dev__pylint-8898": {
+  "requirements": "- `_regexp_csv_transfomer` in `pylint/config/argument.py` should parse comma-separated regular expressions correctly without splitting on commas that are part of regex syntax when the `bad-name-rgxs` option is configured\n- `_regexp_csv_transfomer` in `pylint/config/argument.py` should handle regex patterns containing commas (like `(foo{1,3})`) as single patterns rather than splitting them at commas\n- `_regexp_csv_transfomer` in `pylint/config/argument.py` should preserve existing behavior for regex patterns without commas (e.g., `foo,bar` should still be parsed as two separate patterns)\n- `_regexp_csv_transfomer` in `pylint/config/argument.py` should not break existing functionality for other comma-separated options that don't contain regex syntax\n- The `bad-name-rgxs` option configuration should accept any valid regular expression string without requiring comma escaping",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 35558,
+   "completion": 728
+  }
+ },
+ "pylint-dev__pylint-4970": {
+  "requirements": "- `SimilarChecker` in `pylint/checkers/similar.py` should skip duplicate code checking entirely when `min_similarity_lines` is set to 0\n- `SimilarChecker` in `pylint/checkers/similar.py` should preserve existing behavior for all positive integer values of `min_similarity_lines` (including the default value of 4)\n- `SimilarChecker` in `pylint/checkers/similar.py` should preserve existing behavior when `min_similarity_lines` is not set (using default value of 4)\n- `SimilarChecker` in `pylint/checkers/similar.py` should preserve existing behavior for negative values of `min_similarity_lines` (if they are currently allowed)\n- The configuration option `min-similarity-lines` in `pylint/checkers/similar.py` should continue to accept integer values and maintain its current help text and default value",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 35223,
+   "completion": 772
+  }
+ },
+ "pytest-dev__pytest-10356": {
+  "requirements": "- `get_unpacked_marks` in `src/_pytest/mark/structures.py` should collect marks from all classes in the MRO when `obj` is a class, not just the immediate class's `pytestmark` attribute\n- `get_unpacked_marks` in `src/_pytest/mark/structures.py` should preserve existing behavior for non-class objects (functions, modules, etc.)\n- `get_unpacked_marks` in `src/_pytest/mark/structures.py` should preserve existing behavior for single inheritance cases where only one class defines `pytestmark`\n- `get_unpacked_marks` in `src/_pytest/mark/structures.py` should deduplicate markers by MRO order (earlier in MRO takes precedence) when the same marker name appears in multiple classes\n- The `store_mark` function in `src/_pytest/mark/structures.py` should continue to work with the updated `get_unpacked_marks` behavior without changes",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 38708,
+   "completion": 761
+  }
+ },
+ "pytest-dev__pytest-7205": {
+  "requirements": "- _show_fixture_action in src/_pytest/setuponly.py should use saferepr(fixturedef.cached_param) instead of direct string formatting when writing the cached parameter value to the terminal writer, to avoid BytesWarning when fixture parameters are bytes.\n- _show_fixture_action in src/_pytest/setuponly.py should preserve existing behavior for all non-bytes parameter types (strings, numbers, booleans, etc.) when displaying fixture parameters.\n- src/_pytest/setuponly.py should import saferepr from _pytest._io.saferepr to enable safe representation of fixture parameters.\n- The pytest_fixture_setup hook in src/_pytest/setuponly.py should continue to work correctly with all existing fixture parameter types after the change.",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 39126,
+   "completion": 982
+  }
+ },
+ "pydata__xarray-6599": {
+  "requirements": "- `polyval` in `xarray/core/computation.py` should produce correct numerical results when the coordinate has timedelta64 dtype, matching the behavior in xarray=2022.3.0;\n- `_ensure_numeric` in `xarray/core/computation.py` should convert timedelta64 arrays to their numeric representation (e.g., timedelta64[ns] values should become float64 values representing nanoseconds) without applying datetime offsets;\n- `_ensure_numeric` in `xarray/core/computation.py` should preserve existing datetime64 conversion behavior using `datetime_to_numeric` with the specified offset;\n- `polyval` in `xarray/core/computation.py` should maintain the same dimension order as the input coordinate when the coordinate is a DataArray (i.e., the coordinate's dimensions should appear first in the result);\n- `polyval` in `xarray/core/computation.py` should handle timedelta64 coordinates with values like [0, 10, 20, 30, 40, 50] seconds correctly, producing results on the order of millions (not 1e30) as shown in the MVCE;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 57828,
+   "completion": 2041
+  }
+ },
+ "pylint-dev__pylint-7080": {
+  "requirements": "- `_is_ignored_file` in `pylint/lint/expand_modules.py` should check `ignore_list_paths_re` against the full file path when determining if a file should be ignored during recursive scanning.\n- `expand_modules` in `pylint/lint/expand_modules.py` should pass the configured `ignore_paths` patterns to `_is_ignored_file` via the `ignore_list_paths_re` parameter when expanding modules.\n- `_is_ignored_file` in `pylint/lint/expand_modules.py` should return `True` for files matching any pattern in `ignore_list_paths_re` (e.g., `^src/gen/.*$` should match `src/gen/about.py`).\n- The existing behavior of ignoring files based on basename (`ignore_list`) and basename patterns (`ignore_list_re`) must be preserved.\n- The existing behavior of ignoring files based on the `ignore-paths` configuration must work for both direct file arguments and recursive directory scanning.\n- When `--recursive=y` is used, files matching `ignore-paths` patterns should be excluded from the list of modules to be checked, just as they are when `--recursive=n` is used.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 108204,
+   "completion": 918
+  }
+ },
+ "scikit-learn__scikit-learn-25747": {
+  "requirements": "- `FeatureUnion` in `sklearn/pipeline/_feature_union.py` should handle transformers that return aggregated data (e.g., pandas Series with fewer elements than input) when `transform_output='pandas'` is set;\n- `_wrap_in_pandas_container` in `sklearn/utils/_set_output.py` should not attempt to set index when the data_to_wrap has different length than the original input's index;\n- `FeatureUnion` in `sklearn/pipeline/_feature_union.py` should preserve existing behavior for non-aggregating transformers when `transform_output='pandas'` is set;\n- `FeatureUnion` in `sklearn/pipeline/_feature_union.py` should preserve existing behavior for all transformers when `transform_output='default'` is set;\n- The fix should not break existing pandas output functionality for transformers that return data with the same shape as input;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 11100,
+   "completion": 686
+  }
+ },
+ "sphinx-doc__sphinx-10323": {
+  "requirements": "- `prepend_filter` in `sphinx/directives/code.py` should preserve leading whitespace in the `prepend` option value when adding it to the beginning of the included content;\n- `append_filter` in `sphinx/directives/code.py` should preserve leading whitespace in the `append` option value when adding it to the end of the included content;\n- `dedent_filter` in `sphinx/directives/code.py` should only apply dedent to the original included content, not to content added by `prepend_filter` or `append_filter`;\n- The filter order in `LiteralIncludeReader.read` should be changed so that `dedent_filter` is applied before `prepend_filter` and `append_filter`;\n- Existing behavior for `literalinclude` without `prepend`/`append` options must be preserved (i.e., `dedent_filter` should still work as before for cases without prepend/append);\n- Existing behavior for `literalinclude` with only `dedent` option must be preserved;\n- Existing behavior for `literalinclude` with `prepend`/`append` but no `dedent` option must be preserved (no dedent should be applied).",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 46622,
+   "completion": 957
+  }
+ },
+ "sphinx-doc__sphinx-10673": {
+  "requirements": "- `resolve` method in `sphinx/environment/adapters/toctree.py` should not emit warning 'toctree contains reference to nonexisting document %r' when `ref` is 'genindex', 'modindex', or 'search' and these special documents are enabled in the builder\n- `resolve` method in `sphinx/environment/adapters/toctree.py` should include 'genindex', 'modindex', and 'search' documents in the TOC tree when they are referenced in a toctree directive and the corresponding builder features are enabled\n- `resolve` method in `sphinx/environment/adapters/toctree.py` should preserve existing behavior for all other document references (non-special documents must still trigger the warning if they don't exist)\n- The special documents 'genindex', 'modindex', and 'search' should be treated as valid document references in toctree directives when the corresponding builder features are enabled (e.g., `html_use_index` for 'genindex', `html_use_modindex` for 'modindex', `html_search` for 'search')\n- The toctree processing should maintain backward compatibility - existing toctree directives that work correctly must continue to work without changes",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44132,
+   "completion": 851
+  }
+ },
+ "sphinx-doc__sphinx-7440": {
+  "requirements": "- `make_glossary_term` in `sphinx/domains/std.py` should store glossary terms using case-sensitive matching (not `.lower()`) when calling `std.note_object` to prevent 'MySQL' and 'mysql' from being treated as duplicate terms\n- `note_object` in `sphinx/domains/std.py` should continue to detect duplicates based on exact string matching of the term name (preserving existing duplicate detection behavior for same-case terms)\n- The glossary directive should continue to work correctly for all existing use cases including single-term entries, multi-term entries, and entries with classifiers\n- The warning message format `'duplicate %s description of %s, other instance in %s'` should remain unchanged but only trigger for truly duplicate terms (same case)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 38699,
+   "completion": 875
+  }
+ },
+ "scikit-learn__scikit-learn-25102": {
+  "requirements": "- _wrap_in_pandas_container in sklearn/utils/_set_output.py should accept an optional dtypes parameter with default None, and when dtypes is not None and data_to_wrap is not a DataFrame, the created DataFrame should be converted using astype(dtypes); _wrap_data_with_container in sklearn/utils/_set_output.py should pass dtypes from original_input to _wrap_in_pandas_container when dtype preservation is enabled; _SetOutputMixin.set_output method in sklearn/utils/_set_output.py should accept a dtypes parameter to enable dtype preservation mode; when dtypes=\"preserve\" is passed to set_output, _wrap_data_with_container should extract dtypes from original_input.dtypes if original_input is a DataFrame, or infer appropriate dtypes from original_input if it is a numpy array, and pass them to _wrap_in_pandas_container; when dtypes=None or not specified in set_output, the existing behavior must be preserved (no dtype conversion); the dtypes parameter in _wrap_in_pandas_container should be None by default to maintain backward compatibility; for DataFrame inputs, _wrap_in_pandas_container should preserve existing dtypes without modification (current behavior already does this); _wrap_in_pandas_container should preserve the existing behavior when dtypes is None, including the current error handling for sparse data and validation logic; _wrap_data_with_container should preserve the existing behavior when dtypes is not enabled, including the current index and columns extraction logic; the set_output method should preserve the existing behavior when dtypes is not specified, including the current transform parameter handling and configuration storage",
+  "interface": "The _SetOutputMixin.set_output method should accept a dtypes parameter; the _wrap_in_pandas_container function should accept a dtypes parameter",
+  "tool_calls": 8,
+  "tokens": {
+   "prompt": 40174,
+   "completion": 1781
+  }
+ },
+ "sphinx-doc__sphinx-8548": {
+  "requirements": "- `get_attr` in `sphinx/ext/autodoc/__init__.py` should be used to look up attributes in base classes when checking for inherited members, not just the current namespace\n- The attribute docstring cache lookup at line 749 in `sphinx/ext/autodoc/__init__.py` should check for `(baseclass_namespace, attrname)` pairs in addition to `(namespace, attrname)` when `inherited_members` is enabled\n- The `namespace` variable constructed at line 685 in `sphinx/ext/autodoc/__init__.py` should be extended to include base class namespaces when `inherited_members` is enabled\n- Existing behavior for non-inherited members must be preserved: when `inherited_members` is disabled, only `(namespace, attrname)` should be checked in the attribute docstring cache\n- The `is_filtered_inherited_member` function at lines 669-680 in `sphinx/ext/autodoc/__init__.py` should be used to determine which base classes to check for attribute docstrings",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 34976,
+   "completion": 985
+  }
+ },
+ "sphinx-doc__sphinx-8595": {
+  "requirements": "- `get_object_members` in `sphinx/ext/autodoc/__init__.py` should return `False, []` when `self.__all__` is an empty list (e.g., `[]`) and `want_all` is `True`;\n- `get_object_members` in `sphinx/ext/autodoc/__init__.py` should preserve existing behavior when `self.__all__` is `None` (no `__all__` defined) and return `True, list(members.values())` when `want_all` is `True`;\n- `get_object_members` in `sphinx/ext/autodoc/__init__.py` should preserve existing behavior when `self.__all__` is a non-empty list and filter members to only those in `self.__all__` when `want_all` is `True`;\n- The `inspect.getall` function in `sphinx/util/inspect.py` should continue to return `None` when `__all__` is not defined and return the actual `__all__` value (including empty list `[]`) when it is defined;\n- The `import_object` method in `sphinx/ext/autodoc/__init__.py` should continue to set `self.__all__` to the result of `inspect.getall(self.object)` and handle exceptions as before;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 42577,
+   "completion": 1104
+  }
+ },
+ "sphinx-doc__sphinx-9258": {
+  "requirements": "- `type_to_xref` in `sphinx/domains/python.py` should handle union type strings containing `|` (vertical bar) by splitting on `|` and creating separate cross-reference nodes for each type when parsing type annotations like `bytes | str`\n- `type_to_xref` in `sphinx/domains/python.py` should preserve existing behavior for single types (e.g., `str`, `int`) and compound types without `|`\n- `type_to_xref` in `sphinx/domains/python.py` should preserve existing behavior for `None` type handling\n- The Python domain's type parsing should support the `|` syntax for union types in `:type:` docstring fields as specified in the RFE\n- The type parsing should work with existing Python domain functionality including cross-references to classes and built-in types\n- The change should not break existing documentation that uses current type specification syntax",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 26502,
+   "completion": 747
+  }
+ },
+ "sphinx-doc__sphinx-8638": {
+  "requirements": "- `AttributeDocumenter` in `sphinx/ext/autodoc/__init__.py` should not create cross-references to other variables with the same name when documenting instance attributes;\n- `InstanceAttributeDocumenter` in `sphinx/ext/autodoc/deprecated.py` should not create cross-references to other variables with the same name when documenting instance attributes;\n- Instance attribute documentation should preserve existing behavior for cases where explicit references are intended (e.g., using `:const:` or `:attr:` roles);\n- The change should not affect documentation of non-instance attributes (module-level variables, class attributes, etc.);\n- The change should not break existing autodoc functionality for other object types (functions, classes, methods, etc.);\n- Instance attributes should be documented without automatic linking to any other variables, regardless of whether they share the same name as global variables, class attributes, or instance attributes in other classes;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 61758,
+   "completion": 873
+  }
+ },
+ "sphinx-doc__sphinx-9602": {
+  "requirements": "- `type_to_xref` in `sphinx/domains/python.py` should use 'obj' reference type instead of 'class' for Literal annotation values like 'True', 'False', 'None', and string literals when generating cross-reference nodes;\n- `type_to_xref` in `sphinx/domains/python.py` should preserve existing behavior for all other type annotations (classes, modules, etc.) that are not Literal values;\n- The nitpick warning should not be triggered for Literal[True], Literal[False], Literal[None], and Literal['string'] values when nitpicky mode is enabled;\n- The fix should handle Literal values from both typing.Literal and typing_extensions.Literal;\n- The fix should not change the displayed text/formatting of Literal annotations, only prevent false nitpick warnings; the annotation should still appear as 'Literal[True]' in the documentation.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 29445,
+   "completion": 632
+  }
+ },
+ "sphinx-doc__sphinx-9461": {
+  "requirements": "- PropertyDocumenter in sphinx/ext/autodoc/__init__.py should document methods decorated with both @classmethod and @property when the parent is a ClassDocumenter.\n- The can_document_member method of PropertyDocumenter in sphinx/ext/autodoc/__init__.py should return True for objects that are classmethod-property combinations (i.e., objects where inspect.isclassmethod returns True and the underlying function has a __doc__ attribute).\n- Existing property documentation behavior must be preserved: regular @property decorated methods should continue to be documented by PropertyDocumenter.\n- Existing classmethod documentation behavior must be preserved: regular @classmethod decorated methods should continue to be documented by MethodDocumenter.\n- The getdoc function in sphinx/util/inspect.py should be able to extract docstrings from classmethod-property combinations when called on the wrapped property object.\n- When a classmethod-property combination is encountered, autodoc should use the property's __doc__ attribute for documentation, not the classmethod wrapper's docstring.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 42589,
+   "completion": 854
+  }
+ },
+ "sphinx-doc__sphinx-9591": {
+  "requirements": "- `PropertyDocumenter.add_directive_header` in `sphinx/ext/autodoc/__init__.py` should process property return type annotations with cross-referencing support when `autodoc_typehints` is not 'none', similar to how other documenters handle type hints;\n- `PropertyDocumenter.add_directive_header` in `sphinx/ext/autodoc/__init__.py` should use the same type annotation processing logic as `MethodDocumenter` and other documenters that support cross-referencing for type hints;\n- The existing behavior of `PropertyDocumenter.add_directive_header` must be preserved for cases where `autodoc_typehints` is 'none' or when no return annotation is present;\n- Cross-references in property type annotations should link to the documented class (e.g., `Point`) using the same mechanism as other cross-referenced types in Sphinx;\n- The fix should not break existing property documentation behavior for properties without type annotations or with invalid type annotations; error handling should remain the same as current code (lines 2733-2738).",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44553,
+   "completion": 1029
+  }
+ },
+ "sphinx-doc__sphinx-9711": {
+  "requirements": "- `verify_needs_extensions` in `sphinx/extension.py` should use proper version comparison instead of string comparison when checking `reqversion > extension.version` on line 54\n- `verify_needs_extensions` in `sphinx/extension.py` should use `LooseVersion` for version comparison to correctly handle versions like '0.6.0' and '0.10.0'\n- `verify_needs_extensions` in `sphinx/extension.py` should preserve existing behavior for all cases that worked correctly before the change (e.g., '1.0' vs '1.1', '2.0' vs '2.5')\n- The fix should not change the error message format or any other behavior except the version comparison logic\n- The fix should handle version strings with multiple dots (e.g., '0.6.0', '0.10.0', '1.2.3') correctly",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 31616,
+   "completion": 883
+  }
+ },
+ "sympy__sympy-13031": {
+  "requirements": "- `hstack` in `sympy/matrices/common.py` should return a matrix with shape (0, 6) when called with matrices `M1 = Matrix.zeros(0, 0)`, `M2 = Matrix.zeros(0, 1)`, `M3 = Matrix.zeros(0, 2)`, `M4 = Matrix.zeros(0, 3)` (matching sympy 1.0 behavior);\n- `vstack` in `sympy/matrices/common.py` should have consistent behavior with `hstack` for zero-row matrices, preserving existing working cases;\n- `row_join` in `sympy/matrices/common.py` should handle the case where `self.cols == 0` and `self.rows != other.rows` by creating a new null matrix with `other.rows` rows and 0 columns before joining, as indicated by the comment 'A null matrix can always be stacked (see #10770)' on line 479;\n- `col_join` in `sympy/matrices/common.py` should handle the case where `self.rows == 0` and `self.cols != other.cols` by creating a new null matrix with 0 rows and `other.cols` columns before joining, as indicated by the comment 'A null matrix can always be stacked (see #10770)' on line 243;\n- The behavior for non-zero row matrices must be preserved: `hstack` with matrices `M1 = Matrix.zeros(1, 0)`, `M2 = Matrix.zeros(1, 1)`, `M3 = Matrix.zeros(1, 2)`, `M4 = Matrix.zeros(1, 3)` should return shape (1, 6);\n- The `hstack` and `vstack` methods should continue to use `reduce(kls.row_join, args)` and `reduce(kls.col_join, args)` respectively as their implementation strategy;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 40636,
+   "completion": 1005
+  }
+ },
+ "sympy__sympy-15976": {
+  "requirements": "- The `_print_Symbol` method in the MathML printer should generate visible MathML output for symbols ending with numbers (like 'x2') when using presentation MathML.\n- The `_print_Symbol` method in the MathML printer should preserve existing behavior for symbols without trailing numbers (like 'x').\n- The MathML output for symbols ending with numbers should include proper `<mi>` elements with the symbol name as text content, not empty or malformed elements.\n- The MathML printer should handle symbol names that contain digits at the end correctly, ensuring they are not treated as numeric literals or omitted from output.\n- The `mathml` function in `sympy/printing/mathml.py` should continue to work correctly for all existing symbol cases while fixing the trailing-digit symbol issue.",
+  "interface": "None",
+  "tool_calls": 13,
+  "tokens": {
+   "prompt": 4260,
+   "completion": 650
+  }
+ },
+ "sympy__sympy-15017": {
+  "requirements": "- `NDimArray.__len__` in `sympy/tensor/array/ndim_array.py` should return 1 when the array is rank-0 (scalar) instead of 0\n- `NDimArray.__len__` in `sympy/tensor/array/ndim_array.py` should continue to return the product of dimensions (total number of elements) for arrays with rank > 0\n- The behavior of `len(list(array))` must remain consistent with `len(array)` after the change, so for rank-0 arrays both should return 1",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 30644,
+   "completion": 730
+  }
+ },
+ "sympy__sympy-14248": {
+  "requirements": "- `_print_MatAdd` in `sympy/printing/pretty/pretty.py` should print matrix additions with subtraction notation (e.g., `A - B`) instead of `(-1)*B + A` when one of the terms has a negative coefficient;\n- `_print_Add` in `sympy/printing/str.py` should print matrix additions with subtraction notation (e.g., `A - B`) instead of `(-1)*B + A` when one of the terms has a negative coefficient;\n- `_print_LatexPrinter` in `sympy/printing/latex.py` should print matrix additions with subtraction notation (e.g., `A - B`) instead of `-1 B + A` when one of the terms has a negative coefficient;\n- The printing behavior for regular (non-matrix) expressions must be preserved unchanged;\n- The printing behavior for MatrixSymbol objects in isolation (not in sums) must be preserved unchanged;\n- The printing behavior for MatMul objects (like `A*B`) must be preserved unchanged;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44870,
+   "completion": 731
+  }
+ },
+ "sympy__sympy-16792": {
+  "requirements": "- `autowrap` in `sympy/utilities/autowrap.py` should generate Cython code with array arguments declared as pointers (e.g., `double *x`) rather than scalars (e.g., `double x`) when the argument is a MatrixSymbol or other array type, even if the expression does not depend on that argument;\n- `autowrap` in `sympy/utilities/autowrap.py` should preserve existing behavior for cases where array arguments do appear in the expression (e.g., `x[0,0]`), generating correct pointer declarations;\n- `autowrap` in `sympy/utilities/autowrap.py` should preserve existing behavior for scalar arguments, continuing to generate scalar parameter declarations;\n- The Cython backend should correctly handle the case where `expr = 1.0` and `args=(x,)` where `x` is a `MatrixSymbol('x', 2, 1)` by generating a C function signature with `double *x` instead of `double x`;\n- The generated Cython wrapper should successfully call the compiled function with numpy arrays when array arguments are present but unused in the expression;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 45633,
+   "completion": 796
+  }
+ },
+ "sympy__sympy-15599": {
+  "requirements": "- `eval` method in `sympy/core/mod.py` should return `Mod(i, 2)` when called with arguments `(3*i, 2)` where `i` is a symbol with `integer=True` attribute;\n- `eval` method in `sympy/core/mod.py` should preserve existing behavior for `Mod(4*i, 4)` returning `0`;\n- `eval` method in `sympy/core/mod.py` should preserve existing behavior for `(3*i*x) % (2*i*y)` returning `i*Mod(3*x, 2*y)`;\n- `eval` method in `sympy/core/mod.py` should preserve existing behavior for all other `Mod` cases including numeric cases like `Mod(5, 3) == 2`;\n- The test `test_Mod` in `sympy/core/tests/test_arit.py` should include `assert Mod(3*i, 2) == Mod(i, 2)` where `i = Symbol('i', integer=True)`;",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 41193,
+   "completion": 1441
+  }
+ },
+ "sympy__sympy-17630": {
+  "requirements": "- BlockMatrix._blockmul in sympy/matrices/expressions/blockmatrix.py should return a BlockMatrix where all zero blocks have the .cols attribute when multiplying BlockMatrix containing ZeroMatrix blocks\n- BlockMatrix.colblocksizes in sympy/matrices/expressions/blockmatrix.py should not raise AttributeError when accessing .cols on zero blocks after _blockmul\n- BlockMatrix._blockmul should preserve the matrix nature of ZeroMatrix blocks (i.e., zero blocks should remain ZeroMatrix instances or other MatrixExpr subclasses with .cols attribute, not become core numbers.Zero instances)\n- Existing BlockMatrix multiplication behavior with non-zero matrices must be preserved\n- BlockMatrix multiplication with ZeroMatrix blocks should work for any number of multiplications (b*b, b*b*b, etc.)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 30859,
+   "completion": 935
+  }
+ },
+ "sympy__sympy-18763": {
+  "requirements": "- `_print_Subs` in `sympy/printing/latex.py` should parenthesize the substituted expression using `self.parenthesize(expr, PRECEDENCE[\"Mul\"], strict=True)` when generating LaTeX output, so that `3*Subs(-x+y, (x,), (1,))` produces `'3 \\left. \\left(- x + y\\right) \\right|_{\\substack{ x=1 }}'` instead of `'3 \\left. - x + y \\right|_{\\substack{ x=1 }}'`\n- `_print_Subs` in `sympy/printing/latex.py` should preserve existing behavior for cases where parenthesizing is not needed, such as `Subs(x, (x,), (1,))` which should still produce `'\\left. x \\right|_{\\substack{ x=1 }}'`\n- `_print_Subs` in `sympy/printing/latex.py` should use the same precedence level (`PRECEDENCE[\"Mul\"]`) as other similar constructs in the LaTeX printer to maintain consistency with the existing parenthesizing logic",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 29257,
+   "completion": 1207
+  }
+ },
+ "sympy__sympy-18211": {
+  "requirements": "- `solveset` in `sympy/solvers/solveset.py` should return a `ConditionSet` instead of raising `NotImplementedError` when it cannot solve an equation analytically, such as `n*cos(n) - 3*sin(n) = 0`;\n- `solveset` in `sympy/solvers/solveset.py` should preserve existing behavior for cases that are currently handled successfully, including returning `FiniteSet` for solvable equations, `EmptySet` for unsatisfiable equations, and `ConditionSet` for inequalities in the real domain;\n- `solveset` in `sympy/solvers/solveset.py` should continue to raise `NotImplementedError` for cases explicitly documented as unsupported, such as inequalities in the complex domain (line 939-942);\n- `solveset` in `sympy/solvers/solveset.py` should continue to raise `NotImplementedError` for cases where the relationship between value and 0 is unknown (line 1987-1988);\n- `solveset` in `sympy/solvers/solveset.py` should continue to raise `NotImplementedError` for equations not in exact domain that require rational conversion (line 3415);\n- `as_set` method on `Equality` objects should use `solveset` and return the same result as calling `solveset` directly, so `Eq(n*cos(n) - 3*sin(n), 0).as_set()` should return `ConditionSet(n, Eq(n*cos(n) - 3*sin(n), 0), Reals)` instead of raising `NotImplementedError`;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 47470,
+   "completion": 1042
+  }
+ },
+ "sympy__sympy-13974": {
+  "requirements": "- `tensor_product_simp` in `sympy/physics/quantum/tensorproduct.py` should convert `Pow(TensorProduct(a,b), n)` to `TensorProduct(Pow(a,n), Pow(b,n))` when `n` is an integer\n- `tensor_product_simp` in `sympy/physics/quantum/tensorproduct.py` should preserve existing behavior for `Add`, `Mul`, `Commutator`, `AntiCommutator`, and other expression types\n- `tensor_product_simp_Mul` in `sympy/physics/quantum/tensorproduct.py` should preserve existing behavior for `Mul` expressions containing `TensorProduct`s\n- `TensorProduct._eval_expand_tensorproduct` in `sympy/physics/quantum/tensorproduct.py` should preserve existing behavior for distributing `TensorProduct` across addition",
+  "interface": "None",
+  "tool_calls": 8,
+  "tokens": {
+   "prompt": 40496,
+   "completion": 3075
+  }
+ },
+ "sympy__sympy-19495": {
+  "requirements": "- ConditionSet.subs in sympy/sets/conditionset.py should substitute only in the condition and base_set attributes, not in the dummy symbol name, when the dummy symbol is not present in the expression being substituted; ConditionSet.subs in sympy/sets/conditionset.py should preserve the dummy symbol name unchanged when substituting into the condition and base_set; ImageSet.subs in sympy/sets/fancysets.py should correctly substitute into the lambda expression and base sets without affecting the dummy variable names; ConditionSet.subs should behave consistently with xreplace for simple substitutions (like y -> Rational(1,3)) when the substitution doesn't involve the dummy symbol; ConditionSet.subs should preserve existing behavior for cases where the dummy symbol is explicitly targeted for substitution as documented in the ConditionSet docstring examples (lines 66-81); ConditionSet.subs should not change the dummy symbol name when substituting into the condition or base_set unless the substitution explicitly targets the dummy symbol itself; The behavior of ConditionSet.subs({y: Rational(1,3)}, simultaneous=True) should remain unchanged and continue to work correctly; The behavior of ConditionSet.xreplace({y: Rational(1,3)}) should remain unchanged and continue to work correctly; ImageSet.subs should continue to work correctly for substitutions like y -> z and y -> Rational(1,3) as shown in the issue examples.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 44216,
+   "completion": 947
+  }
+ },
+ "sympy__sympy-21379": {
+  "requirements": "- `subs` method in `sympy/core/basic.py` should not raise `PolynomialError: Piecewise generators do not make sense` when substituting simple values like `{1: 1.0}` into expressions containing `exp(sinh(Piecewise((x, y > x), (y, True)) / z))` with real symbols `x` and `y`\n- `subs` method in `sympy/core/basic.py` should preserve existing behavior for all other cases including non-real symbols, expressions without `exp`, expressions without division by `z`, and expressions with `sinh` replaced by other functions\n- The error should only be fixed for the specific case described in the issue where `PolynomialError` is raised unexpectedly during substitution, not for legitimate polynomial-related errors\n- The fix should handle the case where `x` and `y` are declared as real symbols but `z` may or may not be real\n- The behavior should be consistent regardless of cache state - clearing cache should not cause the error to appear while not clearing cache makes it work",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 38242,
+   "completion": 865
+  }
+ },
+ "sympy__sympy-20916": {
+  "requirements": "- `pretty_symbol` in `sympy/printing/pretty/pretty_symbology.py` should format Greek letters with subscript digits using Unicode subscript characters (e.g., '\u03c9\u2080') when `_use_unicode` is True;\n- `pretty_symbol` in `sympy/printing/pretty/pretty_symbology.py` should preserve existing behavior for Latin letters with subscripts (e.g., 't\u2080' should continue to work);\n- `pretty_symbol` in `sympy/printing/pretty/pretty_symbology.py` should preserve existing behavior for Greek letters that are already supported (beta, gamma, rho, phi, chi) with subscripts;\n- `pretty_symbol` in `sympy/printing/pretty/pretty_symbology.py` should handle the Greek letter 'omega' (\u03c9) with subscript digits using Unicode subscript characters (e.g., '\u03c9\u2080' instead of '\u03c90');\n- `sub` dictionary in `sympy/printing/pretty/pretty_symbology.py` should include Unicode subscript mappings for all Greek letters that have Unicode subscript equivalents, not just the currently supported ones ('beta', 'gamma', 'rho', 'phi', 'chi');\n- The change should not break existing Unicode subscript functionality for Latin letters, digits, and symbols;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 32757,
+   "completion": 1584
+  }
+ },
+ "sympy__sympy-23950": {
+  "requirements": "- `as_set` method in `sympy/sets/contains.py` should return a proper Set object (not a BooleanFunction) when called on a Contains instance;\n- The returned Set object should have an `as_relational` method that can be called with a symbol argument;\n- For `Contains(x, Reals)`, `as_set()` should return `Reals` (the set itself), not `Contains(x, Reals)`;\n- For `Contains(x, S.Integers)`, `as_set()` should return `S.Integers`;\n- The behavior must preserve existing functionality for other Boolean expressions like `Eq`, `And`, `Or` which already have working `as_set` implementations;\n- The `Contains.as_set()` method should not raise `NotImplementedError` but should return the appropriate set object.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 21568,
+   "completion": 844
+  }
+ },
+ "sympy__sympy-22456": {
+  "requirements": "- `String` in `sympy/codegen/ast.py` should support argument invariance such that `expr.func(*expr.args) == expr` holds for any `String` instance `expr`\n- `String` in `sympy/codegen/ast.py` should have `text` included in its `args` property (so `String('hello').args` should be `('hello',)`)\n- `String` in `sympy/codegen/ast.py` should maintain its current behavior for all existing use cases, including `String('hello').text == 'hello'`, `str(String('hello')) == 'hello'`, and `repr(String('hello'))` returning `'String('hello')'`\n- `String` in `sympy/codegen/ast.py` should continue to inherit from `Token` and maintain its current `__slots__ = ('text',)` definition\n- `String` in `sympy/codegen/ast.py` should preserve its current `is_Atom = True` property",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 30357,
+   "completion": 1169
+  }
+ },
+ "sympy__sympy-21612": {
+  "requirements": "- `convert_frac` in `sympy/parsing/latex/_parse_latex_antlr.py` should return `sympy.Mul(expr_top, sympy.Pow(expr_bot, -1, evaluate=False), evaluate=False)` when parsing `\\frac{numerator}{denominator}` to preserve proper bracketing of complex denominators;\n- `convert_frac` in `sympy/parsing/latex/_parse_latex_antlr.py` should produce `((a**3 + b)/c)/(1/(c**2))` when parsing `\"\\\\frac{\\\\frac{a^3+b}{c}}{\\\\frac{1}{c^2}}\"`;\n- `convert_frac` in `sympy/parsing/latex/_parse_latex_antlr.py` should continue to produce correct results for simple fractions like `\\frac{a}{b}` which should yield `a/b`;\n- `convert_frac` in `sympy/parsing/latex/_parse_latex_antlr.py` should continue to handle differential fractions like `\\frac{d}{dx}` correctly;\n- `convert_frac` in `sympy/parsing/latex/_parse_latex_antlr.py` should continue to handle partial derivative fractions like `\\frac{\\partial f}{\\partial x}` correctly;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 34218,
+   "completion": 1398
+  }
+ }
+}

@@ -1,0 +1,50 @@
+
+======================================================================
+INSTANCE: e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26
+  GT files (0): []
+  Fail-to-pass tests: 5
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=2338, filtered=572):
+  100%  openlibrary/core/lending.py::ACS4Item.__init__
+  100%  openlibrary/core/lending.py::ACS4Item._format2resource_type
+  100%  openlibrary/core/lending.py::ACS4Item.get_data
+  100%  openlibrary/core/lending.py::ACS4Item.get_loan
+  100%  openlibrary/core/lending.py::ACS4Item.has_loan
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2] module_level_edit REJECTED for openlibrary/plugins/worksearch/code.py (__module__): 509 lines vs 858 original (dropped >20%)
+  [L2] variant 0: no valid patches produced
+  [L2] module_level_edit REJECTED for openlibrary/plugins/worksearch/code.py (__module__): 509 lines vs 858 original (dropped >20%)
+  [L2] variant 1: no valid patches produced
+  Generated: 0 proposals
+
+[L2-RECOVERY] No proposals patched root_files {'openlibrary/plugins/worksearch/code.py', 'openlibrary/plugins/importapi/import_validator.py', 'openlibrary/core/models.py', 'openlibrary/utils/isbn.py', 'openlibrary/catalog/add_book/__init__.py'} — retrying with constraint-free contract...
+
+[LAYER 3] Verifying proposals against spec...
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+
+[DEBUG] All proposals failed to apply — skipping debug loop.
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 0 initial + 0 debug (0 debug rounds)
+  No proposals generated
+  Elapsed: 526.5s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_internetarchive__openlibrary-00bec1e7c8f3272c469a58e1377df03f955ed478-v13642507b4fc1f8d234172bf8129942da2c2ca26
+======================================================================
+

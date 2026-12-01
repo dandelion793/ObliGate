@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-7.4.0, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.21.1
+asyncio: mode=Mode.STRICT
+collected 8 items
+
+openlibrary/plugins/importapi/tests/test_obligate_m4.py RRRFRRRFRRRFRRRF [ 50%]
+RRRFRRRFsR                                                               [100%]R [100%]R [100%]F [100%]
+
+=================================== FAILURES ===================================
+__________ test_validate_record_override_validation_defaults_to_false __________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:21: in test_validate_record_override_validation_defaults_to_false
+    validate_record(record)
+openlibrary/catalog/add_book/__init__.py:788: in validate_record
+    validate_publication_year(publication_year)
+openlibrary/catalog/add_book/__init__.py:769: in validate_publication_year
+    raise PublicationYearTooOld(publication_year)
+E   openlibrary.catalog.add_book.PublicationYearTooOld: publication year is too old (i.e. earlier than 1500): 1499
+____ test_validate_record_override_validation_skips_publication_year_checks ____
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:37: in test_validate_record_override_validation_skips_publication_year_checks
+    validate_record(record, override_validation=True)
+E   TypeError: validate_record() got an unexpected keyword argument 'override_validation'
+_ test_validate_record_override_validation_skips_independently_published_check _
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:59: in test_validate_record_override_validation_skips_independently_published_check
+    validate_record(record, override_validation=True)
+E   TypeError: validate_record() got an unexpected keyword argument 'override_validation'
+____ test_validate_record_override_validation_skips_isbn_requirement_check _____
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:74: in test_validate_record_override_validation_skips_isbn_requirement_check
+    validate_record(record, override_validation=True)
+E   TypeError: validate_record() got an unexpected keyword argument 'override_validation'
+_ test_validate_record_override_validation_preserves_original_behavior_when_false _
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:88: in test_validate_record_override_validation_preserves_original_behavior_when_false
+    validate_record(record_old, override_validation=False)
+E   TypeError: validate_record() got an unexpected keyword argument 'override_validation'
+__________ test_importapi_post_extracts_override_validation_parameter __________
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:132: in test_importapi_post_extracts_override_validation_parameter
+    assert api._extract_override_validation("true") is True
+E   AttributeError: 'importapi' object has no attribute '_extract_override_validation'
+_______ test_load_function_passes_override_validation_to_validate_record _______
+openlibrary/plugins/importapi/tests/test_obligate_m4.py:170: in test_load_function_passes_override_validation_to_validate_record
+    assert 'override_validation' in sig.parameters
+E   assert 'override_validation' in mappingproxy(OrderedDict([('rec', <Parameter "rec">), ('account_key', <Parameter "account_key=None">)]))
+E    +  where mappingproxy(OrderedDict([('rec', <Parameter "rec">), ('account_key', <Parameter "account_key=None">)])) = <Signature (rec, account_key=None)>.parameters
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/web/webapi.py:6
+  /usr/local/lib/python3.11/site-packages/web/webapi.py:6: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+SKIPPED [1] openlibrary/plugins/importapi/tests/test_obligate_m4.py:147: is_promise_item function not yet implemented
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_defaults_to_false
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_publication_year_checks
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_independently_published_check
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_skips_isbn_requirement_check
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_validate_record_override_validation_preserves_original_behavior_when_false
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_importapi_post_extracts_override_validation_parameter
+FAILED openlibrary/plugins/importapi/tests/test_obligate_m4.py::test_load_function_passes_override_validation_to_validate_record
+============== 7 failed, 1 skipped, 1 warning, 21 rerun in 1.25s ===============

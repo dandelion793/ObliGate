@@ -1,0 +1,56 @@
+--- a/lib/ansible/module_utils/urls.py
++++ b/lib/ansible/module_utils/urls.py
+@@ -1066,6 +1066,11 @@
+                 part = email.mime.application.MIMEApplication(f.read())
+                 del part['Content-Type']
+                 part.add_header('Content-Type', '%s/%s' % (main_type, sub_type))
++
++                # Get the multipart_encoding for this file part
++                multipart_encoding = value.get('multipart_encoding', 'base64')
++                encoder = set_multipart_encoding(multipart_encoding)
++                encoder(part)
+         else:
+             part = email.mime.nonmultipart.MIMENonMultipart(main_type, sub_type)
+             part.set_payload(to_bytes(content))
+@@ -1100,6 +1105,41 @@
+         parser(headers)['content-type'],  # Message converts to native strings
+         b_content
+     )
++
++
++def set_multipart_encoding(encoding_type):
++    """Return an encoder function for the given encoding type."""
++    if encoding_type == 'base64':
++        def encoder(msg):
++            msg['Content-Transfer-Encoding'] = 'base64'
++            payload = msg.get_payload()
++            if isinstance(payload, str):
++                payload = payload.encode('utf-8')
++            encoded_payload = base64.b64encode(payload).decode('ascii')
++            msg.set_payload(encoded_payload)
++        return encoder
++    elif encoding_type == '7or8bit':
++        def encoder(msg):
++            payload = msg.get_payload()
++            if isinstance(payload, str):
++                payload = payload.encode('utf-8')
++
++            # Check if payload is pure ASCII
++            try:
++                payload.decode('ascii')
++                msg['Content-Transfer-Encoding'] = '7bit'
++            except UnicodeDecodeError:
++                msg['Content-Transfer-Encoding'] = '8bit'
++
++            # Leave payload unencoded (email.Message handles encoding automatically)
++            # But ensure payload is set correctly - for 8bit we need to handle bytes properly
++            if isinstance(payload, bytes):
++                # For email.Message, when we have bytes payload, we need to set it as bytes
++                # and the message will handle the transfer encoding appropriately
++                msg.set_payload(payload.decode('latin-1'))
++        return encoder
++    else:
++        raise ValueError("Unsupported multipart_encoding: %s" % encoding_type)
+ 
+ 
+ #

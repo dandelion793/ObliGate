@@ -1,0 +1,155 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[task] astropy__astropy-14182 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] astropy__astropy-14182 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] astropy__astropy-14539 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] astropy__astropy-14539 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 13}]
+[task] astropy__astropy-8872 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] astropy__astropy-8872 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] django__django-11141 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11141 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 8}]
+[task] django__django-11239 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11239 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 10}]
+[task] django__django-11490 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11490 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] django__django-11964 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-11964 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 12}]
+[task] django__django-12663 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 9}]
+[task] django__django-12663 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 2}]
+[task] django__django-13512 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-13512 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] django__django-14140 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-14140 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 10}]
+[task] django__django-14351 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-14351 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 8}]
+[task] django__django-14725 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-14725 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 8}]
+[task] django__django-15503 generic
+       [{'attempt': 1, 'status': 'NO_OUTPUT', 'n_obs': 0}, {'attempt': 2, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15503 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 12}]
+[task] django__django-15695 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15695 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 8}]
+[task] django__django-15973 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-15973 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 8}]
+[task] django__django-16642 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] django__django-16642 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] matplotlib__matplotlib-20676 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 18}]
+[task] matplotlib__matplotlib-20676 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 10}]
+[task] psf__requests-1142 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psf__requests-1142 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] psf__requests-2317 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] psf__requests-2317 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] pydata__xarray-6599 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] pydata__xarray-6599 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 8}]
+[task] pylint-dev__pylint-8898 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] pylint-dev__pylint-8898 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 8}]
+[task] scikit-learn__scikit-learn-25102 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] scikit-learn__scikit-learn-25102 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 13}]
+[task] sphinx-doc__sphinx-10673 generic
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-10673 scenario
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 12}]
+[task] sphinx-doc__sphinx-8595 generic
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sphinx-doc__sphinx-8595 scenario
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 8}]
+[task] sphinx-doc__sphinx-9461 generic
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] sphinx-doc__sphinx-9461 scenario
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] sphinx-doc__sphinx-9711 generic
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from iso-8859 to UTF-8
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from iso-8859 to UTF-8
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 15}]
+[task] sphinx-doc__sphinx-9711 scenario
+error: failed to encode 'tests/roots/test-root/wrongenc.inc' from UTF-8 to iso-8859
+error: failed to encode 'tests/roots/test-warnings/wrongenc.inc' from UTF-8 to iso-8859
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 13}]
+[task] sympy__sympy-14248 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-14248 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] sympy__sympy-15976 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-15976 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]
+[task] sympy__sympy-18211 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-18211 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 12}]
+[task] sympy__sympy-20916 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-20916 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 12}]
+[task] sympy__sympy-22456 generic
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 20}]
+[task] sympy__sympy-22456 scenario
+       [{'attempt': 1, 'status': 'OK', 'n_obs': 14}]

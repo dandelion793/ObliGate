@@ -1,0 +1,15 @@
+{
+  "change_type": "?",
+  "semantic_intent": "",
+  "root_files": [
+    "openlibrary/mocks/mock_infobase.py",
+    "openlibrary/olbase/events.py",
+    "openlibrary/utils/__init__.py",
+    "openlibrary/plugins/ol_infobase.py",
+    "openlibrary/i18n/validators.py"
+  ],
+  "target_edits": [],
+  "parameters": [],
+  "consistency_rules": [],
+  "n_target_edits": 0
+}

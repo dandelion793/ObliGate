@@ -1,0 +1,95 @@
+{
+  "attempt": 1,
+  "test_path": "test/ansible_test/unit/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/plugins/filter/core.py",
+      "lib/ansible/utils/encrypt.py",
+      "lib/ansible/parsing/vault/__init__.py",
+      "lib/ansible/plugins/lookup/passwordstore.py"
+    ],
+    "style_test_file": "test/ansible_test/unit/test_diff.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- Expose an optional \u2018ident\u2019 parameter in the password-hashing filter API used to generate \u201cblowfish/BCrypt\u201d hashes; for non-BCrypt algorithms this parameter is accepted but has no effect.\\n\\n- Accept the values \u20182\u2019, \u20182a\u2019, \u20182y\u2019, and \u20182b\u2019 for the BCrypt variant selector; when provided for BCrypt, the resulting hash string visibly begins with that ident (for example, \u2018\\\"$2b$\\\"\u2019 for \u2018ident='2b'\u2019).\\n\\n- Preserve backward compatibility: callers that don\u2019t pass \u2018ident\u2019 continue to get the same outputs they received previously for all algorithms, including BCrypt.\\n\\n- Ensure the filter\u2019s \u2018get_encrypted_password(...)\u2019 entry point propagates any provided \u2018ident\u2019 through to the underlying hashing implementation alongside existing arguments such as \u2018salt\u2019, \u2018salt_size\u2019, and \u2018rounds\u2019.\\n\\n- Support \u2018ident\u2019 end to end in the password lookup workflow when \u2018encrypt=bcrypt\u2019: parse term parameters, carry \u2018ident\u2019 through the hashing call, and write it to the on-disk metadata line together with \u2018salt\u2019 so repeated runs reproduce the same choice.\\n\\n- When \u2018encrypt=bcrypt\u2019 is requested and no \u2018ident\u2019 parameter is supplied, default to the value `'2a'` to ensure compatibility with existing expected outputs; do not alter behavior for non-BCrypt selections.\\n\\n- Honor \u2018ident\u2019 in both available backends used by the hasher (passlib-backed and crypt-backed paths) so that the same inputs produce a prefix reflecting the requested variant on either path.\\n\\n- Keep composition with \u2018salt\u2019 and \u2018rounds\u2019 unchanged: \u2018ident\u2019 can be combined with those options for BCrypt without changing their existing semantics or output formats.\""
+    }
+  ],
+  "test_obligations": {
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_parameter_exposed": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_values_accepted": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_backward_compatibility": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_default_to_2a": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_no_effect_on_non_bcrypt": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_propagated_to_underlying_implementation": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_composition_with_salt_and_rounds": "O01",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_honored_in_both_backends": "O01"
+  },
+  "fail_on_base": [
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_backward_compatibility",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_composition_with_salt_and_rounds",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_default_to_2a",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_honored_in_both_backends",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_no_effect_on_non_bcrypt",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_parameter_exposed",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_propagated_to_underlying_implementation",
+    "test/ansible_test/unit/test_obligate_m4.py::test_obligate_m4_ident_values_accepted"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_smoke/tasks/instance_ansible__ansible-1bd7dcf339dd8b6c50bc16670be2448a206f4fdb-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/plugins/filter/core.py",
+    "lib/ansible/utils/encrypt.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [
+    "test/units/plugins/filter/test_core.py::test_to_uuid[11111111-2222-3333-4444-555555555555-example.com-e776faa5-5299-55dc-9057-7a00e6be2364]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid[361E6D51-FAEC-444A-9079-341386DA8E2E-example.com-ae780c3a-a3ab-53c2-bfb4-098da300b3fe]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid[361E6D51-FAEC-444A-9079-341386DA8E2E-test.example-8e437a35-c7c5-50ea-867c-5c254848dbc2]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[caf\\xe9.example-8a99d6b1-fb8f-5f78-af86-879768589f56]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[example.com-ae780c3a-a3ab-53c2-bfb4-098da300b3fe]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[test.example-8e437a35-c7c5-50ea-867c-5c254848dbc2]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_invalid_namespace",
+    "test/units/utils/test_encrypt.py::test_do_encrypt_no_passlib",
+    "test/units/utils/test_encrypt.py::test_do_encrypt_passlib",
+    "test/units/utils/test_encrypt.py::test_encrypt_default_rounds",
+    "test/units/utils/test_encrypt.py::test_encrypt_default_rounds_no_passlib",
+    "test/units/utils/test_encrypt.py::test_encrypt_with_rounds",
+    "test/units/utils/test_encrypt.py::test_encrypt_with_rounds_no_passlib",
+    "test/units/utils/test_encrypt.py::test_invalid_crypt_salt",
+    "test/units/utils/test_encrypt.py::test_passlib_bcrypt_salt",
+    "test/units/utils/test_encrypt.py::test_password_hash_filter_no_passlib",
+    "test/units/utils/test_encrypt.py::test_password_hash_filter_passlib",
+    "test/units/utils/test_encrypt.py::test_random_salt"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/plugins/filter/test_core.py::test_to_uuid[11111111-2222-3333-4444-555555555555-example.com-e776faa5-5299-55dc-9057-7a00e6be2364]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid[361E6D51-FAEC-444A-9079-341386DA8E2E-example.com-ae780c3a-a3ab-53c2-bfb4-098da300b3fe]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid[361E6D51-FAEC-444A-9079-341386DA8E2E-test.example-8e437a35-c7c5-50ea-867c-5c254848dbc2]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[caf\\xe9.example-8a99d6b1-fb8f-5f78-af86-879768589f56]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[example.com-ae780c3a-a3ab-53c2-bfb4-098da300b3fe]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_default_namespace[test.example-8e437a35-c7c5-50ea-867c-5c254848dbc2]",
+    "test/units/plugins/filter/test_core.py::test_to_uuid_invalid_namespace",
+    "test/units/utils/test_encrypt.py::test_do_encrypt_no_passlib",
+    "test/units/utils/test_encrypt.py::test_do_encrypt_passlib",
+    "test/units/utils/test_encrypt.py::test_encrypt_default_rounds",
+    "test/units/utils/test_encrypt.py::test_encrypt_default_rounds_no_passlib",
+    "test/units/utils/test_encrypt.py::test_encrypt_with_rounds",
+    "test/units/utils/test_encrypt.py::test_encrypt_with_rounds_no_passlib",
+    "test/units/utils/test_encrypt.py::test_invalid_crypt_salt",
+    "test/units/utils/test_encrypt.py::test_passlib_bcrypt_salt",
+    "test/units/utils/test_encrypt.py::test_password_hash_filter_no_passlib",
+    "test/units/utils/test_encrypt.py::test_password_hash_filter_passlib",
+    "test/units/utils/test_encrypt.py::test_random_salt"
+  ],
+  "tokens": {
+    "prompt_tokens": 11819,
+    "completion_tokens": 1684,
+    "total_tokens": 13503
+  }
+}

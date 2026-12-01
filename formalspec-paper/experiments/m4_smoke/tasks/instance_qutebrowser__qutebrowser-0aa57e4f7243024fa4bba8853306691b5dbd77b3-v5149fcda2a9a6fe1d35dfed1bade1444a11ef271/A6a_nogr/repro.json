@@ -1,0 +1,73 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/browser/webengine/test_obligate_nogr_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/browser/webengine/darkmode.py",
+      "qutebrowser/browser/webengine/webenginesettings.py",
+      "qutebrowser/qt/webenginecore.py",
+      "qutebrowser/browser/webengine/webenginetab.py"
+    ],
+    "style_test_file": "tests/unit/browser/webengine/test_darkmode.py"
+  },
+  "symbol_locations": [],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "Expose the public `colors.webpage.darkmode.threshold.foreground` option of type Int with default=256, so that its value controls the foreground inversion threshold in dark mode; it should be settable (e.g., `100`) and applied to the backend."
+    },
+    {
+      "id": "O02",
+      "text": "Accept existing `colors.webpage.darkmode.threshold.text` settings by mapping them to `colors.webpage.darkmode.threshold.foreground` for compatibility."
+    },
+    {
+      "id": "O03",
+      "text": "In Qt WebEngine < 6.4, translate `colors.webpage.darkmode.threshold.foreground` to the Chromium `TextBrightnessThreshold` key when building dark-mode settings."
+    },
+    {
+      "id": "O04",
+      "text": "In Qt WebEngine \u2265 6.4, translate `colors.webpage.darkmode.threshold.foreground` to `ForegroundBrightnessThreshold` when building dark-mode settings."
+    },
+    {
+      "id": "O05",
+      "text": "Automatically select the correct behavior based on the detected WebEngine version, applying the \u2265 6.4 logic where appropriate and the previous logic otherwise."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o01_expose_foreground_threshold_option": "O01",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o02_accept_text_threshold_for_compatibility": "O02",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o03_and_o04_chromium_key_translation": "O03",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o05_automatically_select_correct_behavior_based_on_version": "O05",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o01_and_o02_combined_functionality": "O01",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o03_o04_o05_with_edge_case_versions": "O03"
+  },
+  "fail_on_base": [
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o01_and_o02_combined_functionality",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o01_expose_foreground_threshold_option",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o02_accept_text_threshold_for_compatibility",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o03_and_o04_chromium_key_translation[5.15.2-TextBrightnessThreshold]",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o03_and_o04_chromium_key_translation[5.15.3-TextBrightnessThreshold]",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o03_and_o04_chromium_key_translation[6.2.0-ForegroundBrightnessThreshold]",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o03_and_o04_chromium_key_translation[6.4.0-ForegroundBrightnessThreshold]",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o03_and_o04_chromium_key_translation[6.5.0-ForegroundBrightnessThreshold]",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o03_o04_o05_with_edge_case_versions",
+    "tests/unit/browser/webengine/test_obligate_nogr_m4.py::test_obligation_o05_automatically_select_correct_behavior_based_on_version"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 10,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_smoke/tasks/instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271/A6a_nogr/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/browser/webengine/darkmode.py",
+    "qutebrowser/browser/webengine/webenginesettings.py"
+  ],
+  "regression_changed_symbols": [],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 12667,
+    "completion_tokens": 1937,
+    "total_tokens": 14604
+  }
+}

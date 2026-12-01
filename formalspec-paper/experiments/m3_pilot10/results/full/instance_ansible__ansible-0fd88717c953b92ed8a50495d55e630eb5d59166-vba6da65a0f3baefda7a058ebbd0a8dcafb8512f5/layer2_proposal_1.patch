@@ -1,0 +1,60 @@
+diff --git a/lib/ansible/plugins/lookup/password.py b/lib/ansible/plugins/lookup/password.py
+--- a/lib/ansible/plugins/lookup/password.py
++++ b/lib/ansible/plugins/lookup/password.py
+@@ -195,20 +195,43 @@
+     :arg content: The data read from the file
+     :returns: password and salt
+     '''
+-    password = content
++    if not content:
++        return ('', None, None)
++    content = to_text(content).strip()
++    # Extract password as everything before first 'salt=' or 'ident='
++    salt_idx = content.find('salt=')
++    ident_idx = content.find('ident=')
++    # Determine password boundary: earliest of salt= or ident=, or end of string if neither
++    pw_end = len(content)
++    if salt_idx != -1 and ident_idx != -1:
++        pw_end = min(salt_idx, ident_idx)
++    elif salt_idx != -1:
++        pw_end = salt_idx
++    elif ident_idx != -1:
++        pw_end = ident_idx
++    password = content[:pw_end].strip()
++    # Parse salt
+     salt = None
+-
+-    salt_slug = u' salt='
+-    try:
+-        sep = content.rindex(salt_slug)
+-    except ValueError:
+-        # No salt
+-        pass
+-    else:
+-        salt = password[sep + len(salt_slug):]
+-        password = content[:sep]
+-
+-    return password, salt
++    if 'salt=' in content:
++        after_salt = content.split('salt=', 1)[1]
++        # Extract up to next space or 'ident='
++        next_space = after_salt.find(' ')
++        next_ident = after_salt.find('ident=')
++        end_salt = len(after_salt)
++        if next_space != -1 and next_ident != -1:
++            end_salt = min(next_space, next_ident)
++        elif next_space != -1:
++            end_salt = next_space
++        elif next_ident != -1:
++            end_salt = next_ident
++        salt = after_salt[:end_salt].strip()
++    # Parse ident
++    ident = None
++    if 'ident=' in content:
++        after_ident = content.split('ident=', 1)[1]
++        next_space = after_ident.find(' ')
++        ident = after_ident[:next_space].strip() if next_space != -1 else after_ident.strip()
++    return (password, salt, ident)
+ 
+ 
+ def _format_content(password, salt, encrypt=None, ident=None):

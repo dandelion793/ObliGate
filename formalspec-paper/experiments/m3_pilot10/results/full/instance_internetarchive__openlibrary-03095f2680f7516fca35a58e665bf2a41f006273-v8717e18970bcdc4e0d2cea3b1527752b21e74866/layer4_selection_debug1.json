@@ -1,0 +1,89 @@
+{
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/openlibrary/olbase/events.py b/openlibrary/olbase/events.py\n--- a/openlibrary/olbase/events.py\n+++ b/openlibrary/olbase/events.py\n@@ -62,16 +62,18 @@\n \n     def find_keys(self, changeset):\n         \"\"\"Returns keys for the effected entries by this change.\"\"\"\n-        methods = [\n-            self.find_data,\n-            self.find_lists,\n-            self.find_edition_counts,\n-        ]\n-\n-        keys = set()\n-        for m in methods:\n-            keys.update(m(changeset))\n-        return list(keys)\n+        def _find_keys_helper(d):\n+            if isinstance(d, dict):\n+                if 'key' in d and isinstance(d['key'], str):\n+                    yield d['key']\n+                for v in d.values():\n+                    if isinstance(v, (dict, list)):\n+                        yield from _find_keys_helper(v)\n+            elif isinstance(d, list):\n+                for item in d:\n+                    if isinstance(item, (dict, list)):\n+                        yield from _find_keys_helper(item)\n+        return list(_find_keys_helper(changeset))\n \n     def find_data(self, changeset):\n         \"\"\"Returns the data entries effected by this change.\n\ndiff --git a/openlibrary/mocks/mock_infobase.py b/openlibrary/mocks/mock_infobase.py\n--- a/openlibrary/mocks/mock_infobase.py\n+++ b/openlibrary/mocks/mock_infobase.py\n@@ -353,7 +353,16 @@\n             yield doc\n \n     def keys(self, **kw):\n-        return [doc['_key'] for doc in self._query(**kw)]\n+        def find_keys(obj):\n+            if isinstance(obj, dict):\n+                for k, v in obj.items():\n+                    if k == 'key' and isinstance(v, str):\n+                        yield v\n+                    yield from find_keys(v)\n+            elif isinstance(obj, list):\n+                for item in obj:\n+                    yield from find_keys(item)\n+        return [key for doc in self._query(**kw) for key in find_keys(doc)]\n \n     def values(self, **kw):\n         return [doc for doc in self._query(**kw)]\n",
+    "combined_score": 0.744,
+    "ftp_score": 0.875,
+    "spec_score": 0.8,
+    "sv_score": 0.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 7,
+    "fail_to_pass_total": 8,
+    "ptp_break_rate": 0.0,
+    "issues": [
+      "Target function 'RequestCache.d' not modified",
+      "Target function 'cached_property.g' not modified"
+    ],
+    "apply_ok": true
+  },
+  "all_ranked": [
+    {
+      "variant": 0,
+      "patch": "diff --git a/openlibrary/olbase/events.py b/openlibrary/olbase/events.py\n--- a/openlibrary/olbase/events.py\n+++ b/openlibrary/olbase/events.py\n@@ -62,16 +62,18 @@\n \n     def find_keys(self, changeset):\n         \"\"\"Returns keys for the effected entries by this change.\"\"\"\n-        methods = [\n-            self.find_data,\n-            self.find_lists,\n-            self.find_edition_counts,\n-        ]\n-\n-        keys = set()\n-        for m in methods:\n-            keys.update(m(changeset))\n-        return list(keys)\n+        def _find_keys_helper(d):\n+            if isinstance(d, dict):\n+                if 'key' in d and isinstance(d['key'], str):\n+                    yield d['key']\n+                for v in d.values():\n+                    if isinstance(v, (dict, list)):\n+                        yield from _find_keys_helper(v)\n+            elif isinstance(d, list):\n+                for item in d:\n+                    if isinstance(item, (dict, list)):\n+                        yield from _find_keys_helper(item)\n+        return list(_find_keys_helper(changeset))\n \n     def find_data(self, changeset):\n         \"\"\"Returns the data entries effected by this change.\n\ndiff --git a/openlibrary/mocks/mock_infobase.py b/openlibrary/mocks/mock_infobase.py\n--- a/openlibrary/mocks/mock_infobase.py\n+++ b/openlibrary/mocks/mock_infobase.py\n@@ -353,7 +353,16 @@\n             yield doc\n \n     def keys(self, **kw):\n-        return [doc['_key'] for doc in self._query(**kw)]\n+        def find_keys(obj):\n+            if isinstance(obj, dict):\n+                for k, v in obj.items():\n+                    if k == 'key' and isinstance(v, str):\n+                        yield v\n+                    yield from find_keys(v)\n+            elif isinstance(obj, list):\n+                for item in obj:\n+                    yield from find_keys(item)\n+        return [key for doc in self._query(**kw) for key in find_keys(doc)]\n \n     def values(self, **kw):\n         return [doc for doc in self._query(**kw)]\n",
+      "combined_score": 0.744,
+      "ftp_score": 0.875,
+      "spec_score": 0.8,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 8,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'RequestCache.d' not modified",
+        "Target function 'cached_property.g' not modified"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 1,
+      "patch": "diff --git a/openlibrary/olbase/events.py b/openlibrary/olbase/events.py\n--- a/openlibrary/olbase/events.py\n+++ b/openlibrary/olbase/events.py\n@@ -62,16 +62,18 @@\n \n     def find_keys(self, changeset):\n         \"\"\"Returns keys for the effected entries by this change.\"\"\"\n-        methods = [\n-            self.find_data,\n-            self.find_lists,\n-            self.find_edition_counts,\n-        ]\n-\n-        keys = set()\n-        for m in methods:\n-            keys.update(m(changeset))\n-        return list(keys)\n+        def _find_keys_helper(d):\n+            if isinstance(d, dict):\n+                if 'key' in d and isinstance(d['key'], str):\n+                    yield d['key']\n+                for v in d.values():\n+                    if isinstance(v, (dict, list)):\n+                        yield from _find_keys_helper(v)\n+            elif isinstance(d, list):\n+                for item in d:\n+                    if isinstance(item, (dict, list)):\n+                        yield from _find_keys_helper(item)\n+        return list(_find_keys_helper(changeset))\n \n     def find_data(self, changeset):\n         \"\"\"Returns the data entries effected by this change.\n\ndiff --git a/openlibrary/mocks/mock_infobase.py b/openlibrary/mocks/mock_infobase.py\n--- a/openlibrary/mocks/mock_infobase.py\n+++ b/openlibrary/mocks/mock_infobase.py\n@@ -353,7 +353,16 @@\n             yield doc\n \n     def keys(self, **kw):\n-        return [doc['_key'] for doc in self._query(**kw)]\n+        def find_keys(obj):\n+            if isinstance(obj, dict):\n+                for k, v in obj.items():\n+                    if k == 'key' and isinstance(v, str):\n+                        yield v\n+                    yield from find_keys(v)\n+            elif isinstance(obj, list):\n+                for item in obj:\n+                    yield from find_keys(item)\n+        return [key for doc in self._query(**kw) for key in find_keys(doc)]\n \n     def values(self, **kw):\n         return [doc for doc in self._query(**kw)]\n",
+      "combined_score": 0.744,
+      "ftp_score": 0.875,
+      "spec_score": 0.8,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 8,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'RequestCache.d' not modified",
+        "Target function 'cached_property.g' not modified"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 2,
+      "patch": "--- a/openlibrary/olbase/events.py\n+++ b/openlibrary/olbase/events.py\n@@ -60,18 +60,16 @@\n class MemcacheInvalidater:\n     \"\"\"Class to find keys to invalidate from memcache on edit.\"\"\"\n \n-    def find_keys(self, changeset):\n-        \"\"\"Returns keys for the effected entries by this change.\"\"\"\n-        methods = [\n-            self.find_data,\n-            self.find_lists,\n-            self.find_edition_counts,\n-        ]\n-\n-        keys = set()\n-        for m in methods:\n-            keys.update(m(changeset))\n-        return list(keys)\n+    def find_keys(d):\n+        \"\"\"Yields string values from 'key' fields at any nesting depth within dict/list structures.\"\"\"\n+        if isinstance(d, dict):\n+            if 'key' in d and isinstance(d['key'], str):\n+                yield d['key']\n+            for value in d.values():\n+                yield from find_keys(value)\n+        elif isinstance(d, list):\n+            for item in d:\n+                yield from find_keys(item)\n \n     def find_data(self, changeset):\n         \"\"\"Returns the data entries effected by this change.\n--- a/openlibrary/mocks/mock_infobase.py\n+++ b/openlibrary/mocks/mock_infobase.py\n@@ -353,7 +353,7 @@\n             yield doc\n \n     def keys(self, **kw):\n-        return [doc['_key'] for doc in self._query(**kw)]\n+        return [doc['key'] for doc in self._query(**kw)]\n \n     def values(self, **kw):\n         return [doc for doc in self._query(**kw)]\n",
+      "combined_score": 0.744,
+      "ftp_score": 0.875,
+      "spec_score": 0.8,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 8,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'RequestCache.d' not modified",
+        "Target function 'cached_property.g' not modified"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 3,
+      "patch": "--- a/openlibrary/olbase/events.py\n+++ b/openlibrary/olbase/events.py\n@@ -60,18 +60,16 @@\n class MemcacheInvalidater:\n     \"\"\"Class to find keys to invalidate from memcache on edit.\"\"\"\n \n-    def find_keys(self, changeset):\n-        \"\"\"Returns keys for the effected entries by this change.\"\"\"\n-        methods = [\n-            self.find_data,\n-            self.find_lists,\n-            self.find_edition_counts,\n-        ]\n-\n-        keys = set()\n-        for m in methods:\n-            keys.update(m(changeset))\n-        return list(keys)\n+    def find_keys(d):\n+        \"\"\"Yield string values from 'key' fields at any nesting depth within dict/list structures.\"\"\"\n+        if isinstance(d, dict):\n+            if 'key' in d and isinstance(d['key'], str):\n+                yield d['key']\n+            for value in d.values():\n+                yield from find_keys(value)\n+        elif isinstance(d, list):\n+            for item in d:\n+                yield from find_keys(item)\n \n     def find_data(self, changeset):\n         \"\"\"Returns the data entries effected by this change.\n--- a/openlibrary/mocks/mock_infobase.py\n+++ b/openlibrary/mocks/mock_infobase.py\n@@ -353,7 +353,7 @@\n             yield doc\n \n     def keys(self, **kw):\n-        return [doc['_key'] for doc in self._query(**kw)]\n+        return [doc['key'] for doc in self._query(**kw)]\n \n     def values(self, **kw):\n         return [doc for doc in self._query(**kw)]\n",
+      "combined_score": 0.744,
+      "ftp_score": 0.875,
+      "spec_score": 0.8,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 8,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'RequestCache.d' not modified",
+        "Target function 'cached_property.g' not modified"
+      ],
+      "apply_ok": true
+    }
+  ]
+}

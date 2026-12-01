@@ -1,0 +1,26 @@
+[
+  {
+    "command": "git reset --hard e1daaae42af1a4e465edbdad4bb3c6dd7e7110d5",
+    "returncode": 0,
+    "stdout": "HEAD is now at e1daaae42a Fix using FQCN for flush_handlers (#79057)\n",
+    "stderr": ""
+  },
+  {
+    "command": "git clean -fd",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "git checkout -q e1daaae42af1a4e465edbdad4bb3c6dd7e7110d5",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "bash -c \"test -f /output/repro.patch && git apply /output/repro.patch || true\"",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/output/repro.patch:46: trailing whitespace.\n        \n/output/repro.patch:49: trailing whitespace.\n        \n/output/repro.patch:61: trailing whitespace.\n        \n/output/repro.patch:64: trailing whitespace.\n        \n/output/repro.patch:73: trailing whitespace.\n        \nwarning: squelched 11 whitespace errors\nwarning: 16 lines add whitespace errors.\n"
+  }
+]

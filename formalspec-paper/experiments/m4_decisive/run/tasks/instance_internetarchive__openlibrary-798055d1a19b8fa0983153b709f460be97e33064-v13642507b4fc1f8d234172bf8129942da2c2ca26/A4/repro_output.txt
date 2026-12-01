@@ -1,0 +1,98 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-7.4.4, pluggy-1.6.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.10.0, cov-4.1.0, rerunfailures-15.1, asyncio-0.23.6
+asyncio: mode=Mode.STRICT
+collected 9 items
+
+openlibrary/plugins/books/tests/test_obligate_m4.py RRRFRRRFRRRERRRERRRE [ 55%]
+RRRFRRRFRRRFR                                                            [100%]R [100%]R [100%]F [100%]
+
+==================================== ERRORS ====================================
+______________ ERROR at setup of test_O01_reject_non_en_languages ______________
+Fixture "standard_ebooks_entry_dict" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly about how to update your code.
+___________ ERROR at setup of test_O01_cover_field_with_https_image ____________
+Fixture "standard_ebooks_entry_dict" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly about how to update your code.
+________ ERROR at setup of test_O01_no_cover_field_without_https_image _________
+Fixture "standard_ebooks_entry_dict" called directly. Fixtures are not meant to be called directly,
+but are created automatically when test functions request them as parameters.
+See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and
+https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly about how to update your code.
+=================================== FAILURES ===================================
+__________________________ test_O01_dictionary_access __________________________
+openlibrary/plugins/books/tests/test_obligate_m4.py:63: in test_O01_dictionary_access
+    result = map_data(standard_ebooks_entry_dict)
+scripts/import_standard_ebooks.py:31: in map_data
+    std_ebooks_id = entry.id.replace('https://standardebooks.org/ebooks/', '')
+E   AttributeError: 'dict' object has no attribute 'id'
+______________________ test_O01_publishers_and_languages _______________________
+openlibrary/plugins/books/tests/test_obligate_m4.py:70: in test_O01_publishers_and_languages
+    result = map_data(standard_ebooks_entry_dict)
+scripts/import_standard_ebooks.py:31: in map_data
+    std_ebooks_id = entry.id.replace('https://standardebooks.org/ebooks/', '')
+E   AttributeError: 'dict' object has no attribute 'id'
+_______________________ test_O01_required_fields_present _______________________
+openlibrary/plugins/books/tests/test_obligate_m4.py:96: in test_O01_required_fields_present
+    result = map_data(standard_ebooks_entry_dict)
+scripts/import_standard_ebooks.py:31: in map_data
+    std_ebooks_id = entry.id.replace('https://standardebooks.org/ebooks/', '')
+E   AttributeError: 'dict' object has no attribute 'id'
+_______________________ test_O01_publish_date_extraction _______________________
+openlibrary/plugins/books/tests/test_obligate_m4.py:110: in test_O01_publish_date_extraction
+    result = map_data(standard_ebooks_entry_dict)
+scripts/import_standard_ebooks.py:31: in map_data
+    std_ebooks_id = entry.id.replace('https://standardebooks.org/ebooks/', '')
+E   AttributeError: 'dict' object has no attribute 'id'
+___________________________ test_O01_authors_format ____________________________
+openlibrary/plugins/books/tests/test_obligate_m4.py:116: in test_O01_authors_format
+    result = map_data(standard_ebooks_entry_dict)
+scripts/import_standard_ebooks.py:31: in map_data
+    std_ebooks_id = entry.id.replace('https://standardebooks.org/ebooks/', '')
+E   AttributeError: 'dict' object has no attribute 'id'
+_________________________ test_O01_identifiers_format __________________________
+openlibrary/plugins/books/tests/test_obligate_m4.py:122: in test_O01_identifiers_format
+    result = map_data(standard_ebooks_entry_dict)
+scripts/import_standard_ebooks.py:31: in map_data
+    std_ebooks_id = entry.id.replace('https://standardebooks.org/ebooks/', '')
+E   AttributeError: 'dict' object has no attribute 'id'
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160
+  /usr/local/lib/python3.12/site-packages/babel/messages/checkers.py:160: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import working_set
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:141
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:141: DeprecationWarning: ast.Ellipsis is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Ellipsis = ast.Ellipsis
+
+../usr/local/lib/python3.12/site-packages/genshi/compat.py:142
+  /usr/local/lib/python3.12/site-packages/genshi/compat.py:142: DeprecationWarning: ast.Str is deprecated and will be removed in Python 3.14; use ast.Constant instead
+    _ast_Str = ast.Str
+
+../usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37
+  /usr/local/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    EPOCH = datetime.datetime.utcfromtimestamp(0)
+
+../usr/local/lib/python3.12/site-packages/feedparser/encodings.py:29
+  /usr/local/lib/python3.12/site-packages/feedparser/encodings.py:29: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+ERROR openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_reject_non_en_languages
+ERROR openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_cover_field_with_https_image
+ERROR openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_no_cover_field_without_https_image
+FAILED openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_dictionary_access
+FAILED openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_publishers_and_languages
+FAILED openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_required_fields_present
+FAILED openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_publish_date_extraction
+FAILED openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_authors_format
+FAILED openlibrary/plugins/books/tests/test_obligate_m4.py::test_O01_identifiers_format
+============== 6 failed, 5 warnings, 3 errors, 27 rerun in 0.17s ===============

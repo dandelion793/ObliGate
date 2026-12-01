@@ -1,0 +1,87 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/module_utils/common/text/formatters/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/module_utils/common/text/formatters.py",
+      "lib/ansible/plugins/filter/mathstuff.py",
+      "lib/ansible/module_utils/basic.py"
+    ],
+    "style_test_file": "test/units/module_utils/common/text/formatters/test_human_to_bytes.py"
+  },
+  "symbol_locations": [
+    "human_to_bytes: lib/ansible/module_utils/basic.py:2036",
+    "human_to_bytes: lib/ansible/module_utils/common/text/formatters.py:38",
+    "human_to_bytes: lib/ansible/plugins/filter/mathstuff.py:157"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The `human_to_bytes` filter must reject malformed inputs by enforcing stricter format validation, ensuring that any trailing text, irregular whitespace, or unrecognized patterns result in an error."
+    },
+    {
+      "id": "O02",
+      "text": "Input validation must enforce the use of ASCII-only numeric characters, rejecting non-ASCII representations such as Myanmar digits, ogham space marks, or zero-width spaces."
+    },
+    {
+      "id": "O03",
+      "text": "Unit validation must be performed against a predefined mapping of valid forms, supporting both abbreviations (e.g., `MB`, `Kb`) and full words (e.g., `megabyte`, `kilobit`) with consistent case handling."
+    },
+    {
+      "id": "O04",
+      "text": "Errors related to malformed numeric input or non-ASCII digits must raise a `ValueError` with the message \"can't interpret following string\"."
+    },
+    {
+      "id": "O05",
+      "text": "Errors related to invalid or unrecognized units must raise a `ValueError` with the message \"Value is not a valid string\"."
+    },
+    {
+      "id": "O06",
+      "text": "Whitespace handling must be robust, preventing acceptance of malformed inputs while continuing to support standard spacing around numbers and units."
+    }
+  ],
+  "test_obligations": {
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs": "O01",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_trailing_text": "O01",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_non_ascii_digits": "O02",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_zero_width_space_in_number": "O02",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_unit_prefix": "O03",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_mixed_case_unit_validation": "O03",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_comma_in_number": "O01"
+  },
+  "fail_on_base": [
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_comma_in_number",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[1 EBOOK please]",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[10 BBQ sticks please]",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[12,000 MB]",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[1\\u200b000 MB]",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[3 prettybytes]",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[8\\U00016b59B]",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_inputs[\\u1b54 MB]",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_invalid_unit_prefix",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_mixed_case_unit_validation",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_non_ascii_digits",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_trailing_text",
+    "test/units/module_utils/common/text/formatters/test_obligate_m4.py::test_human_to_bytes_zero_width_space_in_number"
+  ],
+  "pass_on_base": [],
+  "wrong_reason": [],
+  "n_tests": 13,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59/A4/repro.patch",
+  "regression_source_files": [
+    "lib/ansible/module_utils/basic.py",
+    "lib/ansible/module_utils/common/text/formatters.py",
+    "lib/ansible/plugins/filter/mathstuff.py"
+  ],
+  "regression_changed_symbols": [
+    "human_to_bytes"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 8861,
+    "completion_tokens": 1001,
+    "total_tokens": 9862
+  }
+}

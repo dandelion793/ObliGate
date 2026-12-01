@@ -1,0 +1,97 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-7.3.1, pluggy-1.0.0
+rootdir: /app
+plugins: anyio-4.10.0, rerunfailures-11.1.2, mock-3.10.0
+collected 13 items
+
+test/units/module_utils/facts/test_obligate_m4.py ..RRRFRRRFRRRF...RRRFR [ 76%]
+RRFRRRF..                                                                [100%]
+
+=================================== FAILURES ===================================
+_ TestPkgMgrFactCollectorFedora.test_O02_dnf_exists_and_points_to_dnf5_on_fedora _
+test/units/module_utils/facts/test_obligate_m4.py:72: in test_O02_dnf_exists_and_points_to_dnf5_on_fedora
+    assert facts_dict['pkg_mgr'] == 'dnf5'
+E   AssertionError: assert 'dnf' == 'dnf5'
+E     - dnf5
+E     ?    -
+E     + dnf
+_ TestPkgMgrFactCollectorFedora.test_O03_microdnf_exists_and_points_to_dnf5_on_fedora _
+test/units/module_utils/facts/test_obligate_m4.py:100: in test_O03_microdnf_exists_and_points_to_dnf5_on_fedora
+    assert facts_dict['pkg_mgr'] == 'dnf5'
+E   AssertionError: assert 'unknown' == 'dnf5'
+E     - dnf5
+E     + unknown
+_ TestPkgMgrFactCollectorFedora.test_O03_microdnf_exists_and_points_to_other_on_fedora _
+test/units/module_utils/facts/test_obligate_m4.py:114: in test_O03_microdnf_exists_and_points_to_other_on_fedora
+    assert facts_dict['pkg_mgr'] == 'dnf'
+E   AssertionError: assert 'unknown' == 'dnf'
+E     - dnf
+E     + unknown
+_ TestPkgMgrFactCollectorFedora.test_O07_os_path_exists_used_for_dnf_and_microdnf_checks _
+test/units/module_utils/facts/test_obligate_m4.py:181: in test_O07_os_path_exists_used_for_dnf_and_microdnf_checks
+    assert '/usr/bin/microdnf' in call_order
+E   AssertionError: assert '/usr/bin/microdnf' in ['/usr/bin/rpm-ostree', '/usr/bin/yum', '/usr/bin/dnf', '/usr/bin/apt-get', '/usr/bin/zypper', '/usr/sbin/urpmi', ...]
+_ TestPkgMgrFactCollectorFedora.test_O08_os_path_realpath_used_for_dnf_and_microdnf_resolution _
+test/units/module_utils/facts/test_obligate_m4.py:201: in test_O08_os_path_realpath_used_for_dnf_and_microdnf_resolution
+    assert '/usr/bin/dnf' in call_order or '/usr/bin/microdnf' in call_order
+E   AssertionError: assert ('/usr/bin/dnf' in [] or '/usr/bin/microdnf' in [])
+_ TestPkgMgrFactCollectorFedora.test_O09_only_dnf_and_microdnf_can_determine_pkg_mgr _
+test/units/module_utils/facts/test_obligate_m4.py:224: in test_O09_only_dnf_and_microdnf_can_determine_pkg_mgr
+    assert '/usr/bin/microdnf' in call_order
+E   AssertionError: assert '/usr/bin/microdnf' in ['/usr/bin/rpm-ostree', '/usr/bin/yum', '/usr/bin/dnf', '/usr/bin/apt-get', '/usr/bin/zypper', '/usr/sbin/urpmi', ...]
+==================================== PASSES ====================================
+--------------------- generated xml file: /repro/junit.xml ---------------------
+=========================== short test summary info ============================
+PASSED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O01_pkg_mgr_always_included_unknown_when_no_valid_manager
+PASSED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O02_dnf_exists_and_points_to_dnf4_on_fedora
+PASSED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O04_dnf_priority_over_microdnf_on_fedora
+PASSED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O05_only_secondary_binaries_exist_on_fedora
+PASSED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O06_collected_facts_include_distribution_keys
+PASSED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_collect
+PASSED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_collect_with_namespace
+FAILED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O02_dnf_exists_and_points_to_dnf5_on_fedora
+FAILED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O03_microdnf_exists_and_points_to_dnf5_on_fedora
+FAILED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O03_microdnf_exists_and_points_to_other_on_fedora
+FAILED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O07_os_path_exists_used_for_dnf_and_microdnf_checks
+FAILED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O08_os_path_realpath_used_for_dnf_and_microdnf_resolution
+FAILED test/units/module_utils/facts/test_obligate_m4.py::TestPkgMgrFactCollectorFedora::test_O09_only_dnf_and_microdnf_can_determine_pkg_mgr
+==================== 6 failed, 7 passed, 18 rerun in 0.16s =====================
+Unable to find image 'jefzda/sweap-images:ansible.ansible-ansible__ansible-748f534312f2073a25a87871f5bd05882891b8c4-v0f01c69f1e2528b935359cfe578530722bca2c59' locally
+ansible.ansible-ansible__ansible-748f534312f2073a25a87871f5bd05882891b8c4-v0f01c69f1e2528b935359cfe578530722bca2c59: Pulling from jefzda/sweap-images
+61320b01ae5e: Already exists
+91e6593878cc: Already exists
+c229bae17638: Already exists
+befce1679853: Already exists
+63d3275d7266: Already exists
+4f4fb700ef54: Already exists
+fc8c6ea0b8fa: Already exists
+024a99762349: Already exists
+bfa595f738b0: Already exists
+d51154242fef: Pulling fs layer
+4e189a1fbb7f: Pulling fs layer
+df8bb664ac8c: Pulling fs layer
+7887d15f0994: Pulling fs layer
+9b3744385e8e: Pulling fs layer
+d86da97d12a8: Pulling fs layer
+7887d15f0994: Waiting
+9b3744385e8e: Waiting
+d86da97d12a8: Waiting
+d51154242fef: Download complete
+4e189a1fbb7f: Verifying Checksum
+4e189a1fbb7f: Download complete
+df8bb664ac8c: Verifying Checksum
+df8bb664ac8c: Download complete
+7887d15f0994: Verifying Checksum
+7887d15f0994: Download complete
+9b3744385e8e: Verifying Checksum
+9b3744385e8e: Download complete
+d86da97d12a8: Verifying Checksum
+d86da97d12a8: Download complete
+d51154242fef: Pull complete
+4e189a1fbb7f: Pull complete
+df8bb664ac8c: Pull complete
+7887d15f0994: Pull complete
+9b3744385e8e: Pull complete
+d86da97d12a8: Pull complete
+Digest: sha256:6c1189b857e5fe2d06badce28ac02704c17a0b55bdb9d1f63fc3fa646ef233ce
+Status: Downloaded newer image for jefzda/sweap-images:ansible.ansible-ansible__ansible-748f534312f2073a25a87871f5bd05882891b8c4-v0f01c69f1e2528b935359cfe578530722bca2c59

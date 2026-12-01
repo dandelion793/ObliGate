@@ -1,0 +1,47 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-7b603dd6bf195e3e723ce08ff64a82b406e3f6b6-v9f8e9d96c85c85a605e382f1510bd08563afc566",
+ "dataset": "pro",
+ "relations": {
+  "probe_mr1_version_guard": {
+   "function": "probe_mr1_version_guard",
+   "type": "invariance under Qt version outside range",
+   "quote": "Guarantee that the version check used for this workaround is executed before any MIME type logic, and that the workaround returns an empty set outside of the target Qt version window.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "Qt version is outside (6.2.2, 6.7.0) \u2014 i.e., \u22646.2.2 or \u22656.7.0",
+   "source_input": "['text/plain', '.pdf']",
+   "followup_input": "['image/png', '.jpg']",
+   "assertion": "extra_suffixes_workaround(input) == set()",
+   "quote_ok": true
+  },
+  "probe_mr2_deduplication": {
+   "function": "probe_mr2_deduplication",
+   "type": "idempotent union with original suffixes",
+   "quote": "Validate that all extensions returned are not already listed among the originally provided suffixes, ensuring only genuinely additional suffixes are included.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "input contains at least one MIME type and at least one pre-existing dot-prefixed suffix matching a MIME-derived extension",
+   "source_input": "['text/plain', '.txt']",
+   "followup_input": "['image/png', '.png']",
+   "assertion": "all(s not in upstream_mimetypes for s in extra_suffixes_workaround(upstream_mimetypes))",
+   "quote_ok": true
+  },
+  "probe_mr3_wildcard_expansion": {
+   "function": "probe_mr3_wildcard_expansion",
+   "type": "wildcard MIME types expand via mimetypes.types_map",
+   "quote": "Ensure that any workaround for MIME suffix resolution accounts for wildcard (`*`) MIME patterns by expanding them via `mimetypes.types_map`.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "input contains a wildcard MIME type (e.g., 'text/*')",
+   "source_input": "['text/*']",
+   "followup_input": "['image/*']",
+   "assertion": "len(extra_suffixes_workaround(upstream_mimetypes)) > 0 and all(s.startswith('.') for s in extra_suffixes_workaround(upstream_mimetypes))",
+   "quote_ok": true
+  }
+ },
+ "functions": [
+  "probe_mr1_version_guard",
+  "probe_mr2_deduplication",
+  "probe_mr3_wildcard_expansion"
+ ]
+}

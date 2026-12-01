@@ -1,0 +1,29 @@
+
+gpt-5.5-2026-04-23: 30 cases, served by {'gpt-5.5-2026-04-23'}
+  STATED            20
+  INFERABLE          6
+  UNDETERMINED       4
+  b = UNDETERMINED / (STATED+INFERABLE+UNDETERMINED) = 4/30 = 0.13 [0.04, 0.31]; AUC ceiling ~ 0.93 [0.85, 0.98]
+  ansible      STAT 5 INFE 4 UNDE 1 NOT_ 0 UNSU 0
+  openlibrary  STAT 8 INFE 0 UNDE 2 NOT_ 0 UNSU 0
+  qutebrowser  STAT 7 INFE 2 UNDE 1 NOT_ 0 UNSU 0
+
+qwen-plus: 30 cases, served by {'qwen-plus'}
+  STATED             2
+  INFERABLE         27
+  UNDETERMINED       1
+  b = UNDETERMINED / (STATED+INFERABLE+UNDETERMINED) = 1/30 = 0.03 [0.00, 0.17]; AUC ceiling ~ 0.98 [0.91, 1.00]
+  ansible      STAT 1 INFE 8 UNDE 1 NOT_ 0 UNSU 0
+  openlibrary  STAT 0 INFE 10 UNDE 0 NOT_ 0 UNSU 0
+  qutebrowser  STAT 1 INFE 9 UNDE 0 NOT_ 0 UNSU 0
+
+agreement 6/30; kappa -0.04
+UNDETERMINED by both 0, by either 5
+
+Where ObliGate placed these wrong patches (share of the task's correct candidates ranked above it; 1 = caught, 0.5 = chance):
+  J       mean 0.60; caught (>=0.75) 8/16; missed (<=0.5) 7/16
+  E       mean 0.56; caught (>=0.75) 5/17; missed (<=0.5) 10/17
+  F(E,J)  mean 0.63; caught (>=0.75) 10/17; missed (<=0.5) 7/17
+  F(E,J) on GPT-STATED: n=10 mean 0.60
+  F(E,J) on GPT-INFERABLE: n=4 mean 0.66
+  F(E,J) on GPT-UNDETERMINED: n=3 mean 0.71

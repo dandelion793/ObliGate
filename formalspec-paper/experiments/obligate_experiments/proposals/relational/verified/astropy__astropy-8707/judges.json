@@ -1,0 +1,22 @@
+{
+ "probe_mr1_bytes_vs_str": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request states the goal of making `Header.fromstring` accept both unicode and bytes string types, but it does not explicitly state or unambiguously require that the two inputs produce identical outputs (i.e., equivalence). It mentions that the current method 'assumes that the data can be ASCII-encoded', and that the counterpart `Header.fromfile` works with both text and binary modes, but it never asserts or defines behavioral equivalence between `str_input` and `bytes_input`. The claimed assertion is a plausible implementation consequence, but not explicitly stated or required in the text."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request explicitly states to 'change Header.fromstring to accept unicode or bytes string types', but it does not explicitly state that the outputs for these two input types must be equivalent (i.e., that Header.fromstring(str_input) == Header.fromstring(bytes_input)). While this equivalence might be a plausible or intended outcome of accepting both types, the request only specifies that the method should *accept* both, without unambiguously requiring that they produce identical results."
+  }
+ },
+ "probe_mr2_card_fromstring_bytes_vs_str": {
+  "qwen-plus": {
+   "explicit": false,
+   "reason": "The change request states only that 'Card.fromstring likely needs a similar treatment' \u2014 i.e., it suggests that the same kind of fix applied to Header.fromstring (accepting both unicode and bytes) should also be applied to Card.fromstring. However, it does not explicitly state or unambiguously require the equivalence relation: that calling Card.fromstring on a unicode string and on the corresponding ASCII-encoded bytes yields equal results. The claim about equality under those specific preconditions is not present in the text; it is an inference, not an explicit requirement."
+  },
+  "glm-5.1": {
+   "explicit": false,
+   "reason": "The change request states that 'Card.fromstring likely needs a similar treatment', which suggests it should accept both unicode and bytes string types just like Header.fromstring. However, it does not explicitly state or unambiguously require that the two inputs must be equivalent or that Card.fromstring(str_input) == Card.fromstring(bytes_input). The claimed equivalence relation is a plausible inference or convention, but it is not explicitly stated in the text."
+  }
+ }
+}

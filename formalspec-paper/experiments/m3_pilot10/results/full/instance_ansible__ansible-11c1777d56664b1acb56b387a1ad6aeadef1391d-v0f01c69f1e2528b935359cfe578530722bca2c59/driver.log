@@ -1,0 +1,547 @@
+  [docker-runner] repo=ansible/ansible  tests=7  xvfb=False
+  [docker-runner] running before_repo_set_cmd...
+  [docker-runner] running test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command
+    outcome=failed  cov_files=110
+  [docker-runner] running test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_correct_ipv6_command
+    outcome=failed  cov_files=110
+  [docker-runner] running test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_calls_run_command_with_only_command_list_no_kwargs
+    outcome=failed  cov_files=110
+  [docker-runner] running test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_excludes_broadcast_and_multicast_lines
+    outcome=failed  cov_files=110
+  [docker-runner] running test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_includes_only_lines_with_first_token_local
+    outcome=failed  cov_files=110
+  [docker-runner] running test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_dict_with_ipv4_and_ipv6_keys
+    outcome=failed  cov_files=110
+  [docker-runner] running test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+    outcome=failed  cov_files=110
+  [docker-runner] summary written  cov_files=110
+  [docker-runner] building import index...
+  [docker-runner] import index: 1369 files
+{
+  "full_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59/trace_graph.full.json",
+  "hierarchical_graph": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59/trace_graph.hierarchical.json",
+  "node_count": 654,
+  "edge_count": 5060,
+  "hierarchical_node_count": 763,
+  "hierarchical_edge_count": 768
+}
+{
+  "output": "/ARTIFACT/formalspec-paper/experiments/m3_pilot10/runs/instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59/file_ranking_stage1.json",
+  "total_covered_files": 124,
+  "top_k": 20,
+  "has_passing_coverage": false,
+  "top_files": [
+    {
+      "rank": 1,
+      "file": "lib/ansible/module_utils/facts/hardware/linux.py",
+      "composite_score": 0.255,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 1.0,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 2,
+      "file": "lib/ansible/module_utils/facts/network/linux.py",
+      "composite_score": 0.2446,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.9389,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 1.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 3,
+      "file": "lib/ansible/module_utils/facts/virtual/linux.py",
+      "composite_score": 0.2374,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.8962,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.6897,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 4,
+      "file": "lib/ansible/module_utils/facts/system/local.py",
+      "composite_score": 0.2231,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.8123,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.6897,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 5,
+      "file": "lib/ansible/module_utils/facts/ansible_collector.py",
+      "composite_score": 0.2211,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.8005,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.3103,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 6,
+      "file": "lib/ansible/module_utils/facts/system/ssh_pub_keys.py",
+      "composite_score": 0.2211,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.8005,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.3448,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 7,
+      "file": "lib/ansible/module_utils/facts/utils.py",
+      "composite_score": 0.1838,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.886,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.3103,
+        "structural_penalty": 0.78
+      }
+    },
+    {
+      "rank": 8,
+      "file": "lib/ansible/module_utils/facts/network/base.py",
+      "composite_score": 0.1777,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.3402,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 1.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.4828,
+        "structural_penalty": 0.78
+      }
+    },
+    {
+      "rank": 9,
+      "file": "lib/ansible/module_utils/facts/other/facter.py",
+      "composite_score": 0.1765,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.538,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 10,
+      "file": "lib/ansible/module_utils/facts/other/ohai.py",
+      "composite_score": 0.1765,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.538,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 11,
+      "file": "lib/ansible/module_utils/common/_utils.py",
+      "composite_score": 0.1738,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.7467,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 0.82
+      }
+    },
+    {
+      "rank": 12,
+      "file": "lib/ansible/module_utils/facts/network/aix.py",
+      "composite_score": 0.1641,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4654,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.4828,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 13,
+      "file": "lib/ansible/module_utils/facts/network/openbsd.py",
+      "composite_score": 0.1641,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4654,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.4828,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 14,
+      "file": "lib/ansible/module_utils/distro/_distro.py",
+      "composite_score": 0.1638,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4635,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.0,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 15,
+      "file": "lib/ansible/module_utils/facts/network/sunos.py",
+      "composite_score": 0.1632,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4602,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.4828,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 16,
+      "file": "lib/ansible/module_utils/facts/network/generic_bsd.py",
+      "composite_score": 0.163,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4589,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.4828,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 17,
+      "file": "lib/ansible/module_utils/facts/collector.py",
+      "composite_score": 0.1594,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4375,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.3103,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 18,
+      "file": "lib/ansible/module_utils/facts/network/darwin.py",
+      "composite_score": 0.156,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4179,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.4828,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 19,
+      "file": "lib/ansible/module_utils/facts/network/netbsd.py",
+      "composite_score": 0.1544,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4082,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.4828,
+        "structural_penalty": 1.0
+      }
+    },
+    {
+      "rank": 20,
+      "file": "lib/ansible/module_utils/facts/network/hpux.py",
+      "composite_score": 0.1536,
+      "components": {
+        "trace_proximity": 0.0,
+        "assertion_slice_density": 0.0,
+        "spec_match": 0.4035,
+        "failure_only_coverage": 0.0,
+        "call_depth_score": 0.0,
+        "failure_signature_match": 0.0,
+        "failure_path_density": 1.0,
+        "test_target_match": 0.4828,
+        "structural_penalty": 1.0
+      }
+    }
+  ]
+}
+[localize] Extracting formal spec via LLM...
+  change_type:        R3
+  summary:            LinuxNetwork lacks a helper to parse locally reachable IPv4 and IPv6 routes from the Linux local rou
+  affected_functions: ['get_locally_reachable_ips']
+  new_parameters:     ['ip_path']
+  semantic_keywords:  ['local', 'route', 'table', 'ipv4', 'ipv6', 'broadcast', 'multicast']
+
+[Layer 1] Computing traceback scores...
+  [P2] fused call_depth_from_test for 1 files
+  [P0.2] loaded Stage1 signals for 124 files
+  [P1.1] SpecMatch re-scoring with 8 semantic tokens
+  [P1.1]  0.344  lib/ansible/module_utils/facts/system/local.py
+  [P1.1]  0.344  lib/ansible/module_utils/common/locale.py
+  [P1.1]  0.302  lib/ansible/plugins/connection/local.py
+  [P1.1]  0.300  lib/ansible/module_utils/facts/hardware/linux.py
+  [P1.1]  0.300  lib/ansible/module_utils/facts/network/linux.py
+  0.450  lib/ansible/module_utils/facts/network/base.py
+
+[Layer 2] Content search in repo source (graph files)...
+  0.657  lib/ansible/module_utils/facts/network/linux.py
+  0.629  lib/ansible/module_utils/facts/network/generic_bsd.py
+  0.414  lib/ansible/module_utils/facts/network/aix.py
+  0.343  lib/ansible/module_utils/facts/network/sunos.py
+  0.343  lib/ansible/module_utils/basic.py
+
+[Layer 2b] Repo-wide path-keyword search...
+  0.318  lib/ansible/modules/iptables.py
+  0.155  lib/ansible/plugins/connection/local.py
+  0.146  lib/ansible/utils/path.py
+  0.055  lib/ansible/module_utils/common/network.py
+
+[Layer 2c] Symbol-based file search (git grep)...
+  0.570  lib/ansible/plugins/inventory/script.py
+  0.120  lib/ansible/module_utils/facts/system/systemd.py
+  0.120  lib/ansible/module_utils/service.py
+  0.120  lib/ansible/modules/_apt_key.py
+  0.120  lib/ansible/modules/_apt_repository.py
+  [weights] change_type=R3  tb=0.12 content=0.48 path=0.15 sym=0.25 caller=0.00
+
+[Layer 3] Import-graph expansion...
+  +0.550  lib/ansible/module_utils/facts/default_collectors.py
+  +0.550  lib/ansible/module_utils/facts/network/dragonfly.py
+  +0.550  lib/ansible/module_utils/facts/network/openbsd.py
+  +0.550  lib/ansible/module_utils/facts/network/darwin.py
+  +0.550  lib/ansible/module_utils/facts/network/sunos.py
+
+=================================================================
+TOP 20 FILES
+=================================================================
+   1. [0.251]  lib/ansible/module_utils/facts/network/aix.py
+       tb=0.000  content=0.414  expand=0.550  penalty=0.65
+   2. [0.233]  lib/ansible/module_utils/facts/network/sunos.py
+       tb=0.000  content=0.343  expand=0.550  penalty=0.65
+   3. [0.211]  lib/ansible/module_utils/facts/network/netbsd.py
+       tb=0.000  content=0.260  expand=0.550  penalty=0.65
+   4. [0.203]  lib/ansible/module_utils/facts/network/linux.py
+       tb=0.000  content=0.657  expand=0.000  penalty=0.65
+   5. [0.196]  lib/ansible/module_utils/facts/network/openbsd.py
+       tb=0.000  content=0.200  expand=0.550  penalty=0.65
+   6. [0.196]  lib/ansible/module_utils/facts/network/generic_bsd.py
+       tb=0.000  content=0.629  expand=0.000  penalty=0.65
+   7. [0.175]  lib/ansible/module_utils/facts/default_collectors.py
+       tb=0.000  content=0.255  expand=0.550  penalty=0.65
+   8. [0.175]  lib/ansible/module_utils/facts/network/darwin.py
+       tb=0.000  content=0.117  expand=0.550  penalty=0.65
+   9. [0.118]  lib/ansible/module_utils/facts/network/freebsd.py
+       tb=0.000  content=0.033  expand=0.550  penalty=0.65
+  10. [0.118]  lib/ansible/module_utils/facts/network/dragonfly.py
+       tb=0.000  content=0.033  expand=0.550  penalty=0.65
+  11. [0.117]  lib/ansible/plugins/inventory/script.py
+       tb=0.000  content=0.000  expand=0.000  penalty=1.00
+  12. [0.102]  lib/ansible/module_utils/distro/_distro.py
+       tb=0.000  content=0.260  expand=0.000  penalty=0.65
+  13. [0.102]  lib/ansible/module_utils/facts/hardware/linux.py
+       tb=0.000  content=0.260  expand=0.000  penalty=0.65
+  14. [0.102]  lib/ansible/module_utils/facts/compat.py
+       tb=0.000  content=0.260  expand=0.000  penalty=0.65
+  15. [0.102]  lib/ansible/module_utils/facts/network/hurd.py
+       tb=0.000  content=0.260  expand=0.000  penalty=0.65
+  16. [0.102]  lib/ansible/module_utils/facts/system/pkg_mgr.py
+       tb=0.000  content=0.260  expand=0.000  penalty=0.65
+  17. [0.098]  lib/ansible/module_utils/facts/system/local.py
+       tb=0.000  content=0.226  expand=0.000  penalty=0.65
+  18. [0.093]  lib/ansible/module_utils/common/process.py
+       tb=0.000  content=0.226  expand=0.000  penalty=0.65
+  19. [0.092]  lib/ansible/module_utils/facts/network/iscsi.py
+       tb=0.000  content=0.221  expand=0.000  penalty=0.65
+  20. [0.086]  lib/ansible/module_utils/basic.py
+       tb=0.000  content=0.343  expand=0.000  penalty=0.46
+
+======================================================================
+INSTANCE: 87a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59
+  GT files (0): []
+  Fail-to-pass tests: 7
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=537, filtered=191):
+  100%  lib/ansible/module_utils/facts/network/aix.py::AIXNetwork.get_default_interfaces
+  100%  lib/ansible/module_utils/facts/network/aix.py::AIXNetwork.get_interfaces_info
+  100%  lib/ansible/module_utils/facts/network/aix.py::AIXNetwork.parse_interface_line
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule.__init__
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._apply_operation_to_mode
+
+[LAYER 1] Building patch contract from requirements + interface...
+  Change type: R3
+  Intent: Add get_locally_reachable_ips method to LinuxNetwork to parse and return IPv4 an
+  Root files: ['lib/ansible/module_utils/distro/_distro.py', 'lib/ansible/module_utils/facts/hardware/linux.py', 'lib/ansible/module_utils/facts/compat.py', 'lib/ansible/module_utils/basic.py']
+  Target edits (6):
+    • lib/ansible/module_utils/distro/_distro.py::main  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify main — executed in 100% of failing tes
+    • lib/ansible/module_utils/facts/hardware/linux.py::get_partition_uuid  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify get_partition_uuid — executed in 100% 
+    • lib/ansible/module_utils/facts/compat.py::ansible_facts  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify ansible_facts — executed in 100% of fa
+    • lib/ansible/module_utils/facts/compat.py::get_all_facts  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify get_all_facts — executed in 100% of fa
+    • lib/ansible/module_utils/basic.py::get_all_subclasses  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify get_all_subclasses — executed in 100% 
+    • lib/ansible/module_utils/basic.py::get_module_path  [modify]
+      CAUSAL TARGET (fail_overlap=100%, fallback): Modify get_module_path — executed in 100% of 
+  Parameters (1): ['ip_path']
+  Consistency rules (4):
+    • The method must call self.module.run_command exactly twice: once with ['-4', 'route', 'sho
+    • Only lines whose first non-whitespace token is 'local' are included; lines starting with '
+    • The returned dictionary must always contain both 'ipv4' and 'ipv6' keys, each mapped to a 
+    • Order of entries in each list must match their order in the corresponding command's stdout
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 4 candidate verifiers — validating...
+  [SPEC-VERIFIER] ✓ verify_1 discriminates
+  [SPEC-VERIFIER] ✗ verify_2 discarded (passes on base)
+  [SPEC-VERIFIER] ✗ verify_3 discarded (passes on base)
+  [SPEC-VERIFIER] ✓ verify_4 discriminates
+  2/4 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  [L2-plan] main: type=signature_update anchor='logger = logging.getLogger(__
+  [L2-plan] get_partition_uuid: type=signature_update anchor='try:'
+  [L2-plan/joint] ansible_facts: type=add_parameter anchor="gather_subset = gather_subset
+  [L2-plan/joint] get_all_facts: type=add_parameter anchor="gather_subset = module.params
+  [L2-plan/joint] get_all_subclasses: type=signature_update anchor='def get_all_subclasses(cls):'
+  [L2-plan/joint] get_module_path: type=signature_update anchor='def get_module_path():'
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/module_utils/distro/_distro.py', 'lib/ansible/module_utils/facts/hardware/linux.py', 'lib/ansible/module_utils/facts/compat.py', 'lib/ansible/module_utils/basic.py'] failed=[]
+  Proposal 1: files_patched=['lib/ansible/module_utils/distro/_distro.py', 'lib/ansible/module_utils/facts/hardware/linux.py', 'lib/ansible/module_utils/facts/compat.py', 'lib/ansible/module_utils/basic.py'] failed=[]
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (21/21 checks)  struct=0.86(7) issues=[hunks [(42, 52), (60, 73)] miss suspicious spans [(34, 40)]]
+  Proposal 1: score=1.000 (20/20 checks)  struct=0.86(7) issues=[hunks [(42, 47), (60, 73)] miss suspicious spans [(34, 40)]]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=0/7  sv=0/2
+    [fail] test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command
+       has no attribute 'get_locally_reachable_ips'
+      =========================== short test summary info ============================
+      FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+      ========================== 1 failed, 3 rerun in 0.05s ==========================
+      FAIL:test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+  Proposal 1: apply=OK  FTP=0/7  sv=0/2
+    [fail] test_get_locally_reachable_ips_calls_run_command_with_correct_ipv4_command
+       has no attribute 'get_locally_reachable_ips'
+      =========================== short test summary info ============================
+      FAILED test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+      ========================== 1 failed, 3 rerun in 0.04s ==========================
+      FAIL:test/units/module_utils/facts/hardware/test_leakfree_repro.py::TestLinuxNetworkGetLocallyReachableIps::test_get_locally_reachable_ips_returns_ipv4_entries_in_ipv4_list_and_ipv6_in_ipv6_list
+  [DEBUG] spec=1.00 but FTP=0 — skipping spec issues, focusing on test failure
+
+[DEBUG ROUND 1/2] Best so far: FTP=0/7. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/facts/hardware/test_leakfree_repro.py::Test
+    [debug] variant 0: files_patched=6 failed=0
+    [debug] variant 1: files_patched=6 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/7  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/7  spec=1.000
+  After debug round 1: best FTP=0/7
+  [DEBUG] FTP stuck at 0/7 after round 1 — stopping debug loop early (no progress).
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: R3 change, 6 target edits, 1 params, 4 rules
+  Proposals generated: 2 initial + 2 debug (1 debug rounds)
+  Best proposal (v2): FTP=0/7 spec=1.000 struct=1.000 min=0.500 combined=0.250
+  Resolved: NO ✗
+  Elapsed: 255.1s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/full/instance_ansible__ansible-11c1777d56664b1acb56b387a1ad6aeadef1391d-v0f01c69f1e2528b935359cfe578530722bca2c59
+======================================================================
+

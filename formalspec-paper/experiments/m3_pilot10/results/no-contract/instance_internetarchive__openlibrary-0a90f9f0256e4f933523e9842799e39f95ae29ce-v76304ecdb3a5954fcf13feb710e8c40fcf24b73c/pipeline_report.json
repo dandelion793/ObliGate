@@ -1,0 +1,91 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "elapsed_s": 562.5,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/utils/olcompress.py",
+      "openlibrary/utils/dateutil.py",
+      "openlibrary/core/helpers.py",
+      "openlibrary/core/olmarkdown.py",
+      "openlibrary/core/ia.py",
+      "openlibrary/utils/compress.py",
+      "openlibrary/core/middleware.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/utils/__init__.py",
+      "openlibrary/solr/updater/edition.py",
+      "openlibrary/solr/updater/work.py",
+      "openlibrary/plugins/importapi/code.py",
+      "openlibrary/plugins/upstream/__init__.py",
+      "openlibrary/core/__init__.py",
+      "openlibrary/core/cache.py",
+      "openlibrary/plugins/worksearch/publishers.py",
+      "openlibrary/utils/olmemcache.py",
+      "openlibrary/i18n/__init__.py",
+      "openlibrary/mocks/mock_memcache.py",
+      "openlibrary/plugins/upstream/adapter.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "openlibrary/utils/olcompress.py",
+        "openlibrary/utils/dateutil.py"
+      ],
+      "1": [
+        "openlibrary/utils/olcompress.py",
+        "openlibrary/utils/dateutil.py",
+        "openlibrary/core/helpers.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/openlibrary/utils/olcompress.py b/openlibrary/utils/olcompress.py\n--- a/openlibrary/utils/olcompress.py\n+++ b/openlibrary/utils/olcompress.py\n@@ -17,4 +17,4 @@\n \n def OLCompressor():\n     \"\"\"Create a compressor object for compressing OL data.\"\"\"\n-    return Compressor(seed)\n+    return Compressor(seed.encode('utf-8'))\n\ndiff --git a/openlibrary/utils/dateutil.py b/openlibrary/utils/dateutil.py\n--- a/openlibrary/utils/dateutil.py\n+++ b/openlibrary/utils/dateutil.py\n@@ -132,4 +132,4 @@\n     \"\"\"\n     start = perf_counter()\n     yield\n-    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8} seconds\", file=stderr)\n+    print(f\"Elapsed time ({name}): {perf_counter() - start:0.8f} seconds\", file=stderr)\n",
+    "combined_score": 0.86,
+    "ftp_score": 0.833,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 5,
+    "fail_to_pass_total": 6,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 20880,
+    "completion_tokens": 23341,
+    "total_tokens": 44221
+  },
+  "elapsed_seconds": 562.5
+}

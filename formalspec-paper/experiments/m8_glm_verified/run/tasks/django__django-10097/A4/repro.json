@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/core/validators.py", "django/core/exceptions.py"], "style_test_file": "tests/validators/tests.py"}, "symbol_locations": ["URLValidator: django/core/validators.py:74", "ValidationError: django/core/exceptions.py:94", "regex: django/urls/resolvers.py:284"]}

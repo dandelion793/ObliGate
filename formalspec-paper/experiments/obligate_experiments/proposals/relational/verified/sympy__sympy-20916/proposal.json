@@ -1,0 +1,21 @@
+{
+ "task": "sympy__sympy-20916",
+ "dataset": "verified",
+ "relations": {
+  "probe_mr1_greek_subscript_unicode": {
+   "function": "probe_mr1_greek_subscript_unicode",
+   "type": "output_character_consistency",
+   "quote": "pprint unicode does not format subscripts on Greek letters\nGood:\n\n[ -t\u2080\u22c5w\u2080   -t\u2081\u22c5w\u2080   -t\u2082\u22c5w\u2080]\n\nBad:\n\n[ -t\u2080\u22c5\u03c90   -t\u2081\u22c5\u03c90   -t\u2082\u22c5\u03c90]",
+   "quote_location": "verbatim change request",
+   "support": "explicit",
+   "precondition": "The input contains a Greek letter (e.g., 'omega') with a subscript digit in its symbol name, and unicode pretty-printing is enabled.",
+   "source_input": "Matrix([[Symbol('t_0')*Symbol('w_0'), Symbol('t_1')*Symbol('w_0'), Symbol('t_2')*Symbol('w_0')]])",
+   "followup_input": "Matrix([[Symbol('t_0')*Symbol('omega_0'), Symbol('t_1')*Symbol('omega_0'), Symbol('t_2')*Symbol('omega_0')]])",
+   "assertion": "In the follow-up input, all occurrences of 'omega_0' must render as '\u03c9\u2080' (Unicode subscript zero), not '\u03c90' (plain ASCII zero); i.e., the subscript digit must be rendered using Unicode subscript characters when the base symbol is Greek.",
+   "quote_ok": true
+  }
+ },
+ "functions": [
+  "probe_mr1_greek_subscript_unicode"
+ ]
+}

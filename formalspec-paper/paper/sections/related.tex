@@ -1,0 +1,33 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Issue-resolution agents.}
+SWE-bench~\cite{jimenez2024swebench} established repository-level issue resolution, and SWE-bench Pro~\cite{deng2025swebenchpro} made it harder and more contamination-resistant.
+Agents such as SWE-agent~\cite{yang2024sweagent}, OpenHands~\cite{wang2025openhands}, mini-SWE-agent~\cite{minisweagent}, AutoCodeRover~\cite{zhang2024autocoderover}, and Agentless~\cite{xia2024agentless} produce the candidates; surveys cover the wider field~\cite{hou2024llm4se}.
+
+\paragraph{Selecting among candidates by disagreement.}
+TestGRAD~\cite{he2026testgrad} is the closest work.
+It evolves a test suite until a test separates the candidates, and a checker agent then selects a patch.
+We compare against our reimplementation of it with the same LLM (\S\ref{sec:setup}).
+Our study is complementary: rather than a new selector, it characterizes when the disagreement signal that both methods rely on helps.
+S*~\cite{li2025sstar} clusters code-generation samples by their outputs and synthesizes distinguishing inputs for standalone programs.
+CodeT~\cite{chen2022codet} selects by agreement among generated solutions and tests, a form of consensus; \ov{}'s checker does not see how many candidates share an output.
+
+\paragraph{Verifiers and test-time scaling.}
+Satori-SWE scales test time through evolutionary refinement of candidates~\cite{zeng2025satori}.
+R2E-Gym combines execution-based and execution-free verifiers~\cite{jain2025r2egym}, as our fused selector does; RQ1 shows that the benefit depends on the execution-free component. SWE-RM trains an execution-free reward model~\cite{shum2025swerm}.
+SWE-Replay drops generated tests as unreliable~\cite{ding2026swereplay}; TestPrune selects regression tests~\cite{chen2025testprune}.
+
+\paragraph{LLM judgment of patches.}
+Execution-free LLM judges are a growing line of work~\cite{he2025llmjudge}.
+Shi et al.\ score patches against expert-refined rubrics~\cite{shi2025rubricjudge}, and SpecRover reviews them against inferred specifications~\cite{ruan2025specrover}.
+Agentic Rubrics has an agent explore the repository and write a context-grounded rubric for execution-free scoring~\cite{raghavendra2026rubrics}, which is close in spirit to the requirement lists \ov{} generates; our ablation finds that generated requirements can cost accuracy (\S\ref{sec:discussion}).
+R4P trains a reasoning-based verifier that judges patches against each other without running tests~\cite{xu2025r4p}.
+
+\paragraph{Patch correctness and quality of generated tests.}
+Our funnel and verdicts instantiate reach--infection--propagation~\cite{ammann2016intro} and the oracle problem~\cite{barr2015oracle} where an LLM is the oracle and the result feeds a ranking.
+PATCH-SIM~\cite{xiong2018patchsim} judges repair patches by execution-trace similarity; PatchDiff~\cite{wang2025patchdiff} differentiates a patch from the reference, so it cannot select at repair time; SWT-Bench~\cite{mundler2024swtbench} evaluates agent-written reproduction tests.
+SWEPatchTest~\cite{lu2026swepatchtest}, whose candidates we use, finds that models often reject correct patches; we add a verifier-side diagnosis (RQ2).
+
+\paragraph{Benchmark validity.}
+Leakage, weak tests, and overfitting threaten repair evaluations~\cite{aleithan2024swebenchplus,le2018overfitting,swebenchprov2}; our findings add that candidate-pool composition is itself a validity concern for selector evaluations: raw accuracy on pools with different shares of correct candidates is not comparable (RQ3).

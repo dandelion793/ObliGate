@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/utils/functional.py", "django/db/models/query.py", "django/db/models/sql/query.py", "django/db/models/fields/__init__.py"], "style_test_file": "tests/utils_tests/test_simplelazyobject.py"}, "symbol_locations": []}

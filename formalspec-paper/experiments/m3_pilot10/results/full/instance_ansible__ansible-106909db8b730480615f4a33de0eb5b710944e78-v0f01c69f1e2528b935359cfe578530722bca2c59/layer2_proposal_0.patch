@@ -1,0 +1,104 @@
+diff --git a/lib/ansible/module_utils/urls.py b/lib/ansible/module_utils/urls.py
+--- a/lib/ansible/module_utils/urls.py
++++ b/lib/ansible/module_utils/urls.py
+@@ -1036,6 +1036,27 @@
+             'Mapping is required, cannot be type %s' % fields.__class__.__name__
+         )
+ 
++    def set_multipart_encoding(encoding):
++        if encoding == 'base64':
++            def encoder(part):
++                part.add_header('Content-Transfer-Encoding', 'base64')
++                email.encoders.encode_base64(part)
++            return encoder
++        elif encoding == '7or8bit':
++            def encoder(part):
++                payload = part.get_payload(decode=True)
++                if payload is None:
++                    payload = b''
++                # Check if payload is pure ASCII (7bit) or needs 8bit
++                if all(b < 128 for b in payload):
++                    part.add_header('Content-Transfer-Encoding', '7bit')
++                else:
++                    part.add_header('Content-Transfer-Encoding', '8bit')
++                # Do not encode the payload - leave as-is
++            return encoder
++        else:
++            raise ValueError("Unsupported multipart_encoding: %s" % encoding)
++
+     m = email.mime.multipart.MIMEMultipart('form-data')
+     for field, value in sorted(fields.items()):
+         if isinstance(value, str):
+@@ -1063,26 +1084,56 @@
+ 
+         if not content and filename:
+             with open(to_bytes(filename, errors='surrogate_or_strict'), 'rb') as f:
+-                part = email.mime.application.MIMEApplication(f.read())
+-                del part['Content-Type']
+-                part.add_header('Content-Type', '%s/%s' % (main_type, sub_type))
+-        else:
+-            part = email.mime.nonmultipart.MIMENonMultipart(main_type, sub_type)
+-            part.set_payload(to_bytes(content))
+-
+-        part.add_header('Content-Disposition', 'form-data')
+-        del part['MIME-Version']
+-        part.set_param(
+-            'name',
+-            field,
+-            header='Content-Disposition'
+-        )
+-        if filename:
+-            part.set_param(
++                data = f.read()
++            # Determine encoding
++            encoding = value.get('multipart_encoding', 'base64')
++            try:
++                encoder_fn = set_multipart_encoding(encoding)
++            except ValueError as e:
++                raise e
++            part = email.mime.base.MIMEBase(main_type, sub_type)
++            part.set_payload(data)
++            encoder_fn(part)
++            # Reorder headers: Content-Transfer-Encoding first, then Content-Type, then Content-Disposition
++            # We'll reconstruct the part with correct header order
++            # First, create new part with correct header sequence
++            new_part = email.mime.base.MIMEBase(main_type, sub_type)
++            # Set payload again to ensure clean state
++            new_part.set_payload(data)
++            # Apply encoder which sets Content-Transfer-Encoding
++            encoder_fn(new_part)
++            # Then add Content-Type
++            new_part.add_header('Content-Type', '%s/%s' % (main_type, sub_type))
++            # Then add Content-Disposition
++            new_part.add_header('Content-Disposition', 'form-data')
++            del new_part['MIME-Version']
++            new_part.set_param(
++                'name',
++                field,
++                header='Content-Disposition'
++            )
++            new_part.set_param(
+                 'filename',
+                 to_native(os.path.basename(filename)),
+                 header='Content-Disposition'
+             )
++            part = new_part
++        else:
++            part = email.mime.nonmultipart.MIMENonMultipart(main_type, sub_type)
++            part.set_payload(to_bytes(content))
++            part.add_header('Content-Disposition', 'form-data')
++            del part['MIME-Version']
++            part.set_param(
++                'name',
++                field,
++                header='Content-Disposition'
++            )
++            if filename:
++                part.set_param(
++                    'filename',
++                    to_native(os.path.basename(filename)),
++                    header='Content-Disposition'
++                )
+ 
+         m.attach(part)
+ 

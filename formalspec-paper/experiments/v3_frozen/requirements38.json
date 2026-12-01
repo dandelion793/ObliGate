@@ -1,0 +1,344 @@
+{
+ "django__django-11734": {
+  "requirements": "- `OuterRef` in `django/db/models/expressions.py` should be resolved correctly when used in `exclude()` operations, maintaining the same behavior as in `filter()` operations.\n- `OuterRef` in `django/db/models/expressions.py` should be resolved correctly when used in negated Q objects (`~Q()`) within `filter()` operations, maintaining the same behavior as in non-negated Q objects.\n- The `exclude()` method in `django/db/models/query.py` should handle OuterRef references in the same way as the `filter()` method, without raising 'ValueError: This queryset contains a reference to an outer query and may only be used in a subquery'.\n- The `~Q()` negation operator in `django/db/models/query_utils.py` should preserve OuterRef references correctly when used in subqueries, without raising 'ValueError: This queryset contains a reference to an outer query and may only be used in a subquery'.\n- Existing `filter()` operations with `OuterRef` must continue to work unchanged.\n- Existing `exclude()` operations without `OuterRef` must continue to work unchanged.\n- Existing `~Q()` operations without `OuterRef` must continue to work unchanged.\n- The `build_filter` method in `django/db/models/sql/query.py` should not incorrectly flag OuterRef references as invalid when used in exclude contexts or negated Q objects.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 32966,
+   "completion": 903
+  }
+ },
+ "astropy__astropy-13236": {
+  "requirements": "- `_convert_data_to_col` in `astropy/table/table.py` should issue a FutureWarning when `data` is a structured numpy array (with `len(data.dtype) > 1`) that would be auto-converted to `NdarrayMixin`, stating that users should wrap `data` in `Column` and that the behavior will change in version 5.2\n- `_convert_data_to_col` in `astropy/table/table.py` should preserve existing behavior for all non-structured numpy arrays (where `len(data.dtype) <= 1`)\n- `_convert_data_to_col` in `astropy/table/table.py` should preserve existing behavior for all `Column` instances and mixin classes\n- `_convert_data_to_col` in `astropy/table/table.py` should preserve existing behavior for all other data types (strings, lists, etc.)\n- `_convert_data_to_col` in `astropy/table/table.py` should not auto-convert structured numpy arrays to `NdarrayMixin` after the change (the code block from lines 1242-1247 should be removed)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 26208,
+   "completion": 1073
+  }
+ },
+ "django__django-11532": {
+  "requirements": "- `message` method in `django/core/mail/message.py` should convert `DNS_NAME` to IDNA-encoded ASCII (punycode) before passing it to `make_msgid` when generating the Message-ID header, to prevent UnicodeEncodeError when email encoding is non-UTF-8\n- `message` method in `django/core/mail/message.py` should preserve existing behavior for ASCII `DNS_NAME` values (no change to output when DNS_NAME is already ASCII)\n- The IDNA encoding should use Python's `domain.encode('idna').decode('ascii')` pattern as demonstrated in the `sanitize_address` function in `django/core/mail/message.py`\n- The fix should apply to all email message classes that inherit from the base message class and use the `message()` method",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 31026,
+   "completion": 1386
+  }
+ },
+ "django__django-12308": {
+  "requirements": "- `display_for_field` in `django/contrib/admin/utils.py` should call `get_prep_value` method of `JSONField` instances when displaying readonly JSONField values to ensure proper JSON formatting instead of using `str()` conversion.\n- `display_for_field` in `django/contrib/admin/utils.py` should preserve existing behavior for all other field types including BooleanField, DateTimeField, DateField, TimeField, DecimalField, IntegerField, FloatField, FileField, and general cases handled by `display_for_value`.\n- `display_for_field` in `django/contrib/admin/utils.py` should handle JSONField values that are `None` by returning the `empty_value_display` parameter value, maintaining the existing null-handling behavior.\n- The fix should ensure JSONField values are displayed as valid JSON strings (e.g., `{'foo': 'bar'}` should be displayed as `{'foo': 'bar'}` with proper quoting) rather than Python dict representation with single quotes.\n- The implementation should use the field's `get_prep_value` method to prepare JSONField values for display, which will properly handle `InvalidJSONInput` cases as mentioned in the issue description.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 31551,
+   "completion": 729
+  }
+ },
+ "django__django-11848": {
+  "requirements": "- `parse_http_date` in `django/utils/http.py` should interpret two-digit years in RFC850 format according to RFC 7231 section 7.1.1.1: when a two-digit year appears to be more than 50 years in the future relative to the current year, it should be interpreted as the most recent year in the past that had the same last two digits.\n- `parse_http_date` in `django/utils/http.py` should preserve existing behavior for four-digit years (years >= 100 are used as-is without modification).\n- `parse_http_date` in `django/utils/http.py` should preserve existing error handling behavior for invalid date strings (raising `ValueError` with appropriate messages).\n- `parse_http_date` in `django/utils/http.py` should preserve existing behavior for RFC1123 and ASCTIME date formats (all three regex patterns continue to be supported).\n- `parse_http_date` in `django/utils/http.py` should preserve the return value format: an integer expressed in seconds since the epoch, in UTC.",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 33632,
+   "completion": 1588
+  }
+ },
+ "astropy__astropy-14096": {
+  "requirements": "- __getattr__ in astropy/coordinates/sky_coordinate.py should allow access to properties defined on subclasses (e.g., custom_coord.prop should execute the property method rather than raising AttributeError about 'prop') when the property is properly defined;\n- __getattr__ in astropy/coordinates/sky_coordinate.py should raise AttributeError with the actual missing attribute name (e.g., 'random_attr') in the message when accessing a non-existent attribute within a property method, not with the property name;\n- The existing behavior of __getattr__ for frame transformations (e.g., accessing frame names as attributes), frame attributes (e.g., accessing 'equinox'), and other intended use cases in astropy/coordinates/sky_coordinate.py must be preserved;\n- The error message format for AttributeError raised by __getattr__ in astropy/coordinates/sky_coordinate.py should maintain the current pattern \"'{self.__class__.__name__}' object has no attribute '{attr}'\" but with the correct attribute name that was actually requested.",
+  "interface": "None",
+  "tool_calls": 7,
+  "tokens": {
+   "prompt": 19824,
+   "completion": 3117
+  }
+ },
+ "django__django-13195": {
+  "requirements": "- `delete_cookie` in `django/http/response.py` should pass the `samesite` parameter to `set_cookie` when called, preserving the same value that was used when the cookie was originally set.\n- `delete_cookie` in `django/http/response.py` should accept a `samesite` parameter with default value `None` to maintain backward compatibility.\n- `delete_cookie` in `django/http/response.py` should preserve existing behavior for all other parameters (path, domain, secure) when the `samesite` parameter is not provided.\n- `delete_cookie` in `django/http/response.py` should not change the behavior of the `secure` parameter handling - it should continue to set `secure=True` only when the cookie key starts with '__Secure-' or '__Host-'.\n- `set_cookie` in `django/http/response.py` should continue to accept and handle the `samesite` parameter as it currently does (line 159).\n- The `delete_cookie` method should maintain backward compatibility - existing calls without the `samesite` parameter should work exactly as before, but with the addition of the `samesite` parameter to `set_cookie` using the provided value or `None` if not specified.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 30740,
+   "completion": 1342
+  }
+ },
+ "django__django-13406": {
+  "requirements": "- `QuerySet.__iter__` in `django/db/models/query.py` should use the appropriate iterable class (ValuesIterable, ValuesListIterable, or ModelIterable) based on the query's structure when the QuerySet is recreated from a pickled query; specifically, when `query.values_select` is non-empty or `query.annotation_select` contains values that should be returned as dictionaries, it should use `ValuesIterable` instead of `ModelIterable`.\n- `QuerySet._iterable_class` in `django/db/models/query.py` should be updated to match the expected iterable type when a new query is assigned to an existing QuerySet instance via direct assignment to `queryset.query`.\n- `QuerySet.iterator()` method in `django/db/models/query.py` should determine the correct iterable class by examining the query object's properties (such as `values_select`, `extra_select`, and annotation structure) rather than relying solely on the QuerySet's `_iterable_class` attribute which may not match the current query.\n- The behavior must be preserved for normal QuerySet usage where `values()`, `values_list()`, and regular model queries work correctly without pickling.\n- After recreating a QuerySet from a pickled query that was created with `values()`/`values_list()`, the first item in the result should be a `dict` (for `values()`) or `tuple` (for `values_list()`) rather than a model instance.\n- The fix should not break existing pickling functionality for regular model queries (without `values()`/`values_list()`).",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37242,
+   "completion": 1161
+  }
+ },
+ "django__django-13794": {
+  "requirements": "- `add` in `django/template/defaultfilters.py` should successfully concatenate a string with a lazy string (e.g., `gettext_lazy` result) when the integer addition attempt fails and the operands are strings/lazy strings.\n- `add` in `django/template/defaultfilters.py` should successfully concatenate a lazy string with a string when the integer addition attempt fails and the operands are strings/lazy strings.\n- `add` in `django/template/defaultfilters.py` should successfully concatenate two lazy strings when the integer addition attempt fails and the operands are strings/lazy strings.\n- `add` in `django/template/defaultfilters.py` should preserve existing behavior of returning the sum of integers when both operands can be converted to integers.\n- `add` in `django/template/defaultfilters.py` should preserve existing behavior of returning the concatenation of two regular strings when integer addition fails.\n- `add` in `django/template/defaultfilters.py` should not return empty string when concatenating strings with lazy strings, but should resolve the lazy strings to strings first.",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 26258,
+   "completion": 1368
+  }
+ },
+ "django__django-14376": {
+  "requirements": "- `get_connection_params` in `django/db/backends/mysql/base.py` should use `kwargs['database'] = settings_dict['NAME']` instead of `kwargs['db'] = settings_dict['NAME']` when `settings_dict['NAME']` is truthy\n- `get_connection_params` in `django/db/backends/mysql/base.py` should use `kwargs['password'] = settings_dict['PASSWORD']` instead of `kwargs['passwd'] = settings_dict['PASSWORD']` when `settings_dict['PASSWORD']` is truthy\n- `settings_to_cmd_args_env` in `django/db/backends/mysql/client.py` should use `database = settings_dict['OPTIONS'].get('database', settings_dict['NAME'])` instead of `db = settings_dict['OPTIONS'].get('db', settings_dict['NAME'])`\n- `settings_to_cmd_args_env` in `django/db/backends/mysql/client.py` should use `settings_dict['OPTIONS'].get('password', settings_dict['PASSWORD'])` instead of `settings_dict['OPTIONS'].get('passwd', settings_dict['PASSWORD'])`\n- All other connection parameters in `get_connection_params` (user, host, port, unix_socket, client_flag, etc.) should continue to work exactly as before\n- All other connection parameters in `settings_to_cmd_args_env` (user, password, host, port, ssl options, etc.) should continue to work exactly as before\n- The behavior of using OPTIONS values as fallbacks for database connection parameters should be preserved",
+  "interface": "None",
+  "tool_calls": 7,
+  "tokens": {
+   "prompt": 17635,
+   "completion": 1243
+  }
+ },
+ "django__django-14122": {
+  "requirements": "- `get_group_by` in `django/db/models/sql/compiler.py` should not include Meta.ordering fields in the GROUP BY clause when the query has aggregation (i.e., when `self.query.group_by` is not None)\n- `get_group_by` in `django/db/models/sql/compiler.py` should continue to include explicit .order_by() fields in the GROUP BY clause when they are not references to the select clause\n- `get_group_by` in `django/db/models/sql/compiler.py` should preserve existing behavior for queries without Meta.ordering\n- `get_group_by` in `django/db/models/sql/compiler.py` should preserve existing behavior for queries without aggregation (no GROUP BY)",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 35192,
+   "completion": 1423
+  }
+ },
+ "django__django-14434": {
+  "requirements": "- `_create_unique_sql` in `django/db/backends/base/schema.py` should pass the table name string (not a `Table` instance) to `_index_columns` when creating `Columns` instances, so that `references_column` works correctly when comparing against table names.\n- `Columns.__init__` in `django/db/backends/ddl_references.py` should receive a table name string as the `table` parameter, not a `Table` instance, to ensure `references_column` returns correct boolean values when checking if a column reference matches a given table and column.\n- `TableColumns.references_column` in `django/db/backends/ddl_references.py` should return `True` when the `table` parameter matches the stored table name and the `column` is in the columns list, and `False` otherwise; this behavior must be preserved for existing cases.\n- The `_index_columns` method in `django/db/backends/base/schema.py` should continue to work with the corrected table parameter type and maintain its current signature and behavior for all existing use cases.\n- All existing database operations that rely on `references_column` functionality (such as foreign key constraint creation, index management, and schema alterations) must continue to work correctly after the fix.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 31669,
+   "completion": 1341
+  }
+ },
+ "django__django-14631": {
+  "requirements": "- BaseForm._clean_fields() in django/forms/forms.py should access field values via BoundField.value() method instead of calling _field_data_value() directly when the field is not disabled, for consistency with BoundField usage.\n- BaseForm._clean_fields() in django/forms/forms.py should access initial values via BoundField.initial property instead of calling get_initial_for_field() directly when the field is disabled, for consistency with BoundField usage.\n- BaseForm.changed_data property in django/forms/forms.py should access field values via BoundField.value() method instead of calling _field_data_value() directly, for consistency with BoundField usage.\n- BaseForm.changed_data property in django/forms/forms.py should access initial values via BoundField.initial property instead of calling get_initial_for_field() directly, for consistency with BoundField usage.\n- The behavior of BaseForm._clean_fields() and BaseForm.changed_data must be preserved for all existing use cases, including handling of disabled fields, hidden initial fields, and field validation.\n- The BoundField class in django/forms/boundfield.py should gain a new method did_change() that returns whether the field's data has changed from its initial value, as implied by the requirement to move per-field logic into BoundField.\n- BaseForm._clean_fields() should continue to call field.clean() with the appropriate value (data value for non-disabled fields, initial value for disabled fields) and handle ValidationError exceptions as before.\n- BaseForm.changed_data should continue to use field.has_changed() to determine if a field's value has changed, but should obtain the values through BoundField methods instead of direct access.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 41203,
+   "completion": 903
+  }
+ },
+ "django__django-15128": {
+  "requirements": "- `change_aliases` in `django/db/models/sql/query.py` should not raise an AssertionError when the change_map has keys that intersect with its values, as this can occur during QuerySet OR operations where sequential aliases (e.g., 'T4', 'T5') from the right-hand side query get remapped to overlapping aliases (e.g., 'T4'->'T5', 'T5'->'T6');\n- `combine` in `django/db/models/sql/query.py` should handle alias conflicts properly when combining queries with sequential aliases by ensuring that the change_map passed to `change_aliases` satisfies the disjointness requirement;\n- `join` in `django/db/models/sql/query.py` should avoid creating aliases that conflict with existing aliases in the change_map when called during query combination;\n- `table_alias` in `django/db/models/sql/query.py` should generate new aliases that don't conflict with aliases already present in the change_map when called during query combination;\n- The existing behavior of `change_aliases` must be preserved for all cases where the change_map already satisfies the disjointness requirement (i.e., `set(change_map).isdisjoint(change_map.values())` is True);\n- The existing behavior of QuerySet OR operations must be preserved for all cases that currently work correctly;\n- The assertion in `change_aliases` at line 849 should remain but the logic that creates the change_map in `combine` should be fixed to ensure the assertion doesn't fail;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 42223,
+   "completion": 836
+  }
+ },
+ "django__django-14771": {
+  "requirements": "- `get_child_arguments` in `django/utils/autoreload.py` should include `-X` options from `sys._xoptions` in the subprocess arguments when constructing the command line for the reloader subprocess.\n- `get_child_arguments` in `django/utils/autoreload.py` should preserve existing behavior for all other arguments (executable, warnings, module/script execution) when `-X` options are present.\n- `get_child_arguments` in `django/utils/autoreload.py` should handle the case where `sys._xoptions` does not exist (e.g., on older Python versions) by gracefully skipping X option processing without error.\n- `get_child_arguments` in `django/utils/autoreload.py` should format each X option as `-X key=value` for string values or `-X key` for boolean True values, matching Python's command-line syntax.\n- The auto-reloader subprocess should receive the same `-X` options that were used to start the original process, so that features like `-X utf8` work correctly in the reloaded process.\n- Existing functionality must be preserved: the reloader must continue to work with `-W` warnings options, module execution (`-m`), and script execution as before.\n- The reloader must continue to work on all supported platforms (Windows, macOS, Linux) with the same behavior as before for cases without `-X` options.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 32052,
+   "completion": 1054
+  }
+ },
+ "django__django-15957": {
+  "requirements": "- `Prefetch` class in `django/db/models/query.py` should allow `queryset` parameter to be a sliced QuerySet (e.g., `Post.objects.all()[:3]`) without raising `TypeError` when used with `prefetch_related()`\n- `Prefetch` class in `django/db/models/query.py` should preserve existing behavior for non-sliced querysets\n- `Prefetch` class in `django/db/models/query.py` should preserve the existing validation that prevents filtering sliced querysets in regular QuerySet operations (the `is_sliced` check in `_filter_or_exclude` method should remain unchanged)\n- The `prefetch_related_objects` function in `django/db/models/query.py` should handle sliced querysets in Prefetch objects by using the sliced queryset's limits and offsets appropriately during prefetching\n- The `Prefetch.get_current_queryset` method in `django/db/models/query.py` should return the original sliced queryset when called at the appropriate level\n- Existing Prefetch functionality without slicing must continue to work exactly as before",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 36216,
+   "completion": 767
+  }
+ },
+ "django__django-15741": {
+  "requirements": "- `get_format` in `django/utils/formats.py` should convert the `format_type` parameter to a string using `str()` before using it as the attribute name in `getattr(module, format_type, None)` on line 128 when `use_l10n` is True\n- `get_format` in `django/utils/formats.py` should convert the `format_type` parameter to a string using `str()` before using it as the attribute name in `getattr(settings, format_type)` on line 134 when falling back to settings\n- `get_format` in `django/utils/formats.py` should preserve existing behavior for string `format_type` inputs (all current string-based calls must continue to work unchanged)\n- `get_format` in `django/utils/formats.py` should preserve existing behavior for the cache lookup and other logic paths",
+  "interface": "None",
+  "tool_calls": 9,
+  "tokens": {
+   "prompt": 29623,
+   "completion": 1304
+  }
+ },
+ "django__django-16256": {
+  "requirements": "- `acreate()` in `django/db/models/fields/related_descriptors.py` should call the related manager's `create()` method (not QuerySet's `create()`) when called on reverse many-to-one relations, using `sync_to_async` to wrap the synchronous `create()` call.\n- `aget_or_create()` in `django/db/models/fields/related_descriptors.py` should call the related manager's `get_or_create()` method (not QuerySet's `get_or_create()`) when called on reverse many-to-one relations, using `sync_to_async` to wrap the synchronous `get_or_create()` call.\n- `aupdate_or_create()` in `django/db/models/fields/related_descriptors.py` should call the related manager's `update_or_create()` method (not QuerySet's `update_or_create()`) when called on reverse many-to-one relations, using `sync_to_async` to wrap the synchronous `update_or_create()` call.\n- `acreate()` in `django/db/models/fields/related_descriptors.py` should call the related manager's `create()` method (not QuerySet's `create()`) when called on forward many-to-many relations, using `sync_to_async` to wrap the synchronous `create()` call.\n- `aget_or_create()` in `django/db/models/fields/related_descriptors.py` should call the related manager's `get_or_create()` method (not QuerySet's `get_or_create()`) when called on forward many-to-many relations, using `sync_to_async` to wrap the synchronous `get_or_create()` call.\n- `aupdate_or_create()` in `django/db/models/fields/related_descriptors.py` should call the related manager's `update_or_create()` method (not QuerySet's `update_or_create()`) when called on forward many-to-many relations, using `sync_to_async` to wrap the synchronous `update_or_create()` call.\n- The existing synchronous `create()`, `get_or_create()`, and `update_or_create()` methods in reverse many-to-one and forward many-to-many managers must continue to work as before, calling the related manager's methods with proper foreign key handling.\n- The async methods must have `alters_data = True` set, matching the pattern of the synchronous methods.\n- The async methods must be added to both `create_reverse_many_to_one_manager()` and `create_forward_many_to_many_manager()` functions in `django/db/models/fields/related_descriptors.py`.\n- The async methods must preserve the same signature and behavior as their synchronous counterparts, only adding async support via `sync_to_async`.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 43965,
+   "completion": 1201
+  }
+ },
+ "django__django-16877": {
+  "requirements": "- `safeseq` in `django/template/defaultfilters.py` should continue to work as before, returning a list with each element marked safe via `mark_safe(obj)`.\n- `escape` in `django/utils/html.py` should continue to work as before, always escaping input even if already escaped.\n- `escapeseq` filter in `django/template/defaultfilters.py` should be registered with `@register.filter(is_safe=True)`.\n- `escapeseq` in `django/template/defaultfilters.py` should take a sequence (iterable) and return a list where each element is escaped using `escape(obj)`.\n- `escapeseq` in `django/template/defaultfilters.py` should behave analogously to `safeseq`: just as `safeseq` applies `mark_safe` to each element, `escapeseq` should apply `escape` to each element.\n- `escapeseq` in `django/template/defaultfilters.py` should work with any iterable sequence (list, tuple, etc.) and return a list of escaped elements.\n- The `escapeseq` filter should be available for use in Django templates as `{{ some_list|escapeseq }}`.\n- The `escapeseq` filter should be composable with other filters like `join`, as shown in the example `{{ some_list|escapeseq|join:',' }}`.\n- The `escapeseq` filter should preserve the behavior that when autoescape is off, it provides manual escaping of sequence elements before further template processing.\n- The `escapeseq` filter should not modify the original sequence but return a new list with escaped elements.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33563,
+   "completion": 1462
+  }
+ },
+ "django__django-17084": {
+  "requirements": "- `Window` class in `django/db/models/expressions.py` should have `contains_aggregate = False` to prevent it from being treated as an aggregate expression when used in `aggregate()` calls;\n- The `aggregate()` method in `django/db/models/query.py` should detect when window function expressions are referenced in aggregate expressions and raise a descriptive `FieldError` with message 'Cannot compute SUM('cumul_DJR'): 'cumul_DJR' is a window function' instead of allowing invalid SQL generation;\n- The `resolve_expression` method in `Aggregate` class in `django/db/models/aggregates.py` should check for window function expressions (with `contains_over_clause = True`) in addition to aggregate expressions when validating that aggregates don't contain other aggregates;\n- Existing behavior must be preserved: aggregates over regular field references (e.g., `Sum('DJR')`) must continue to work without error;\n- Existing behavior must be preserved: window functions over aggregates (e.g., `Window(Sum('DJR'), order_by=F('date').asc())`) must continue to work without error;\n- The validation should occur during `resolve_expression` call with `summarize=True` to catch the issue before SQL generation;\n- The error message should match the existing pattern used in line 72-74 of `django/db/models/aggregates.py` but reference window functions instead of aggregates.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 49531,
+   "completion": 834
+  }
+ },
+ "mwaskom__seaborn-3069": {
+  "requirements": "- `Nominal._setup` in `seaborn/_core/scales.py` should configure the matplotlib scale to draw from -0.5 to n+0.5 (where n is the number of categories) instead of using normal margin logic when the scale is used on a categorical axis.\n- `Nominal._setup` in `seaborn/_core/scales.py` should disable grid lines on the axis where it is applied, matching the behavior of categorical plots in `seaborn/categorical.py`.\n- `Nominal._setup` in `seaborn/_core/scales.py` should invert the y-axis when the Nominal scale is applied to the y-axis, matching the behavior of categorical plots in `seaborn/categorical.py`.\n- `Plotter._finalize_figure` in `seaborn/_core/plot.py` should apply the same \u00b10.5 margin adjustment logic to Nominal scales as it currently does for string-based limits (lines 1641-1644), ensuring consistent axis limits behavior.\n- The existing categorical plot behavior in `seaborn/categorical.py` (lines 219-224) must be preserved unchanged, including the grid disabling and y-axis inversion logic.\n- The existing Nominal scale behavior for non-categorical contexts (e.g., legend usage, non-coordinate variables) must be preserved unchanged.\n- The existing string-based limit handling in `_finalize_figure` (lines 1641-1644) must continue to work for its current use cases.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 36452,
+   "completion": 965
+  }
+ },
+ "psf__requests-2931": {
+  "requirements": "- `_encode_params` in `requests/models.py` should return the input `data` unchanged when `data` is of type `bytes` (binary data) to avoid calling `to_native_string` on binary data;\n- `_encode_params` in `requests/models.py` should continue to call `to_native_string(data)` when `data` is of type `str` (text string) for backward compatibility;\n- `_encode_params` in `requests/models.py` should preserve existing behavior for other input types (`file-like objects`, `iterables`, etc.) as documented in the method docstring;\n- The fix should not break existing functionality for text-based requests or form data encoding;\n- The fix should allow binary payload requests like `requests.put(url, data=u\"\u00f6\u00f6\u00f6\".encode(\"utf-8\"))` to succeed without raising encoding/decoding errors.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 35016,
+   "completion": 891
+  }
+ },
+ "pydata__xarray-2905": {
+  "requirements": "- `as_compatible_data` in `xarray/core/variable.py` should not extract the `values` attribute from objects when the object itself should be stored as-is in object arrays\n- `as_compatible_data` in `xarray/core/variable.py` should preserve the original object when it has a `values` property but the context requires storing the object itself (not its `values`) in an object-dtype array\n- `as_compatible_data` in `xarray/core/variable.py` should continue to extract `values` from pandas/xarray objects as documented in the function docstring (lines 195-196) for compatibility with pandas and xarray objects\n- `Variable.__setitem__` in `xarray/core/variable.py` should store objects with a `values` property as the object itself when assigning to object-dtype arrays, not coerce to their `values` attribute\n- The behavior for `good_indexed.loc[{'dim_0': 0}] = set()` should remain unchanged (storing the set object)\n- The behavior for `bad_indexed.loc[{'dim_0': 0}] = HasValues()` should change to store the `HasValues` instance rather than its `values` attribute (5)\n- Existing cases where `values` extraction is appropriate (pandas objects, xarray objects) must continue to work as before",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 34807,
+   "completion": 1112
+  }
+ },
+ "matplotlib__matplotlib-24177": {
+  "requirements": "- `hist` in `lib/matplotlib/axes/_axes.py` should set appropriate sticky edges on step histogram patches when `density=True` to ensure correct y-axis autoscaling.\n- `hist` in `lib/matplotlib/axes/_axes.py` should ensure that step histogram y-axis limits are correctly computed from the density-scaled values when `histtype='step'` and `density=True`.\n- `hist` in `lib/matplotlib/axes/_axes.py` should preserve existing behavior for `histtype='bar'`, `'barstacked'`, and `'stepfilled'` when `density=True`.\n- `hist` in `lib/matplotlib/axes/_axes.py` should preserve existing behavior for `histtype='step'` when `density=False`.\n- The density scaling calculation in `np.histogram` must remain unchanged and continue to be used for all `histtype` values.\n- Step histogram patches created by `hist` should have their `sticky_edges.y` properly set to the minimum and maximum y-values of the density-scaled histogram data.\n- The y-axis autoscaling should work identically for `histtype='step'` and `histtype='bar'` when `density=True` and other parameters are identical.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 60086,
+   "completion": 1901
+  }
+ },
+ "pylint-dev__pylint-6386": {
+  "requirements": "- `_set_verbose_mode` in `pylint/config/utils.py` should set `run.verbose = True` when called with `value=None` (no argument expected) for both `-v` and `--verbose` options\n- `verbose` option in `pylint/lint/base_options.py` should not expect an argument for the short form `-v`, matching the behavior of the long form `--verbose`\n- The verbose option should continue to work with `--verbose` (no argument) as it currently does\n- The verbose option should work with `-v` (no argument) without showing 'expected one argument' error\n- The help message for the verbose option should remain unchanged and continue to describe verbose mode behavior\n- The `_DoNothingAction` action for the verbose option should continue to be used and should not require an argument",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 28250,
+   "completion": 688
+  }
+ },
+ "pylint-dev__pylint-7277": {
+  "requirements": "- `modify_sys_path` in `pylint/__init__.py` should only remove the first item from `sys.path` when `sys.path[0]` is `\"\"`, `\".\"`, or `os.getcwd()`\n- `modify_sys_path` in `pylint/__init__.py` should preserve existing behavior when `sys.path[0]` is `\"\"`, `\".\"`, or `os.getcwd()` (i.e., still remove it)\n- `modify_sys_path` in `pylint/__init__.py` should not modify `sys.path` when `sys.path[0]` is neither `\"\"`, `\".\"`, nor `os.getcwd()`\n- `modify_sys_path` in `pylint/__init__.py` should preserve the existing behavior for PYTHONPATH handling (lines 100-105) regardless of whether the first item was removed",
+  "interface": "None",
+  "tool_calls": 4,
+  "tokens": {
+   "prompt": 10399,
+   "completion": 926
+  }
+ },
+ "pylint-dev__pylint-6528": {
+  "requirements": "- `expand_modules` in `pylint/lint/expand_modules.py` should skip files in ignored directories when `--recursive=y` is used, by checking ignore patterns against full paths for `--ignore-paths` and base names for `--ignore` and `--ignore-patterns`.\n- `expand_modules` in `pylint/lint/expand_modules.py` should respect the default `ignore-patterns` value `'^\\.'` to skip hidden directories like `.a` in recursive mode.\n- `expand_modules` in `pylint/lint/expand_modules.py` should apply ignore logic to both top-level files/directories and recursively discovered files, not just the initial list of files_or_modules.\n- `expand_modules` in `pylint/lint/expand_modules.py` should check `_is_in_ignore_list_re(something, ignore_list_paths_re)` for `--ignore-paths` patterns against the full path `something`, not just the basename, when determining whether to skip a directory during recursive expansion.\n- `expand_modules` in `pylint/lint/expand_modules.py` should preserve existing behavior for non-recursive mode where ignore patterns are applied only to the initial `files_or_modules` list.\n- `_discover_files` method in `pylint/lint/pylinter.py` should pass the same ignore lists that are passed to `expand_modules` so that recursive discovery respects the ignore settings.\n- The ignore logic in `expand_modules` should be applied consistently to both the initial processing loop (lines 62-69) and the recursive subfile processing loop (lines 126-148), with the same ignore checks for each file.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 40842,
+   "completion": 917
+  }
+ },
+ "pytest-dev__pytest-5787": {
+  "requirements": "- `ExceptionInfo.getrepr` in `src/_pytest/_code/code.py` should include chained exceptions when the `chain` parameter is `True` (default) by calling `FormattedExcinfo.repr_excinfo` with the `chain=True` parameter.\n- `FormattedExcinfo.repr_excinfo` in `src/_pytest/_code/code.py` should format chained exceptions with appropriate messages like 'The above exception was the direct cause of the following exception' for `__cause__` and 'During handling of the above exception, another exception occurred' for `__context__` when `chain=True`.\n- `ExceptionInfo.getrepr` in `src/_pytest/_code/code.py` should preserve existing behavior when `chain=False`, showing only the final exception without chained exception information.\n- The xdist plugin should serialize exception information including chained exceptions, not just the final exception, so that the full chain is displayed when running with `-n auto`.\n- The exception serialization mechanism used by xdist should preserve the `chain` parameter value from the original `ExceptionInfo.getrepr` call to ensure consistent formatting behavior between regular pytest and xdist runs.\n- The `FormattedExcinfo` class in `src/_pytest/_code/code.py` should handle Python 3 exception chaining semantics correctly, distinguishing between `__cause__` (explicit `raise ... from ...`) and `__context__` (implicit exception during exception handling).",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33317,
+   "completion": 1091
+  }
+ },
+ "sphinx-doc__sphinx-7889": {
+  "requirements": "- _make_subclass function in sphinx/ext/autodoc/mock.py should convert the module parameter to a string using str() before concatenation with '.' and name when the module parameter is not a string (e.g., TypeVar objects) to prevent TypeError;\n- _make_subclass function in sphinx/ext/autodoc/mock.py should preserve existing behavior when the module parameter is already a string, maintaining the current string concatenation logic;\n- _make_subclass function in sphinx/ext/autodoc/mock.py should handle generic-typed classes without throwing TypeError during documentation generation;\n- _MockObject.__new__ method in sphinx/ext/autodoc/mock.py should continue to work correctly with string module names as it does currently;\n- _MockObject.__getattr__ method in sphinx/ext/autodoc/mock.py should continue to work correctly with string module names as it does currently;\n- _MockModule.__getattr__ method in sphinx/ext/autodoc/mock.py should continue to work correctly with string module names as it does currently;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 33737,
+   "completion": 1256
+  }
+ },
+ "sphinx-doc__sphinx-8056": {
+  "requirements": "- `_consume_field` in `sphinx/ext/napoleon/docstring.py` should parse parameter lines with multiple comma-separated names (e.g., \"x1, x2 : array_like\") into separate parameter entries when `parse_type=True`.\n- `_consume_field` in `sphinx/ext/napoleon/docstring.py` should preserve the type information (e.g., \"array_like\") and optional marker (e.g., \"optional\") for each parameter when parsing comma-separated names.\n- `_format_docutils_params` in `sphinx/ext/napoleon/docstring.py` should render multiple parameters on the same line as separate list items with proper type formatting (e.g., \"- x1, x2 (_array_like, optional_)  -  Input arrays, description of x1, x2.\").\n- `_parse_parameters_section` in `sphinx/ext/napoleon/docstring.py` should continue to work correctly for single-parameter lines (e.g., \"x1 : array_like\") to maintain backward compatibility.\n- The napoleon extension should preserve existing behavior for all other docstring sections (Returns, Raises, etc.) when processing numpydoc format.\n- The rendered HTML output should display multiple parameters on the same line with proper type formatting including optional indicators, matching the expected behavior described in the issue.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 38745,
+   "completion": 892
+  }
+ },
+ "sphinx-doc__sphinx-8265": {
+  "requirements": "- `stringify_signature` in `sphinx/util/inspect.py` should preserve parentheses around tuple default arguments when formatting function signatures, so that `color=(1, 1, 1)` renders as `color=(1, 1, 1)` instead of `color=1, 1, 1` when generating HTML documentation;\n- `stringify_signature` in `sphinx/util/inspect.py` should continue to correctly format other default argument types including `None`, strings, numbers, lists, dictionaries, and other Python literals;\n- The behavior of `object_description` in `sphinx/util/inspect.py` must be preserved for all existing use cases except that it should properly handle tuple representations in signature contexts;\n- HTML output from autodoc directives should render function signatures with tuple default arguments showing the complete parenthesized representation `(1, 1, 1)` rather than the comma-separated values `1, 1, 1` without parentheses;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 41807,
+   "completion": 1115
+  }
+ },
+ "sympy__sympy-12481": {
+  "requirements": "- `Permutation.__init__` in `sympy/combinatorics/permutations.py` should construct the identity permutation when given non-disjoint cycles like `[[0,1],[0,1]]` instead of raising `ValueError`\n- `Permutation.__init__` in `sympy/combinatorics/permutations.py` should apply non-disjoint cycles in left-to-right order to compute the resulting permutation\n- `Permutation.__init__` in `sympy/combinatorics/permutations.py` should preserve existing behavior for disjoint cycles (e.g., `Permutation([[1,2],[3,5]])` should still work as before)\n- `Permutation.__init__` in `sympy/combinatorics/permutations.py` should preserve existing behavior for array form input (e.g., `Permutation([0,2,1])` should still work as before)\n- `Permutation.__init__` in `sympy/combinatorics/permutations.py` should preserve existing behavior for single cycle input (e.g., `Permutation(1,2)` should still work as before)\n- `Permutation.__init__` in `sympy/combinatorics/permutations.py` should preserve existing behavior for empty input (e.g., `Permutation()` should still work as before)",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 41803,
+   "completion": 1004
+  }
+ },
+ "sphinx-doc__sphinx-8621": {
+  "requirements": "- `KeyboardTransform` in `sphinx/builders/html/transforms.py` should produce a single `<kbd>` element containing `-` when the input text is exactly `-`\n- `KeyboardTransform` in `sphinx/builders/html/transforms.py` should produce a single `<kbd>` element containing `+` when the input text is exactly `+`\n- `KeyboardTransform` in `sphinx/builders/html/transforms.py` should produce a single `<kbd>` element containing `^` when the input text is exactly `^`\n- `KeyboardTransform` in `sphinx/builders/html/transforms.py` should preserve existing compound keystroke behavior for sequences like `Ctrl+C`, `Shift+Alt+Del`, and `Ctrl C` (where `+`, `-`, `^`, or whitespace separate meaningful keystrokes)\n- `KeyboardTransform` in `sphinx/builders/html/transforms.py` should handle `Shift-+` correctly by treating the `-` as a separator and the `+` as a keystroke, producing nested `<kbd>` elements where `Shift` and `+` are each wrapped in `<kbd>` tags with `-` as plain text between them\n- `KeyboardTransform` in `sphinx/builders/html/transforms.py` should not create empty `<kbd>` elements when the regex pattern matches at the beginning or end of the string or produces empty parts",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 36331,
+   "completion": 1902
+  }
+ },
+ "sympy__sympy-13551": {
+  "requirements": "- `_eval_product` method in `sympy/concrete/products.py` should correctly evaluate `Product(n + 1/2**k, [k, 0, n-1])` to return the q-Pochhammer symbol representation instead of the incorrect `2**(n*(-n + 1)/2) + n**n` expression when the term is of the form `a + b**(-k)` with symbolic limits;\n- The result for `Product(n + 1/2**k, [k, 0, n-1]).subs(n, 2)` should be `15/2` (not `9/2`) after the fix;\n- The existing behavior for all other product cases must be preserved, including constant terms, polynomial terms, and cases handled by the current `_eval_product` logic;\n- The `doit()` method in `Product` class should maintain its current interface and behavior for all cases except the specific problematic pattern `a + b**(-k)` with symbolic upper limit;\n- The fix should handle the general case where the term is `c + d * b**k` or `c + d * b**(-k)` with symbolic limits, not just the specific `n + 1/2**k` case mentioned in the issue.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 43198,
+   "completion": 1153
+  }
+ },
+ "sympy__sympy-14976": {
+  "requirements": "- `lambdify` in `sympy/utilities/lambdify.py` should convert rational numbers like `S(1)/3` to mpmath's high-precision representation (e.g., `mpf('1/3')`) when `modules='mpmath'` is specified, so that numerical computations maintain full precision;\n- `lambdify` in `sympy/utilities/lambdify.py` should preserve existing behavior for all other modules ('math', 'numpy', 'sympy', etc.) and for all non-rational numeric types (integers, floats, etc.);\n- `lambdify` in `sympy/utilities/lambdify.py` should preserve existing behavior for expressions containing `RisingFactorial`, `FallingFactorial`, and other special functions when using mpmath module;\n- The generated lambda function from `lambdify(x, eqn.lhs - eqn.rhs, 'mpmath')` should contain `mpf('232/3')` instead of `232/3` in its source code when the expression contains rational numbers like `S(1)/3`;",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 46363,
+   "completion": 1020
+  }
+ },
+ "sympy__sympy-19040": {
+  "requirements": "- `factor` in `sympy/polys/polytools.py` should return `(x - 1)*(y - 1)` when called with `factor(x*y - x - y + 1, extension=[I])`;\n- `factor` in `sympy/polys/polytools.py` should preserve existing behavior for `factor(x*y - x - y + 1)` returning `(x - 1)*(y - 1)`;\n- `factor` in `sympy/polys/polytools.py` should preserve existing behavior for `factor(x**2 + 1, extension=[I])` returning `(x - I)*(x + I)`;\n- `factor` in `sympy/polys/polytools.py` should preserve existing behavior for `factor(x**2 - 2, extension=sqrt(2))` returning `(x - sqrt(2))*(x + sqrt(2))`;\n- `factor` in `sympy/polys/polytools.py` should preserve existing behavior for `factor(x**2 + 1, modulus=2)` returning `(x + 1)**2`;\n- The fix should not change the behavior of `factor` when no extension parameter is provided; all existing test cases must continue to work as before.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 43178,
+   "completion": 927
+  }
+ },
+ "sympy__sympy-18698": {
+  "requirements": "- `sqf_list` in `sympy/polys/polytools.py` should return factors grouped by multiplicity, so `(x-2)**3 * (x-3)**3` becomes `[(x**2 - 5*x + 6, 3)]` instead of `[(x-2, 3), (x-3, 3)]` when called with `(x**2 + 1) * (x - 1)**2 * (x - 2)**3 * (x - 3)**3`;\n- `sqf_list` in `sympy/polys/polytools.py` should preserve existing correct behavior for cases with distinct multiplicities, such as `x**5 - 2*x**4 - 2*x**3 + 4*x**2 + x - 2` which should continue to return `(1, [(x - 2, 1), (x**2 - 1, 2)])`;\n- `sqf_list` in `sympy/polys/polytools.py` should preserve the existing example behavior from its docstring: `2*x**5 + 16*x**4 + 50*x**3 + 76*x**2 + 56*x + 16` should continue to return `(2, [(x + 1, 2), (x + 2, 3)])`;\n- `sqf_list` in `sympy/polys/polytools.py` should maintain the same return format: a tuple `(coeff, factors)` where `factors` is a list of `(factor, multiplicity)` tuples;\n- The sorting order for factors with the same multiplicity should be deterministic and consistent, but the specific ordering criteria is not specified in the issue so existing sorting behavior for different multiplicities should be preserved.",
+  "interface": "None",
+  "tool_calls": 10,
+  "tokens": {
+   "prompt": 37951,
+   "completion": 1660
+  }
+ },
+ "sympy__sympy-17318": {
+  "requirements": "- _split_gcd in sympy/simplify/radsimp.py should return (S.One, [], []) when called with no arguments to avoid IndexError: tuple index out of range\n- split_surds in sympy/simplify/radsimp.py should handle empty surds list and not call _split_gcd with no arguments\n- _sqrt_match in sympy/simplify/sqrtdenest.py should continue to return [] when it cannot match the pattern a + b*sqrt(r)\n- _sqrtdenest1 in sympy/simplify/sqrtdenest.py should return the original expression unchanged when _sqrt_match returns [] or when other denesting steps fail\n- sqrtdenest in sympy/simplify/sqrtdenest.py should return the original expression unchanged when denesting fails due to exceptions like IndexError\n- All existing working cases of sqrtdenest must continue to work correctly",
+  "interface": "None",
+  "tool_calls": 8,
+  "tokens": {
+   "prompt": 56767,
+   "completion": 2382
+  }
+ }
+}

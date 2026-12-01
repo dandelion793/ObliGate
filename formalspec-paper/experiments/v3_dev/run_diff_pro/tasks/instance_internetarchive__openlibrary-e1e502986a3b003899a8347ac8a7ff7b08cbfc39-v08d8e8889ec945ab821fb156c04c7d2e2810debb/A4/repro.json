@@ -1,0 +1,90 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/plugins/upstream/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/plugins/upstream/table_of_contents.py"
+    ],
+    "style_test_file": "openlibrary/plugins/upstream/tests/test_table_of_contents.py"
+  },
+  "symbol_locations": [
+    "TableOfContents: openlibrary/plugins/upstream/table_of_contents.py:10",
+    "TocEntry: openlibrary/plugins/upstream/table_of_contents.py:55",
+    "subtitle: openlibrary/solr/updater/edition.py:117",
+    "subtitle: openlibrary/solr/updater/work.py:316",
+    "title: openlibrary/core/lists/model.py:537",
+    "title: openlibrary/solr/updater/edition.py:113",
+    "title: openlibrary/solr/updater/work.py:305"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- A `TableOfContents` object must provide a property `min_level` that returns the smallest `level` value among all entries, used as the base for indentation in rendering and markdown serialization.\\n- A `TocEntry` object must provide a property `extra_fields` returning a dictionary of all non-null attributes not in the required set (`level`, `label`, `title`, `pagenum`). This includes fields such as `authors`, `subtitle`, and `description`.\\n- When converting a `TocEntry` to markdown, the output must begin with stars (`'*' * level`) followed by a space and the label if present, or a single space if no label is given.\\n- A `TocEntry.to_markdown()` output must use `\\\" | \\\"` as the delimiter between label, title, and pagenum, and append a JSON object of `extra_fields` as a fourth segment if present.\\n- A `TocEntry.from_markdown()` input must support up to four `|`-separated segments: label, title, pagenum, and an optional JSON object of extra fields. The JSON must be parsed, and recognized keys such as `authors`, `subtitle`, and `description` must populate the corresponding attributes. Any unknown keys must remain accessible through `extra_fields`.\\n- A `TableOfContents.from_db()` input containing entries with extra metadata fields (e.g., `authors`, `subtitle`, `description`) must correctly populate corresponding attributes of `TocEntry` objects.\\n- A `TableOfContents.to_markdown()` output must serialize all entries with indentation relative to the minimum level, left-padding each line with four spaces per level difference from `min_level`.\\n- A `TocEntry.to_markdown()` output containing extra fields must serialize them as JSON.\""
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_min_level_property": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_min_level_empty_entries": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_extra_fields_property": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_extra_fields_empty": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_tocentry_to_markdown_with_extra_fields": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_tocentry_from_markdown_with_extra_fields": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_tableofcontents_from_db_with_extra_metadata": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_tableofcontents_to_markdown_with_indentation": "O01",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::test_is_complex_method": "O01"
+  },
+  "fail_on_base": [
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_extra_fields_empty",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_extra_fields_property",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_is_complex_method",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_min_level_empty_entries",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_min_level_property",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_tocentry_from_markdown_with_extra_fields",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_tocentry_to_markdown_with_extra_fields"
+  ],
+  "pass_on_base": [
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_tableofcontents_from_db_with_extra_metadata",
+    "openlibrary/plugins/upstream/tests/test_obligate_m4.py::TestObligateM4::test_tableofcontents_to_markdown_with_indentation"
+  ],
+  "wrong_reason": [],
+  "n_tests": 9,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/core/lists/model.py",
+    "openlibrary/plugins/upstream/table_of_contents.py",
+    "openlibrary/solr/updater/edition.py",
+    "openlibrary/solr/updater/work.py"
+  ],
+  "regression_changed_symbols": [
+    "TableOfContents",
+    "TocEntry",
+    "subtitle",
+    "title"
+  ],
+  "regression_tests": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner"
+  ],
+  "regression_tests_unfiltered": [
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_user_settings",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_with_data",
+    "openlibrary/plugins/upstream/tests/test_models.py::TestModels::test_work_without_data",
+    "openlibrary/tests/accounts/test_models.py::test_get",
+    "openlibrary/tests/accounts/test_models.py::test_verify_hash",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_with_json",
+    "openlibrary/tests/accounts/test_models.py::test_xauth_http_error_without_json",
+    "openlibrary/tests/core/lists/test_model.py::TestList::test_owner"
+  ],
+  "tokens": {
+    "prompt_tokens": 5166,
+    "completion_tokens": 1757,
+    "total_tokens": 6923
+  }
+}

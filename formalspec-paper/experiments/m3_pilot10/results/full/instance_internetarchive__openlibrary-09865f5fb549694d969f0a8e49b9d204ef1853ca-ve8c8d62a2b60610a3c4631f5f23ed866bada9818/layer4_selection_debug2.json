@@ -1,0 +1,112 @@
+{
+  "selection": {
+    "variant": 4,
+    "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -33,17 +33,113 @@\n         return [r.to_dict() for r in self.entries]\n \n     @staticmethod\n-    def from_markdown(text: str) -> 'TableOfContents':\n-        return TableOfContents(\n-            [\n-                TocEntry.from_markdown(line)\n-                for line in text.splitlines()\n-                if line.strip(\" |\")\n-            ]\n+    def from_markdown(line: str) -> 'TocEntry':\n+        # Handle lines with no '|' as level-0 plain title\n+        if '|' not in line:\n+            return TocEntry(level=0, title=line.strip(), pagenum=\"\")\n+\n+        # Split by \" | \" to get columns\n+        parts = [part.strip() for part in line.split(\" | \")]\n+\n+        # Parse level-and-label segment (first column)\n+        level_and_label = parts[0] if len(parts) > 0 else \"\"\n+        level = 0\n+        label = None\n+\n+        # Count asterisks for level\n+        if level_and_label.startswith('*'):\n+            level = 0\n+            i = 0\n+            while i < len(level_and_label) and level_and_label[i] == '*':\n+                level += 1\n+                i += 1\n+            # Extract label if present (after asterisks and space)\n+            remaining = level_and_label[i:].strip()\n+            if remaining and not remaining.startswith('|'):\n+                label = remaining\n+\n+        # For level 0, the first part might be empty string or just spaces\n+        elif level_and_label == \"\" or level_and_label.isspace():\n+            level = 0\n+            label = None\n+        # If first part is just spaces or empty, level is 0\n+        elif level_and_label.strip() == \"\":\n+            level = 0\n+            label = None\n+\n+        # Get title and pagenum\n+        title = parts[1].strip() if len(parts) > 1 else \"\"\n+        pagenum = parts[2].strip() if len(parts) > 2 else \"\"\n+\n+        # Initialize optional metadata\n+        authors = None\n+        subtitle = None\n+        description = None\n+\n+        # Parse fourth column if exists (JSON metadata)\n+        if len(parts) > 3:\n+            import json\n+            try:\n+                metadata = json.loads(parts[3])\n+                authors = metadata.get(\"authors\")\n+                subtitle = metadata.get(\"subtitle\")\n+                description = metadata.get(\"description\")\n+            except (json.JSONDecodeError, ValueError):\n+                # If JSON parsing fails, ignore the fourth column\n+                pass\n+\n+        return TocEntry(\n+            level=level,\n+            label=label,\n+            title=title,\n+            pagenum=pagenum,\n+            authors=authors,\n+            subtitle=subtitle,\n+            description=description\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # Handle level 0 with no label: should be empty string, so line starts with \" | \"\n+        if self.level == 0 and not self.label:\n+            level_segment = \"\"\n+\n+        # Build base columns\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add fourth JSON column if there's optional metadata\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        # Join columns with \" | \"\n+        result = \" | \".join(columns)\n+\n+        # Ensure level 0 with no label starts with exactly one space before first \"|\"\n+        # If level_segment is empty (level 0, no label), we need \" | \" at start\n+        if self.level == 0 and not self.label:\n+            if not result.startswith(\" | \"):\n+                # Prepend the leading space for level 0 no-label case\n+                # But only if it doesn't already have it (shouldn't happen with our logic above)\n+                if result.startswith(\"| \"):\n+                    result = \" \" + result\n+                elif not result.startswith(\" \"):\n+                    result = \" \" + result\n+\n+        return result\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+    "combined_score": 0.558,
+    "ftp_score": 0.467,
+    "spec_score": 1.0,
+    "sv_score": 0.5,
+    "structural_score": 1.0,
+    "fail_to_pass": 7,
+    "fail_to_pass_total": 15,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "all_ranked": [
+    {
+      "variant": 4,
+      "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -33,17 +33,113 @@\n         return [r.to_dict() for r in self.entries]\n \n     @staticmethod\n-    def from_markdown(text: str) -> 'TableOfContents':\n-        return TableOfContents(\n-            [\n-                TocEntry.from_markdown(line)\n-                for line in text.splitlines()\n-                if line.strip(\" |\")\n-            ]\n+    def from_markdown(line: str) -> 'TocEntry':\n+        # Handle lines with no '|' as level-0 plain title\n+        if '|' not in line:\n+            return TocEntry(level=0, title=line.strip(), pagenum=\"\")\n+\n+        # Split by \" | \" to get columns\n+        parts = [part.strip() for part in line.split(\" | \")]\n+\n+        # Parse level-and-label segment (first column)\n+        level_and_label = parts[0] if len(parts) > 0 else \"\"\n+        level = 0\n+        label = None\n+\n+        # Count asterisks for level\n+        if level_and_label.startswith('*'):\n+            level = 0\n+            i = 0\n+            while i < len(level_and_label) and level_and_label[i] == '*':\n+                level += 1\n+                i += 1\n+            # Extract label if present (after asterisks and space)\n+            remaining = level_and_label[i:].strip()\n+            if remaining and not remaining.startswith('|'):\n+                label = remaining\n+\n+        # For level 0, the first part might be empty string or just spaces\n+        elif level_and_label == \"\" or level_and_label.isspace():\n+            level = 0\n+            label = None\n+        # If first part is just spaces or empty, level is 0\n+        elif level_and_label.strip() == \"\":\n+            level = 0\n+            label = None\n+\n+        # Get title and pagenum\n+        title = parts[1].strip() if len(parts) > 1 else \"\"\n+        pagenum = parts[2].strip() if len(parts) > 2 else \"\"\n+\n+        # Initialize optional metadata\n+        authors = None\n+        subtitle = None\n+        description = None\n+\n+        # Parse fourth column if exists (JSON metadata)\n+        if len(parts) > 3:\n+            import json\n+            try:\n+                metadata = json.loads(parts[3])\n+                authors = metadata.get(\"authors\")\n+                subtitle = metadata.get(\"subtitle\")\n+                description = metadata.get(\"description\")\n+            except (json.JSONDecodeError, ValueError):\n+                # If JSON parsing fails, ignore the fourth column\n+                pass\n+\n+        return TocEntry(\n+            level=level,\n+            label=label,\n+            title=title,\n+            pagenum=pagenum,\n+            authors=authors,\n+            subtitle=subtitle,\n+            description=description\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # Handle level 0 with no label: should be empty string, so line starts with \" | \"\n+        if self.level == 0 and not self.label:\n+            level_segment = \"\"\n+\n+        # Build base columns\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add fourth JSON column if there's optional metadata\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        # Join columns with \" | \"\n+        result = \" | \".join(columns)\n+\n+        # Ensure level 0 with no label starts with exactly one space before first \"|\"\n+        # If level_segment is empty (level 0, no label), we need \" | \" at start\n+        if self.level == 0 and not self.label:\n+            if not result.startswith(\" | \"):\n+                # Prepend the leading space for level 0 no-label case\n+                # But only if it doesn't already have it (shouldn't happen with our logic above)\n+                if result.startswith(\"| \"):\n+                    result = \" \" + result\n+                elif not result.startswith(\" \"):\n+                    result = \" \" + result\n+\n+        return result\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.558,
+      "ftp_score": 0.467,
+      "spec_score": 1.0,
+      "sv_score": 0.5,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 5,
+      "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -33,17 +33,104 @@\n         return [r.to_dict() for r in self.entries]\n \n     @staticmethod\n-    def from_markdown(text: str) -> 'TableOfContents':\n-        return TableOfContents(\n-            [\n-                TocEntry.from_markdown(line)\n-                for line in text.splitlines()\n-                if line.strip(\" |\")\n-            ]\n-        )\n+    def from_markdown(text: str) -> 'TocEntry':\n+        # Handle lines with no '|' as level 0 plain title\n+        if '|' not in text:\n+            return TocEntry(level=0, title=text.strip(), pagenum=\"\")\n+\n+        # Split by \" | \" to get columns\n+        parts = [part.strip() for part in text.split(\" | \")]\n+\n+        # Parse level-and-label segment (first part)\n+        level_and_label = parts[0]\n+        level = 0\n+        label = None\n+\n+        # Count leading asterisks to determine level\n+        if level_and_label.startswith('*'):\n+            # Count consecutive asterisks at the beginning\n+            asterisk_count = 0\n+            for char in level_and_label:\n+                if char == '*':\n+                    asterisk_count += 1\n+                else:\n+                    break\n+            level = asterisk_count\n+            # Extract label if present (after asterisks and space)\n+            remaining = level_and_label[asterisk_count:].strip()\n+            if remaining and not remaining.startswith('|'):\n+                label = remaining\n+\n+        # Get title and pagenum from remaining parts\n+        title = parts[1] if len(parts) > 1 else \"\"\n+        pagenum = parts[2] if len(parts) > 2 else \"\"\n+\n+        # Initialize with base fields\n+        entry = TocEntry(\n+            level=level,\n+            label=label,\n+            title=title,\n+            pagenum=pagenum\n+        )\n+\n+        # Parse optional metadata from fourth column if present\n+        if len(parts) > 3:\n+            import json\n+            try:\n+                metadata = json.loads(parts[3])\n+                # Set optional fields that are present in metadata\n+                if 'authors' in metadata:\n+                    entry.authors = metadata['authors']\n+                if 'subtitle' in metadata:\n+                    entry.subtitle = metadata['subtitle']\n+                if 'description' in metadata:\n+                    entry.description = metadata['description']\n+            except (json.JSONDecodeError, ValueError):\n+                pass\n+\n+        return entry\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # For level 0 with no label, level_segment is empty string, so we need a single space before first |\n+        if self.level == 0 and not self.label:\n+            level_segment = \"\"\n+            prefix = \" \"\n+        else:\n+            prefix = \"\"\n+\n+        # Build base columns: level-and-label, title, pagenum\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add fourth JSON column if there's optional metadata\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        # Join columns with \" | \"\n+        result = \" | \".join(columns)\n+\n+        # Handle level 0 with no label: must start with exactly one space\n+        if self.level == 0 and not self.label:\n+            if result.startswith(\"| \"):\n+                result = \" \" + result\n+            elif not result.startswith(\" \"):\n+                result = \" \" + result\n+\n+        return result\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.558,
+      "ftp_score": 0.467,
+      "spec_score": 1.0,
+      "sv_score": 0.5,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [],
+      "apply_ok": true
+    },
+    {
+      "variant": 2,
+      "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -43,7 +43,29 @@\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment: '*' * level + (label if label else '')\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # Base columns: level-and-label, title, pagenum\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add optional metadata JSON column if any of authors, subtitle, or description is not None\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        return \" | \".join(columns)\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.528,
+      "ftp_score": 0.467,
+      "spec_score": 0.75,
+      "sv_score": 0.5,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'from_markdown' not modified",
+        "Repair obligation 1 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 3,
+      "patch": "--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -43,7 +43,29 @@\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        # Build level-and-label segment: '*' * level + (label if label else '')\n+        level_segment = \"*\" * self.level\n+        if self.label:\n+            level_segment += \" \" + self.label\n+\n+        # Base columns: level-and-label, title, pagenum\n+        columns = [level_segment, self.title or \"\", self.pagenum or \"\"]\n+\n+        # Add optional metadata JSON column if any of authors, subtitle, or description is not None\n+        optional_fields = {}\n+        if self.authors is not None:\n+            optional_fields[\"authors\"] = self.authors\n+        if self.subtitle is not None:\n+            optional_fields[\"subtitle\"] = self.subtitle\n+        if self.description is not None:\n+            optional_fields[\"description\"] = self.description\n+\n+        if optional_fields:\n+            import json\n+            json_str = json.dumps(optional_fields, separators=(',', ': '))\n+            columns.append(json_str)\n+\n+        return \" | \".join(columns)\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.528,
+      "ftp_score": 0.467,
+      "spec_score": 0.75,
+      "sv_score": 0.5,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Target function 'from_markdown' not modified",
+        "Repair obligation 1 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 0,
+      "patch": "diff --git a/openlibrary/plugins/upstream/table_of_contents.py b/openlibrary/plugins/upstream/table_of_contents.py\n--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -38,12 +38,12 @@\n             [\n                 TocEntry.from_markdown(line)\n                 for line in text.splitlines()\n-                if line.strip(\" |\")\n+                if line.strip()\n             ]\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        return \"\\n\".join(r.to_markdown() for r in self.entries if r.to_markdown().strip())\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.483,
+      "ftp_score": 0.467,
+      "spec_score": 0.875,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    },
+    {
+      "variant": 1,
+      "patch": "diff --git a/openlibrary/plugins/upstream/table_of_contents.py b/openlibrary/plugins/upstream/table_of_contents.py\n--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -38,12 +38,12 @@\n             [\n                 TocEntry.from_markdown(line)\n                 for line in text.splitlines()\n-                if line.strip(\" |\")\n+                if line.strip()\n             ]\n         )\n \n     def to_markdown(self) -> str:\n-        return \"\\n\".join(r.to_markdown() for r in self.entries)\n+        return \"\\n\".join(r.to_markdown() for r in self.entries if r.to_markdown().strip())\n \n \n class AuthorRecord(TypedDict, total=False):\n",
+      "combined_score": 0.483,
+      "ftp_score": 0.467,
+      "spec_score": 0.875,
+      "sv_score": 0.0,
+      "structural_score": 1.0,
+      "fail_to_pass": 7,
+      "fail_to_pass_total": 15,
+      "ptp_break_rate": 0.0,
+      "issues": [
+        "Repair obligation 4 not clearly reflected in patch"
+      ],
+      "apply_ok": true
+    }
+  ]
+}

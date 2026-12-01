@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/db/models/base.py"], "style_test_file": "tests/admin_checks/models.py"}, "symbol_locations": ["_check_default_pk: django/db/models/base.py:1299"]}

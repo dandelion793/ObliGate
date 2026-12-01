@@ -1,0 +1,90 @@
+{
+  "instance_id": "instance_ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+  "elapsed_s": 759.6,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "lib/ansible/utils/vars.py",
+      "lib/ansible/vars/manager.py",
+      "lib/ansible/vars/plugins.py",
+      "lib/ansible/inventory/helpers.py",
+      "lib/ansible/inventory/host.py",
+      "lib/ansible/inventory/group.py",
+      "lib/ansible/vars/clean.py",
+      "lib/ansible/plugins/loader.py",
+      "lib/ansible/utils/collection_loader/_collection_finder.py",
+      "lib/ansible/utils/display.py",
+      "lib/ansible/parsing/splitter.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/template/__init__.py",
+      "lib/ansible/config/manager.py",
+      "lib/ansible/module_utils/common/text/converters.py",
+      "lib/ansible/utils/listify.py",
+      "lib/ansible/vars/fact_cache.py",
+      "lib/ansible/utils/unsafe_proxy.py",
+      "lib/ansible/template/vars.py",
+      "lib/ansible/utils/plugin_docs.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "lib/ansible/utils/vars.py",
+        "lib/ansible/vars/plugins.py"
+      ],
+      "1": [
+        "lib/ansible/utils/vars.py",
+        "lib/ansible/vars/plugins.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/lib/ansible/utils/vars.py b/lib/ansible/utils/vars.py\n--- a/lib/ansible/utils/vars.py\n+++ b/lib/ansible/utils/vars.py\n@@ -250,6 +250,9 @@\n     if keyword.iskeyword(ident):\n         return False\n \n+    if ident in ADDITIONAL_PY2_KEYWORDS:\n+        return False\n+\n     return True\n \n \n\ndiff --git a/lib/ansible/vars/plugins.py b/lib/ansible/vars/plugins.py\n--- a/lib/ansible/vars/plugins.py\n+++ b/lib/ansible/vars/plugins.py\n@@ -91,7 +91,9 @@\n         elif has_stage and plugin.get_option('stage') not in ('all', stage):\n             continue\n \n-        data = combine_vars(data, get_plugin_vars(loader, plugin, path, entities))\n+        plugin_data = get_plugin_vars(loader, plugin, path, entities)\n+        if plugin_data:\n+            data = combine_vars(data, plugin_data)\n \n     return data\n \n",
+    "combined_score": 0.838,
+    "ftp_score": 0.8,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 28,
+    "fail_to_pass_total": 35,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 41556,
+    "completion_tokens": 30493,
+    "total_tokens": 72049
+  },
+  "elapsed_seconds": 759.6
+}

@@ -1,0 +1,1 @@
+{"attempts": [{"attempt": 1, "status": "NO_OUTPUT", "n_obs": 0}, {"attempt": 2, "status": "OK", "n_obs": 20}], "tokens": {"prompt_tokens": 15905, "completion_tokens": 8477, "total_tokens": 24382}}

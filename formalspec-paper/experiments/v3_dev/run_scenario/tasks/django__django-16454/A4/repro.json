@@ -1,0 +1,1 @@
+{"context": {"source_files": ["django/core/management/base.py", "django/core/management/__init__.py", "django/core/management/commands/__init__.py"], "style_test_file": "tests/admin_changelist/tests.py"}, "symbol_locations": []}

@@ -1,0 +1,120 @@
+{
+  "attempt": 1,
+  "test_path": "test/units/playbook/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "lib/ansible/playbook/play.py",
+      "lib/ansible/errors/__init__.py",
+      "lib/ansible/utils/collection_loader/__init__.py"
+    ],
+    "style_test_file": "test/units/playbook/test_play.py"
+  },
+  "symbol_locations": [
+    "AnsibleParserError: lib/ansible/errors/__init__.py:223",
+    "Play: lib/ansible/playbook/play.py:43",
+    "get_name: lib/ansible/inventory/group.py:167",
+    "get_name: lib/ansible/inventory/host.py:102",
+    "get_name: lib/ansible/playbook/play.py:100",
+    "hosts: lib/ansible/inventory/manager.py:178",
+    "load: lib/ansible/modules/apt_repository.py:296",
+    "load: lib/ansible/parsing/dataloader.py:78",
+    "load: lib/ansible/parsing/vault/__init__.py:284",
+    "name: hacking/build_library/build_ansible/commands.py:22",
+    "name: lib/ansible/galaxy/dependency_resolution/dataclasses.py:360",
+    "name: lib/ansible/module_utils/distro/_distro.py:259"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "\"- The `Play.load` method should not mutate or derive the `name` field from the `hosts` field; it should only load data and leave name derivation to `get_name`.\\n\\n- The `get_name` method should compute the `name` dynamically by joining elements in `hosts` with a comma when `name` is not already set and `hosts` is a sequence.\\n\\n- If `hosts` is not a sequence, `get_name` should return it as is; if `hosts` is `None`, it should return an empty string.\\n\\n- A new `_validate_hosts` method should be introduced in the `Play` class to handle validation of the `hosts` field, and it should perform validation only when the `hosts` key is present in the play\u2019s dataset.\\n\\n- `_validate_hosts` should raise `AnsibleParserError` when `hosts` is present but empty or set to `None`, with the message: \\\"Hosts list cannot be empty. Please check your playbook\\\".\\n\\n- `_validate_hosts` should raise `AnsibleParserError` when any element in a sequence value of `hosts` is `None`, with the message: \\\"Hosts list cannot contain values of 'None'. Please check your playbook\\\".\\n\\n- `_validate_hosts` should raise `AnsibleParserError` when any element in a sequence value of `hosts` is not a string-like type (text or binary), with the message: \\\"Hosts list contains an invalid host value: '{host!s}'\\\".\\n\\n- `_validate_hosts` should raise `AnsibleParserError` when `hosts` is neither a string nor a sequence, with the message: \\\"Hosts list must be a sequence or string. Please check your playbook.\\\".\\n\\n- Validation of `hosts` should occur only if the `hosts` key exists in the original `_ds` dataset of the `Play` object; if `hosts` is not provided in the input, no validation should be performed.\\n\\n- The function ansible.utils.collection_loader.is_sequence should be used to decide whether hosts is a sequence.\""
+    }
+  ],
+  "test_obligations": {
+    "test/units/playbook/test_obligate_m4.py::test_hosts_none_raises_parser_error": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_empty_list_raises_parser_error": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_list_with_none_element_raises_parser_error": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_list_with_non_string_element_raises_parser_error": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_invalid_type_raises_parser_error": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_not_present_no_validation": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_string_returns_as_name": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_sequence_joins_with_comma": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_none_returns_empty_string": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_list_with_mixed_valid_invalid_elements": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_list_with_binary_string": "O01",
+    "test/units/playbook/test_obligate_m4.py::test_hosts_list_with_unicode_string": "O01"
+  },
+  "fail_on_base": [
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_empty_list_raises_parser_error",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_invalid_type_raises_parser_error",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_binary_string",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_mixed_valid_invalid_elements",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_non_string_element_raises_parser_error",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_none_element_raises_parser_error",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_none_raises_parser_error"
+  ],
+  "pass_on_base": [
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_list_with_unicode_string",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_none_returns_empty_string",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_not_present_no_validation",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_sequence_joins_with_comma",
+    "test/units/playbook/test_obligate_m4.py::TestObligateM4::test_hosts_string_returns_as_name"
+  ],
+  "wrong_reason": [],
+  "n_tests": 12,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_ansible__ansible-cd473dfb2fdbc97acf3293c134b21cbbcfa89ec3-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5/A4/repro.patch",
+  "regression_source_files": [
+    "hacking/build_library/build_ansible/commands.py",
+    "lib/ansible/errors/__init__.py",
+    "lib/ansible/galaxy/dependency_resolution/dataclasses.py",
+    "lib/ansible/inventory/group.py",
+    "lib/ansible/inventory/host.py",
+    "lib/ansible/inventory/manager.py",
+    "lib/ansible/module_utils/distro/_distro.py",
+    "lib/ansible/modules/apt_repository.py",
+    "lib/ansible/parsing/dataloader.py",
+    "lib/ansible/parsing/vault/__init__.py",
+    "lib/ansible/playbook/play.py"
+  ],
+  "regression_changed_symbols": [
+    "AnsibleParserError",
+    "Play",
+    "get_name",
+    "hosts",
+    "load",
+    "name"
+  ],
+  "regression_tests": [
+    "test/units/cli/galaxy/test_display_collection.py::test_display_collection",
+    "test/units/cli/galaxy/test_display_collection.py::test_display_collection_small_minimum_widths",
+    "test/units/cli/galaxy/test_display_collection.py::test_display_collections_large_max_widths",
+    "test/units/cli/galaxy/test_display_collection.py::test_display_collections_small_max_widths",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_all",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_no_valid_paths",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_one_invalid_path",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_duplicate",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_invalid_fqcn",
+    "test/units/cli/galaxy/test_get_collection_widths.py::test_get_collection_widths",
+    "test/units/cli/galaxy/test_get_collection_widths.py::test_get_collection_widths_single_collection"
+  ],
+  "regression_tests_unfiltered": [
+    "test/units/cli/galaxy/test_display_collection.py::test_display_collection",
+    "test/units/cli/galaxy/test_display_collection.py::test_display_collection_small_minimum_widths",
+    "test/units/cli/galaxy/test_display_collection.py::test_display_collections_large_max_widths",
+    "test/units/cli/galaxy/test_display_collection.py::test_display_collections_small_max_widths",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_all",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_no_valid_paths",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_one_invalid_path",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_duplicate",
+    "test/units/cli/galaxy/test_execute_list_collection.py::test_execute_list_collection_specific_invalid_fqcn",
+    "test/units/cli/galaxy/test_get_collection_widths.py::test_get_collection_widths",
+    "test/units/cli/galaxy/test_get_collection_widths.py::test_get_collection_widths_single_collection"
+  ],
+  "tokens": {
+    "prompt_tokens": 11395,
+    "completion_tokens": 1387,
+    "total_tokens": 12782
+  }
+}

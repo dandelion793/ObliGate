@@ -1,0 +1,88 @@
+{
+  "instance_id": "instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "elapsed_s": 1028.9,
+  "localization": {
+    "gt_files": [],
+    "top20_files": [
+      "openlibrary/plugins/upstream/table_of_contents.py",
+      "openlibrary/plugins/worksearch/code.py",
+      "openlibrary/plugins/upstream/utils.py",
+      "openlibrary/core/olmarkdown.py",
+      "openlibrary/core/helpers.py",
+      "openlibrary/core/lending.py",
+      "openlibrary/plugins/worksearch/schemes/works.py",
+      "openlibrary/core/models.py",
+      "openlibrary/plugins/worksearch/schemes/editions.py",
+      "openlibrary/solr/query_utils.py",
+      "openlibrary/plugins/worksearch/search.py",
+      "openlibrary/plugins/worksearch/schemes/authors.py",
+      "openlibrary/utils/olcompress.py",
+      "openlibrary/utils/lccn.py",
+      "openlibrary/core/middleware.py",
+      "openlibrary/utils/isbn.py",
+      "openlibrary/plugins/worksearch/schemes/subjects.py",
+      "openlibrary/plugins/openlibrary/processors.py",
+      "openlibrary/i18n/__init__.py",
+      "openlibrary/plugins/worksearch/schemes/__init__.py"
+    ],
+    "gt_hit_count": 0,
+    "gt_hit_files": [],
+    "recall_at_20": 0.0,
+    "hunk_localization": {}
+  },
+  "contract": {
+    "change_type": "?",
+    "semantic_intent": "",
+    "parameters": [],
+    "n_target_edits": 0,
+    "n_rules": 0,
+    "n_edit_constraints": 0
+  },
+  "proposals": {
+    "n_generated": 2,
+    "n_total_with_debug": 6,
+    "debug_rounds": 2,
+    "files_coverage": {
+      "0": [
+        "openlibrary/plugins/upstream/table_of_contents.py"
+      ],
+      "1": [
+        "openlibrary/plugins/upstream/table_of_contents.py"
+      ],
+      "debug_0": 2,
+      "debug_1": 2
+    }
+  },
+  "verification": {
+    "scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "best_spec_score": 1.0
+  },
+  "selection": {
+    "variant": 0,
+    "patch": "diff --git a/openlibrary/plugins/upstream/table_of_contents.py b/openlibrary/plugins/upstream/table_of_contents.py\n--- a/openlibrary/plugins/upstream/table_of_contents.py\n+++ b/openlibrary/plugins/upstream/table_of_contents.py\n@@ -98,7 +98,10 @@\n         (0, '1.1', 'Apple', None)\n         \"\"\"\n         RE_LEVEL = web.re_compile(r\"(\\**)(.*)\")\n-        level, text = RE_LEVEL.match(line.strip()).groups()\n+        match = RE_LEVEL.match(line.strip())\n+        if not match:\n+            return TocEntry(level=0, title=line.strip() or None)\n+        level, text = match.groups()\n \n         if \"|\" in text:\n             tokens = text.split(\"|\", 2)\n",
+    "combined_score": 0.618,
+    "ftp_score": 0.467,
+    "spec_score": 1.0,
+    "sv_score": 1.0,
+    "structural_score": 1.0,
+    "fail_to_pass": 7,
+    "fail_to_pass_total": 15,
+    "ptp_break_rate": 0.0,
+    "issues": [],
+    "apply_ok": true
+  },
+  "resolved": false,
+  "token_usage": {
+    "prompt_tokens": 47316,
+    "completion_tokens": 43001,
+    "total_tokens": 90317
+  },
+  "elapsed_seconds": 1028.9
+}

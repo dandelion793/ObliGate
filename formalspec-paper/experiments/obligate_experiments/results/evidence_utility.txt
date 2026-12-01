@@ -1,0 +1,27 @@
+
+== A: Verified 92, base Original, added S4: tasks 92, added separating verdicts 148
+   unit types: {'false-elimination': 44, 'correct-elimination': 71, 'mixed': 33}
+   correct-elimination  n= 71  changes selection alone   8  mean accuracy change when added alone +0.061
+   false-elimination    n= 44  changes selection alone   4  mean accuracy change when added alone -0.053
+   mixed                n= 33  changes selection alone   4  mean accuracy change when added alone +0.020
+   stepwise injection (hash order) accuracy: {'0%': 0.593, '25%': 0.606, '50%': 0.606, '75%': 0.614, '100%': 0.612}
+   all added 0.612; only correct-elimination 0.621; only false-elimination 0.568; without false-elimination 0.625
+   label-blind attribution of wrong added verdicts (classifiers agreed): {('false-elimination', 'Incorrect Interpretation'): 4, ('false-elimination', 'unresolved'): 19, ('false-elimination', 'Specification-Test Conflict'): 21, ('mixed', 'unresolved'): 8, ('mixed', 'Specification-Test Conflict'): 23, ('mixed', 'Incorrect Interpretation'): 2}
+
+== B: EFCS 20 tasks, base Original+S4, added B1: tasks 20, added separating verdicts 45
+   unit types: {'false-elimination': 24, 'correct-elimination': 13, 'mixed': 8}
+   correct-elimination  n= 13  changes selection alone   0  mean accuracy change when added alone +0.000
+   false-elimination    n= 24  changes selection alone   6  mean accuracy change when added alone -0.208
+   mixed                n=  8  changes selection alone   1  mean accuracy change when added alone -0.031
+   stepwise injection (hash order) accuracy: {'0%': 0.667, '25%': 0.617, '50%': 0.617, '75%': 0.604, '100%': 0.604}
+   all added 0.604; only correct-elimination 0.667; only false-elimination 0.554; without false-elimination 0.654
+   label-blind attribution of wrong added verdicts (classifiers agreed): {('false-elimination', 'unresolved'): 11, ('false-elimination', 'Incorrect Interpretation'): 5, ('false-elimination', 'Specification-Test Conflict'): 8, ('mixed', 'unresolved'): 2, ('mixed', 'Specification-Test Conflict'): 6}
+
+== B: EFCS 20 tasks, base Original+S4, added B2: tasks 20, added separating verdicts 16
+   unit types: {'false-elimination': 8, 'correct-elimination': 5, 'mixed': 3}
+   correct-elimination  n=  5  changes selection alone   1  mean accuracy change when added alone +0.017
+   false-elimination    n=  8  changes selection alone   4  mean accuracy change when added alone -0.375
+   mixed                n=  3  changes selection alone   0  mean accuracy change when added alone +0.000
+   stepwise injection (hash order) accuracy: {'0%': 0.667, '25%': 0.667, '50%': 0.667, '75%': 0.671, '100%': 0.621}
+   all added 0.621; only correct-elimination 0.671; only false-elimination 0.617; without false-elimination 0.671
+   label-blind attribution of wrong added verdicts (classifiers agreed): {('false-elimination', 'Specification-Test Conflict'): 2, ('false-elimination', 'unresolved'): 4, ('mixed', 'unresolved'): 2, ('false-elimination', 'Incorrect Interpretation'): 2, ('mixed', 'Specification-Test Conflict'): 1}

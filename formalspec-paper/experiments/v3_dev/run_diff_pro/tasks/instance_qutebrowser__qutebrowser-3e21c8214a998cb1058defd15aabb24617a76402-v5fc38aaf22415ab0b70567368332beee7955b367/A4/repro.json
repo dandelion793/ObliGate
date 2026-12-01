@@ -1,0 +1,132 @@
+{
+  "attempt": 1,
+  "test_path": "tests/unit/misc/userscripts/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "qutebrowser/keyinput/keyutils.py"
+    ],
+    "style_test_file": "tests/unit/misc/userscripts/test_qute_lastpass.py"
+  },
+  "symbol_locations": [
+    "KeySequence: qutebrowser/keyinput/keyutils.py:457"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "The system's internal representation of a key sequence must be refactored from raw integers to a structured, type-safe format that encapsulates both the key and its associated modifiers (e.g., Ctrl, Alt, Shift)."
+    },
+    {
+      "id": "O02",
+      "text": "All operations involving key sequences\u2014including parsing from strings, iterating, appending new keys, stripping modifiers, and applying mappings\u2014must function correctly with this new structured representation."
+    },
+    {
+      "id": "O03",
+      "text": "Key sequences must be handled consistently across different versions of the underlying Qt library. The system must correctly abstract the differences between Qt5's integer-based keys and Qt6's `QKeyCombination` object, ensuring identical behavior regardless of the environment."
+    },
+    {
+      "id": "O04",
+      "text": "The system must provide a reliable and unambiguous way to convert between different key representations, including raw Qt key events, string formats (like `<Ctrl+A>`), and the new internal structured format."
+    }
+  ],
+  "test_obligations": {
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o01_structured_representation": "O01",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o02_operations_function_correctly": "O02",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o03_consistent_across_qt_versions": "O03",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o03_consistent_across_qt_versions_qt6": "O03",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o04_reliable_conversion_to_qt": "O04",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o04_reliable_conversion_from_string": "O04",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o02_with_stripped_modifiers_method": "O02",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o01_type_safety_enforcement": "O01"
+  },
+  "fail_on_base": [
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o01_structured_representation",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o01_type_safety_enforcement",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o02_with_stripped_modifiers_method",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o03_consistent_across_qt_versions",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o03_consistent_across_qt_versions_qt6",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o04_reliable_conversion_from_string",
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o04_reliable_conversion_to_qt"
+  ],
+  "pass_on_base": [
+    "tests/unit/misc/userscripts/test_obligate_m4.py::test_obligation_o02_operations_function_correctly"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367/A4/repro.patch",
+  "regression_source_files": [
+    "qutebrowser/keyinput/keyutils.py"
+  ],
+  "regression_changed_symbols": [
+    "KeySequence"
+  ],
+  "regression_tests": [
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[foobar]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tab]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabs.]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabss]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[confirm_quit]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs.show]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[False]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[True]",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_non_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig_default",
+    "tests/unit/config/test_config.py::TestConfig::test_get",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value0]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_dict_benchmark",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[False-expected1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[True-True]"
+  ],
+  "regression_tests_unfiltered": [
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[confirm_quit-confirm_quit-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-None-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-colors.tabs.bar.bg-False-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-False]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_call[tabs.show-tabs.show-True-True]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[foobar]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tab]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabs.]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_unknown_option[tabss]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[confirm_quit]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs.show]",
+    "tests/unit/config/test_config.py::TestChangeFilter::test_validate[tabs]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[False]",
+    "tests/unit/config/test_config.py::TestConfig::test_clear[True]",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_copy_non_mutable",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig",
+    "tests/unit/config/test_config.py::TestConfig::test_dump_userconfig_default",
+    "tests/unit/config/test_config.py::TestConfig::test_get",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value0]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_bindings[value1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_dict_benchmark",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[False-expected1]",
+    "tests/unit/config/test_config.py::TestConfig::test_get_for_url_fallback[True-True]"
+  ],
+  "tokens": {
+    "prompt_tokens": 5984,
+    "completion_tokens": 1591,
+    "total_tokens": 7575
+  }
+}

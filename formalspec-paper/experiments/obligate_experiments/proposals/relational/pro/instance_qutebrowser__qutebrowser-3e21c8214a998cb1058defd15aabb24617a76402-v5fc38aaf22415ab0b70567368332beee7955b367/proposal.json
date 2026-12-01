@@ -1,0 +1,47 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367",
+ "dataset": "pro",
+ "relations": {
+  "probe_mr1_qt_compatibility": {
+   "function": "probe_mr1_qt_compatibility",
+   "type": "invariant across Qt versions",
+   "quote": "Key sequences must be handled consistently across different versions of the underlying Qt library. The system must correctly abstract the differences between Qt5's integer-based keys and Qt6's `QKeyCombination` object, ensuring identical behavior regardless of the environment.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "The same logical key sequence is constructed via KeyInfo.from_qt() from either a Qt5-style int or a Qt6-style QKeyCombination (when available), and then converted back via .to_qt().",
+   "source_input": "KeyInfo.from_qt(0x01000030)  # Qt.Key.Key_A with CtrlModifier (0x01000030 = Qt.Key.Key_A | Qt.ControlModifier)",
+   "followup_input": "KeyInfo.from_qt(QKeyCombination(Qt.Key.Key_A, Qt.KeyboardModifier.ControlModifier)) if QKeyCombination is available else None",
+   "assertion": "For any KeyInfo instance k, k.to_qt() must represent the same key combination whether k was created from an int (Qt5) or from QKeyCombination (Qt6); i.e., their string representations (via QKeySequence(...).toString()) must match.",
+   "quote_ok": true
+  },
+  "probe_mr2_stripped_modifiers_idempotence": {
+   "function": "probe_mr2_stripped_modifiers_idempotence",
+   "type": "idempotence",
+   "quote": "All operations involving key sequences\u2014including parsing from strings, iterating, appending new keys, stripping modifiers, and applying mappings\u2014must function correctly with this new structured representation.",
+   "quote_location": "Requirements",
+   "support": "inferred",
+   "precondition": "A KeyInfo instance has at least one modifier present.",
+   "source_input": "KeyInfo(key=Qt.Key.Key_A, modifiers=Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier)",
+   "followup_input": "KeyInfo(key=Qt.Key.Key_A, modifiers=Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier).with_stripped_modifiers(Qt.KeyboardModifier.ControlModifier)",
+   "assertion": "Stripping a subset of modifiers and then stripping the same subset again yields the same result as stripping it once: k.with_stripped_modifiers(m).with_stripped_modifiers(m) == k.with_stripped_modifiers(m).",
+   "quote_ok": true
+  },
+  "probe_mr3_to_qt_roundtrip": {
+   "function": "probe_mr3_to_qt_roundtrip",
+   "type": "round-trip consistency",
+   "quote": "The system must provide a reliable and unambiguous way to convert between different key representations, including raw Qt key events, string formats (like `<Ctrl+A>`), and the new internal structured format.",
+   "quote_location": "Requirements",
+   "support": "explicit",
+   "precondition": "A KeyInfo instance k is constructed, then k.to_qt() is passed to KeyInfo.from_qt(), yielding k'.",
+   "source_input": "KeyInfo(key=Qt.Key.Key_B, modifiers=Qt.KeyboardModifier.AltModifier)",
+   "followup_input": "KeyInfo.from_qt(KeyInfo(key=Qt.Key.Key_B, modifiers=Qt.KeyboardModifier.AltModifier).to_qt())",
+   "assertion": "The round-trip KeyInfo.from_qt(k.to_qt()) must equal k (i.e., same key and same modifiers) for all valid k.",
+   "quote_ok": true
+  }
+ },
+ "functions": [
+  "probe_mr1_qt_compatibility",
+  "probe_mr2_stripped_modifiers_idempotence",
+  "probe_mr3_to_qt_roundtrip"
+ ]
+}

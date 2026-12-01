@@ -1,0 +1,87 @@
+
+======================================================================
+INSTANCE: 33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59
+  GT files (0): []
+  Fail-to-pass tests: 6
+======================================================================
+
+[LOCALIZATION] Stage1b top-20 hits: 0/0
+
+[CAUSAL] Top causal functions in localized files (all=330, filtered=201):
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule.__init__
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._apply_operation_to_mode
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._check_locale
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._clean_args
+  100%  lib/ansible/module_utils/basic.py::AnsibleModule._get_octal_mode_from_symbolic_perms
+
+[LAYER 1] ABLATION=no-contract: skipping contract generation → empty contract
+
+[SETUP] Cloning repo at base commit...
+
+[SPEC-VERIFIER] Compiling verifiers from contract rules...
+  Generated 0 candidate verifiers — validating...
+  0/0 verifiers discriminate
+
+[LAYER 2] Generating 2 patch proposals...
+  Generated: 2 proposals
+  Proposal 0: files_patched=['lib/ansible/module_utils/common/text/converters.py', 'lib/ansible/errors/__init__.py'] failed=['lib/ansible/module_utils/urls.py']
+  Proposal 1: files_patched=['lib/ansible/module_utils/common/text/converters.py', 'lib/ansible/errors/__init__.py'] failed=['lib/ansible/module_utils/urls.py']
+
+[LAYER 3] Verifying proposals against spec...
+  Proposal 0: score=1.000 (4/4 checks) issues=[none]
+  Proposal 1: score=1.000 (4/4 checks) issues=[none]
+
+[LAYER 4] Running fail-to-pass tests via Docker...
+  Proposal 0: apply=OK  FTP=3/9
+    [fail] test_multipart_encoding_applies_only_to_filename_parts
+      platform linux -- Python 3.11.13, pytest-8.3.4, pluggy-1.5.0
+      rootdir: /app
+      configfile: pyproject.toml
+      plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-15.0
+      collected 1 item
+      
+      test/units/module_utils/urls/test_urls.py .                              [100%]
+      
+      ============================== 1 passed in 0.03s ===============================
+      PASS:test/units/module_utils/urls/test_urls.py::test_unix_socket_patch_httpconnection_connect
+  Proposal 1: apply=OK  FTP=3/9
+    [fail] test_multipart_encoding_applies_only_to_filename_parts
+      platform linux -- Python 3.11.13, pytest-8.3.4, pluggy-1.5.0
+      rootdir: /app
+      configfile: pyproject.toml
+      plugins: anyio-4.10.0, mock-3.14.0, rerunfailures-15.0
+      collected 1 item
+      
+      test/units/module_utils/urls/test_urls.py .                              [100%]
+      
+      ============================== 1 passed in 0.04s ===============================
+      PASS:test/units/module_utils/urls/test_urls.py::test_unix_socket_patch_httpconnection_connect
+
+[DEBUG ROUND 1/2] Best so far: FTP=3/9. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/urls/test_leakfree_repro.py::test_multipart
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/9  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/9  spec=1.000
+  After debug round 1: best FTP=3/9
+
+[DEBUG ROUND 2/2] Best so far: FTP=3/9. Generating debug proposals with error feedback...
+  Error context snippet: FAILED TEST: test/units/module_utils/urls/test_leakfree_repro.py::test_multipart
+    [debug] variant 0: files_patched=2 failed=0
+    [debug] variant 1: files_patched=2 failed=0
+  Debug variant debug_0: apply=OK  FTP=0/9  spec=1.000
+  Debug variant debug_1: apply=OK  FTP=0/9  spec=1.000
+  After debug round 2: best FTP=3/9
+
+======================================================================
+PIPELINE REPORT
+======================================================================
+  Localization Recall@20: 0.0% (0/0 GT files found)
+  Contract: ? change, 0 target edits, 0 params, 0 rules
+  Proposals generated: 2 initial + 4 debug (2 debug rounds)
+  Best proposal (v0): FTP=3/9 spec=1.000 struct=1.000 min=0.500 combined=0.530
+  Resolved: NO ✗
+  Elapsed: 1047.2s
+  Output: /ARTIFACT/formalspec-paper/experiments/m3_pilot10/results/no-contract/instance_ansible__ansible-106909db8b730480615f4a33de0eb5b710944e78-v0f01c69f1e2528b935359cfe578530722bca2c59
+======================================================================
+

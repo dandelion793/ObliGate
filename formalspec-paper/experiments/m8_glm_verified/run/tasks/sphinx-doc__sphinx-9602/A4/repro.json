@@ -1,0 +1,1 @@
+{"context": {"source_files": ["sphinx/util/typing.py", "sphinx/domains/python.py"], "style_test_file": "tests/test_util_typing.py"}, "symbol_locations": ["builtin_resolver: sphinx/domains/python.py:1383"]}

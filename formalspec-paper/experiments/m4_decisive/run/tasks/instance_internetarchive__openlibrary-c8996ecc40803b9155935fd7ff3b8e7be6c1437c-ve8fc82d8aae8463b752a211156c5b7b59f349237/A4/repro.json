@@ -1,0 +1,78 @@
+{
+  "attempt": 1,
+  "test_path": "openlibrary/catalog/add_book/tests/test_obligate_m4.py",
+  "context": {
+    "source_files": [
+      "openlibrary/catalog/add_book/__init__.py"
+    ],
+    "style_test_file": "openlibrary/catalog/add_book/tests/test_add_book.py"
+  },
+  "symbol_locations": [
+    "PublicationYearTooOld: openlibrary/catalog/add_book/__init__.py:96"
+  ],
+  "obligations": [
+    {
+      "id": "O01",
+      "text": "Publication-year enforcement should key off `source_records` prefixes; only entries from `amazon` or `bwb` should trigger the stricter year check."
+    },
+    {
+      "id": "O02",
+      "text": "Seller-sourced records (`amazon`/`bwb`) should be rejected as \u201ctoo old\u201d when the parsed year is earlier than 1400, raising `PublicationYearTooOld` with the offending year and an error message that includes the configured minimum year."
+    },
+    {
+      "id": "O03",
+      "text": "Records from non-seller sources (e.g., `ia`) should bypass any minimum-year threshold; the year check should evaluate to `False` for these sources."
+    },
+    {
+      "id": "O04",
+      "text": "Configuration should centralize the seller prefixes (`amazon`, `bwb`) and the minimum year (1400) so all source-based rules reuse the same values."
+    },
+    {
+      "id": "O05",
+      "text": "The validation flow in `validate_record(rec)` should pass the full record to the source-aware year check so source prefixes are evaluated consistently."
+    },
+    {
+      "id": "O06",
+      "text": "ISBN requirements should reference the same centralized seller list so \u201cneeds ISBN\u201d and \u201ctoo-old year\u201d logic stay aligned."
+    }
+  ],
+  "test_obligations": {
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_amazon_source_triggers_year_check": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_bwb_source_triggers_year_check": "O01",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_seller_sources_rejected_with_correct_message": "O02",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_ia_source_bypasses_year_threshold": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_other_non_seller_sources_bypass_threshold": "O03",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o04_centralized_configuration_used": "O04",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o05_validation_flow_passes_full_record": "O05",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o06_isbn_and_year_logic_use_same_seller_list": "O06"
+  },
+  "fail_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_ia_source_bypasses_year_threshold",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o03_other_non_seller_sources_bypass_threshold",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o06_isbn_and_year_logic_use_same_seller_list"
+  ],
+  "pass_on_base": [
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_amazon_source_triggers_year_check",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o01_bwb_source_triggers_year_check",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o02_seller_sources_rejected_with_correct_message",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o04_centralized_configuration_used",
+    "openlibrary/catalog/add_book/tests/test_obligate_m4.py::test_obligation_o05_validation_flow_passes_full_record"
+  ],
+  "wrong_reason": [],
+  "n_tests": 8,
+  "collection_problem": false,
+  "patch_path": "/ARTIFACT/formalspec-paper/experiments/m4_decisive/run/tasks/instance_internetarchive__openlibrary-c8996ecc40803b9155935fd7ff3b8e7be6c1437c-ve8fc82d8aae8463b752a211156c5b7b59f349237/A4/repro.patch",
+  "regression_source_files": [
+    "openlibrary/catalog/add_book/__init__.py"
+  ],
+  "regression_changed_symbols": [
+    "PublicationYearTooOld"
+  ],
+  "regression_tests": [],
+  "regression_tests_unfiltered": [],
+  "tokens": {
+    "prompt_tokens": 5162,
+    "completion_tokens": 1441,
+    "total_tokens": 6603
+  }
+}
