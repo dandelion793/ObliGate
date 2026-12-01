@@ -171,34 +171,14 @@ Requiring corroboration does not help (\DCPolicyMTwoBOne{} on B1 against \DCPoli
 Checker errors are correlated, but mildly: at a fixed per-task error count, pairs of verdicts that share a rejected patch, an output partition, changed lines, or a failure signature are both wrong \ErrRatioLo--\ErrRatioHi{} times as often as chance.
 
 \paragraph{A case: more evidence, wrong choice.}
-Figure~\ref{fig:case} shows in full one of the \CaseNCritBOne{} false eliminations of EFCS B1 that lowered accuracy (of the 6 that changed the selection), on Django ticket 14534 (Verified dev).
-The issue asks that \texttt{BoundWidget.id\_for\_label} return the \texttt{id} stored in the widget's attributes instead of rebuilding it from the name and index, and is silent on what to return when no \texttt{id} is set.
-The requirement list that \ov{} generated from the issue filled this gap with backward compatibility: keep returning \texttt{id\_<name>\_<index>}.
-The pool has \CaseNCorrect{} correct candidates and one incorrect one.
-Before EFCS, the frozen evidence penalized the incorrect candidate slightly more ($E={}$\CaseEWrongBefore{} against \CaseECorrectBefore{}), the review strongly preferred it ($J=\CaseJWrong$ against \CaseJCorrectLo--\CaseJCorrectHi), and fusion selected a correct candidate.
-An EFCS probe then called \texttt{id\_for\_label} on a widget without an \texttt{id}.
-All correct candidates returned \texttt{\CaseOutCorrect}; the incorrect one returned the old format, as the base commit does.
-The checker, following the generated requirement, accepted only the old format and rejected all correct candidates.
-That one verdict tied $E$ across the pool, so the ranking fell back on $J$ and selected the incorrect candidate.
-The generated requirement was inconsistent with the benchmark's tested behavior: the test asserts that \texttt{id\_for\_label} must be \texttt{None} when no \texttt{id} is set, as the reference fix \texttt{self.data['attrs'].get('id')} returns.
-The verdict was not a reasoning slip; it was faithful to a requirement that the issue did not state.
-It was also not isolated: in total \CaseNUnitsBOne{} B1 probes and \CaseNUnitsBTwo{} B2 probes on this task, this one included, produced the same flip, so ``corroboration'' by several probes repeated the same misreading.
+The introductory case (Figure~\ref{fig:case}; Django 14534, Verified dev) is one of the \CaseNCritBOne{} false eliminations of EFCS B1 that lowered accuracy (of the 6 that changed the selection).
+The issue asks that \texttt{BoundWidget.id\_for\_label} return the \texttt{id} stored in the widget's attributes and is silent on what to return when none is set; the requirements \ov{} generated filled this gap with backward compatibility.
+Before EFCS, the evidence penalized the incorrect candidate slightly more ($E={}$\CaseEWrongBefore{} against \CaseECorrectBefore{}), the review strongly preferred it ($J=\CaseJWrong$ against \CaseJCorrectLo--\CaseJCorrectHi), and fusion selected a correct candidate.
+The EFCS probe exercised exactly the unspecified case; the checker accepted only the old format, which tied $E$ across the pool, so the ranking fell back on $J$.
+The benchmark test, like the reference fix, expects \texttt{None}: the verdict was faithful to a requirement the issue did not state, not a reasoning slip.
+It was also not isolated: \CaseNUnitsBOne{} B1 and \CaseNUnitsBTwo{} B2 probes on this task produced the same flip, so ``corroboration'' repeated one misreading.
 The case combines the mechanisms of RQ2--RQ4: a difference exposed exactly where the issue is silent, a judgment grounded in a gap-filling requirement, a review that favored the incorrect candidate, and a correct leader with no margin to absorb one false elimination.
 
-\begin{figure}[t]
-\begin{tcolorbox}[colback=gray!5,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt,fontupper=\scriptsize]
-\textbf{Issue (excerpt).} \emph{BoundWidget.id\_for\_label ignores id set by ChoiceWidget.options} \dots\ ``By changing the code \dots\ to \texttt{return self.data['attrs']['id']} that function behaves as expected.''\\[2pt]
-\textbf{Generated requirement.} ``\dots\ should preserve the existing behavior of returning \texttt{'id\_\%s\_\%s' \% (self.data['name'], self.data['index'])} when \texttt{self.data['attrs']} does not contain an \texttt{'id'} key.''\\[2pt]
-\textbf{EFCS probe.} \texttt{BoundWidget(CheckboxSelectMultiple(), \{'name': 'test\_field', 'index': 0, 'attrs': \{\}, \dots\}, None).id\_for\_label}\\[2pt]
-\textbf{Outputs.} \CaseNCorrect{} correct candidates: \texttt{\CaseOutCorrect}; incorrect candidate and base commit: \texttt{\CaseOutWrong}.\\[2pt]
-\textbf{Checker.} Accepts \texttt{\CaseOutWrong} only $\Rightarrow$ rejects all correct candidates.\\[2pt]
-\textbf{Ranking.} $E$: correct \CaseECorrectBefore{}$\to$\CaseECorrectAfter, incorrect \CaseEWrongBefore{} (unchanged). $J$: correct \CaseJCorrectLo--\CaseJCorrectHi, incorrect \CaseJWrong. Fused score of the leader \CaseFLeadBefore{}$\to$\CaseFLeadAfter; of the incorrect candidate \CaseFWrongBefore{}$\to$\CaseFWrongAfter{} $\Rightarrow$ selection flips to the incorrect candidate.\\[2pt]
-\textbf{Benchmark test.} \texttt{assertEqual(fields[0].id\_for\_label, None)}.
-\end{tcolorbox}
-\caption{A selection-changing false elimination (Django 14534, EFCS B1), from the stored run records.}
-\Description{A boxed case record listing the issue excerpt, the generated requirement, the probe, the candidate outputs, the checker decision, the ranking before and after, and the benchmark test assertion.}
-\label{fig:case}
-\end{figure}
 
 \paragraph{Chance-adjusted utility of real verdicts.}
 We add each separating verdict alone to the review-only state and compare its effect on expected accuracy with the mean effect of all random verdicts that accept the same number of classes of the same output partition (exact enumeration; task bootstrap).

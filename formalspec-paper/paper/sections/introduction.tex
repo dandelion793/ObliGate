@@ -6,6 +6,26 @@ Turning this coverage into resolved issues requires a \emph{selector}.
 Without hidden tests, the most direct signal is behavioral: generate tests or probes, run them on every candidate, and use the places where candidates behave differently, judged by an LLM, to prefer one patch over another~\cite{he2026testgrad,li2025sstar,xia2024agentless}.
 Execution-free review by an LLM is the usual complement~\cite{jain2025r2egym,shum2025swerm}.
 
+\begin{figure}[t]
+\begin{tcolorbox}[colback=gray!5,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt,fontupper=\scriptsize]
+\textbf{Issue (excerpt).} \emph{BoundWidget.id\_for\_label ignores id set by ChoiceWidget.options} \dots\ ``By changing the code \dots\ to \texttt{return self.data['attrs']['id']} that function behaves as expected.''\\[2pt]
+\textbf{Generated requirement.} ``\dots\ should preserve the existing behavior of returning \texttt{'id\_\%s\_\%s' \% (self.data['name'], self.data['index'])} when \texttt{self.data['attrs']} does not contain an \texttt{'id'} key.''\\[2pt]
+\textbf{EFCS probe.} \texttt{BoundWidget(CheckboxSelectMultiple(), \{'name': 'test\_field', 'index': 0, 'attrs': \{\}, \dots\}, None).id\_for\_label}\\[2pt]
+\textbf{Outputs.} \CaseNCorrect{} correct candidates: \texttt{\CaseOutCorrect}; incorrect candidate and base commit: \texttt{\CaseOutWrong}.\\[2pt]
+\textbf{Checker.} Accepts \texttt{\CaseOutWrong} only $\Rightarrow$ rejects all correct candidates.\\[2pt]
+\textbf{Ranking.} $E$: correct \CaseECorrectBefore{}$\to$\CaseECorrectAfter, incorrect \CaseEWrongBefore{} (unchanged). $J$: correct \CaseJCorrectLo--\CaseJCorrectHi, incorrect \CaseJWrong. Fused score of the leader \CaseFLeadBefore{}$\to$\CaseFLeadAfter; of the incorrect candidate \CaseFWrongBefore{}$\to$\CaseFWrongAfter{} $\Rightarrow$ selection flips to the incorrect candidate.\\[2pt]
+\textbf{Benchmark test.} \texttt{assertEqual(fields[0].id\_for\_label, None)}.
+\end{tcolorbox}
+\caption{A selection-changing false elimination (Django 14534, Verified dev), from the stored run records. The probe comes from execution-feedback counterexample search (EFCS, \S\ref{sec:rq4}).}
+\Description{A boxed case record listing the issue excerpt, the generated requirement, the probe, the candidate outputs, the checker decision, the ranking before and after, and the benchmark test assertion.}
+\label{fig:case}
+\end{figure}
+
+Figure~\ref{fig:case} shows how this can go wrong.
+In Django ticket 14534, \CaseNCorrect{} of the 4 candidates are correct and the selector already prefers one of them.
+A generated probe then exposes a real difference, at an input the issue says nothing about; the LLM checker, following a requirement generated from the issue, rejects all correct candidates, and the selection flips to the incorrect one.
+The difference was observable and the verdict faithful to its requirement, yet accuracy fell: whether behavioral evidence helps depends on more than whether it discriminates.
+
 Such selectors are normally evaluated by their average accuracy on one benchmark and one candidate pool, a number that mixes properties of the selector with those of the pool: whether a pool contains one correct patch or three changes what random selection achieves and what an error costs, and whether a judged difference helps depends on how reliable the judgment is relative to the ranking it may overturn.
 
 We study them with \ov{}, a selector that uses no hidden tests or labels: it generates observational probes, executes them on all candidates, asks an LLM which of the differing outputs the issue allows, and fuses the resulting rejections with an execution-free review (\S\ref{sec:approach}).
