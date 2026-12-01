@@ -51,3 +51,12 @@ Verified fresh is therefore driven by a few verdict-heavy tasks; at the task lev
 collections. The apparent reverse dissociation on Verified fresh (low helpfulness, high utility) does not survive task
 weighting and is not claimed. What remains: helpfulness exceeds chance on all collections, while excess utility of a
 single verdict is smaller and detectable only on Verified fresh and DeepSWE; the two are related but not interchangeable.
+
+## Addendum P (2026-12-01, written before computing): power of the frozen runs
+Purpose: answer reviewer concern that "does not transfer" overstates what n=68 / n=33 can show.
+Descriptive only, no new data or LLM calls. For H1 (F(E_union,J) - Random) on Verified fresh and DeepSWE,
+take the existing paired task-bootstrap 95% CI from rq1_main.json, approximate SE = (hi - lo) / 3.92,
+and report the minimum detectable lift at alpha=0.05 two-sided, 80% power: MDE80 = 2.80 * SE.
+Also report whether each interval's upper bound lies below the Pro development gain (same metric).
+Wording rule: a collection whose upper bound is below the Pro gain "rules out a Pro-sized gain";
+otherwise "cannot distinguish". No verdict of H1-H3 changes.

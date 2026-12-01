@@ -454,6 +454,12 @@ for name, nm in _CN.items():
     tgc = (f3(tg_["acc"]) + ("$^\\ddagger$" if tg_["n"] != d_["n"] else "")) if tg_ else "--"
     fe = d_["F(E_union,J) - Random"]
     _ROWS_PENDING.append((name, nm, role, d_, tgc, fe))
+# Addendum P (PLAN_v58b_offline.md): power of the frozen runs, derived from existing H1 CIs
+_pro_gain = _q["Pro"]["F(E_union,J) - Random"][0]
+for _n, _nm in (("Verified fresh", "Vfresh"), ("DeepSWE", "Dswe")):
+    _m, _lo, _hi = _q[_n]["F(E_union,J) - Random"]
+    m(f"{_nm}MDE", f3(2.80 * (_hi - _lo) / 3.92), _fs + " (Addendum P)")
+    assert _hi < _pro_gain, _n
 _FROZ = {}
 for nm, f in (("Vfresh", "v3_frozen/pooled68_result_v2.txt"), ("Dswe", "v3_deepswe/result.txt")):
     txt = (_R.parent.parent / f).read_text()

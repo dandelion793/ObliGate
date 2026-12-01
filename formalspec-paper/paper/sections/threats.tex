@@ -15,7 +15,7 @@ Our TestGRAD reimplementation did not reach the paper's accuracy on the paper's 
 
 \paragraph{External validity.}
 All collections are Python, and all LLM calls of the main study use one model (Qwen-Plus); the TestGRAD replication shares it, so it varies the evidence source but not the model. In an exploratory swap on \XMN{} tasks (Pro and Verified fresh), a checker from another family (GLM-5.1) changed the accepted outputs on \XMChangedLo--\XMChangedHi{} of probes but not the excess helpfulness (\XMHelpPro{} and \XMHelpVfresh{} pp), and a GLM review moved review-only accuracy by \XMJPro{} and \XMJVfresh{} pp; this is too small to establish model generality.
-The independent collections are small (\VfreshN{} and \DsweN{} tasks), which limits power: the DeepSWE interval does not exclude a gain of the size seen on Pro.
+The independent collections are small (\VfreshN{} and \DsweN{} tasks): both upper bounds lie below the Pro gain, so a Pro-sized gain is ruled out, but at 80\% power only lifts of about \VfreshMDE{} (Verified fresh) and \DsweMDE{} (DeepSWE) would be detected, so smaller real gains cannot be excluded.
 DeepSWE shares candidate source with Pro but not repositories, requirement input, or task scale (median \ColDsweLinesC{} changed lines), and SWEPatchTest records no agent provenance.
 Verified fresh differs from Verified dev in its tasks and its four agents by design, but not in its repositories; repository-specific regularities could carry over to it through prompts and ranking rules designed while developing on Verified dev, even though no parameter is fitted.
 

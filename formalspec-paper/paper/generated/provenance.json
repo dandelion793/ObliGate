@@ -494,6 +494,8 @@
   "DsweDFEuEuCI": "obligate_experiments/results/rq1_main.json (m4/rq1_main.py)",
   "DsweNLFEu": "obligate_experiments/results/rq1_main.json (m4/rq1_main.py)",
   "DsweNLEu": "obligate_experiments/results/rq1_main.json (m4/rq1_main.py)",
+  "VfreshMDE": "obligate_experiments/results/rq1_main.json (m4/rq1_main.py) (Addendum P)",
+  "DsweMDE": "obligate_experiments/results/rq1_main.json (m4/rq1_main.py) (Addendum P)",
   "TableRQOneRows": "obligate_experiments/results/rq1_main.json (m4/rq1_main.py)",
   "VfreshHOneVerdict": "v3_frozen/pooled68_result_v2.txt",
   "VfreshHTwoVerdict": "v3_frozen/pooled68_result_v2.txt",

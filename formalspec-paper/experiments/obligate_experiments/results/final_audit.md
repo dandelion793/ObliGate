@@ -21,4 +21,4 @@ n/c: not counted (fewer than 3 selection-changing verdicts, or a stratum with fe
 
 ## Provenance
 
-- 318 macros used; missing result files: none; untracked: none
+- 320 macros used; missing result files: none; untracked: none
